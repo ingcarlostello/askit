@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+import { getClientIp } from "@/utils/client-ip.utils";
 import { HONEYPOT_FIELD } from "../waitlist.constants";
 import { joinWaitlistSchema } from "../waitlist.schemas";
 import { addToWaitlist } from "../waitlist.service";
@@ -46,7 +48,8 @@ export async function joinWaitlist(
     return { status: "error", fieldErrors, values };
   }
 
-  const result = await addToWaitlist(parsed.data);
+  // The API limits sign-ups per visitor IP; it only sees ours unless we pass it on.
+  const result = await addToWaitlist(parsed.data, getClientIp(await headers()));
   if (result.ok) return { status: "success" };
   return { status: "error", fieldErrors: {}, formError: result.error, values };
 }

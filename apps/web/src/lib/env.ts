@@ -6,6 +6,9 @@ import { z } from "zod";
 const envSchema = z.object({
   NEXT_PUBLIC_API_URL: z.url(),
   NEXT_PUBLIC_APP_URL: z.url(),
+  // Same value as in the API: proves that a server-to-server call (the
+  // waitlist) comes from this app. Secret: never give it a NEXT_PUBLIC_ prefix.
+  INTERNAL_API_SECRET: z.string().min(32),
   // "waitlist" before launch, "live" once the demo is open.
   LANDING_MODE: z.enum(["waitlist", "live"]).default("waitlist"),
 });
@@ -13,6 +16,7 @@ const envSchema = z.object({
 export const env = envSchema.parse({
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+  INTERNAL_API_SECRET: process.env.INTERNAL_API_SECRET,
   LANDING_MODE: process.env.LANDING_MODE,
 });
 

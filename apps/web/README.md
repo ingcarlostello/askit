@@ -6,11 +6,11 @@ Next.js (App Router) + TypeScript + Tailwind + next-intl. Deployed on Vercel wit
 
 ```bash
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # INTERNAL_API_SECRET: same value as in apps/api/.env
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/en` or `/es` based on the browser language.
+Open http://localhost:3000. It redirects to `/en` or `/es` based on the browser language. The waitlist form needs the API running (`apps/api`).
 
 ## Scripts
 
@@ -21,6 +21,15 @@ Open http://localhost:3000. It redirects to `/en` or `/es` based on the browser 
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript without emitting |
 | `npm run check:i18n` | Fails if a key exists in one language and not the other |
+| `npm run gen:api-types` | Regenerates `src/lib/api/schema.d.ts` from the running API's OpenAPI (http://localhost:8000). Run it after any API schema change |
+
+## Talking to the API
+
+All calls go through `src/lib/api/client.ts`, typed with the generated `schema.d.ts` (never edit it by hand). Server-to-server calls carry `INTERNAL_API_SECRET`; the waitlist action also forwards the visitor's IP (`src/utils/client-ip.utils.ts`) so the API can rate-limit per visitor.
+
+## Legal pages
+
+`/[locale]/terms`, `/privacy`, `/data-policy` and `/refunds` (route group `src/app/[locale]/(legal)`), rendered by `src/features/legal`. Their texts live in the `legal` namespace of `messages/*.json`; the date they were last updated is `LEGAL_UPDATED_AT` in `legal.constants.ts` and must match `DATA_POLICY_VERSION` in the API.
 
 ## Design system
 
