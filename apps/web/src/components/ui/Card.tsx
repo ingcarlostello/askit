@@ -14,7 +14,7 @@ export function Card({ tone = "default", className, ...props }: CardProps) {
       className={cx(
         "rounded-xl p-4 shadow-card sm:p-5",
         tone === "default" && "bg-card text-fg",
-        tone === "dark" && "bg-inverse text-white",
+        tone === "dark" && "bg-inverse text-on-inverse",
         tone === "lime" && "bg-lime text-black",
         className,
       )}

@@ -44,7 +44,7 @@ export function BotBubble({
       <div
         className={cx(
           "flex max-w-[90%] flex-col gap-3 rounded-[4px_16px_16px_16px] px-4 py-3 text-body-sm text-fg",
-          onGray ? "bg-white" : "bg-control",
+          onGray ? "bg-card" : "bg-control",
           tone === "refusal" && "border-l-3 border-warning",
           tone === "invented" && "border-l-3 border-danger",
           className,

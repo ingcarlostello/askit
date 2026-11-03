@@ -54,7 +54,7 @@ export function UploadZone({
       )}
     >
       <label className="flex cursor-pointer flex-col items-center gap-3 text-center">
-        <span className="grid size-11 place-items-center rounded-full bg-white">
+        <span className="grid size-11 place-items-center rounded-full bg-raised">
           <Upload size={18} aria-hidden />
         </span>
         <span className="text-body text-fg">{title}</span>
@@ -71,7 +71,7 @@ export function UploadZone({
       {error && (
         <div
           role="alert"
-          className="rounded-md border-l-3 border-danger bg-white px-4 py-3 text-body-sm text-fg"
+          className="rounded-md border-l-3 border-danger bg-raised px-4 py-3 text-body-sm text-fg"
         >
           {error}
         </div>
@@ -79,7 +79,7 @@ export function UploadZone({
 
       <div className="flex flex-col gap-2">
         <span className="text-caption text-fg-muted">{usageLabel}</span>
-        <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-white">
+        <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-raised">
           <span
             className="block h-full rounded-full bg-lime"
             style={{ width: `${Math.min(Math.max(usage, 0), 1) * 100}%` }}

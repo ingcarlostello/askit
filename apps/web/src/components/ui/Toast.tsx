@@ -39,7 +39,7 @@ export function Toast({
       )}
     >
       {open && (
-        <div className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-full bg-inverse px-5 py-3 text-body-sm text-white motion-safe:animate-toast-in">
+        <div className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-full bg-inverse px-5 py-3 text-body-sm text-on-inverse motion-safe:animate-toast-in">
           {tone === "error" && (
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-danger" />
           )}

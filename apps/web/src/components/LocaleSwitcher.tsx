@@ -20,7 +20,7 @@ export function LocaleSwitcher() {
           href={pathname}
           locale={locale}
           aria-current={locale === current ? "true" : undefined}
-          className="grid h-10 min-w-12 place-items-center rounded-full px-3 text-label text-fg-muted transition-colors duration-120 hover:text-fg aria-[current]:bg-inverse aria-[current]:text-white"
+          className="grid h-10 min-w-12 place-items-center rounded-full px-3 text-label text-fg-muted transition-colors duration-120 hover:text-fg aria-[current]:bg-inverse aria-[current]:text-on-inverse"
         >
           {t(locale)}
         </Link>

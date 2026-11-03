@@ -8,7 +8,7 @@ type IconButtonProps = Omit<ComponentProps<"button">, "children"> & {
   label: string;
   /** 40px by default, 44px on mobile and toolbars. */
   size?: 40 | 44;
-  /** Current view or selected filter: dark circle, white icon. */
+  /** Current view or selected filter: inverse circle and icon. */
   active?: boolean;
 };
 
@@ -30,7 +30,7 @@ export function IconButton({
         "inline-grid shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-120 ease-out disabled:pointer-events-none disabled:opacity-40",
         size === 40 ? "size-10" : "size-11",
         active
-          ? "bg-inverse text-white"
+          ? "bg-inverse text-on-inverse"
           : "bg-control text-fg hover:bg-inset",
         className,
       )}

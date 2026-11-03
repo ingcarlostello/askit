@@ -43,6 +43,36 @@ export function CardShadowPicker() {
   );
 }
 
+type Theme = "light" | "dark" | "system";
+
+// Light by default. Sets data-theme on <html>, which switches every
+// light-dark() token at once.
+export function ThemePicker() {
+  const t = useTranslations("DesignSystem.theme");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    return () => {
+      delete root.dataset.theme;
+    };
+  }, []);
+
+  return (
+    <SegmentedControl<Theme>
+      label={t("label")}
+      defaultValue="light"
+      onValueChange={(value) => {
+        document.documentElement.dataset.theme = value;
+      }}
+      options={[
+        { value: "light", label: t("light") },
+        { value: "dark", label: t("dark") },
+        { value: "system", label: t("system") },
+      ]}
+    />
+  );
+}
+
 export function ToastDemo() {
   const t = useTranslations("DesignSystem.components.toast");
   const [toast, setToast] = useState<"default" | "error" | null>(null);

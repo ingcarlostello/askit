@@ -4,11 +4,11 @@ import { cx } from "@/lib/cx";
 
 type ButtonStyle = {
   variant?: "primary" | "secondary" | "outline";
-  /** Secondary is #F2F2F2 on a card and white on an inset block. */
+  /** Secondary is the control color on a card and raised (white) on an inset block. */
   on?: "card" | "inset";
   /** 44px by default, 48px for big CTAs. */
   size?: "md" | "lg";
-  /** Pure black primary, used on the landing. */
+  /** Pure black primary (white in dark mode), used on the landing. */
   ink?: boolean;
 };
 
@@ -24,14 +24,14 @@ export function buttonStyles({
     size === "md" ? "h-11" : "h-12 px-6",
     variant === "primary" &&
       (ink
-        ? "bg-ink text-white hover:bg-ink/85"
-        : "bg-inverse text-white hover:bg-inverse/90"),
+        ? "bg-ink text-on-inverse hover:bg-ink/85"
+        : "bg-inverse text-on-inverse hover:bg-inverse/90"),
     variant === "secondary" &&
       (on === "card"
         ? "bg-control text-fg hover:bg-inset"
-        : "bg-white text-fg hover:bg-control"),
+        : "bg-raised text-fg hover:bg-control"),
     variant === "outline" &&
-      "border border-outline bg-transparent text-fg hover:bg-black/4",
+      "border border-outline bg-transparent text-fg hover:bg-fg/5",
   );
 }
 

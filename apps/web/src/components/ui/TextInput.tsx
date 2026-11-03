@@ -17,7 +17,7 @@ export function TextInput({
 }: TextInputProps) {
   return (
     <label className={cx("flex flex-col gap-2", className)}>
-      <span className={cx("text-label text-fg", hideLabel && "sr-only")}>
+      <span className={cx("text-label", hideLabel && "sr-only")}>
         {label}
       </span>
       <input

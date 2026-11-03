@@ -18,6 +18,15 @@
     "eyebrow": "Askit · Lime / Neutral",
     "title": "Design system",
     "intro": "Tokens and base components for the Askit app: neutral surfaces, one lime accent, Inter, and Lucide icons. Everything on this page is the real code.",
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "themes": {
+      "cardTitle": "Conversation"
+    },
     "cardShadow": {
       "label": "Card shadow",
       "none": "No shadow",
@@ -26,6 +35,10 @@
       "hint": "Applies to every card on this page, instantly."
     },
     "sections": {
+      "themes": {
+        "title": "Light and dark",
+        "description": "Light is the default. Dark keeps the same rules: surfaces get lighter as they rise, the inverse card turns light, and lime stays the same."
+      },
       "colors": {
         "title": "Color",
         "description": "Elevation comes from tone: canvas, then card, then inset block, then controls. Lime is the only accent."
@@ -64,6 +77,7 @@
         "card": { "name": "Card", "usage": "Cards and side menu" },
         "inset": { "name": "Inset", "usage": "Blocks inside a card, inputs" },
         "control": { "name": "Control", "usage": "Buttons right on a card" },
+        "raised": { "name": "Raised", "usage": "Controls on an inset block, active segment" },
         "inverse": { "name": "Inverse", "usage": "Dark card, primary button, toast" },
         "ink": { "name": "Ink", "usage": "Primary button on the landing" },
         "lime": { "name": "Lime", "usage": "Value tag, toggle, one lime card" },
@@ -72,7 +86,8 @@
         "fgMuted": { "name": "Secondary text", "usage": "Notes and placeholders (AA)" },
         "warning": { "name": "Warning", "usage": "Refusal, warning: dot or left border" },
         "danger": { "name": "Error", "usage": "Errors: dot or left border" },
-        "neutral": { "name": "Neutral", "usage": "Hatch, processing, toggle off" },
+        "neutral": { "name": "Neutral", "usage": "Processing, toggle off" },
+        "hatch": { "name": "Hatch", "usage": "Diagonal stripes in charts and empty states" },
         "separator": { "name": "Separator", "usage": "1 px dividers" },
         "outline": { "name": "Outline", "usage": "Outline button border" },
         "dash": { "name": "Dashed line", "usage": "Upload zone border" },

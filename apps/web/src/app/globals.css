@@ -2,43 +2,59 @@
 
 /*
  * Lime / Neutral design system (plan, Phase 1).
- * Light mode only. Only the tokens below exist: Tailwind's default colors,
- * text sizes and radii are cleared so every class maps to a design token.
+ * Only the tokens below exist: Tailwind's default colors, text sizes and
+ * radii are cleared so every class maps to a design token.
+ *
+ * Light and dark: each color is light-dark(light, dark) and follows the
+ * element's color-scheme, set with data-theme (see below). Light is the
+ * default; dark is the extension from design-system-dashboard.md, 2.8.
+ *
+ * Colors are "inline" so each class carries its own light-dark() value.
+ * Tailwind compiles light-dark() to variables set by color-scheme, and they
+ * must resolve on the element itself (not once on :root) for data-theme to
+ * work on any part of the page.
  */
 
-@theme {
+@theme inline {
   --color-*: initial;
   --color-transparent: transparent;
+  /* Fixed in both themes: toggle knob, text on lime */
   --color-white: #ffffff;
   --color-black: #000000;
 
-  /* Surfaces: canvas → card → inset → controls; inverse = the dark card */
-  --color-canvas: #e4e4e4;
-  --color-card: #ffffff;
-  --color-inset: #e8e8e8;
-  --color-control: #f2f2f2;
-  --color-inverse: #262626;
-  --color-ink: #000000;
+  /* Surfaces: canvas → card → inset → controls; inverse = the dark card,
+     which turns light in dark mode */
+  --color-canvas: light-dark(#e4e4e4, #0f0f0f);
+  --color-card: light-dark(#ffffff, #1a1a1a);
+  --color-inset: light-dark(#e8e8e8, #242424);
+  --color-control: light-dark(#f2f2f2, #2e2e2e);
+  --color-raised: light-dark(#ffffff, #383838);
+  --color-inverse: light-dark(#262626, #f2f2f2);
+  --color-ink: light-dark(#000000, #ffffff);
+  --color-on-inverse: light-dark(#ffffff, #000000);
 
   /* Single accent. Never as text; at most ~10% of a view */
   --color-lime: #c7f33c;
-  --color-lime-pale: #e1f2ae;
+  --color-lime-pale: light-dark(#e1f2ae, rgb(199 243 60 / 0.22));
 
   /* Text */
-  --color-fg: #1c1c1c;
-  --color-fg-muted: #5e5e5e;
+  --color-fg: light-dark(#1c1c1c, #f5f5f5);
+  --color-fg-muted: light-dark(#5e5e5e, #a3a3a3);
 
   /* Lines, hatch, "processing" and "off" grey */
-  --color-separator: #e8e8e8;
-  --color-neutral: #8c8c8c;
-  --color-outline: rgb(0 0 0 / 0.3);
-  --color-dash: rgb(0 0 0 / 0.25);
-  --color-scrim: rgb(0 0 0 / 0.32);
+  --color-separator: light-dark(#e8e8e8, #2e2e2e);
+  --color-neutral: light-dark(#8c8c8c, #737373);
+  --color-stripe: light-dark(#8c8c8c, #5a5a5a);
+  --color-outline: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.3));
+  --color-dash: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.25));
+  --color-scrim: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.6));
 
   /* Semantic: only as an 8px dot or a 3px left border */
   --color-warning: #f5b544;
   --color-danger: #e5484d;
+}
 
+@theme {
   /* Typography: 12-style scale, hierarchy by size, not weight */
   --font-*: initial;
   --font-weight-*: initial;
@@ -119,6 +135,22 @@
 }
 
 /*
+ * Theme: light by default. data-theme="dark" forces dark and
+ * data-theme="system" follows the operating system. Works on <html> or on
+ * any element, so a preview can show one theme inside the other.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="system"] {
+  color-scheme: light dark;
+}
+
+/*
  * Card shadow: chosen by the user (Account → Appearance), default none.
  * Set data-card-shadow on any ancestor; cards read --card-shadow.
  */
@@ -144,7 +176,7 @@
 @utility bg-hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    var(--color-neutral) 0 1.25px,
+    --theme(--color-stripe) 0 1.25px,
     transparent 1.25px 6px
   );
 }
@@ -157,13 +189,13 @@
 
 @layer base {
   html {
-    background: var(--color-canvas);
-    color: var(--color-fg);
+    background: --theme(--color-canvas);
+    color: --theme(--color-fg);
     font-family: var(--font-sans);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid --theme(--color-ink);
     outline-offset: 2px;
   }
 }

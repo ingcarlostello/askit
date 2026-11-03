@@ -26,7 +26,7 @@ import {
   type AppIconName,
 } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { CardShadowPicker, SideMenuDemo, ToastDemo } from "./demos";
+import { CardShadowPicker, SideMenuDemo, ThemePicker, ToastDemo } from "./demos";
 
 export async function generateMetadata({
   params,
@@ -45,43 +45,45 @@ const colorGroups = [
   {
     key: "surfaces",
     colors: [
-      { key: "canvas", className: "bg-canvas", hex: "#E4E4E4" },
-      { key: "card", className: "bg-card", hex: "#FFFFFF" },
-      { key: "inset", className: "bg-inset", hex: "#E8E8E8" },
-      { key: "control", className: "bg-control", hex: "#F2F2F2" },
-      { key: "inverse", className: "bg-inverse", hex: "#262626" },
-      { key: "ink", className: "bg-ink", hex: "#000000" },
+      { key: "canvas", className: "bg-canvas", light: "#E4E4E4", dark: "#0F0F0F" },
+      { key: "card", className: "bg-card", light: "#FFFFFF", dark: "#1A1A1A" },
+      { key: "inset", className: "bg-inset", light: "#E8E8E8", dark: "#242424" },
+      { key: "control", className: "bg-control", light: "#F2F2F2", dark: "#2E2E2E" },
+      { key: "raised", className: "bg-raised", light: "#FFFFFF", dark: "#383838" },
+      { key: "inverse", className: "bg-inverse", light: "#262626", dark: "#F2F2F2" },
+      { key: "ink", className: "bg-ink", light: "#000000", dark: "#FFFFFF" },
     ],
   },
   {
     key: "accent",
     colors: [
-      { key: "lime", className: "bg-lime", hex: "#C7F33C" },
-      { key: "limePale", className: "bg-lime-pale", hex: "#E1F2AE" },
+      { key: "lime", className: "bg-lime", light: "#C7F33C", dark: "#C7F33C" },
+      { key: "limePale", className: "bg-lime-pale", light: "#E1F2AE", dark: "rgba(199,243,60,.22)" },
     ],
   },
   {
     key: "text",
     colors: [
-      { key: "fg", className: "bg-fg", hex: "#1C1C1C" },
-      { key: "fgMuted", className: "bg-fg-muted", hex: "#5E5E5E" },
+      { key: "fg", className: "bg-fg", light: "#1C1C1C", dark: "#F5F5F5" },
+      { key: "fgMuted", className: "bg-fg-muted", light: "#5E5E5E", dark: "#A3A3A3" },
     ],
   },
   {
     key: "semantic",
     colors: [
-      { key: "warning", className: "bg-warning", hex: "#F5B544" },
-      { key: "danger", className: "bg-danger", hex: "#E5484D" },
+      { key: "warning", className: "bg-warning", light: "#F5B544", dark: "#F5B544" },
+      { key: "danger", className: "bg-danger", light: "#E5484D", dark: "#E5484D" },
     ],
   },
   {
     key: "lines",
     colors: [
-      { key: "neutral", className: "bg-neutral", hex: "#8C8C8C" },
-      { key: "separator", className: "bg-separator", hex: "#E8E8E8" },
-      { key: "outline", className: "bg-outline", hex: "rgba(0,0,0,.3)" },
-      { key: "dash", className: "bg-dash", hex: "rgba(0,0,0,.25)" },
-      { key: "scrim", className: "bg-scrim", hex: "rgba(0,0,0,.32)" },
+      { key: "neutral", className: "bg-neutral", light: "#8C8C8C", dark: "#737373" },
+      { key: "hatch", className: "bg-stripe", light: "#8C8C8C", dark: "#5A5A5A" },
+      { key: "separator", className: "bg-separator", light: "#E8E8E8", dark: "#2E2E2E" },
+      { key: "outline", className: "bg-outline", light: "rgba(0,0,0,.3)", dark: "rgba(255,255,255,.3)" },
+      { key: "dash", className: "bg-dash", light: "rgba(0,0,0,.25)", dark: "rgba(255,255,255,.25)" },
+      { key: "scrim", className: "bg-scrim", light: "rgba(0,0,0,.32)", dark: "rgba(0,0,0,.6)" },
     ],
   },
 ] as const;
@@ -157,10 +159,41 @@ export default function DesignSystemPage({
         </div>
         <div className="flex flex-col items-start gap-3 lg:items-end">
           <LocaleSwitcher />
+          <ThemePicker />
           <CardShadowPicker />
           <p className="text-caption text-fg-muted">{t("cardShadow.hint")}</p>
         </div>
       </header>
+
+      {/* Themes side by side */}
+      <Section id="themes" title={t("sections.themes.title")} description={t("sections.themes.description")}>
+        <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
+          {(["light", "dark"] as const).map((theme) => (
+            <div key={theme} data-theme={theme} className="flex flex-col gap-3 rounded-2xl bg-canvas p-4 text-fg outline-1 -outline-offset-1 outline-fg/10 sm:p-5">
+              <span className="text-label text-fg-muted">{t(`theme.${theme}`)}</span>
+              <Card className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-card-title">{t("themes.cardTitle")}</h3>
+                  <StatusBadge status="ready">{t("components.status.ready")}</StatusBadge>
+                </div>
+                <CustomerBubble>{t("components.chat.question")}</CustomerBubble>
+                <BotBubble>
+                  <p>{t("components.chat.answer")}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <SourceChip file="menu-la-terraza.pdf" location={t("components.chat.page", { n: 3 })} />
+                  </div>
+                </BotBubble>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button>{t("components.buttons.primary")}</Button>
+                  <Button variant="secondary">{t("components.buttons.secondary")}</Button>
+                  <IconButton icon={appIcons.filters} label={t("icons.filters")} active />
+                  <ValueTag>+9%</ValueTag>
+                </div>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       {/* Colors */}
       <Section id="colors" title={t("sections.colors.title")} description={t("sections.colors.description")}>
@@ -174,12 +207,15 @@ export default function DesignSystemPage({
                     <span
                       aria-hidden
                       className={cx(
-                        "h-16 rounded-lg outline-1 -outline-offset-1 outline-black/10",
+                        "h-16 rounded-lg outline-1 -outline-offset-1 outline-fg/10",
                         color.className,
                       )}
                     />
                     <span className="text-body-sm">{t(`colors.items.${color.key}.name`)}</span>
-                    <code className="text-caption text-fg-muted">{color.hex}</code>
+                    <span className="flex flex-col text-caption text-fg-muted">
+                      <code>{t("theme.light")} {color.light}</code>
+                      <code>{t("theme.dark")} {color.dark}</code>
+                    </span>
                     <span className="text-caption text-fg-muted">{t(`colors.items.${color.key}.usage`)}</span>
                   </li>
                 ))}
@@ -315,7 +351,7 @@ export default function DesignSystemPage({
           <ul className="grid grid-cols-2 gap-6 rounded-lg bg-canvas p-6 lg:grid-cols-4">
             {uiShadows.map((shadow) => (
               <li key={shadow.key} className="flex flex-col gap-3">
-                <span aria-hidden className={cx("h-16 rounded-lg bg-white", shadow.className)} />
+                <span aria-hidden className={cx("h-16 rounded-lg bg-card", shadow.className)} />
                 <span className="text-body-sm">{t(`shadows.ui.${shadow.key}`)}</span>
               </li>
             ))}
@@ -559,9 +595,9 @@ export default function DesignSystemPage({
             <p className="text-body-sm text-fg-muted">{t("components.cards.whiteBody")}</p>
           </Card>
           <Card tone="dark" className="flex flex-col gap-2">
-            <span className="text-label text-white/60">{t("components.cards.darkLabel")}</span>
+            <span className="text-label text-on-inverse/60">{t("components.cards.darkLabel")}</span>
             <span className="text-kpi-hero tabular-nums">{format.number(1284)}</span>
-            <span className="text-caption text-white/60">{t("components.cards.darkBody")}</span>
+            <span className="text-caption text-on-inverse/60">{t("components.cards.darkBody")}</span>
           </Card>
           <Card tone="lime" className="flex flex-col gap-3">
             <h3 className="text-card-title">{t("components.cards.limeTitle")}</h3>

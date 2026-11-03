@@ -73,7 +73,7 @@ export function SegmentedControl<T extends string>({
             className={cx(
               "h-8 cursor-pointer whitespace-nowrap rounded-md px-4 text-body-sm transition duration-200 ease-out",
               checked
-                ? "bg-white text-fg shadow-segment"
+                ? "bg-raised text-fg shadow-segment"
                 : "text-fg-muted hover:text-fg",
             )}
           >

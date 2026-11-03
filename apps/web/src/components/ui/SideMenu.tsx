@@ -22,7 +22,7 @@ type SideMenuProps = {
   header?: ReactNode;
 };
 
-// Mobile and tablet menu: 300px white sheet from the left over a dimmed page.
+// Mobile and tablet menu: 300px card-colored sheet from the left over a dimmed page.
 // A native modal <dialog> handles focus, Escape and inert background.
 export function SideMenu({
   open,
@@ -50,7 +50,7 @@ export function SideMenu({
         // A click on the backdrop lands on the dialog element itself.
         if (e.target === e.currentTarget) onClose();
       }}
-      className="m-0 h-dvh max-h-dvh w-[300px] max-w-[calc(100vw-48px)] rounded-[0_24px_24px_0] bg-white p-0 text-fg shadow-popover backdrop:bg-scrim"
+      className="m-0 h-dvh max-h-dvh w-[300px] max-w-[calc(100vw-48px)] rounded-[0_24px_24px_0] bg-card p-0 text-fg shadow-popover backdrop:bg-scrim"
     >
       <div className="flex h-full flex-col gap-4 p-4">
         <div className="flex items-center justify-between gap-3">
