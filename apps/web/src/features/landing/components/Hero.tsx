@@ -6,7 +6,8 @@ import { buttonStyles } from "@/components/ui/Button";
 import { ValueTag } from "@/components/ui/ValueTag";
 import { cx } from "@/lib/cx";
 import type { LandingMode } from "@/lib/env";
-import { CTA_HREF, PRO_PLAN, SAMPLE_STATS, SECTION_IDS } from "../landing.constants";
+import { PRO_PLAN } from "@/lib/plan.constants";
+import { CTA_HREF, SAMPLE_STATS, SECTION_IDS } from "../landing.constants";
 
 // Staggered entrance for the hero, one step every 120 ms.
 function delay(step: number): CSSProperties {

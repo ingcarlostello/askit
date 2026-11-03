@@ -28,11 +28,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
       siteName: "Askit",
       locale,
       type: "website",
-      // Only the Spanish image exists in brand kit v1; the English one is pending.
-      ...(locale === "es" && {
-        images: [{ url: "/og-es.png", width: 1200, height: 630, alt: t("ogAlt") }],
-      }),
+      // Brand kit v1 (plan 1.4): public/og-es.png and public/og-en.png.
+      images: [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: t("ogAlt") }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

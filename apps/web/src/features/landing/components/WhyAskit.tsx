@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { cx } from "@/lib/cx";
-import { PRO_PLAN } from "../landing.constants";
+import { PRO_PLAN } from "@/lib/plan.constants";
 import { SectionHeading } from "./SectionHeading";
 
 export function WhyAskit() {

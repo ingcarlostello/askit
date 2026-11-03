@@ -15,16 +15,6 @@ export const SECTION_IDS = {
   waitlist: "waitlist",
 } as const;
 
-// Plan 10.3. The price is in minor units (cents) so it is never a float.
-export const PRO_PLAN = {
-  priceMinor: 1999,
-  currency: "USD",
-  storageMb: 10,
-  monthlyQuestions: 2000,
-  demoQuestionsPerDay: 10,
-  fileFormats: 7,
-} as const;
-
 // Sample data for La Terraza, the fictional demo restaurant.
 export const SAMPLE_QUESTIONS_PER_DAY = [22, 25, 20, 31, 37, 27, 23, 31, 37, 35, 40, 34, 45, 46] as const;
 export const SAMPLE_STATS = {

@@ -2,7 +2,8 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { buttonStyles } from "@/components/ui/Button";
 import type { LandingMode } from "@/lib/env";
-import { CTA_HREF, PRO_PLAN, SECTION_IDS } from "../landing.constants";
+import { PRO_PLAN } from "@/lib/plan.constants";
+import { CTA_HREF, SECTION_IDS } from "../landing.constants";
 import { SectionHeading } from "./SectionHeading";
 
 // Big number with the currency code small beside it, in each locale's order:

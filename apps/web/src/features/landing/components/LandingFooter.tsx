@@ -7,22 +7,28 @@ import { SECTION_IDS } from "../landing.constants";
 const pill =
   "inline-flex h-9 items-center rounded-full bg-card px-3.5 text-label transition-colors duration-120 hover:bg-inset";
 
+// Home page sections as links (not bare #anchors), so they also work from
+// the legal pages, which share this footer.
+function homeSection(id: string) {
+  return { pathname: "/", hash: id };
+}
+
 export function LandingFooter() {
   const t = useTranslations("landing.footer");
 
   return (
     <footer className="pb-10">
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-separator pt-7">
-        <a href={`#${SECTION_IDS.top}`} className="rounded-md">
+        <Link href={homeSection(SECTION_IDS.top)} className="rounded-md">
           <AskitLogo title="askit" className="h-7" />
-        </a>
+        </Link>
         <nav aria-label={t("navLabel")} className="flex flex-wrap gap-1.5">
-          <a href={`#${SECTION_IDS.features}`} className={pill}>
+          <Link href={homeSection(SECTION_IDS.features)} className={pill}>
             {t("features")}
-          </a>
-          <a href={`#${SECTION_IDS.pricing}`} className={pill}>
+          </Link>
+          <Link href={homeSection(SECTION_IDS.pricing)} className={pill}>
             {t("pricing")}
-          </a>
+          </Link>
           <Link href={LEGAL_PATHS.terms} className={pill} prefetch={false}>
             {t("terms")}
           </Link>

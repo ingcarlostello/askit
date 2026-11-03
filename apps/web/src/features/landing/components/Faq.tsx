@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FAQ_ITEMS, PRO_PLAN, SECTION_IDS } from "../landing.constants";
+import { PRO_PLAN } from "@/lib/plan.constants";
+import { FAQ_ITEMS, SECTION_IDS } from "../landing.constants";
 import { SectionHeading } from "./SectionHeading";
 
 export function Faq() {
