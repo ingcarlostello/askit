@@ -41,7 +41,7 @@ cp .env.example .env.local   # INTERNAL_API_SECRET: same value as in apps/api/.e
 npm run dev
 ```
 
-- Web: http://localhost:3000 (redirects to `/en` or `/es`)
+- Web: http://localhost:3000 (redirects to `/en`)
 - API: http://localhost:8000/health
 - Production setup (Vercel, Railway, Neon, DNS): `docs/DEPLOYMENT.md`.
 

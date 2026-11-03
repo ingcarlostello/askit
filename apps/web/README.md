@@ -10,7 +10,7 @@ cp .env.example .env.local   # INTERNAL_API_SECRET: same value as in apps/api/.e
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/en` or `/es` based on the browser language. The waitlist form needs the API running (`apps/api`).
+Open http://localhost:3000. It always redirects to `/en`; Spanish is at `/es` (language switcher). The waitlist form needs the API running (`apps/api`).
 
 ## Scripts
 
