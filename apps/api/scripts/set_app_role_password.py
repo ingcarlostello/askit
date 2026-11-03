@@ -31,7 +31,10 @@ async def set_app_role_password(owner_url: str) -> str:
     async with engine.begin() as connection:
         # ALTER ROLE takes no bind parameters: format() quotes the values in SQL.
         statement = await connection.scalar(
-            text("SELECT format('ALTER ROLE %I WITH LOGIN PASSWORD %L', :role, :password)"),
+            text(
+                "SELECT format('ALTER ROLE %I WITH LOGIN PASSWORD %L',"
+                " CAST(:role AS text), CAST(:password AS text))"
+            ),
             {"role": APP_ROLE, "password": password},
         )
         await connection.exec_driver_sql(str(statement))
