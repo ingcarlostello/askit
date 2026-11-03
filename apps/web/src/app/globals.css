@@ -52,6 +52,19 @@
   /* Semantic: only as an 8px dot or a 3px left border */
   --color-warning: #f5b544;
   --color-danger: #e5484d;
+
+  /* Landing illustrations: device frames, glass cards, glows, mockup dots */
+  --color-device: #1c1c1c;
+  --color-device-base: #cbcbcb;
+  --color-device-notch: #a6a6a6;
+  --color-glass: light-dark(rgb(255 255 255 / 0.72), rgb(38 38 38 / 0.72));
+  --color-glass-edge: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12));
+  --color-glow: light-dark(rgb(225 242 174 / 0.75), rgb(199 243 60 / 0.12));
+  --color-glow-soft: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.04));
+  --color-dot-off: light-dark(#bfbfbf, #5a5a5a);
+  --color-inverse-raised: light-dark(#3a3a3a, #dcdcdc);
+  /* Example business theme (La Terraza's widget) */
+  --color-demo-brand: #b5502b;
 }
 
 @theme {
@@ -94,6 +107,14 @@
   --text-micro: 11px;
   --text-micro--line-height: 14px;
   --text-micro--font-weight: 500;
+  /* Marketing only: fluid hero and section titles on the landing */
+  --text-hero: clamp(44px, 7vw, 84px);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.045em;
+  --text-hero--font-weight: 300;
+  --text-section: clamp(30px, 3.6vw, 48px);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.03em;
 
   /* Radii: value tag 8 · segment and source chip 12 · inner block, long input
      and bubble 16 · card 24 · large landing panel 32 · pills 9999 */
@@ -104,6 +125,9 @@
   --radius-xl: 24px;
   --radius-2xl: 32px;
   --radius-full: 9999px;
+  /* Phone frame and screen in the landing's mockups */
+  --radius-device: 52px;
+  --radius-device-screen: 42px;
 
   /* Fixed UI shadows. Card shadow is a user preference: see --card-shadow */
   --shadow-*: initial;
@@ -111,10 +135,18 @@
   --shadow-bottom-bar: 0 -1px 0 rgb(0 0 0 / 0.04), 0 -8px 24px rgb(0 0 0 / 0.06);
   --shadow-popover: 0 16px 48px rgb(0 0 0 / 0.18);
   --shadow-widget: 0 16px 40px rgb(0 0 0 / 0.16);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px rgb(0 0 0 / 0.06);
+  --shadow-device: 0 40px 80px -40px rgb(0 0 0 / 0.45);
 
-  /* Motion */
+  /* Motion. Every animation is opt-in with motion-safe: or sits inside
+     prefers-reduced-motion: no-preference. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-toast-in: toast-in 200ms var(--ease-out);
+  --animate-rise: rise 700ms var(--ease-out) both;
+  --animate-fade: fade 450ms var(--ease-out) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-grow: grow 650ms var(--ease-out) both;
+  --animate-draw: draw 1400ms var(--ease-out) 600ms both;
 
   @keyframes toast-in {
     from {
@@ -132,6 +164,8 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  /* Code snippets only (widget install line, links) */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /*
@@ -181,6 +215,53 @@
   );
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dasharray: 0 415;
+  }
+}
+
+/* Fades a block up as it scrolls into view. Browsers without scroll-driven
+   animations, and people who prefer reduced motion, just see it in place. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* Soft radial lights behind the landing's hero and product shots */
+@utility glow-lime {
+  background-image: radial-gradient(closest-side, --theme(--color-glow), transparent);
+}
+@utility glow-soft {
+  background-image: radial-gradient(closest-side, --theme(--color-glow-soft), transparent);
+}
+
 /* Unit prefix or suffix next to a big number ($, m, MB) */
 @utility text-unit {
   font-size: 0.45em;
@@ -197,5 +278,34 @@
   :focus-visible {
     outline: 2px solid --theme(--color-ink);
     outline-offset: 2px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* <details> that opens and closes smoothly where the browser supports it */
+@layer components {
+  .smooth-details::details-content {
+    block-size: 0;
+    overflow: clip;
+  }
+  .smooth-details[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .smooth-details::details-content {
+      transition:
+        block-size 300ms var(--ease-out),
+        content-visibility 300ms allow-discrete;
+    }
   }
 }
