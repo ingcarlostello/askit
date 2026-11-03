@@ -1,12 +1,7 @@
 {
   "Metadata": {
     "title": "Askit",
-    "description": "A customer service chatbot that answers only from your business documents."
-  },
-  "HomePage": {
-    "title": "Askit",
-    "tagline": "Real answers, 24/7.",
-    "designSystemLink": "See the design system"
+    "description": "A customer support chatbot that answers only from your business documents, cites the source and says so when something isn't there."
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -73,25 +68,82 @@
         "lines": "Lines and overlays"
       },
       "items": {
-        "canvas": { "name": "Canvas", "usage": "App background" },
-        "card": { "name": "Card", "usage": "Cards and side menu" },
-        "inset": { "name": "Inset", "usage": "Blocks inside a card, inputs" },
-        "control": { "name": "Control", "usage": "Buttons right on a card" },
-        "raised": { "name": "Raised", "usage": "Controls on an inset block, active segment" },
-        "inverse": { "name": "Inverse", "usage": "Dark card, primary button, toast" },
-        "ink": { "name": "Ink", "usage": "Primary button on the landing" },
-        "lime": { "name": "Lime", "usage": "Value tag, toggle, one lime card" },
-        "limePale": { "name": "Pale lime", "usage": "Active menu row, highlighted passage" },
-        "fg": { "name": "Text", "usage": "Body text, titles, numbers" },
-        "fgMuted": { "name": "Secondary text", "usage": "Notes and placeholders (AA)" },
-        "warning": { "name": "Warning", "usage": "Refusal, warning: dot or left border" },
-        "danger": { "name": "Error", "usage": "Errors: dot or left border" },
-        "neutral": { "name": "Neutral", "usage": "Processing, toggle off" },
-        "hatch": { "name": "Hatch", "usage": "Diagonal stripes in charts and empty states" },
-        "separator": { "name": "Separator", "usage": "1 px dividers" },
-        "outline": { "name": "Outline", "usage": "Outline button border" },
-        "dash": { "name": "Dashed line", "usage": "Upload zone border" },
-        "scrim": { "name": "Scrim", "usage": "Behind the side menu" }
+        "canvas": {
+          "name": "Canvas",
+          "usage": "App background"
+        },
+        "card": {
+          "name": "Card",
+          "usage": "Cards and side menu"
+        },
+        "inset": {
+          "name": "Inset",
+          "usage": "Blocks inside a card, inputs"
+        },
+        "control": {
+          "name": "Control",
+          "usage": "Buttons right on a card"
+        },
+        "raised": {
+          "name": "Raised",
+          "usage": "Controls on an inset block, active segment"
+        },
+        "inverse": {
+          "name": "Inverse",
+          "usage": "Dark card, primary button, toast"
+        },
+        "ink": {
+          "name": "Ink",
+          "usage": "Primary button on the landing"
+        },
+        "lime": {
+          "name": "Lime",
+          "usage": "Value tag, toggle, one lime card"
+        },
+        "limePale": {
+          "name": "Pale lime",
+          "usage": "Active menu row, highlighted passage"
+        },
+        "fg": {
+          "name": "Text",
+          "usage": "Body text, titles, numbers"
+        },
+        "fgMuted": {
+          "name": "Secondary text",
+          "usage": "Notes and placeholders (AA)"
+        },
+        "warning": {
+          "name": "Warning",
+          "usage": "Refusal, warning: dot or left border"
+        },
+        "danger": {
+          "name": "Error",
+          "usage": "Errors: dot or left border"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "usage": "Processing, toggle off"
+        },
+        "hatch": {
+          "name": "Hatch",
+          "usage": "Diagonal stripes in charts and empty states"
+        },
+        "separator": {
+          "name": "Separator",
+          "usage": "1 px dividers"
+        },
+        "outline": {
+          "name": "Outline",
+          "usage": "Outline button border"
+        },
+        "dash": {
+          "name": "Dashed line",
+          "usage": "Upload zone border"
+        },
+        "scrim": {
+          "name": "Scrim",
+          "usage": "Behind the side menu"
+        }
       },
       "limeRule": "Lime is never used for text and covers at most about 10% of a view. Text on lime is always black. At most one dark card and one lime card per view."
     },
@@ -289,6 +341,293 @@
         "limePlaceholder": "That’s not in my database.",
         "rule": "At most one dark card and one lime card per view."
       }
+    }
+  },
+  "landing": {
+    "metadata": {
+      "title": "Askit · Real answers, 24/7.",
+      "description": "A customer support chatbot that answers only from your business documents, cites the source and says so when something isn’t there.",
+      "ogAlt": "Askit: real answers, 24/7."
+    },
+    "header": {
+      "navLabel": "Main",
+      "nav": {
+        "home": "Home",
+        "features": "Features",
+        "how": "How it works",
+        "pricing": "Pricing",
+        "faq": "FAQ"
+      },
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Try the demo"
+      }
+    },
+    "hero": {
+      "badge": {
+        "waitlist": "Early access · launching soon",
+        "live": "Now open · try the free demo"
+      },
+      "title": "Real answers, 24/7.",
+      "lead": "Askit turns your business’s menu, policies and FAQs into a customer support chatbot. It cites the source of every reply, and when something isn’t in your documents, it says so instead of making it up.",
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Try the free demo"
+      },
+      "how": "See how it works",
+      "visualLabel": "Askit on a phone",
+      "topicsTitle": "What your customers ask about most",
+      "topics": {
+        "menu": "Menu & prices",
+        "bookings": "Bookings",
+        "hours": "Opening hours",
+        "allergies": "Allergies"
+      },
+      "phoneAlt": "Askit dashboard on a phone: {count} answers with a source this month",
+      "phone": {
+        "hello": "Hello, Ana",
+        "sub": "Here’s your assistant",
+        "kpiLabel": "Answered with a source",
+        "unit": "answers",
+        "of": "{answered} of {total}",
+        "period": "with a source this month"
+      },
+      "sourceCard": {
+        "title": "Every answer, with its source",
+        "text": "Each reply links to the page, slide or row it came from.",
+        "docs": "Documents in use"
+      },
+      "sampleNote": "Sample data from La Terraza, a fictional restaurant."
+    },
+    "why": {
+      "eyebrow": "Why Askit",
+      "title": "Answers your customers can trust, from day one",
+      "formats": {
+        "label": "File formats",
+        "unit": "formats",
+        "note": "PDF, Word, PowerPoint, Excel, CSV, Markdown and text"
+      },
+      "languages": {
+        "label": "Languages",
+        "note": "Replies in the language each customer writes in"
+      },
+      "install": {
+        "label": "To install",
+        "unit": "line",
+        "note": "Paste one script tag, or share a public link"
+      },
+      "always": {
+        "label": "Always on",
+        "note": "Answers while you’re closed, and says so when it doesn’t know"
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need to answer customers well",
+      "text": "Upload your documents once. Askit handles the questions, shows its sources and tells you what’s missing.",
+      "previous": "Previous feature",
+      "next": "Next feature",
+      "slides": {
+        "sources": {
+          "title": "Every answer cites its source",
+          "text": "Customers see the page, slide or row behind each reply. You see it too, in every conversation.",
+          "alt": "Askit conversations screen showing an answer with its source passage highlighted"
+        },
+        "gaps": {
+          "title": "See what your documents don’t cover",
+          "text": "Questions Askit couldn’t answer are grouped, so you can fill each gap once.",
+          "alt": "Askit overview with questions per day and questions not covered yet"
+        },
+        "widget": {
+          "title": "Add it to your website in one line",
+          "text": "Paste one script tag or share a public link. No developer needed.",
+          "alt": "Askit widget screen with the install snippet and a website preview with the chat open"
+        }
+      },
+      "app": {
+        "tabs": {
+          "overview": "Overview",
+          "conversations": "Conversations",
+          "widget": "Widget & link",
+          "documents": "Documents",
+          "assistant": "Assistant"
+        },
+        "conversations": {
+          "title": "Conversations",
+          "all": "All conversations",
+          "meta1": "Widget · Spanish · 20:41",
+          "meta2": "Not in documents",
+          "meta3": "Widget · English · 19:20",
+          "meta4": "Off-topic",
+          "visitor": "Visitor #1042",
+          "visitorMeta": "· Website widget · Spanish",
+          "source": "menu-primavera.pdf · page 2",
+          "passage": "Source passage"
+        },
+        "overview": {
+          "title": "Overview",
+          "answered": "Answered with a source",
+          "notInDocs": "Not in your documents",
+          "questions": "Questions this month",
+          "perDay": "Questions per day",
+          "gaps": "Not covered yet",
+          "gap1": "Airport delivery?",
+          "gap2": "Gluten-free pasta?",
+          "add": "Add answers"
+        },
+        "widget": {
+          "title": "Widget & public link",
+          "install": "Install on your website",
+          "copy": "Copy snippet",
+          "link": "Public chat link",
+          "live": "Live",
+          "question": "Open on Mondays?",
+          "answer": "Closed Mondays. Tue–Sun, 12:00–23:00.",
+          "source": "hours.md · Opening hours"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From your files to a chatbot in three steps",
+      "upload": {
+        "title": "Upload your documents",
+        "text": "Your menu, policies, FAQs or product sheets. You can also paste questions and answers.",
+        "file2": "policies.docx",
+        "file3": "dishes.xlsx"
+      },
+      "test": {
+        "title": "Test it like a customer",
+        "text": "Ask real questions in a private chat and see which passage each answer comes from.",
+        "bestMatch": "best match"
+      },
+      "share": {
+        "title": "Share it with customers",
+        "text": "Add the chat bubble to your website, or share a link on Instagram, WhatsApp or Google Maps.",
+        "link": "askit.site/c/your-business"
+      }
+    },
+    "compare": {
+      "eyebrow": "The difference",
+      "title": "Same question. Very different answers.",
+      "generic": "A generic chatbot",
+      "fromMemory": "from memory",
+      "fromFiles": "from your files",
+      "priceQuestion": "How much is the mushroom risotto?",
+      "priceInvented": "It’s $14.99 and comes with garlic bread.",
+      "priceInventedNote": "No source · price invented",
+      "offTopicQuestion": "When did dinosaurs go extinct?",
+      "offTopicAnswered": "About 66 million years ago.",
+      "offTopicAnsweredNote": "Off-topic, answered anyway",
+      "priceSourced": "The mushroom risotto is $18. It’s on the spring menu.",
+      "source": "menu.pdf · page 2",
+      "offTopicRefused": "That’s not in my database. I can only answer questions about La Terraza.",
+      "caption": "Example with La Terraza, the fictional restaurant used in the demo."
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "One plan. Try the demo first.",
+      "text": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, upgrade to Pro and build the assistant for your own business.",
+      "single": "Single plan",
+      "perMonth": "/ month",
+      "includes": {
+        "documents": "Unlimited documents up to {mb} MB, in {formats} formats",
+        "questions": "{count} customer questions per month",
+        "widget": "Website widget and public link with QR code",
+        "uncovered": "Questions your documents don’t cover, grouped for you",
+        "languages": "English and Spanish"
+      },
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Start with the free demo"
+      },
+      "billing": "Billed monthly in US dollars. Payments are processed by Polar."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions, answered",
+      "items": {
+        "notInDocs": {
+          "question": "What happens if the answer isn’t in my documents?",
+          "answer": "Askit doesn’t guess. It tells the customer the information isn’t in its database and, if you set up a contact channel, points them to it. You’ll see the question in your dashboard so you can answer it once."
+        },
+        "files": {
+          "question": "Which files can I upload?",
+          "answer": "PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown and plain text, up to {mb} MB in total. You can also paste questions and answers directly."
+        },
+        "privacy": {
+          "question": "Can another business see my documents?",
+          "answer": "No. Every search is filtered by business, so your assistant only ever reads your own files."
+        },
+        "website": {
+          "question": "Do I need a website?",
+          "answer": "No. Every assistant gets a public chat link you can share anywhere, plus a QR code for your tables or counter."
+        },
+        "cost": {
+          "question": "Does joining the waitlist cost anything?",
+          "answer": "No. It’s free and we don’t ask for a card. We’ll only email you the day the demo opens."
+        },
+        "data": {
+          "question": "What do you do with my data?",
+          "answer": "We only use your name and email to tell you when we launch, under our data processing policy (Colombian Law 1581 of 2012). You can ask us to delete them at any time."
+        }
+      }
+    },
+    "closing": {
+      "waitlist": {
+        "title": "Be the first to try Askit",
+        "text": "Leave your name and email and we’ll let you know the day the demo opens."
+      },
+      "live": {
+        "title": "See it refuse to make things up",
+        "text": "Sign up with your email and chat with La Terraza in under a minute.",
+        "cta": "Try the demo"
+      }
+    },
+    "footer": {
+      "navLabel": "Footer",
+      "features": "Features",
+      "pricing": "Pricing",
+      "terms": "Terms of service",
+      "privacy": "Privacy",
+      "dataPolicy": "Data processing",
+      "refunds": "Refunds",
+      "contact": "Contact:",
+      "copyright": "© {year} Askit · askit.site · Made in Bucaramanga, Colombia"
+    }
+  },
+  "waitlist": {
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@business.com",
+      "businessType": "Type of business (optional)",
+      "businessTypePlaceholder": "Choose one",
+      "honeypot": "Leave this field empty"
+    },
+    "businessTypes": {
+      "restaurant": "Restaurant or café",
+      "store": "Online store",
+      "services": "Services",
+      "other": "Other"
+    },
+    "consent": "I agree to the <policy>data processing policy</policy> and to Askit using my data to tell me when it launches.",
+    "submit": "Join the waitlist",
+    "submitting": "Joining…",
+    "free": "Free · no card needed",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "Use a shorter name, up to 80 characters.",
+      "emailInvalid": "Enter a valid email, for example you@business.com.",
+      "consentRequired": "Tick the box to accept the data processing policy.",
+      "rateLimited": "Too many attempts from this connection. Try again in a few minutes.",
+      "unavailable": "We couldn’t save your details right now. Try again in a few minutes."
+    },
+    "success": {
+      "title": "You’re on the list",
+      "text": "We’ll email you in English the day the demo opens. No spam.",
+      "again": "Add another email"
     }
   }
 }

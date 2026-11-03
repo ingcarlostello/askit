@@ -1,12 +1,7 @@
 {
   "Metadata": {
     "title": "Askit",
-    "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio."
-  },
-  "HomePage": {
-    "title": "Askit",
-    "tagline": "Respuestas reales, 24/7.",
-    "designSystemLink": "Ver el design system"
+    "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio, cita la fuente y avisa cuando algo no está."
   },
   "LocaleSwitcher": {
     "label": "Idioma",
@@ -73,25 +68,82 @@
         "lines": "Líneas y capas"
       },
       "items": {
-        "canvas": { "name": "Canvas", "usage": "Fondo de la app" },
-        "card": { "name": "Tarjeta", "usage": "Tarjetas y menú lateral" },
-        "inset": { "name": "Interno", "usage": "Bloques dentro de una tarjeta, inputs" },
-        "control": { "name": "Control", "usage": "Botones directo sobre la tarjeta" },
-        "raised": { "name": "Elevado", "usage": "Controles sobre un bloque interno, segmento activo" },
-        "inverse": { "name": "Inverso", "usage": "Tarjeta oscura, botón primario, toast" },
-        "ink": { "name": "Tinta", "usage": "Botón primario en la landing" },
-        "lime": { "name": "Lima", "usage": "Etiqueta de valor, toggle, una tarjeta lima" },
-        "limePale": { "name": "Lima pálido", "usage": "Fila activa del menú, pasaje resaltado" },
-        "fg": { "name": "Texto", "usage": "Texto, títulos, números" },
-        "fgMuted": { "name": "Texto secundario", "usage": "Notas y placeholders (AA)" },
-        "warning": { "name": "Advertencia", "usage": "Rechazo, advertencia: punto o borde izquierdo" },
-        "danger": { "name": "Error", "usage": "Errores: punto o borde izquierdo" },
-        "neutral": { "name": "Neutro", "usage": "Procesando, toggle apagado" },
-        "hatch": { "name": "Rayado", "usage": "Líneas diagonales en gráficos y estados vacíos" },
-        "separator": { "name": "Separador", "usage": "Divisores de 1 px" },
-        "outline": { "name": "Contorno", "usage": "Borde del botón con contorno" },
-        "dash": { "name": "Línea discontinua", "usage": "Borde de la zona de carga" },
-        "scrim": { "name": "Fondo oscurecido", "usage": "Detrás del menú lateral" }
+        "canvas": {
+          "name": "Canvas",
+          "usage": "Fondo de la app"
+        },
+        "card": {
+          "name": "Tarjeta",
+          "usage": "Tarjetas y menú lateral"
+        },
+        "inset": {
+          "name": "Interno",
+          "usage": "Bloques dentro de una tarjeta, inputs"
+        },
+        "control": {
+          "name": "Control",
+          "usage": "Botones directo sobre la tarjeta"
+        },
+        "raised": {
+          "name": "Elevado",
+          "usage": "Controles sobre un bloque interno, segmento activo"
+        },
+        "inverse": {
+          "name": "Inverso",
+          "usage": "Tarjeta oscura, botón primario, toast"
+        },
+        "ink": {
+          "name": "Tinta",
+          "usage": "Botón primario en la landing"
+        },
+        "lime": {
+          "name": "Lima",
+          "usage": "Etiqueta de valor, toggle, una tarjeta lima"
+        },
+        "limePale": {
+          "name": "Lima pálido",
+          "usage": "Fila activa del menú, pasaje resaltado"
+        },
+        "fg": {
+          "name": "Texto",
+          "usage": "Texto, títulos, números"
+        },
+        "fgMuted": {
+          "name": "Texto secundario",
+          "usage": "Notas y placeholders (AA)"
+        },
+        "warning": {
+          "name": "Advertencia",
+          "usage": "Rechazo, advertencia: punto o borde izquierdo"
+        },
+        "danger": {
+          "name": "Error",
+          "usage": "Errores: punto o borde izquierdo"
+        },
+        "neutral": {
+          "name": "Neutro",
+          "usage": "Procesando, toggle apagado"
+        },
+        "hatch": {
+          "name": "Rayado",
+          "usage": "Líneas diagonales en gráficos y estados vacíos"
+        },
+        "separator": {
+          "name": "Separador",
+          "usage": "Divisores de 1 px"
+        },
+        "outline": {
+          "name": "Contorno",
+          "usage": "Borde del botón con contorno"
+        },
+        "dash": {
+          "name": "Línea discontinua",
+          "usage": "Borde de la zona de carga"
+        },
+        "scrim": {
+          "name": "Fondo oscurecido",
+          "usage": "Detrás del menú lateral"
+        }
       },
       "limeRule": "El lima nunca se usa como texto y ocupa como máximo un 10 % de la vista. El texto sobre lima siempre es negro. Máximo una tarjeta oscura y una tarjeta lima por vista."
     },
@@ -289,6 +341,293 @@
         "limePlaceholder": "Eso no está en mi base de datos.",
         "rule": "Máximo una tarjeta oscura y una tarjeta lima por vista."
       }
+    }
+  },
+  "landing": {
+    "metadata": {
+      "title": "Askit · Respuestas reales, 24/7.",
+      "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio, cita la fuente y avisa cuando algo no está.",
+      "ogAlt": "Askit: respuestas reales, 24/7."
+    },
+    "header": {
+      "navLabel": "Principal",
+      "nav": {
+        "home": "Inicio",
+        "features": "Funciones",
+        "how": "Cómo funciona",
+        "pricing": "Precio",
+        "faq": "Preguntas"
+      },
+      "cta": {
+        "waitlist": "Únete a la lista",
+        "live": "Prueba la demo"
+      }
+    },
+    "hero": {
+      "badge": {
+        "waitlist": "Acceso anticipado · muy pronto",
+        "live": "Ya abrimos · prueba la demo gratis"
+      },
+      "title": "Respuestas reales, 24/7.",
+      "lead": "Askit convierte el menú, las políticas y las preguntas frecuentes de tu negocio en un chatbot de atención al cliente. Cita la fuente de cada respuesta y, si algo no está en tus documentos, lo dice en vez de inventarlo.",
+      "cta": {
+        "waitlist": "Únete a la lista de espera",
+        "live": "Prueba la demo gratis"
+      },
+      "how": "Mira cómo funciona",
+      "visualLabel": "Askit en un celular",
+      "topicsTitle": "Lo que más preguntan tus clientes",
+      "topics": {
+        "menu": "Menú y precios",
+        "bookings": "Reservas",
+        "hours": "Horario",
+        "allergies": "Alergias"
+      },
+      "phoneAlt": "Panel de Askit en un celular: {count} respuestas con fuente este mes",
+      "phone": {
+        "hello": "Hola, Ana",
+        "sub": "Así va tu asistente",
+        "kpiLabel": "Respondidas con fuente",
+        "unit": "respuestas",
+        "of": "{answered} de {total}",
+        "period": "con fuente este mes"
+      },
+      "sourceCard": {
+        "title": "Cada respuesta, con su fuente",
+        "text": "Cada respuesta enlaza a la página, diapositiva o fila de donde salió.",
+        "docs": "Documentos en uso"
+      },
+      "sampleNote": "Datos de ejemplo de La Terraza, un restaurante ficticio."
+    },
+    "why": {
+      "eyebrow": "Por qué Askit",
+      "title": "Respuestas en las que tus clientes pueden confiar desde el primer día",
+      "formats": {
+        "label": "Formatos de archivo",
+        "unit": "formatos",
+        "note": "PDF, Word, PowerPoint, Excel, CSV, Markdown y texto"
+      },
+      "languages": {
+        "label": "Idiomas",
+        "note": "Responde en el idioma en que le escribe cada cliente"
+      },
+      "install": {
+        "label": "Para instalarlo",
+        "unit": "línea",
+        "note": "Pega una etiqueta script o comparte un link público"
+      },
+      "always": {
+        "label": "Siempre activo",
+        "note": "Responde cuando tu negocio está cerrado y avisa cuando no sabe algo"
+      }
+    },
+    "features": {
+      "eyebrow": "Funciones",
+      "title": "Todo lo que necesitas para atender bien a tus clientes",
+      "text": "Sube tus documentos una vez. Askit responde las preguntas, muestra sus fuentes y te dice qué falta.",
+      "previous": "Función anterior",
+      "next": "Función siguiente",
+      "slides": {
+        "sources": {
+          "title": "Cada respuesta cita su fuente",
+          "text": "Tus clientes ven la página, diapositiva o fila detrás de cada respuesta. Tú también la ves, en cada conversación.",
+          "alt": "Pantalla de conversaciones de Askit con una respuesta y su pasaje fuente resaltado"
+        },
+        "gaps": {
+          "title": "Mira lo que tus documentos no cubren",
+          "text": "Las preguntas que Askit no pudo responder se agrupan, para que completes cada vacío una sola vez.",
+          "alt": "Resumen de Askit con preguntas por día y preguntas sin cubrir"
+        },
+        "widget": {
+          "title": "Agrégalo a tu web con una línea",
+          "text": "Pega una etiqueta script o comparte un link público. No necesitas un programador.",
+          "alt": "Pantalla del widget de Askit con el código de instalación y la vista previa de un sitio web"
+        }
+      },
+      "app": {
+        "tabs": {
+          "overview": "Resumen",
+          "conversations": "Conversaciones",
+          "widget": "Widget y link",
+          "documents": "Documentos",
+          "assistant": "Asistente"
+        },
+        "conversations": {
+          "title": "Conversaciones",
+          "all": "Todas las conversaciones",
+          "meta1": "Widget · Español · 20:41",
+          "meta2": "No está en los documentos",
+          "meta3": "Widget · Inglés · 19:20",
+          "meta4": "Fuera de tema",
+          "visitor": "Visitante #1042",
+          "visitorMeta": "· Widget de la web · Español",
+          "source": "menu-primavera.pdf · pág. 2",
+          "passage": "Pasaje de la fuente"
+        },
+        "overview": {
+          "title": "Resumen",
+          "answered": "Respondidas con fuente",
+          "notInDocs": "No están en tus documentos",
+          "questions": "Preguntas este mes",
+          "perDay": "Preguntas por día",
+          "gaps": "Sin cubrir aún",
+          "gap1": "¿Domicilio al aeropuerto?",
+          "gap2": "¿Pasta sin gluten?",
+          "add": "Agregar respuestas"
+        },
+        "widget": {
+          "title": "Widget y link público",
+          "install": "Instálalo en tu web",
+          "copy": "Copiar código",
+          "link": "Link público del chat",
+          "live": "En vivo",
+          "question": "¿Abren los lunes?",
+          "answer": "Los lunes cerramos. De martes a domingo, de 12:00 a 23:00.",
+          "source": "horario.md · Horario"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "De tus archivos a un chatbot en tres pasos",
+      "upload": {
+        "title": "Sube tus documentos",
+        "text": "Tu menú, tus políticas, tus preguntas frecuentes o tus fichas de producto. También puedes pegar preguntas y respuestas.",
+        "file2": "politicas.docx",
+        "file3": "platos.xlsx"
+      },
+      "test": {
+        "title": "Pruébalo como un cliente",
+        "text": "Haz preguntas reales en un chat privado y mira de qué pasaje sale cada respuesta.",
+        "bestMatch": "mejor coincidencia"
+      },
+      "share": {
+        "title": "Compártelo con tus clientes",
+        "text": "Agrega la burbuja de chat a tu web o comparte un link en Instagram, WhatsApp o Google Maps.",
+        "link": "askit.site/c/tu-negocio"
+      }
+    },
+    "compare": {
+      "eyebrow": "La diferencia",
+      "title": "La misma pregunta. Respuestas muy distintas.",
+      "generic": "Un chatbot genérico",
+      "fromMemory": "de memoria",
+      "fromFiles": "de tus archivos",
+      "priceQuestion": "¿Cuánto cuesta el risotto de hongos?",
+      "priceInvented": "Cuesta $14.99 y viene con pan de ajo.",
+      "priceInventedNote": "Sin fuente · precio inventado",
+      "offTopicQuestion": "¿En qué año se extinguieron los dinosaurios?",
+      "offTopicAnswered": "Hace unos 66 millones de años.",
+      "offTopicAnsweredNote": "Fuera de tema, y respondió igual",
+      "priceSourced": "El risotto de hongos cuesta $18. Está en el menú de primavera.",
+      "source": "menu.pdf · pág. 2",
+      "offTopicRefused": "Eso no está en mi base de datos. Solo puedo responder preguntas sobre La Terraza.",
+      "caption": "Ejemplo con La Terraza, el restaurante ficticio de la demo."
+    },
+    "pricing": {
+      "eyebrow": "Precio",
+      "title": "Un solo plan. Prueba la demo primero.",
+      "text": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio.",
+      "single": "Plan único",
+      "perMonth": "/ mes",
+      "includes": {
+        "documents": "Documentos ilimitados hasta {mb} MB, en {formats} formatos",
+        "questions": "{count} preguntas de clientes al mes",
+        "widget": "Widget para tu web y link público con código QR",
+        "uncovered": "Preguntas que tus documentos no cubren, agrupadas",
+        "languages": "Inglés y español"
+      },
+      "cta": {
+        "waitlist": "Únete a la lista de espera",
+        "live": "Empieza con la demo gratis"
+      },
+      "billing": "Cobro mensual en dólares. Los pagos los procesa Polar."
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Preguntas frecuentes",
+      "items": {
+        "notInDocs": {
+          "question": "¿Qué pasa si la respuesta no está en mis documentos?",
+          "answer": "Askit no adivina. Le dice al cliente que esa información no está en su base de datos y, si configuraste un canal de contacto, se lo indica. Tú ves la pregunta en tu panel para responderla una sola vez."
+        },
+        "files": {
+          "question": "¿Qué archivos puedo subir?",
+          "answer": "PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown y texto plano, hasta {mb} MB en total. También puedes pegar preguntas y respuestas directamente."
+        },
+        "privacy": {
+          "question": "¿Otro negocio puede ver mis documentos?",
+          "answer": "No. Cada búsqueda se filtra por negocio, así que tu asistente solo lee tus propios archivos."
+        },
+        "website": {
+          "question": "¿Necesito tener una página web?",
+          "answer": "No. Cada asistente tiene un link público que puedes compartir donde quieras, más un código QR para tus mesas o tu mostrador."
+        },
+        "cost": {
+          "question": "¿Unirme a la lista de espera tiene costo?",
+          "answer": "No. Es gratis y no pedimos tarjeta. Solo te escribimos un correo el día que abra la demo."
+        },
+        "data": {
+          "question": "¿Qué hacen con mis datos?",
+          "answer": "Solo usamos tu nombre y tu correo para avisarte del lanzamiento, según nuestra política de tratamiento de datos (Ley 1581 de 2012). Puedes pedir que los borremos cuando quieras."
+        }
+      }
+    },
+    "closing": {
+      "waitlist": {
+        "title": "Sé de los primeros en probar Askit",
+        "text": "Déjanos tu nombre y tu correo y te avisamos el día que abra la demo."
+      },
+      "live": {
+        "title": "Mírala negarse a inventar",
+        "text": "Crea tu cuenta con tu correo y chatea con La Terraza en menos de un minuto.",
+        "cta": "Probar la demo"
+      }
+    },
+    "footer": {
+      "navLabel": "Pie de página",
+      "features": "Funciones",
+      "pricing": "Precio",
+      "terms": "Términos del servicio",
+      "privacy": "Privacidad",
+      "dataPolicy": "Tratamiento de datos",
+      "refunds": "Reembolsos",
+      "contact": "Contacto:",
+      "copyright": "© {year} Askit · askit.site · Hecho en Bucaramanga, Colombia"
+    }
+  },
+  "waitlist": {
+    "fields": {
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Correo",
+      "emailPlaceholder": "tu@negocio.com",
+      "businessType": "Tipo de negocio (opcional)",
+      "businessTypePlaceholder": "Elige uno",
+      "honeypot": "Deja este campo vacío"
+    },
+    "businessTypes": {
+      "restaurant": "Restaurante o café",
+      "store": "Tienda en línea",
+      "services": "Servicios",
+      "other": "Otro"
+    },
+    "consent": "Acepto la <policy>política de tratamiento de datos</policy> y que Askit use mis datos para avisarme del lanzamiento.",
+    "submit": "Unirme a la lista de espera",
+    "submitting": "Enviando…",
+    "free": "Gratis · sin tarjeta",
+    "errors": {
+      "nameRequired": "Escribe tu nombre.",
+      "nameTooLong": "Usa un nombre más corto, de hasta 80 caracteres.",
+      "emailInvalid": "Escribe un correo válido, por ejemplo tu@negocio.com.",
+      "consentRequired": "Marca la casilla para aceptar la política de tratamiento de datos.",
+      "rateLimited": "Demasiados intentos desde esta conexión. Intenta de nuevo en unos minutos.",
+      "unavailable": "No pudimos guardar tus datos en este momento. Intenta de nuevo en unos minutos."
+    },
+    "success": {
+      "title": "Ya estás en la lista",
+      "text": "Te escribiremos en español el día que abra la demo. Nada de spam.",
+      "again": "Agregar otro correo"
     }
   }
 }

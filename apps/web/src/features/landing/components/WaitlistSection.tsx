@@ -1,0 +1,30 @@
+import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { buttonStyles } from "@/components/ui/Button";
+import { WaitlistForm } from "@/features/waitlist/components/WaitlistForm";
+import type { LandingMode } from "@/lib/env";
+import { CTA_HREF, SECTION_IDS } from "../landing.constants";
+
+// The one lime card on the page: the waitlist before launch, the demo after.
+export function WaitlistSection({ mode }: { mode: LandingMode }) {
+  const t = useTranslations("landing.closing");
+
+  return (
+    <section id={SECTION_IDS.waitlist} aria-labelledby="closing-title" className="scroll-mt-4 pb-16">
+      <div className="reveal flex flex-col items-center gap-5 rounded-2xl bg-lime px-4.5 py-10 text-center text-black sm:px-6 sm:py-14">
+        <h2 id="closing-title" className="max-w-180 text-section font-normal text-balance">
+          {t(`${mode}.title`)}
+        </h2>
+        <p className="max-w-135 text-[17px] leading-[26px]">{t(`${mode}.text`)}</p>
+        {mode === "waitlist" ? (
+          <WaitlistForm />
+        ) : (
+          <a href={CTA_HREF.live} className={buttonStyles({ ink: true, size: "lg" })}>
+            {t("live.cta")}
+            <ArrowUpRight size={16} aria-hidden />
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
