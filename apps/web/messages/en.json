@@ -1,12 +1,7 @@
 {
   "Metadata": {
     "title": "Askit",
-    "description": "A customer service chatbot that answers only from your business documents."
-  },
-  "HomePage": {
-    "title": "Askit",
-    "tagline": "Real answers, 24/7.",
-    "designSystemLink": "See the design system"
+    "description": "A customer support chatbot that answers only from your business documents, cites the source and says so when something isn't there."
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -73,25 +68,82 @@
         "lines": "Lines and overlays"
       },
       "items": {
-        "canvas": { "name": "Canvas", "usage": "App background" },
-        "card": { "name": "Card", "usage": "Cards and side menu" },
-        "inset": { "name": "Inset", "usage": "Blocks inside a card, inputs" },
-        "control": { "name": "Control", "usage": "Buttons right on a card" },
-        "raised": { "name": "Raised", "usage": "Controls on an inset block, active segment" },
-        "inverse": { "name": "Inverse", "usage": "Dark card, primary button, toast" },
-        "ink": { "name": "Ink", "usage": "Primary button on the landing" },
-        "lime": { "name": "Lime", "usage": "Value tag, toggle, one lime card" },
-        "limePale": { "name": "Pale lime", "usage": "Active menu row, highlighted passage" },
-        "fg": { "name": "Text", "usage": "Body text, titles, numbers" },
-        "fgMuted": { "name": "Secondary text", "usage": "Notes and placeholders (AA)" },
-        "warning": { "name": "Warning", "usage": "Refusal, warning: dot or left border" },
-        "danger": { "name": "Error", "usage": "Errors: dot or left border" },
-        "neutral": { "name": "Neutral", "usage": "Processing, toggle off" },
-        "hatch": { "name": "Hatch", "usage": "Diagonal stripes in charts and empty states" },
-        "separator": { "name": "Separator", "usage": "1 px dividers" },
-        "outline": { "name": "Outline", "usage": "Outline button border" },
-        "dash": { "name": "Dashed line", "usage": "Upload zone border" },
-        "scrim": { "name": "Scrim", "usage": "Behind the side menu" }
+        "canvas": {
+          "name": "Canvas",
+          "usage": "App background"
+        },
+        "card": {
+          "name": "Card",
+          "usage": "Cards and side menu"
+        },
+        "inset": {
+          "name": "Inset",
+          "usage": "Blocks inside a card, inputs"
+        },
+        "control": {
+          "name": "Control",
+          "usage": "Buttons right on a card"
+        },
+        "raised": {
+          "name": "Raised",
+          "usage": "Controls on an inset block, active segment"
+        },
+        "inverse": {
+          "name": "Inverse",
+          "usage": "Dark card, primary button, toast"
+        },
+        "ink": {
+          "name": "Ink",
+          "usage": "Primary button on the landing"
+        },
+        "lime": {
+          "name": "Lime",
+          "usage": "Value tag, toggle, one lime card"
+        },
+        "limePale": {
+          "name": "Pale lime",
+          "usage": "Active menu row, highlighted passage"
+        },
+        "fg": {
+          "name": "Text",
+          "usage": "Body text, titles, numbers"
+        },
+        "fgMuted": {
+          "name": "Secondary text",
+          "usage": "Notes and placeholders (AA)"
+        },
+        "warning": {
+          "name": "Warning",
+          "usage": "Refusal, warning: dot or left border"
+        },
+        "danger": {
+          "name": "Error",
+          "usage": "Errors: dot or left border"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "usage": "Processing, toggle off"
+        },
+        "hatch": {
+          "name": "Hatch",
+          "usage": "Diagonal stripes in charts and empty states"
+        },
+        "separator": {
+          "name": "Separator",
+          "usage": "1 px dividers"
+        },
+        "outline": {
+          "name": "Outline",
+          "usage": "Outline button border"
+        },
+        "dash": {
+          "name": "Dashed line",
+          "usage": "Upload zone border"
+        },
+        "scrim": {
+          "name": "Scrim",
+          "usage": "Behind the side menu"
+        }
       },
       "limeRule": "Lime is never used for text and covers at most about 10% of a view. Text on lime is always black. At most one dark card and one lime card per view."
     },
@@ -288,6 +340,512 @@
         "limeLabel": "Fallback message",
         "limePlaceholder": "That’s not in my database.",
         "rule": "At most one dark card and one lime card per view."
+      }
+    }
+  },
+  "landing": {
+    "metadata": {
+      "title": "Askit · Real answers, 24/7.",
+      "description": "A customer support chatbot that answers only from your business documents, cites the source and says so when something isn’t there.",
+      "ogAlt": "Askit: real answers, 24/7."
+    },
+    "header": {
+      "navLabel": "Main",
+      "nav": {
+        "home": "Home",
+        "features": "Features",
+        "how": "How it works",
+        "pricing": "Pricing",
+        "faq": "FAQ"
+      },
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Try the demo"
+      }
+    },
+    "hero": {
+      "badge": {
+        "waitlist": "Early access · launching soon",
+        "live": "Now open · try the free demo"
+      },
+      "title": "Real answers, 24/7.",
+      "lead": "Askit turns your business’s menu, policies and FAQs into a customer support chatbot. It cites the source of every reply, and when something isn’t in your documents, it says so instead of making it up.",
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Try the free demo"
+      },
+      "how": "See how it works",
+      "visualLabel": "Askit on a phone",
+      "topicsTitle": "What your customers ask about most",
+      "topics": {
+        "menu": "Menu & prices",
+        "bookings": "Bookings",
+        "hours": "Opening hours",
+        "allergies": "Allergies"
+      },
+      "phoneAlt": "Askit dashboard on a phone: {count} answers with a source this month",
+      "phone": {
+        "hello": "Hello, Ana",
+        "sub": "Here’s your assistant",
+        "kpiLabel": "Answered with a source",
+        "unit": "answers",
+        "of": "{answered} of {total}",
+        "period": "with a source this month"
+      },
+      "sourceCard": {
+        "title": "Every answer, with its source",
+        "text": "Each reply links to the page, slide or row it came from.",
+        "docs": "Documents in use"
+      },
+      "sampleNote": "Sample data from La Terraza, a fictional restaurant."
+    },
+    "why": {
+      "eyebrow": "Why Askit",
+      "title": "Answers your customers can trust, from day one",
+      "formats": {
+        "label": "File formats",
+        "unit": "formats",
+        "note": "PDF, Word, PowerPoint, Excel, CSV, Markdown and text"
+      },
+      "languages": {
+        "label": "Languages",
+        "note": "Replies in the language each customer writes in"
+      },
+      "install": {
+        "label": "To install",
+        "unit": "line",
+        "note": "Paste one script tag, or share a public link"
+      },
+      "always": {
+        "label": "Always on",
+        "note": "Answers while you’re closed, and says so when it doesn’t know"
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need to answer customers well",
+      "text": "Upload your documents once. Askit handles the questions, shows its sources and tells you what’s missing.",
+      "previous": "Previous feature",
+      "next": "Next feature",
+      "slides": {
+        "sources": {
+          "title": "Every answer cites its source",
+          "text": "Customers see the page, slide or row behind each reply. You see it too, in every conversation.",
+          "alt": "Askit conversations screen showing an answer with its source passage highlighted"
+        },
+        "gaps": {
+          "title": "See what your documents don’t cover",
+          "text": "Questions Askit couldn’t answer are grouped, so you can fill each gap once.",
+          "alt": "Askit overview with questions per day and questions not covered yet"
+        },
+        "widget": {
+          "title": "Add it to your website in one line",
+          "text": "Paste one script tag or share a public link. No developer needed.",
+          "alt": "Askit widget screen with the install snippet and a website preview with the chat open"
+        }
+      },
+      "app": {
+        "tabs": {
+          "overview": "Overview",
+          "conversations": "Conversations",
+          "widget": "Widget & link",
+          "documents": "Documents",
+          "assistant": "Assistant"
+        },
+        "conversations": {
+          "title": "Conversations",
+          "all": "All conversations",
+          "meta1": "Widget · Spanish · 20:41",
+          "meta2": "Not in documents",
+          "meta3": "Widget · English · 19:20",
+          "meta4": "Off-topic",
+          "visitor": "Visitor #1042",
+          "visitorMeta": "· Website widget · Spanish",
+          "source": "menu-primavera.pdf · page 2",
+          "passage": "Source passage"
+        },
+        "overview": {
+          "title": "Overview",
+          "answered": "Answered with a source",
+          "notInDocs": "Not in your documents",
+          "questions": "Questions this month",
+          "perDay": "Questions per day",
+          "gaps": "Not covered yet",
+          "gap1": "Airport delivery?",
+          "gap2": "Gluten-free pasta?",
+          "add": "Add answers"
+        },
+        "widget": {
+          "title": "Widget & public link",
+          "install": "Install on your website",
+          "copy": "Copy snippet",
+          "link": "Public chat link",
+          "live": "Live",
+          "question": "Open on Mondays?",
+          "answer": "Closed Mondays. Tue–Sun, 12:00–23:00.",
+          "source": "hours.md · Opening hours"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From your files to a chatbot in three steps",
+      "upload": {
+        "title": "Upload your documents",
+        "text": "Your menu, policies, FAQs or product sheets. You can also paste questions and answers.",
+        "file2": "policies.docx",
+        "file3": "dishes.xlsx"
+      },
+      "test": {
+        "title": "Test it like a customer",
+        "text": "Ask real questions in a private chat and see which passage each answer comes from.",
+        "bestMatch": "best match"
+      },
+      "share": {
+        "title": "Share it with customers",
+        "text": "Add the chat bubble to your website, or share a link on Instagram, WhatsApp or Google Maps.",
+        "link": "askit.site/c/your-business"
+      }
+    },
+    "compare": {
+      "eyebrow": "The difference",
+      "title": "Same question. Very different answers.",
+      "generic": "A generic chatbot",
+      "fromMemory": "from memory",
+      "fromFiles": "from your files",
+      "priceQuestion": "How much is the mushroom risotto?",
+      "priceInvented": "It’s $14.99 and comes with garlic bread.",
+      "priceInventedNote": "No source · price invented",
+      "offTopicQuestion": "When did dinosaurs go extinct?",
+      "offTopicAnswered": "About 66 million years ago.",
+      "offTopicAnsweredNote": "Off-topic, answered anyway",
+      "priceSourced": "The mushroom risotto is $18. It’s on the spring menu.",
+      "source": "menu.pdf · page 2",
+      "offTopicRefused": "That’s not in my database. I can only answer questions about La Terraza.",
+      "caption": "Example with La Terraza, the fictional restaurant used in the demo."
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "One plan. Try the demo first.",
+      "text": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, upgrade to Pro and build the assistant for your own business.",
+      "single": "Single plan",
+      "perMonth": "/ month",
+      "includes": {
+        "documents": "Unlimited documents up to {mb} MB, in {formats} formats",
+        "questions": "{count} customer questions per month",
+        "widget": "Website widget and public link with QR code",
+        "uncovered": "Questions your documents don’t cover, grouped for you",
+        "languages": "English and Spanish"
+      },
+      "cta": {
+        "waitlist": "Join the waitlist",
+        "live": "Start with the free demo"
+      },
+      "billing": "Billed monthly in US dollars. Payments are processed by Polar."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions, answered",
+      "items": {
+        "notInDocs": {
+          "question": "What happens if the answer isn’t in my documents?",
+          "answer": "Askit doesn’t guess. It tells the customer the information isn’t in its database and, if you set up a contact channel, points them to it. You’ll see the question in your dashboard so you can answer it once."
+        },
+        "files": {
+          "question": "Which files can I upload?",
+          "answer": "PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown and plain text, up to {mb} MB in total. You can also paste questions and answers directly."
+        },
+        "privacy": {
+          "question": "Can another business see my documents?",
+          "answer": "No. Every search is filtered by business, so your assistant only ever reads your own files."
+        },
+        "website": {
+          "question": "Do I need a website?",
+          "answer": "No. Every assistant gets a public chat link you can share anywhere, plus a QR code for your tables or counter."
+        },
+        "cost": {
+          "question": "Does joining the waitlist cost anything?",
+          "answer": "No. It’s free and we don’t ask for a card. We’ll only email you the day the demo opens."
+        },
+        "data": {
+          "question": "What do you do with my data?",
+          "answer": "We only use your name and email to tell you when we launch, under our data processing policy (Colombian Law 1581 of 2012). You can ask us to delete them at any time."
+        }
+      }
+    },
+    "closing": {
+      "waitlist": {
+        "title": "Be the first to try Askit",
+        "text": "Leave your name and email and we’ll let you know the day the demo opens."
+      },
+      "live": {
+        "title": "See it refuse to make things up",
+        "text": "Sign up with your email and chat with La Terraza in under a minute.",
+        "cta": "Try the demo"
+      }
+    },
+    "footer": {
+      "navLabel": "Footer",
+      "features": "Features",
+      "pricing": "Pricing",
+      "terms": "Terms of service",
+      "privacy": "Privacy",
+      "dataPolicy": "Data processing",
+      "refunds": "Refunds",
+      "contact": "Contact:",
+      "copyright": "© {year} Askit · askit.site · Made in Bucaramanga, Colombia"
+    }
+  },
+  "waitlist": {
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@business.com",
+      "businessType": "Type of business (optional)",
+      "businessTypePlaceholder": "Choose one",
+      "honeypot": "Leave this field empty"
+    },
+    "businessTypes": {
+      "restaurant": "Restaurant or café",
+      "store": "Online store",
+      "services": "Services",
+      "other": "Other"
+    },
+    "consent": "I agree to the <policy>data processing policy</policy> and to Askit using my data to tell me when it launches.",
+    "submit": "Join the waitlist",
+    "submitting": "Joining…",
+    "free": "Free · no card needed",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "Use a shorter name, up to 80 characters.",
+      "emailInvalid": "Enter a valid email, for example you@business.com.",
+      "consentRequired": "Tick the box to accept the data processing policy.",
+      "rateLimited": "Too many attempts from this connection. Try again in a few minutes.",
+      "unavailable": "We couldn’t save your details right now. Try again in a few minutes."
+    },
+    "success": {
+      "title": "You’re on the list",
+      "text": "We’ll email you in English the day the demo opens. No spam.",
+      "again": "Add another email"
+    }
+  },
+  "legal": {
+    "common": {
+      "updated": "Last updated: {date}",
+      "onThisPage": "On this page",
+      "translationNotice": "This is a translation of the original Spanish document. If the two versions differ, the Spanish version prevails."
+    },
+    "terms": {
+      "metaTitle": "Terms of service · Askit",
+      "metaDescription": "The terms for using askit.site and the Askit service: waitlist, demo, Pro plan, payments through Polar and responsibilities.",
+      "title": "Terms of service",
+      "intro": "<p>These terms govern the use of askit.site and the Askit service. By using the site, joining the waitlist or, once available, creating an account, you accept them.</p>",
+      "sections": {
+        "operator": {
+          "title": "Who provides the service",
+          "body": "<p>Askit is operated by Carlos Tello, an individual domiciled in Bucaramanga, Santander, Colombia. You can write to us at <mail>{email}</mail>.</p>"
+        },
+        "service": {
+          "title": "What Askit is",
+          "body": "<p>Askit is a customer support chatbot. It answers a business’s customer questions using only the documents that business uploads, cites the source of every answer and says so when the information isn’t in those documents.</p>"
+        },
+        "stage": {
+          "title": "Current stage",
+          "body": "<p>Askit hasn’t launched yet. The site has a free waitlist, with no card required, and we’ll only email you once, the day the demo opens. Joining the waitlist doesn’t commit you to buy anything.</p><p>The sections about accounts, the demo and the Pro plan apply once those services are available.</p>"
+        },
+        "accounts": {
+          "title": "Accounts",
+          "body": "<p>You’ll need an account to use the demo and the Pro plan. You agree to give accurate information, to keep access to your account safe and to tell us if someone uses it without your permission. You are responsible for what is done from your account.</p>"
+        },
+        "demo": {
+          "title": "Free demo",
+          "body": "<p>The demo lets you chat with La Terraza, a fictional restaurant, up to {perDay} questions a day per signed-up user. It is free and needs no card.</p>"
+        },
+        "plan": {
+          "title": "Pro plan and payments",
+          "body": "<p>The Pro plan costs {price} a month. Its limits are listed in the pricing section of askit.site; today they are {mb} MB of documents and {questions} customer questions a month.</p><p>Payments are processed by <polar>Polar</polar>, which acts as the merchant of record: Polar charges you and gives you the receipt. Taxes may apply depending on your country.</p><p>The subscription renews automatically every month until you cancel it. Cancellations and refunds follow our <refunds>refund policy</refunds>.</p>"
+        },
+        "content": {
+          "title": "Your documents",
+          "body": "<p>The documents you upload and your assistant’s content belong to you. You only give us the permission we need to store them, process them and use them to answer your customers while you use Askit.</p><p>You are responsible for having the rights to your documents and for what they say. Don’t upload sensitive data, or other people’s personal data that isn’t needed to serve your customers.</p>"
+        },
+        "answers": {
+          "title": "Assistant answers",
+          "body": "<p>The assistant answers only with the information in your documents, but it can make mistakes: it can misread a question or a document. Review your documents and the important answers, such as prices, opening hours or policies.</p>"
+        },
+        "acceptableUse": {
+          "title": "Acceptable use",
+          "body": "<p>You may not use Askit to:</p><ul><li>Carry out illegal or fraudulent activities.</li><li>Publish content that infringes other people’s rights or that is misleading, offensive or harmful.</li><li>Try to access other businesses’ data or disrupt the service.</li><li>Send automated or bulk questions, for example to use up another business’s quota or to get around the plan limits.</li></ul>"
+        },
+        "privacy": {
+          "title": "Personal data",
+          "body": "<p>The processing of your personal data is governed by our <privacy>privacy policy</privacy> and our <dataPolicy>data processing policy</dataPolicy>.</p>"
+        },
+        "availability": {
+          "title": "Availability",
+          "body": "<p>Askit is a new product, at the minimum viable product (MVP) stage. We offer it as is and as available. We’ll do what is reasonable to keep it working well, but we don’t guarantee that it is error-free or always available.</p>"
+        },
+        "liability": {
+          "title": "Liability",
+          "body": "<p>To the extent the law allows, we are not liable for indirect damages, lost profits or loss of data or business arising from the use of Askit. Our total liability to you will not exceed what you paid us in the last three months.</p><p>Nothing here limits the rights that Colombian law gives you and that cannot be waived.</p>"
+        },
+        "suspension": {
+          "title": "Suspension and termination",
+          "body": "<p>We may suspend or close an account that breaks these terms or abuses the service, and we’ll let you know when possible. You can stop using Askit and cancel your subscription at any time.</p>"
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "body": "<p>If we change these terms, we’ll publish the new version on this page with its date. If the change is significant, we’ll tell you in advance by email or in your dashboard. If you keep using Askit after the change applies, you accept the new version.</p>"
+        },
+        "law": {
+          "title": "Governing law",
+          "body": "<p>These terms are governed by the laws of Colombia. Any dispute will be settled by the courts of Bucaramanga, unless the law allows you to go to another court.</p>"
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "<p>If you have questions about these terms, write to us at <mail>{email}</mail>.</p>"
+        }
+      }
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy · Askit",
+      "metaDescription": "What data Askit collects, what it is used for, who it is shared with, which cookies we use and how to exercise your rights.",
+      "title": "Privacy policy",
+      "intro": "<p>This is a plain summary of what data we collect on askit.site and what we do with it. The formal details, with your rights and the deadlines to exercise them, are in our <dataPolicy>data processing policy</dataPolicy>.</p>",
+      "sections": {
+        "who": {
+          "title": "Who we are",
+          "body": "<p>Askit is operated by Carlos Tello from Bucaramanga, Colombia. For anything about privacy, write to us at <mail>{email}</mail>.</p>"
+        },
+        "collect": {
+          "title": "What we collect",
+          "body": "<p>Today we only collect what you type in the waitlist form: your name, your email and, if you want, your type of business. We also store the language you signed up in and the date, time and version of the policy you accepted.</p><p>We don’t store your IP address in our database. We only use it in memory, for a short time, to prevent repeated sign-ups.</p>"
+        },
+        "use": {
+          "title": "What we use it for",
+          "body": "<p>To send you a single email the day the demo opens, in the language you signed up in, and to count, anonymously, how many businesses of each type signed up. We don’t sell your data and we won’t send you advertising.</p>"
+        },
+        "share": {
+          "title": "Who we share it with",
+          "body": "<p>Only with the providers we need to run the service, all in the United States: Vercel (website), Railway (API), Neon (database) and Resend (sending the email). They process the data on our behalf and only to provide their service to us.</p>"
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "<p>We don’t use analytics or advertising cookies. We only use one technical cookie, <code>NEXT_LOCALE</code>, which stores the site’s language when it differs from your browser’s language or when you change it. It is a session cookie: it is deleted when you close your browser.</p>"
+        },
+        "retention": {
+          "title": "How long we keep it",
+          "body": "<p>Until we send the launch email and, after that, for at most six months. Then we delete it. If you ask us to, we delete it sooner.</p>"
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "<p>You can ask us at any time to see, correct or delete your data, or to withdraw your authorization. Write to us at <mail>{email}</mail>. The deadlines and the procedure are in the <dataPolicy>data processing policy</dataPolicy>.</p>"
+        },
+        "minors": {
+          "title": "Minors",
+          "body": "<p>Askit is not intended for people under 18.</p>"
+        },
+        "changes": {
+          "title": "Changes",
+          "body": "<p>Before the demo and the Pro plan open, we’ll publish a new version of this policy that covers account, payment, document and conversation data. The date of the last update always appears at the top of this page.</p>"
+        }
+      }
+    },
+    "dataPolicy": {
+      "metaTitle": "Data processing policy · Askit",
+      "metaDescription": "How Askit processes your personal data under Colombian Law 1581 of 2012: what data, why, who receives it, your rights and how to exercise them.",
+      "title": "Personal data processing policy",
+      "intro": "<p>This policy explains how we collect, use, store and protect your personal data, and how you can exercise your rights, under Colombian Law 1581 of 2012 and Decree 1377 of 2013, now part of Decree 1074 of 2015.</p>",
+      "sections": {
+        "controller": {
+          "title": "Data controller",
+          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual domiciled in Bucaramanga, Santander, Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>.</p>"
+        },
+        "scope": {
+          "title": "Scope",
+          "body": "<p>This policy applies to the personal data we collect on askit.site. Askit hasn’t launched yet: the site only has a free waitlist, with no accounts, payments or chat open to the public.</p>"
+        },
+        "data": {
+          "title": "Data we process",
+          "body": "<p>When you join the waitlist we store:</p><ul><li>Your name.</li><li>Your email address, in lowercase. If you sign up twice with the same email, we keep a single entry.</li><li>Your type of business, if you choose to give it: restaurant or café, online store, services or other.</li><li>The language you signed up in: Spanish or English.</li><li>The date and time you accepted this policy and the version you accepted.</li></ul><p>We don’t ask for sensitive data.</p><p>Your IP address is not stored in our database. Our API only uses it in memory, for a short time, to limit repeated sign-ups from the same connection. Our hosting providers may record it in their technical logs for security.</p>"
+        },
+        "authorization": {
+          "title": "Authorization",
+          "body": "<p>By ticking the box in the form, you give us your prior, express and informed authorization to process your data under this policy. We store the date, time and version of the policy you accepted as proof of that authorization.</p>"
+        },
+        "purposes": {
+          "title": "Processing and purposes",
+          "body": "<p>We collect, store, consult, use and, in the end, delete your data only to:</p><ul><li>Manage the waitlist.</li><li>Send you <strong>a single email</strong> the day the Askit demo opens, in the language you signed up in.</li><li>Produce aggregated, anonymous statistics on the types of business that signed up.</li><li>Answer your queries, claims and requests about your data.</li></ul><p>We don’t sell your data, we don’t share it with third parties for advertising and we won’t send you any other emails.</p>"
+        },
+        "processors": {
+          "title": "Processors and international transfer",
+          "body": "<p>These providers process your data on our behalf, as data processors (Encargados del Tratamiento), and only to provide their service to us:</p><ul><li><strong>Vercel</strong>, in the United States: hosts the website.</li><li><strong>Railway</strong>, in the United States: hosts the API that receives the form.</li><li><strong>Neon</strong>, in the United States: hosts the waitlist database.</li><li><strong>Resend</strong>, in the United States: sends the launch email.</li></ul><p>This means your data is sent outside Colombia. By accepting this policy you authorize that transfer to the United States, a country that the Superintendence of Industry and Commerce (SIC) considers to have an adequate level of data protection (External Circular 005 of 2017).</p>"
+        },
+        "retention": {
+          "title": "Retention",
+          "body": "<p>We keep your data until we send the launch email and, after that, for at most six months to handle replies and requests. Then we delete it. If you ask us to delete it sooner, we do.</p><p>The waitlist database will remain in force while the waitlist exists and for that same period.</p>"
+        },
+        "rights": {
+          "title": "Your rights as a data subject",
+          "body": "<p>As the owner of your data (Titular), you have the right to (article 8 of Law 1581 of 2012):</p><ul><li>Know, update and correct your data.</li><li>Ask for proof of the authorization you gave us.</li><li>Be told, on request, how we have used your data.</li><li>File complaints with the SIC for breaches of the law.</li><li>Revoke your authorization or ask us to delete your data, when there is no legal or contractual duty to keep it.</li><li>Access your data free of charge.</li></ul>"
+        },
+        "requests": {
+          "title": "Queries and claims",
+          "body": "<p>Queries and claims are handled by Carlos Tello, as data controller, at <mail>{email}</mail>. They can be made by you, your successors in title or your representative, who must prove that capacity.</p><p>In your message, include your name, the email you signed up with and what you are asking for. If it is a claim, describe the facts behind it and attach any documents you want to rely on. We may ask for more information to verify your identity.</p>"
+        },
+        "procedure": {
+          "title": "Procedure and deadlines",
+          "body": "<ul><li><strong>Queries</strong> (what data we hold and how we use it): we answer within 10 business days of receiving them. If we can’t, we’ll tell you why and when we will answer, no later than 5 more business days.</li><li><strong>Claims</strong> (to correct, update or delete data, revoke your authorization or report a breach of the law): we answer within 15 business days from the day after we receive them. If we can’t, we’ll tell you why and when we will answer, no later than 8 more business days.</li><li>If a claim is incomplete, we’ll ask you for what is missing within 5 days of receiving it. If 2 months pass without you completing it, we’ll consider the claim withdrawn.</li><li>While we resolve a complete claim, your data will be tagged “claim in progress” (reclamo en trámite).</li></ul><p>Before filing a complaint with the <sic>Superintendence of Industry and Commerce</sic>, you must first have made your query or claim to us (articles 14, 15 and 16 of Law 1581 of 2012).</p>"
+        },
+        "security": {
+          "title": "Security",
+          "body": "<p>We use encrypted connections (HTTPS/TLS). Only the data controller has access to the database, and its credentials are kept secret. The website never connects to the database directly: only our API does.</p>"
+        },
+        "minors": {
+          "title": "Minors",
+          "body": "<p>Askit is not intended for people under 18, and we don’t knowingly collect their data. If you think a minor has signed up, write to us and we’ll delete their data.</p>"
+        },
+        "changes": {
+          "title": "Changes to this policy",
+          "body": "<p>When the demo and the Pro plan open, we’ll publish a new version of this policy <strong>before</strong> collecting any new data, such as account (Clerk), payment (Polar), document and conversation data.</p><p>We’ll publish any substantial change on this page before applying it. If the change affects the purpose you gave us your data for, we’ll ask for a new authorization.</p>"
+        },
+        "validity": {
+          "title": "Effective date",
+          "body": "<p>This policy is in force from {date}.</p>"
+        }
+      }
+    },
+    "refunds": {
+      "metaTitle": "Refund policy · Askit",
+      "metaDescription": "How to cancel the Askit Pro plan and when you can get a refund.",
+      "title": "Refund policy",
+      "intro": "<p>This is how cancellations and refunds work for the Askit Pro plan.</p>",
+      "sections": {
+        "free": {
+          "title": "Waitlist and demo",
+          "body": "<p>The waitlist and the demo are free, so there is nothing to refund.</p>"
+        },
+        "cancel": {
+          "title": "Cancelling the Pro plan",
+          "body": "<p>You can cancel your subscription at any time. You keep access until the end of the period you already paid for, and you won’t be charged again.</p>"
+        },
+        "currentPeriod": {
+          "title": "Current period",
+          "body": "<p>We don’t refund the current period or the days you don’t use.</p>"
+        },
+        "exceptions": {
+          "title": "When you do get a refund",
+          "body": "<p>We refund the full amount if:</p><ul><li>We charged you twice for the same period.</li><li>We charged you by mistake, for example after you cancelled.</li></ul><p>We also respect any rights the applicable law gives you, such as the right of withdrawal under the Colombian Consumer Statute (Law 1480 of 2011), where it applies.</p>"
+        },
+        "request": {
+          "title": "How to ask for a refund",
+          "body": "<p>Write to us at <mail>{email}</mail> with the email you paid with and the reason for your request. We’ll review it and reply by email.</p>"
+        },
+        "processing": {
+          "title": "Who processes the refund",
+          "body": "<p>Payments are processed by <polar>Polar</polar>, Askit’s merchant of record. If the refund applies, Polar sends it back to the same payment method. How long it takes to show up depends on your bank or card issuer.</p>"
+        }
       }
     }
   }

@@ -17,3 +17,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Real customer files for local testing: never committed
+**/fixtures/private/

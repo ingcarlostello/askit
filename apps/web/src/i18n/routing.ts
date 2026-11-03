@@ -2,6 +2,7 @@ import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
   locales: ["en", "es"],
-  // Used when the browser asks for a language we don't support.
+  // "/" always opens in English; Spanish is reached with the switcher or /es.
   defaultLocale: "en",
+  localeDetection: false,
 });

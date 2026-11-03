@@ -1,0 +1,109 @@
+# Deployment
+
+Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
+
+This version covers Phase 3 (landing + waitlist). Clerk, Polar, DeepSeek, Voyage, Resend, Cloudflare R2 and Sentry are added in the phases that use them.
+
+## Overview
+
+| Platform | What it runs | Address |
+|---|---|---|
+| Hostinger | Domain `askit.site` and its DNS | — |
+| Vercel | `apps/web` (Next.js) | `https://askit.site` |
+| Railway | `apps/api` (FastAPI) | `https://api.askit.site` |
+| Neon | Postgres (project `askit`) | — |
+| Email forwarding | `hola@askit.site` → the owner's inbox | — |
+
+```text
+browser ──► Vercel (askit.site) ──server action──► Railway (api.askit.site) ──► Neon
+                                  X-Internal-Secret + X-Client-IP
+```
+
+The browser never calls the API for the waitlist: the web server does, with a shared secret. Only the API touches the database.
+
+## Neon (Postgres)
+
+- **Project:** `askit`, region **AWS us-east-1** (same region as Railway), Postgres 18, free plan.
+- **Branches:** `main` (production), `dev` (local development), `test` (`pytest`, which empties the tables). Each branch has its own passwords: a dev key never opens production.
+- **Database:** `askit`.
+- **Roles:**
+  - `askit_owner` owns the tables. Only migrations use it (`MIGRATIONS_DATABASE_URL`).
+  - `askit_app` is the API's role (`DATABASE_URL`). It owns nothing and only has the grants each migration gives it, so it can never bypass Row-Level Security.
+  - **Never create `askit_app` from the Neon console, CLI or API:** roles made there get `BYPASSRLS` and membership in `neon_superuser`, which reads and writes every table. Migration `0001` creates it in SQL, without login.
+- **Connection strings:** use the **direct** (non-pooled) one for both roles, with `?sslmode=require`.
+
+Set up a new branch (or rebuild one):
+
+```bash
+cd apps/api
+# 1. Tables and grants, as the owner (creates askit_app without login)
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…@ep-….aws.neon.tech/askit?sslmode=require" uv run alembic upgrade head
+# 2. Login and a random password for askit_app; prints the DATABASE_URL to use
+MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_app_role_password.py
+```
+
+Running step 2 again rotates the password (then update `DATABASE_URL` where it is used).
+
+**Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
+
+## Railway (API)
+
+- **Project:** `askit`, service `api`, connected to the GitHub repository, branch `main`, region **US East (Virginia)**.
+- **Root Directory:** `apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
+- **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
+- **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
+- **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
+- **Health check:** `/health`.
+- **Domain:** custom domain `api.askit.site` (Railway gives the CNAME target and a TXT record for Hostinger).
+
+| Variable | Example | What it is | Secret |
+|---|---|---|---|
+| `DATABASE_URL` | `postgresql://askit_app:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, role `askit_app`, direct connection | Yes |
+| `MIGRATIONS_DATABASE_URL` | `postgresql://askit_owner:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, owner role. Only the pre-deploy migration uses it | Yes |
+| `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
+| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser | No |
+
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing.
+
+**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`, and `curl -X POST https://api.askit.site/waitlist` without the secret returns `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
+
+## Vercel (web)
+
+- **Project:** `askit`, connected to the GitHub repository; production branch `main`, a preview per branch.
+- **Root Directory:** `apps/web`. Framework Next.js; install and build commands are the defaults (`npm install`, `npm run build`).
+- **Domains:** `askit.site` (production) and `www.askit.site` redirecting to it.
+
+| Variable | Example | What it is | Public |
+|---|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `https://api.askit.site` | URL of the FastAPI service | Yes |
+| `NEXT_PUBLIC_APP_URL` | `https://askit.site` | Public URL of the web app, for metadata, the sitemap and social images | Yes |
+| `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
+| `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
+
+Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing.
+
+**Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`.
+
+## Hostinger (domain and DNS)
+
+`askit.site` was bought at Hostinger (renewal around October 18–20, 2027). Its DNS zone stays at Hostinger.
+
+| Type | Name | Value | For |
+|---|---|---|---|
+| `A` | `@` | The IP Vercel shows for the domain (e.g. `76.76.21.21`) | Web |
+| `CNAME` | `www` | The target Vercel shows (e.g. `cname.vercel-dns.com`) | Web |
+| `CNAME` | `api` | The target Railway shows (e.g. `xxxxxxxx.up.railway.app`) | API |
+| `TXT` | `_railway-verify.api` | The value Railway shows | API domain check |
+| `MX` / `TXT` | `@` | The records of the email forwarding service (below) | Email |
+
+Remove any default `A`/`CNAME` records Hostinger created for `@` and `www` (parking page) before adding Vercel's.
+
+**Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP and `nslookup api.askit.site 1.1.1.1` returns Railway's target.
+
+## Email forwarding (`hola@askit.site`)
+
+`hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox, and nothing is sent from it yet. Sending (the launch email) is set up with Resend when the demo opens.
+
+The forwarding service, its MX/TXT records and the destination inbox are recorded here when it is set up.
+
+**Check:** an email sent to `hola@askit.site` from another account arrives in the owner's inbox.

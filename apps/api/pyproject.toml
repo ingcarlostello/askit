@@ -5,24 +5,51 @@ description = "Askit RAG service: ingestion, retrieval and answers."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.17",
+    "asyncpg>=0.30",
+    "email-validator>=2.3",
     "fastapi>=0.120",
+    "pydantic-settings>=2.11",
+    "sqlalchemy[asyncio]>=2.0.44",
     "uvicorn[standard]>=0.38",
 ]
 
 [dependency-groups]
 dev = [
     "httpx>=0.28",
+    "mypy>=1.18",
     "pytest>=8.4",
+    "pytest-asyncio>=1.2",
     "ruff>=0.14",
 ]
 
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["db: needs a real Postgres in TEST_DATABASE_URL"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM"]
+select = ["E", "F", "I", "B", "UP", "SIM", "DTZ", "ASYNC", "N", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["askit_api"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+files = ["src", "tests", "migrations", "scripts"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true

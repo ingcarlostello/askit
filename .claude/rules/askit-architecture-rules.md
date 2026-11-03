@@ -573,6 +573,9 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 
 ## 19. Git and commits
 
+- **AI agents never run git without explicit human approval (strict).** Claude Code, Cursor and any other agent do nothing related to git — no `git add`, commit, push, pull, fetch, branch, checkout, merge, rebase, stash, reset, tag or any other git command, through any shell or tool (GitHub MCP, `gh`, subagents, skills) — unless the human explicitly orders that specific action. Approval covers only that action, once. Finishing a task is never permission to commit. The conventions below are for the human who commits.
+- **Agents always hand over the commit message.** At the end of every phase, task or file change, the agent ends its reply with the ready-to-paste commands (`git add <files>` + `git commit -m @'...'@` for PowerShell) in a code block, following the conventions below (one message per logical change, listing its files when there are several). The human copies and runs it whenever they want.
+
 - **Conventional Commits:** `type(scope): description`. Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`. Scopes: `web`, `api`, `eval`, `docs`, or a feature (`ingestion`, `chat`, `widget`, `i18n`, `design-system`).
   - Example: `feat(ingestion): extract slides and notes from PPTX`.
 - One commit = one logical change. Don't mix refactoring with new functionality.

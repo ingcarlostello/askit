@@ -1,12 +1,7 @@
 {
   "Metadata": {
     "title": "Askit",
-    "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio."
-  },
-  "HomePage": {
-    "title": "Askit",
-    "tagline": "Respuestas reales, 24/7.",
-    "designSystemLink": "Ver el design system"
+    "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio, cita la fuente y avisa cuando algo no está."
   },
   "LocaleSwitcher": {
     "label": "Idioma",
@@ -73,25 +68,82 @@
         "lines": "Líneas y capas"
       },
       "items": {
-        "canvas": { "name": "Canvas", "usage": "Fondo de la app" },
-        "card": { "name": "Tarjeta", "usage": "Tarjetas y menú lateral" },
-        "inset": { "name": "Interno", "usage": "Bloques dentro de una tarjeta, inputs" },
-        "control": { "name": "Control", "usage": "Botones directo sobre la tarjeta" },
-        "raised": { "name": "Elevado", "usage": "Controles sobre un bloque interno, segmento activo" },
-        "inverse": { "name": "Inverso", "usage": "Tarjeta oscura, botón primario, toast" },
-        "ink": { "name": "Tinta", "usage": "Botón primario en la landing" },
-        "lime": { "name": "Lima", "usage": "Etiqueta de valor, toggle, una tarjeta lima" },
-        "limePale": { "name": "Lima pálido", "usage": "Fila activa del menú, pasaje resaltado" },
-        "fg": { "name": "Texto", "usage": "Texto, títulos, números" },
-        "fgMuted": { "name": "Texto secundario", "usage": "Notas y placeholders (AA)" },
-        "warning": { "name": "Advertencia", "usage": "Rechazo, advertencia: punto o borde izquierdo" },
-        "danger": { "name": "Error", "usage": "Errores: punto o borde izquierdo" },
-        "neutral": { "name": "Neutro", "usage": "Procesando, toggle apagado" },
-        "hatch": { "name": "Rayado", "usage": "Líneas diagonales en gráficos y estados vacíos" },
-        "separator": { "name": "Separador", "usage": "Divisores de 1 px" },
-        "outline": { "name": "Contorno", "usage": "Borde del botón con contorno" },
-        "dash": { "name": "Línea discontinua", "usage": "Borde de la zona de carga" },
-        "scrim": { "name": "Fondo oscurecido", "usage": "Detrás del menú lateral" }
+        "canvas": {
+          "name": "Canvas",
+          "usage": "Fondo de la app"
+        },
+        "card": {
+          "name": "Tarjeta",
+          "usage": "Tarjetas y menú lateral"
+        },
+        "inset": {
+          "name": "Interno",
+          "usage": "Bloques dentro de una tarjeta, inputs"
+        },
+        "control": {
+          "name": "Control",
+          "usage": "Botones directo sobre la tarjeta"
+        },
+        "raised": {
+          "name": "Elevado",
+          "usage": "Controles sobre un bloque interno, segmento activo"
+        },
+        "inverse": {
+          "name": "Inverso",
+          "usage": "Tarjeta oscura, botón primario, toast"
+        },
+        "ink": {
+          "name": "Tinta",
+          "usage": "Botón primario en la landing"
+        },
+        "lime": {
+          "name": "Lima",
+          "usage": "Etiqueta de valor, toggle, una tarjeta lima"
+        },
+        "limePale": {
+          "name": "Lima pálido",
+          "usage": "Fila activa del menú, pasaje resaltado"
+        },
+        "fg": {
+          "name": "Texto",
+          "usage": "Texto, títulos, números"
+        },
+        "fgMuted": {
+          "name": "Texto secundario",
+          "usage": "Notas y placeholders (AA)"
+        },
+        "warning": {
+          "name": "Advertencia",
+          "usage": "Rechazo, advertencia: punto o borde izquierdo"
+        },
+        "danger": {
+          "name": "Error",
+          "usage": "Errores: punto o borde izquierdo"
+        },
+        "neutral": {
+          "name": "Neutro",
+          "usage": "Procesando, toggle apagado"
+        },
+        "hatch": {
+          "name": "Rayado",
+          "usage": "Líneas diagonales en gráficos y estados vacíos"
+        },
+        "separator": {
+          "name": "Separador",
+          "usage": "Divisores de 1 px"
+        },
+        "outline": {
+          "name": "Contorno",
+          "usage": "Borde del botón con contorno"
+        },
+        "dash": {
+          "name": "Línea discontinua",
+          "usage": "Borde de la zona de carga"
+        },
+        "scrim": {
+          "name": "Fondo oscurecido",
+          "usage": "Detrás del menú lateral"
+        }
       },
       "limeRule": "El lima nunca se usa como texto y ocupa como máximo un 10 % de la vista. El texto sobre lima siempre es negro. Máximo una tarjeta oscura y una tarjeta lima por vista."
     },
@@ -288,6 +340,512 @@
         "limeLabel": "Mensaje de rechazo",
         "limePlaceholder": "Eso no está en mi base de datos.",
         "rule": "Máximo una tarjeta oscura y una tarjeta lima por vista."
+      }
+    }
+  },
+  "landing": {
+    "metadata": {
+      "title": "Askit · Respuestas reales, 24/7.",
+      "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio, cita la fuente y avisa cuando algo no está.",
+      "ogAlt": "Askit: respuestas reales, 24/7."
+    },
+    "header": {
+      "navLabel": "Principal",
+      "nav": {
+        "home": "Inicio",
+        "features": "Funciones",
+        "how": "Cómo funciona",
+        "pricing": "Precio",
+        "faq": "Preguntas"
+      },
+      "cta": {
+        "waitlist": "Únete a la lista",
+        "live": "Prueba la demo"
+      }
+    },
+    "hero": {
+      "badge": {
+        "waitlist": "Acceso anticipado · muy pronto",
+        "live": "Ya abrimos · prueba la demo gratis"
+      },
+      "title": "Respuestas reales, 24/7.",
+      "lead": "Askit convierte el menú, las políticas y las preguntas frecuentes de tu negocio en un chatbot de atención al cliente. Cita la fuente de cada respuesta y, si algo no está en tus documentos, lo dice en vez de inventarlo.",
+      "cta": {
+        "waitlist": "Únete a la lista de espera",
+        "live": "Prueba la demo gratis"
+      },
+      "how": "Mira cómo funciona",
+      "visualLabel": "Askit en un celular",
+      "topicsTitle": "Lo que más preguntan tus clientes",
+      "topics": {
+        "menu": "Menú y precios",
+        "bookings": "Reservas",
+        "hours": "Horario",
+        "allergies": "Alergias"
+      },
+      "phoneAlt": "Panel de Askit en un celular: {count} respuestas con fuente este mes",
+      "phone": {
+        "hello": "Hola, Ana",
+        "sub": "Así va tu asistente",
+        "kpiLabel": "Respondidas con fuente",
+        "unit": "respuestas",
+        "of": "{answered} de {total}",
+        "period": "con fuente este mes"
+      },
+      "sourceCard": {
+        "title": "Cada respuesta, con su fuente",
+        "text": "Cada respuesta enlaza a la página, diapositiva o fila de donde salió.",
+        "docs": "Documentos en uso"
+      },
+      "sampleNote": "Datos de ejemplo de La Terraza, un restaurante ficticio."
+    },
+    "why": {
+      "eyebrow": "Por qué Askit",
+      "title": "Respuestas en las que tus clientes pueden confiar desde el primer día",
+      "formats": {
+        "label": "Formatos de archivo",
+        "unit": "formatos",
+        "note": "PDF, Word, PowerPoint, Excel, CSV, Markdown y texto"
+      },
+      "languages": {
+        "label": "Idiomas",
+        "note": "Responde en el idioma en que le escribe cada cliente"
+      },
+      "install": {
+        "label": "Para instalarlo",
+        "unit": "línea",
+        "note": "Pega una etiqueta script o comparte un link público"
+      },
+      "always": {
+        "label": "Siempre activo",
+        "note": "Responde cuando tu negocio está cerrado y avisa cuando no sabe algo"
+      }
+    },
+    "features": {
+      "eyebrow": "Funciones",
+      "title": "Todo lo que necesitas para atender bien a tus clientes",
+      "text": "Sube tus documentos una vez. Askit responde las preguntas, muestra sus fuentes y te dice qué falta.",
+      "previous": "Función anterior",
+      "next": "Función siguiente",
+      "slides": {
+        "sources": {
+          "title": "Cada respuesta cita su fuente",
+          "text": "Tus clientes ven la página, diapositiva o fila detrás de cada respuesta. Tú también la ves, en cada conversación.",
+          "alt": "Pantalla de conversaciones de Askit con una respuesta y su pasaje fuente resaltado"
+        },
+        "gaps": {
+          "title": "Mira lo que tus documentos no cubren",
+          "text": "Las preguntas que Askit no pudo responder se agrupan, para que completes cada vacío una sola vez.",
+          "alt": "Resumen de Askit con preguntas por día y preguntas sin cubrir"
+        },
+        "widget": {
+          "title": "Agrégalo a tu web con una línea",
+          "text": "Pega una etiqueta script o comparte un link público. No necesitas un programador.",
+          "alt": "Pantalla del widget de Askit con el código de instalación y la vista previa de un sitio web"
+        }
+      },
+      "app": {
+        "tabs": {
+          "overview": "Resumen",
+          "conversations": "Conversaciones",
+          "widget": "Widget y link",
+          "documents": "Documentos",
+          "assistant": "Asistente"
+        },
+        "conversations": {
+          "title": "Conversaciones",
+          "all": "Todas las conversaciones",
+          "meta1": "Widget · Español · 20:41",
+          "meta2": "No está en los documentos",
+          "meta3": "Widget · Inglés · 19:20",
+          "meta4": "Fuera de tema",
+          "visitor": "Visitante #1042",
+          "visitorMeta": "· Widget de la web · Español",
+          "source": "menu-primavera.pdf · pág. 2",
+          "passage": "Pasaje de la fuente"
+        },
+        "overview": {
+          "title": "Resumen",
+          "answered": "Respondidas con fuente",
+          "notInDocs": "No están en tus documentos",
+          "questions": "Preguntas este mes",
+          "perDay": "Preguntas por día",
+          "gaps": "Sin cubrir aún",
+          "gap1": "¿Domicilio al aeropuerto?",
+          "gap2": "¿Pasta sin gluten?",
+          "add": "Agregar respuestas"
+        },
+        "widget": {
+          "title": "Widget y link público",
+          "install": "Instálalo en tu web",
+          "copy": "Copiar código",
+          "link": "Link público del chat",
+          "live": "En vivo",
+          "question": "¿Abren los lunes?",
+          "answer": "Los lunes cerramos. De martes a domingo, de 12:00 a 23:00.",
+          "source": "horario.md · Horario"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "De tus archivos a un chatbot en tres pasos",
+      "upload": {
+        "title": "Sube tus documentos",
+        "text": "Tu menú, tus políticas, tus preguntas frecuentes o tus fichas de producto. También puedes pegar preguntas y respuestas.",
+        "file2": "politicas.docx",
+        "file3": "platos.xlsx"
+      },
+      "test": {
+        "title": "Pruébalo como un cliente",
+        "text": "Haz preguntas reales en un chat privado y mira de qué pasaje sale cada respuesta.",
+        "bestMatch": "mejor coincidencia"
+      },
+      "share": {
+        "title": "Compártelo con tus clientes",
+        "text": "Agrega la burbuja de chat a tu web o comparte un link en Instagram, WhatsApp o Google Maps.",
+        "link": "askit.site/c/tu-negocio"
+      }
+    },
+    "compare": {
+      "eyebrow": "La diferencia",
+      "title": "La misma pregunta. Respuestas muy distintas.",
+      "generic": "Un chatbot genérico",
+      "fromMemory": "de memoria",
+      "fromFiles": "de tus archivos",
+      "priceQuestion": "¿Cuánto cuesta el risotto de hongos?",
+      "priceInvented": "Cuesta $14.99 y viene con pan de ajo.",
+      "priceInventedNote": "Sin fuente · precio inventado",
+      "offTopicQuestion": "¿En qué año se extinguieron los dinosaurios?",
+      "offTopicAnswered": "Hace unos 66 millones de años.",
+      "offTopicAnsweredNote": "Fuera de tema, y respondió igual",
+      "priceSourced": "El risotto de hongos cuesta $18. Está en el menú de primavera.",
+      "source": "menu.pdf · pág. 2",
+      "offTopicRefused": "Eso no está en mi base de datos. Solo puedo responder preguntas sobre La Terraza.",
+      "caption": "Ejemplo con La Terraza, el restaurante ficticio de la demo."
+    },
+    "pricing": {
+      "eyebrow": "Precio",
+      "title": "Un solo plan. Prueba la demo primero.",
+      "text": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio.",
+      "single": "Plan único",
+      "perMonth": "/ mes",
+      "includes": {
+        "documents": "Documentos ilimitados hasta {mb} MB, en {formats} formatos",
+        "questions": "{count} preguntas de clientes al mes",
+        "widget": "Widget para tu web y link público con código QR",
+        "uncovered": "Preguntas que tus documentos no cubren, agrupadas",
+        "languages": "Inglés y español"
+      },
+      "cta": {
+        "waitlist": "Únete a la lista de espera",
+        "live": "Empieza con la demo gratis"
+      },
+      "billing": "Cobro mensual en dólares. Los pagos los procesa Polar."
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Preguntas frecuentes",
+      "items": {
+        "notInDocs": {
+          "question": "¿Qué pasa si la respuesta no está en mis documentos?",
+          "answer": "Askit no adivina. Le dice al cliente que esa información no está en su base de datos y, si configuraste un canal de contacto, se lo indica. Tú ves la pregunta en tu panel para responderla una sola vez."
+        },
+        "files": {
+          "question": "¿Qué archivos puedo subir?",
+          "answer": "PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown y texto plano, hasta {mb} MB en total. También puedes pegar preguntas y respuestas directamente."
+        },
+        "privacy": {
+          "question": "¿Otro negocio puede ver mis documentos?",
+          "answer": "No. Cada búsqueda se filtra por negocio, así que tu asistente solo lee tus propios archivos."
+        },
+        "website": {
+          "question": "¿Necesito tener una página web?",
+          "answer": "No. Cada asistente tiene un link público que puedes compartir donde quieras, más un código QR para tus mesas o tu mostrador."
+        },
+        "cost": {
+          "question": "¿Unirme a la lista de espera tiene costo?",
+          "answer": "No. Es gratis y no pedimos tarjeta. Solo te escribimos un correo el día que abra la demo."
+        },
+        "data": {
+          "question": "¿Qué hacen con mis datos?",
+          "answer": "Solo usamos tu nombre y tu correo para avisarte del lanzamiento, según nuestra política de tratamiento de datos (Ley 1581 de 2012). Puedes pedir que los borremos cuando quieras."
+        }
+      }
+    },
+    "closing": {
+      "waitlist": {
+        "title": "Sé de los primeros en probar Askit",
+        "text": "Déjanos tu nombre y tu correo y te avisamos el día que abra la demo."
+      },
+      "live": {
+        "title": "Mírala negarse a inventar",
+        "text": "Crea tu cuenta con tu correo y chatea con La Terraza en menos de un minuto.",
+        "cta": "Probar la demo"
+      }
+    },
+    "footer": {
+      "navLabel": "Pie de página",
+      "features": "Funciones",
+      "pricing": "Precio",
+      "terms": "Términos del servicio",
+      "privacy": "Privacidad",
+      "dataPolicy": "Tratamiento de datos",
+      "refunds": "Reembolsos",
+      "contact": "Contacto:",
+      "copyright": "© {year} Askit · askit.site · Hecho en Bucaramanga, Colombia"
+    }
+  },
+  "waitlist": {
+    "fields": {
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Correo",
+      "emailPlaceholder": "tu@negocio.com",
+      "businessType": "Tipo de negocio (opcional)",
+      "businessTypePlaceholder": "Elige uno",
+      "honeypot": "Deja este campo vacío"
+    },
+    "businessTypes": {
+      "restaurant": "Restaurante o café",
+      "store": "Tienda en línea",
+      "services": "Servicios",
+      "other": "Otro"
+    },
+    "consent": "Acepto la <policy>política de tratamiento de datos</policy> y que Askit use mis datos para avisarme del lanzamiento.",
+    "submit": "Unirme a la lista de espera",
+    "submitting": "Enviando…",
+    "free": "Gratis · sin tarjeta",
+    "errors": {
+      "nameRequired": "Escribe tu nombre.",
+      "nameTooLong": "Usa un nombre más corto, de hasta 80 caracteres.",
+      "emailInvalid": "Escribe un correo válido, por ejemplo tu@negocio.com.",
+      "consentRequired": "Marca la casilla para aceptar la política de tratamiento de datos.",
+      "rateLimited": "Demasiados intentos desde esta conexión. Intenta de nuevo en unos minutos.",
+      "unavailable": "No pudimos guardar tus datos en este momento. Intenta de nuevo en unos minutos."
+    },
+    "success": {
+      "title": "Ya estás en la lista",
+      "text": "Te escribiremos en español el día que abra la demo. Nada de spam.",
+      "again": "Agregar otro correo"
+    }
+  },
+  "legal": {
+    "common": {
+      "updated": "Última actualización: {date}",
+      "onThisPage": "En esta página",
+      "translationNotice": "Este documento también está disponible en inglés. Si las dos versiones no coinciden, prevalece la versión en español."
+    },
+    "terms": {
+      "metaTitle": "Términos del servicio · Askit",
+      "metaDescription": "Las condiciones para usar askit.site y el servicio Askit: lista de espera, demo, plan Pro, pagos con Polar y responsabilidades.",
+      "title": "Términos del servicio",
+      "intro": "<p>Estos términos regulan el uso de askit.site y del servicio Askit. Al usar el sitio, unirte a la lista de espera o, cuando esté disponible, crear una cuenta, los aceptas.</p>",
+      "sections": {
+        "operator": {
+          "title": "Quién presta el servicio",
+          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bucaramanga, Santander, Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
+        },
+        "service": {
+          "title": "Qué es Askit",
+          "body": "<p>Askit es un chatbot de atención al cliente. Responde las preguntas de los clientes de un negocio usando solo los documentos que ese negocio sube, cita la fuente de cada respuesta y avisa cuando la información no está en esos documentos.</p>"
+        },
+        "stage": {
+          "title": "Etapa actual",
+          "body": "<p>Hoy Askit está en prelanzamiento. El sitio tiene una lista de espera gratuita, sin tarjeta, y solo te escribiremos un correo, el día que abra la demo. Unirte a la lista no te obliga a comprar nada.</p><p>Las secciones sobre cuentas, la demo y el plan Pro aplican cuando esos servicios estén disponibles.</p>"
+        },
+        "accounts": {
+          "title": "Cuentas",
+          "body": "<p>Para usar la demo y el plan Pro necesitarás una cuenta. Te comprometes a dar datos verdaderos, a cuidar el acceso a tu cuenta y a avisarnos si alguien la usa sin tu permiso. Eres responsable de lo que se haga desde tu cuenta.</p>"
+        },
+        "demo": {
+          "title": "Demo gratuita",
+          "body": "<p>La demo permite chatear con La Terraza, un restaurante ficticio, hasta {perDay} preguntas al día por usuario registrado. Es gratuita y no pide tarjeta.</p>"
+        },
+        "plan": {
+          "title": "Plan Pro y pagos",
+          "body": "<p>El plan Pro cuesta {price} al mes. Sus límites aparecen en la sección de precios de askit.site; hoy son {mb} MB de documentos y {questions} preguntas de clientes al mes.</p><p>Los pagos los procesa <polar>Polar</polar>, que actúa como comerciante registrado (merchant of record): es quien te cobra y te entrega el comprobante. Según tu país, pueden aplicarse impuestos.</p><p>La suscripción se renueva automáticamente cada mes hasta que la canceles. Las cancelaciones y los reembolsos siguen nuestra <refunds>política de reembolsos</refunds>.</p>"
+        },
+        "content": {
+          "title": "Tus documentos",
+          "body": "<p>Los documentos que subes y el contenido de tu asistente son tuyos. Solo nos das el permiso necesario para guardarlos, procesarlos y usarlos para responder a tus clientes mientras uses Askit.</p><p>Eres responsable de tener los derechos sobre tus documentos y de lo que dicen. No subas datos sensibles ni datos personales de otras personas que no sean necesarios para atender a tus clientes.</p>"
+        },
+        "answers": {
+          "title": "Respuestas del asistente",
+          "body": "<p>El asistente responde solo con la información de tus documentos, pero puede equivocarse: puede interpretar mal una pregunta o un documento. Revisa tus documentos y las respuestas importantes, como precios, horarios o políticas.</p>"
+        },
+        "acceptableUse": {
+          "title": "Uso aceptable",
+          "body": "<p>No puedes usar Askit para:</p><ul><li>Actividades ilegales o fraudulentas.</li><li>Publicar contenido que infrinja derechos de otros o que sea engañoso, ofensivo o dañino.</li><li>Intentar acceder a datos de otros negocios o afectar el funcionamiento del servicio.</li><li>Enviar preguntas automáticas o masivas, por ejemplo para consumir la cuota de otro negocio o saltarte los límites del plan.</li></ul>"
+        },
+        "privacy": {
+          "title": "Datos personales",
+          "body": "<p>El tratamiento de tus datos personales se rige por nuestra <privacy>política de privacidad</privacy> y nuestra <dataPolicy>política de tratamiento de datos</dataPolicy>.</p>"
+        },
+        "availability": {
+          "title": "Disponibilidad",
+          "body": "<p>Askit es un producto nuevo, en etapa de producto mínimo viable (MVP). Lo ofrecemos tal como está y según su disponibilidad. Haremos lo razonable para que funcione bien, pero no garantizamos que no tenga errores ni que esté disponible sin interrupciones.</p>"
+        },
+        "liability": {
+          "title": "Responsabilidad",
+          "body": "<p>En la medida en que la ley lo permita, no respondemos por daños indirectos, lucro cesante ni pérdida de datos o de negocios derivados del uso de Askit. Nuestra responsabilidad total frente a ti no superará lo que nos hayas pagado en los últimos tres meses.</p><p>Nada de esto limita los derechos que la ley colombiana te reconoce y a los que no se puede renunciar.</p>"
+        },
+        "suspension": {
+          "title": "Suspensión y terminación",
+          "body": "<p>Podemos suspender o cerrar una cuenta que incumpla estos términos o abuse del servicio, y te avisaremos cuando sea posible. Tú puedes dejar de usar Askit y cancelar tu suscripción cuando quieras.</p>"
+        },
+        "changes": {
+          "title": "Cambios a estos términos",
+          "body": "<p>Si cambiamos estos términos, publicaremos la nueva versión en esta página con su fecha. Si el cambio es importante, te avisaremos con anticipación por correo o en el panel. Si sigues usando Askit después de que el cambio aplique, aceptas la nueva versión.</p>"
+        },
+        "law": {
+          "title": "Ley aplicable",
+          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bucaramanga, salvo que la ley te permita acudir a otro juez.</p>"
+        },
+        "contact": {
+          "title": "Contacto",
+          "body": "<p>Si tienes preguntas sobre estos términos, escríbenos a <mail>{email}</mail>.</p>"
+        }
+      }
+    },
+    "privacy": {
+      "metaTitle": "Política de privacidad · Askit",
+      "metaDescription": "Qué datos recoge Askit, para qué los usa, con quién los comparte, qué cookies usa y cómo ejercer tus derechos.",
+      "title": "Política de privacidad",
+      "intro": "<p>Este es un resumen claro de qué datos recogemos en askit.site y qué hacemos con ellos. El detalle formal, con tus derechos y los plazos para ejercerlos, está en nuestra <dataPolicy>política de tratamiento de datos</dataPolicy>.</p>",
+      "sections": {
+        "who": {
+          "title": "Quiénes somos",
+          "body": "<p>Askit es operado por Carlos Tello desde Bucaramanga, Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
+        },
+        "collect": {
+          "title": "Qué datos recogemos",
+          "body": "<p>Hoy solo recogemos lo que escribes en el formulario de la lista de espera: tu nombre, tu correo y, si quieres, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</p><p>No guardamos tu dirección IP en nuestra base de datos. Solo la usamos en memoria, por poco tiempo, para evitar inscripciones repetidas.</p>"
+        },
+        "use": {
+          "title": "Para qué los usamos",
+          "body": "<p>Para enviarte un solo correo el día que abra la demo, en el idioma en que te inscribiste, y para contar, de forma anónima, cuántos negocios de cada tipo se inscribieron. No vendemos tus datos ni te enviaremos publicidad.</p>"
+        },
+        "share": {
+          "title": "Con quién los compartimos",
+          "body": "<p>Solo con los proveedores que necesitamos para funcionar, todos en Estados Unidos: Vercel (sitio web), Railway (API), Neon (base de datos) y Resend (envío del correo). Ellos tratan los datos por cuenta nuestra y solo para prestarnos su servicio.</p>"
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "<p>No usamos cookies de analítica ni de publicidad. Solo usamos una cookie técnica, <code>NEXT_LOCALE</code>, que guarda el idioma del sitio cuando no coincide con el de tu navegador o cuando lo cambias. Es una cookie de sesión: se borra al cerrar el navegador.</p>"
+        },
+        "retention": {
+          "title": "Cuánto tiempo los guardamos",
+          "body": "<p>Hasta enviar el correo de lanzamiento y, después, como máximo seis meses. Luego los borramos. Si nos lo pides, los borramos antes.</p>"
+        },
+        "rights": {
+          "title": "Tus derechos",
+          "body": "<p>Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos, o retirar tu autorización. Escríbenos a <mail>{email}</mail>. Los plazos y el procedimiento están en la <dataPolicy>política de tratamiento de datos</dataPolicy>.</p>"
+        },
+        "minors": {
+          "title": "Menores de edad",
+          "body": "<p>Askit no está dirigido a menores de 18 años.</p>"
+        },
+        "changes": {
+          "title": "Cambios",
+          "body": "<p>Antes de abrir la demo y el plan Pro publicaremos una nueva versión de esta política, que incluirá los datos de cuentas, pagos, documentos y conversaciones. La fecha de la última actualización siempre aparece al inicio de esta página.</p>"
+        }
+      }
+    },
+    "dataPolicy": {
+      "metaTitle": "Política de tratamiento de datos · Askit",
+      "metaDescription": "Cómo trata Askit tus datos personales según la Ley 1581 de 2012: qué datos, para qué, quién los recibe, tus derechos y cómo ejercerlos.",
+      "title": "Política de tratamiento de datos personales",
+      "intro": "<p>Esta política explica cómo recogemos, usamos, guardamos y protegemos tus datos personales, y cómo puedes ejercer tus derechos, según la Ley 1581 de 2012 y el Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.</p>",
+      "sections": {
+        "controller": {
+          "title": "Responsable del Tratamiento",
+          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
+        },
+        "scope": {
+          "title": "Alcance",
+          "body": "<p>Esta política aplica a los datos personales que recogemos en askit.site. Hoy Askit está en prelanzamiento: el sitio solo tiene una lista de espera gratuita, sin cuentas, pagos ni chat abiertos al público.</p>"
+        },
+        "data": {
+          "title": "Datos que tratamos",
+          "body": "<p>Cuando te unes a la lista de espera guardamos:</p><ul><li>Tu nombre.</li><li>Tu correo electrónico, en minúsculas. Si te inscribes dos veces con el mismo correo, conservamos un solo registro.</li><li>El tipo de negocio, si decides indicarlo: restaurante o café, tienda en línea, servicios u otro.</li><li>El idioma en que te inscribiste: español o inglés.</li><li>La fecha y la hora en que aceptaste esta política y la versión que aceptaste.</li></ul><p>No pedimos datos sensibles.</p><p>Tu dirección IP no se guarda en nuestra base de datos. Nuestra API la usa solo en memoria, por poco tiempo, para limitar inscripciones repetidas desde una misma conexión. Los proveedores de alojamiento pueden registrarla en sus registros técnicos por seguridad.</p>"
+        },
+        "authorization": {
+          "title": "Autorización",
+          "body": "<p>Al marcar la casilla del formulario nos das tu autorización previa, expresa e informada para tratar tus datos según esta política. Guardamos la fecha, la hora y la versión de la política que aceptaste como prueba de esa autorización.</p>"
+        },
+        "purposes": {
+          "title": "Tratamiento y finalidades",
+          "body": "<p>Recogemos, guardamos, consultamos, usamos y, al final, borramos tus datos solo para:</p><ul><li>Administrar la lista de espera.</li><li>Enviarte <strong>un solo correo</strong> el día que abra la demo de Askit, en el idioma en que te inscribiste.</li><li>Hacer estadísticas agregadas y anónimas de los tipos de negocio inscritos.</li><li>Atender tus consultas, reclamos y solicitudes sobre tus datos.</li></ul><p>No vendemos tus datos, no los compartimos con terceros para publicidad y no te enviaremos otros correos.</p>"
+        },
+        "processors": {
+          "title": "Encargados y transmisión internacional",
+          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API que recibe el formulario.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos de la lista de espera.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de lanzamiento.</li></ul><p>Por eso tus datos se envían fuera de Colombia. Al aceptar esta política autorizas esa transmisión a Estados Unidos, país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017).</p>"
+        },
+        "retention": {
+          "title": "Tiempo de conservación",
+          "body": "<p>Guardamos tus datos hasta enviar el correo de lanzamiento y, después, como máximo seis meses para atender respuestas y solicitudes. Luego los borramos. Si nos pides antes que los borremos, lo hacemos antes.</p><p>La base de datos de la lista de espera estará vigente mientras exista la lista y durante ese mismo plazo.</p>"
+        },
+        "rights": {
+          "title": "Derechos del Titular",
+          "body": "<p>Como Titular de tus datos tienes derecho a (artículo 8 de la Ley 1581 de 2012):</p><ul><li>Conocer, actualizar y rectificar tus datos.</li><li>Pedir prueba de la autorización que nos diste.</li><li>Ser informado, si lo pides, sobre el uso que les hemos dado.</li><li>Presentar quejas ante la SIC por infracciones a la ley.</li><li>Revocar la autorización o pedir que borremos tus datos, cuando no exista un deber legal o contractual de conservarlos.</li><li>Acceder gratis a tus datos.</li></ul>"
+        },
+        "requests": {
+          "title": "Atención de consultas y reclamos",
+          "body": "<p>Las consultas y los reclamos los atiende Carlos Tello, como Responsable del Tratamiento, en <mail>{email}</mail>. Pueden presentarlos tú, tus causahabientes o tu representante o apoderado, acreditando esa calidad.</p><p>En tu mensaje indica tu nombre, el correo con el que te inscribiste y qué pides. Si es un reclamo, describe los hechos que lo motivan y adjunta los documentos que quieras hacer valer. Podemos pedirte información adicional para verificar tu identidad.</p>"
+        },
+        "procedure": {
+          "title": "Procedimiento y plazos",
+          "body": "<ul><li><strong>Consultas</strong> (saber qué datos tenemos y cómo los usamos): respondemos en un máximo de 10 días hábiles desde que la recibimos. Si no podemos hacerlo en ese plazo, te diremos por qué y cuándo responderemos, sin pasar de 5 días hábiles más.</li><li><strong>Reclamos</strong> (corregir, actualizar o borrar datos, revocar la autorización o señalar un incumplimiento): respondemos en un máximo de 15 días hábiles desde el día siguiente a recibirlo. Si no podemos hacerlo en ese plazo, te diremos por qué y cuándo responderemos, sin pasar de 8 días hábiles más.</li><li>Si el reclamo está incompleto, te pediremos lo que falta dentro de los 5 días siguientes a recibirlo. Si pasan 2 meses sin que lo completes, entenderemos que desististe del reclamo.</li><li>Mientras resolvemos un reclamo completo, tus datos quedarán marcados con la leyenda «reclamo en trámite».</li></ul><p>Antes de presentar una queja ante la <sic>Superintendencia de Industria y Comercio</sic>, debes haber hecho tu consulta o tu reclamo ante nosotros (artículos 14, 15 y 16 de la Ley 1581 de 2012).</p>"
+        },
+        "security": {
+          "title": "Seguridad",
+          "body": "<p>Usamos conexiones cifradas (HTTPS/TLS). Solo el Responsable tiene acceso a la base de datos, y sus credenciales se guardan en secreto. El sitio web nunca se conecta directamente a la base de datos: solo lo hace nuestra API.</p>"
+        },
+        "minors": {
+          "title": "Menores de edad",
+          "body": "<p>Askit no está dirigido a menores de 18 años y no recogemos a sabiendas sus datos. Si crees que un menor se inscribió, escríbenos y borraremos sus datos.</p>"
+        },
+        "changes": {
+          "title": "Cambios a esta política",
+          "body": "<p>Cuando abramos la demo y el plan Pro publicaremos una nueva versión de esta política <strong>antes</strong> de recoger datos nuevos, como los de cuentas (Clerk), pagos (Polar), documentos y conversaciones.</p><p>Publicaremos cualquier cambio sustancial en esta página antes de aplicarlo. Si el cambio afecta la finalidad para la que diste tus datos, te pediremos una nueva autorización.</p>"
+        },
+        "validity": {
+          "title": "Vigencia",
+          "body": "<p>Esta política rige desde el {date}.</p>"
+        }
+      }
+    },
+    "refunds": {
+      "metaTitle": "Política de reembolsos · Askit",
+      "metaDescription": "Cómo cancelar el plan Pro de Askit y cuándo procede un reembolso.",
+      "title": "Política de reembolsos",
+      "intro": "<p>Así funcionan las cancelaciones y los reembolsos del plan Pro de Askit.</p>",
+      "sections": {
+        "free": {
+          "title": "Lista de espera y demo",
+          "body": "<p>La lista de espera y la demo son gratuitas, así que no hay nada que reembolsar.</p>"
+        },
+        "cancel": {
+          "title": "Cancelar el plan Pro",
+          "body": "<p>Puedes cancelar tu suscripción cuando quieras. Conservas el acceso hasta el final del periodo que ya pagaste y no se te vuelve a cobrar.</p>"
+        },
+        "currentPeriod": {
+          "title": "Periodo en curso",
+          "body": "<p>No reembolsamos el periodo en curso ni los días que no uses.</p>"
+        },
+        "exceptions": {
+          "title": "Cuándo sí hay reembolso",
+          "body": "<p>Te devolvemos el valor completo si:</p><ul><li>Te cobramos dos veces el mismo periodo.</li><li>Te hicimos un cobro por error, por ejemplo después de que cancelaste.</li></ul><p>También respetamos los derechos que te dé la ley aplicable, como el derecho de retracto del Estatuto del Consumidor (Ley 1480 de 2011) cuando aplique.</p>"
+        },
+        "request": {
+          "title": "Cómo pedir un reembolso",
+          "body": "<p>Escríbenos a <mail>{email}</mail> con el correo que usaste para pagar y el motivo de tu solicitud. Revisaremos el caso y te responderemos por correo.</p>"
+        },
+        "processing": {
+          "title": "Quién procesa el reembolso",
+          "body": "<p>Los pagos los procesa <polar>Polar</polar>, el comerciante registrado (merchant of record) de Askit. Si el reembolso procede, Polar lo devuelve al mismo medio de pago. El tiempo en que lo veas reflejado depende de tu banco o del emisor de tu tarjeta.</p>"
+        }
       }
     }
   }

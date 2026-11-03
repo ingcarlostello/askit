@@ -1,0 +1,781 @@
+# Askit — RAG customer support chatbot
+
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. This copy matches v31.
+
+> **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
+
+> **Living document.** Subject to changes and new sections.
+> **Status:** in development · Phase 1 (design system) finished on 2026-11-03
+> **Version:** v31
+> **Last updated:** 2026-11-03
+
+---
+
+## 1. Summary
+
+**What it is:** a chatbot MVP that answers customer questions (products, prices, warranties, returns, shipping) using **only the business's documentation**, instead of generic model answers. It can reduce the support team's workload.
+
+**What for (two goals at once):**
+1. Show skills as an **AI Full Stack** developer: a complete RAG solution, from the interface to its inner workings.
+2. Serve as a **showcase** for potential clients, consulting, freelance work and job opportunities.
+
+**Proof of success:** someone watches a 30-second video and thinks: *"My company has that problem. This person knows how to solve it."*
+
+**SaaS vision:** later it is sold as a SaaS. The visitor tries a demo with a fictional business and, if they like it, signs up (Clerk) and buys the subscription to create the assistant for their own business. MVP with **a single plan** (see section 10).
+
+**What it is NOT:** a generic chatbot that answers about any topic, or a competitor to enterprise platforms.
+
+---
+
+## 2. Principles
+
+- **A concrete niche**, not a generic chatbot.
+- **Everything visible and comparable on screen:** what happened before → what I changed in the code → what improvement the user got.
+- **Answer only with what is in the documents.** If it isn't there, say so.
+- **It's an MVP:** nothing that doesn't help demonstrate RAG.
+- **Measure before claiming:** don't publish accuracy percentages or savings without real measurements.
+- **Real problems, not abstract theory:** every step forward is explained in everyday language.
+
+---
+
+## 3. Niche and demo businesses
+
+**Tension to resolve:** "concrete niche" vs "multi-business".
+**Proposal:** multi-business architecture by design (each business isolated), but **launch with a single demo business**. The others are added later, reusing the same engine.
+
+| Sector | Typical questions | Note |
+|---|---|---|
+| **Restaurant *La Terraza*** | Vegetarian options? Opening hours? Reservations? Cancellation? Menu prices? | **Decided for v1.** Easy to understand in a video |
+| Retail / online store | Products, prices, warranties, returns, shipping, payment methods | Next candidate (Phase 8) |
+| Clinic *Clínica Vida* | Hours, how to book an appointment, documents to bring | No medical diagnoses. Higher risk → leave for later |
+| Logistics *Logística Express* | Coverage, estimated times, returns, claims | Fictional policies, no real package tracking |
+
+- All data is **fictional** and clearly labeled as such.
+- What changes between businesses: documents, instructions and visual identity. The engine is the same.
+
+---
+
+## 4. Main flow
+
+```
+1. The business uploads its documents
+   (FAQs, policies, products and services)
+          ↓
+2. RAG finds the relevant information
+   (retrieves the chunks that help answer)
+          ↓
+3. The customer chats with the chatbot
+   (gets an answer and can check its source)
+```
+
+**Flow of a query:**
+1. The customer asks: "Can I return a product after 30 days?".
+2. The system searches for relevant chunks **only in the selected business's documents**.
+3. It sends the question + the retrieved context to the LLM.
+4. It returns the answer along with the source that backs it.
+5. If there is no reliable information, **it doesn't make up a policy**.
+
+---
+
+## 5. MVP scope
+
+### 5.1 Minimum features
+- [ ] Upload documents in **PDF, TXT, Markdown (.md), Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and CSV** (and paste text to create FAQs). Details in 5.4.
+- [ ] Ask questions in natural language, in English or Spanish; the bot answers in the language of the question.
+- [ ] The whole app in **English and Spanish**: landing, demo, dashboard, widget, bot messages, emails and legal texts. Details in 5.6.
+- [ ] Show answers with references to the document and the chunk that back them.
+- [ ] Recognize when the available information isn't enough to answer.
+- [ ] Compare the result **with and without** document retrieval.
+- [ ] Reject **any** topic that isn't in the uploaded documents (e.g. "In what year did the dinosaurs go extinct?") with a reply like "That's not in my database". Details in section 6.
+
+### 5.2 Modules
+| Module | What it includes |
+|---|---|
+| **A. Chat** | Natural questions and answers, suggested questions for the demo, access to the source of each answer |
+| **B. Document management** | Upload the 7 formats (5.4), see available documents, processing status, paste text for FAQs, "How to prepare your documents" guide next to the upload area |
+| **C. Business settings** | Demo sector, name, greeting, contact channel, information sources. Businesses share the engine, **not** the documents |
+| **E. Embeddable widget** | Small chat window for websites (floating bubble via `<script>`). See 5.5 |
+| **D. Answers with sources** | Verifiable references in every answer; if there isn't enough evidence, it says so and offers the business's contact channel, if configured (see section 6) |
+
+### 5.3 Out of scope (for now)
+WhatsApp · real reservations · payments inside the chat · CRM · voice · real order tracking · multiple plans or usage-based billing · advanced autonomous agents · legacy Office formats (.doc, .ppt, .xls) · OCR of scanned PDFs.
+
+### 5.5 Embeddable widget (web only)
+
+A chat page hosted at `askit.site/embed/<business>`:
+
+| Channel | Integration | Customer effort |
+|---|---|---|
+| Website | `<script>` that draws a floating bubble and opens the chat window (iframe to the embed page) | Paste one line |
+| No code | Direct link `askit.site/c/<business>` | Share the link |
+
+**Requirements:**
+- A **public** key per business in the script (never secret).
+- **Allowed domains** per business: CSP `frame-ancestors` + backend validation, so nobody uses someone else's widget and burns their quota.
+- Customization: color, bubble position, greeting, logo (design system theming).
+- Widget questions count toward the Pro plan quota.
+- Responsive: the window works in mobile browsers (websites viewed on a phone).
+
+**Outside the MVP:** integration into mobile apps (WebView or native SDK).
+
+### 5.4 Supported document formats
+
+| Format | Suggested Python library | How it is chunked |
+|---|---|---|
+| PDF (.pdf) | `pymupdf` or `pdfplumber` | By paragraphs/sections; store the page number for the citation |
+| Text (.txt) | native | By paragraphs |
+| Markdown (.md) | native | By headings (`#`, `##`); the heading serves as the citation title |
+| Word (.docx) | `python-docx` | By headings and paragraphs; tables converted to text |
+| PowerPoint (.pptx) | `python-pptx` | One slide = one chunk (title + text + notes) |
+| Excel (.xlsx) | `openpyxl` / `pandas` | By rows or groups of rows, repeating the column headers in each chunk; store sheet and row for the citation |
+| CSV (.csv) | `pandas` | Same as Excel |
+
+**Notes:**
+- Excel and CSV are **tabular data** (e.g. a catalog with prices): they are not chunked like running text. Each row must include its column names ("Product: X · Price: Y · Warranty: Z") so the embedding makes sense.
+- The citation must give the location according to the format: page (PDF), slide (PPTX), sheet and row (XLSX/CSV), section (MD/DOCX).
+- Only modern Office formats. Legacy ones (.doc, .ppt, .xls) require conversion with LibreOffice → outside the MVP.
+- Scanned PDFs (images with no text) are detected and flagged with a "no extractable text" error.
+
+**"How to prepare your documents" guide** (decided 2026-11-02): it sits next to the upload area, in the dashboard's Documents section. It explains in plain language which formats give better answers, in this order:
+
+1. **Markdown or a pasted FAQ** in the dashboard: each heading or question becomes a chunk with a clear title.
+2. **Word with heading styles** (Heading 1, Heading 2): chunked by sections.
+3. **Excel or CSV with one row per thing** (a product, a dish, a location) and clear column headers.
+4. **TXT**: works, but without titles the citations are less precise.
+5. **Digital PDF** (exported from Word or similar): readable, but columns, headers and footers may get mixed up.
+6. **PowerPoint**: one slide per chunk; usually has little text.
+7. **Scanned PDF**: **can't be read** (no OCR in the MVP); upload the digital version or paste the text.
+
+The guide is also written in English and Spanish (5.6).
+
+### 5.6 Languages: English and Spanish (decided 2026-11-03)
+
+**Rule:** the app supports English and Spanish, so **everything a person sees exists in both languages**. No text is left in only one.
+
+**What goes in both languages:**
+- Landing, waitlist form and confirmation message.
+- Sign-in and sign-up (Clerk, with its Spanish localization).
+- *La Terraza* demo: greeting, suggested questions and interface texts.
+- Pro dashboard: the 10 sections, empty states, errors, toasts, the "How to prepare your documents" guide.
+- Widget and public link: greeting, buttons, fixed texts.
+- Fixed bot messages: rejections (section 6), contact channel and blocked chat.
+- Emails (Resend): waitlist confirmation, launch notice and limit warnings at 80% and 100%.
+- Legal texts: terms of service, privacy policy and data processing policy (Law 1581).
+- Brand: tagline ("Respuestas reales, 24/7." / "Real answers, 24/7.", see 1.4), Open Graph image and "Funciona con / Powered by askit" badges (already in ES and EN in the kit).
+
+**How the language is chosen:**
+- **Landing:** `/es` and `/en` routes with `hreflang`; the first visit uses the browser language; an ES / EN switcher visible in the header.
+- **Dashboard:** browser language at sign-up; changed in Account → dashboard language and saved to the account. Emails to the owner go out in that language.
+- **Widget and public link:** fixed texts and the greeting follow the visitor's browser language; the bot answers in the language of each question.
+- **Waitlist:** the subscriber's language is stored so the launch email goes out in their language.
+
+**Content the business owner writes:** greeting, rejection message, suggested questions and contact channel are configured in **both languages** (Assistant). If one is left empty, the other language's version is used and the dashboard points it out.
+
+**Documents:** the owner uploads them in whatever language they have; there's no need to duplicate them. Voyage is multilingual, so an English question finds a Spanish document: the bot answers in English and the citation shows the original passage. *La Terraza*'s documents are in Spanish and the demo is tested in both languages (which also demonstrates multilingual RAG).
+
+**Implementation:**
+- Frontend: no text written directly in components. Everything comes from translation files (`apps/web/messages/es.json` and `en.json`, e.g. with `next-intl`).
+- Backend: fixed bot messages and email templates have an `es` and an `en` version.
+- A test fails if a key exists in one language and not in the other.
+- Dates, numbers and prices formatted per language (19,99 USD · USD 19.99).
+- Designs are reviewed with the texts in both languages: Spanish is usually longer and must not cut off buttons or tabs.
+
+**Done when:** switching the language changes every visible text, and the key test finds no untranslated texts.
+
+---
+
+## 6. Questions that aren't in the documents
+
+**Rule:** if the answer isn't in the uploaded documents, the bot **doesn't answer**, whatever the topic. No general knowledge, no assumptions.
+
+**Reply:** phrases like "That's not in my database", with a few variants so it doesn't sound repetitive. Always in the language of the question (5.6):
+
+| Spanish | English |
+|---|---|
+| "Eso no está en mi base de datos." | "That's not in my database." |
+| "No tengo información sobre eso en mis documentos." | "I don't have information about that in my documents." |
+| "Solo puedo responder con la información de [negocio], y eso no aparece en ella." | "I can only answer with [business]'s information, and that isn't in it." |
+
+| Example | Why it's rejected |
+|---|---|
+| "In what year did the dinosaurs go extinct?" | Unrelated to the business |
+| "Do you ship to Leticia?" (not in the policies) | On topic, but not documented |
+| "What is a warranty?" (no definition in the documents) | General knowledge: not answered either |
+
+**Contact channel** (decided 2026-11-02, no longer optional): in the "on topic, but not documented" case, the bot adds "Te recomiendo contactar a [negocio] en [canal]" / "I recommend contacting [business] at [channel]" if the business configured a channel (Assistant → contact channel). If no channel is configured, it only gives the rejection reply. Off-topic questions don't get the channel.
+
+When the monthly question limit is reached (10.3), the chat is blocked and the visitor only sees "El chat no está disponible en este momento" / "Chat isn't available right now", **without showing the contact channel**.
+
+**Implementation (don't rely on the prompt alone):**
+1. **Similarity threshold in retrieval:** if no chunk passes the threshold, the LLM isn't called → fixed reply, zero generation cost.
+2. **Strict system prompt:** answer only with the retrieved context.
+3. **Structured output** (JSON): answer + `answerable: true/false` + IDs of the cited chunks.
+4. **Validate citations:** check that every cited chunk exists in the retrieved context.
+
+> ⚠️ The threshold is calibrated with the evaluation set (Phase 7): too high rejects valid questions, too low lets noise through.
+
+### 6.1 Unanswered questions → better documents
+
+Every question the bot couldn't answer is saved and shown to the business owner. If they find it useful, they add it to their documents and the bot can answer it from then on.
+
+1. **Logging:** each rejection stores the question, the date, the channel (widget / link), the language and the rejection type (*on topic, but not documented* or *off topic*), always with `business_id`.
+2. **Grouping:** similar questions are grouped into one, with a counter (e.g. "Do you deliver to the airport? · 6 times"). They are compared by embeddings, which are already computed for search.
+3. **Where the owner sees them:**
+   - In the dashboard's **Uncovered questions** section: a list sorted by frequency, filterable by type and date.
+   - As a summary in **Overview** ("Not covered yet").
+4. **What they can do with each one:**
+   - **Answer it:** writes the answer, which is saved as an FAQ document of the business and indexed right away. Next time the bot answers and cites that FAQ.
+   - **Upload a document** that covers it.
+   - **Dismiss it** if they're not interested.
+   - *Off-topic* ones (e.g. the dinosaurs) **are shown separately**, in their own list. They are not hidden: the owner sees them too, in case one helps them update their documents.
+   - No email notice: everything is checked inside the dashboard.
+5. **Closing the loop:** an answered or covered question becomes "Resolved". If it comes in again and the bot answers it with a source, the dashboard counts it as a new hit.
+6. **Privacy:** only the question text is stored, with no visitor data. Questions are included in data export and deletion (Law 1581).
+
+---
+
+## 7. Architecture and stack
+
+| Layer | Technology | Hosting | Responsibility |
+|---|---|---|---|
+| Web interface | Next.js + TypeScript | Vercel (domain at Hostinger, DNS pointing to Vercel) | Chat, document dashboard, business selection |
+| RAG service | Python + FastAPI | Railway | Process files, chunking, embeddings, retrieve context, build answers |
+| Database | PostgreSQL + pgvector | Neon | Documents, chunks, embeddings and the owning business's `business_id` |
+| LLM | DeepSeek (API, for now) | — | Answer generation |
+| Embeddings | Voyage `voyage-4` (see 7.1) | — | Vectorizing documents and questions |
+| Email | Resend | — (sent from the API) | Waitlist confirmation and limit warnings to the owner |
+| Original files | Cloudflare R2 (private bucket) | — | Keep the file the owner uploads so it can be reindexed |
+
+Everything lives in a **monorepo** (see 7.4).
+
+**Notes:**
+- **DeepSeek:** its API is compatible with the OpenAI SDK, so switching LLMs later is mostly a matter of changing `base_url` and the model. Keep it behind our own interface (`LLMProvider`) so models can be compared in Phase 7.
+- **DeepSeek offers no embeddings model** in its official API (chat models only) → embeddings come from another provider.
+- **Frontend:** Vercel (deploy from Git, previews per branch). The domain is bought at Hostinger and its DNS points to Vercel.
+
+**Isolation per business (by design, not by prompt):**
+- Every retrieval query filters by `business_id`.
+- Document operations check permissions.
+- **Row-Level Security** in Postgres as a second barrier (decided 2026-11-03): every table with `business_id` has a policy that only shows the rows of the request's business. It's in addition to the filter, not a replacement.
+- **Only the API touches the database** (decided 2026-11-03), including the waitlist: the landing form calls an API endpoint and the confirmation email goes out from the API. The web app has no `DATABASE_URL` and no Resend key.
+- Explicit test: a query to the restaurant **never** retrieves the clinic's policy.
+
+**Decided:** Option A (Next.js + FastAPI). It diversifies the portfolio compared to Xtrakto (all TypeScript).
+
+### 7.1 Embeddings model — options
+
+| Option | Type | Pros | Cons |
+|---|---|---|---|
+| **OpenAI `text-embedding-3-small`** | Managed API | The best documented, cheap, trivial integration; usually performs close to the large models in retrieval | Not the best in languages other than English |
+| **Google Gemini Embedding** | Managed API | Strong in multilingual; configurable dimensions (from 256 to 3072) | Account/quota setup somewhat more cumbersome |
+| **Voyage 4** | Managed API | Best retrieval quality among APIs in recent comparisons | One more provider to manage |
+| **Qwen3-Embedding (open-weight)** | Open weights, via a third-party API (e.g. OpenRouter) | Leader in multilingual retrieval with public weights; no lock-in to a single provider | Self-hosting needs a GPU (Railway doesn't fit); third parties add an intermediary |
+
+**Cost (checked 2026-10-19, price per 1M tokens):**
+
+| Option | Free | Paid price |
+|---|---|---|
+| Voyage `voyage-4-lite` / `voyage-4` | 200M free tokens per account | $0.02 / $0.06 |
+| Gemini Embedding | Permanent free tier with usage limits (AI Studio) | $0.15 |
+| OpenAI `text-embedding-3-small` | No | $0.02 |
+| Qwen3-Embedding via third parties | No (free weights if self-hosted on a GPU) | ~$0.07 |
+
+Reference: 1M tokens ≈ 1,500 pages. At MVP scale, any of them costs cents.
+
+**Recommendation:** **Voyage `voyage-4`**. The 200M free tokens cover the whole MVP and it's among the best in quality. Free plan B: Gemini (free tier). In Phase 7, compare Voyage against Gemini with the set of 30 questions in Spanish; that comparison is also a LinkedIn post.
+
+**Before choosing, keep in mind:**
+- pgvector's `vector(N)` column has a fixed dimension: changing models forces regenerating all embeddings. Store `embedding_model` on each chunk.
+- Use the **same model** for documents and questions.
+- Check prices on each provider's website when deciding: they change often.
+
+### 7.2 Framework vs by hand — decided: mixed approach
+
+| Part | How it's done | Why |
+|---|---|---|
+| **Ingestion** (read the 7 formats and chunk them) | Framework/library (e.g. LlamaIndex readers) | It's the heavy, repetitive work; it adds nothing to the demo |
+| **Query** (pgvector search with `business_id`, rejection threshold, prompt, citations, with/without RAG mode, token and cost metrics) | By hand (~150 lines) | It's what sets the demo apart and what's shown on LinkedIn; full control and easy to debug |
+
+**Rule:** ingestion must deliver chunks with our own metadata (`business_id`, `source`, location: page/slide/sheet-row/section). That way the framework can be swapped without touching the query.
+
+### 7.4 Repository — decided: monorepo
+
+A single `askit` repository, **without Turborepo or Nx** (they're two apps in different languages; there are no shared packages that justify the tool).
+
+```
+askit/
+├── apps/
+│   ├── web/    Next.js + TypeScript → Vercel (Root Directory: apps/web)
+│   └── api/    Python + FastAPI → Railway (Root Directory: apps/api)
+├── docs/       project documentation (e.g. DEPLOYMENT.md)
+├── eval/       question set and evaluation scripts (Phase 7)
+└── README.md
+```
+
+- Each app has its own `.env.example`, its dependencies and its deployment; Vercel and Railway only look at their folder.
+- A change that touches frontend and backend at the same time goes in a single commit or PR.
+- Created in Phase 1 (2026-11-03); `main` at commit `e51fca6`.
+- Architecture and development rules: `askit-architecture-rules.md` (in the project files; not in the repo yet). Its section 21 records the stack decisions of 2026-11-03.
+
+### 7.3 Production deployment document (`DEPLOYMENT.md`)
+
+A separate document, in the repository (`docs/`, see 7.4), that lists **every platform involved in production and everything that must be configured in it** for the app to work. It's used to redeploy from scratch, investigate an outage or switch accounts without relying on memory.
+
+**Rules:**
+- Keys are always **examples** (`sk_live_xxxxxxxx`), never the real ones. The real ones live only on each platform or in a password manager.
+- For each variable: name, what it's for, where to get it and whether it's public (`NEXT_PUBLIC_*`) or secret.
+- It's kept alongside one `.env.example` per app (`apps/web` and `apps/api`) with the same names.
+- Every configuration change in production is reflected here at the same moment.
+
+**Structure per platform:** what's used · environment variables · dashboard configuration (domains, callback URLs, webhooks, extensions) · how to check that it works.
+
+**Initial skeleton** (tentative names; confirmed while building):
+
+| Platform | What is configured | Example variables |
+|---|---|---|
+| **Hostinger** (domain) | DNS records for `askit.site` pointing to Vercel (A / CNAME) and to the backend if it uses a subdomain (e.g. `api.askit.site` → Railway) | — |
+| **Vercel** (Next.js) | Project with Root Directory `apps/web`, domain `askit.site`, variables per environment (Production / Preview) | `NEXT_PUBLIC_API_URL=https://api.askit.site` · `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_xxxxxxxx` · `CLERK_SECRET_KEY=sk_live_xxxxxxxx` · `NEXT_PUBLIC_APP_URL=https://askit.site` |
+| **Railway** (FastAPI) | Service with Root Directory `apps/api`, domain `api.askit.site`, start command, health check (`/health`) | `DATABASE_URL=postgresql://user:pass@host/db?sslmode=require` · `DEEPSEEK_API_KEY=sk-xxxxxxxx` · `DEEPSEEK_MODEL=deepseek-flash` · `VOYAGE_API_KEY=pa-xxxxxxxx` · `CLERK_JWKS_URL=https://xxxx.clerk.accounts.dev/.well-known/jwks.json` · `POLAR_ACCESS_TOKEN=polar_oat_xxxxxxxx` · `POLAR_WEBHOOK_SECRET=whsec_xxxxxxxx` · `R2_ACCOUNT_ID=xxxxxxxx` · `R2_ACCESS_KEY_ID=xxxxxxxx` · `R2_SECRET_ACCESS_KEY=xxxxxxxx` · `R2_BUCKET=askit-documents` · `RESEND_API_KEY=re_xxxxxxxx` · `EMAIL_FROM=hola@askit.site` · `ALLOWED_ORIGINS=https://askit.site` · `SIMILARITY_THRESHOLD=0.xx` · `MAX_STORAGE_MB=10` · `MONTHLY_QUESTION_LIMIT=2000` · `TEST_QUESTIONS_PER_DAY=10` · `DEMO_QUESTIONS_PER_DAY=10` · `SPAM_BLOCK_MINUTES=60` |
+| **Neon** (Postgres) | Project and database, `pgvector` extension enabled, pooled connection string, production branch separate from the development one | (Railway's `DATABASE_URL`) |
+| **Clerk** | Production instance, domain `askit.site`, sign-in and redirect URLs, login providers, Spanish and English localization | (keys in Vercel and Railway) |
+| **Polar.sh** | "Pro" product at USD 19.99/month with a description in English and Spanish, checkout success URL (check whether the checkout can be shown in Spanish; if not, note it as an exception), webhook endpoint and subscribed events | (token and secret in Railway) |
+| **DeepSeek** | API key, balance and spending alerts | (key in Railway) |
+| **Voyage AI** | API key, free plan usage | (key in Railway) |
+| **Resend** (email: waitlist and limit warnings, templates in ES and EN) | Domain `askit.site` verified (SPF / DKIM records in Hostinger), sender `hola@askit.site` | `RESEND_API_KEY=re_xxxxxxxx` · `EMAIL_FROM=hola@askit.site` (only in Railway: the API sends all emails) |
+| **Cloudflare R2** (original files) | **Private** bucket `askit-documents` (no public access), API token scoped to that bucket only | (keys in Railway) |
+
+**Done when:** someone with access to the accounts can get production running with this document alone.
+
+---
+
+## 8. Phases
+
+> Each phase has a goal, deliverables and a "done" criterion. LinkedIn content runs **in parallel** from Phase 1.
+
+### Phase 0 — Definitions
+- [x] Name: Askit (askit.site).
+- [x] Demo business for v1: restaurant.
+- [x] Language: English and Spanish across the whole app (5.6).
+- [x] Stack (section 7).
+
+**Done when:** the section 11 decisions that block design are closed.
+
+### Phase 1 — Design system ✅ (finished on 2026-11-03)
+
+> **Done and approved by Carlos on 2026-11-03.** In `main` of the `askit` repo (commit `e51fca6`): light and dark tokens, base components (1.2) and a bilingual reference page at `/[locale]/design-system`. Moved to other phases: the brand kit in `apps/web/public/` (Phase 3) and where the user picks the theme (1.5, undecided).
+
+**App design system: "Lime / Neutral"** (document `design-system-dashboard.md`). The earlier chatbot UI designs (v1, dark v2–v4 and dark dashboard) are discarded.
+
+| Token | Value |
+|---|---|
+| Mode | **Light (default) and dark.** The theme is chosen between light, dark or system. Dark values in 1.5 |
+| Surfaces | canvas `#E4E4E4` → card `#FFFFFF` → inset `#E8E8E8` → controls `#FFFFFF` (on the inset) or `#F2F2F2` (directly on the card); featured `#262626` |
+| Single accent | Lime `#C7F33C` (pale `#E1F2AE`). Never as text; max. ~10% of the view |
+| Text | `#1C1C1C`; secondary `#5E5E5E` (AA version) |
+| Typography | Inter 300/400/500; hierarchy by size, not by weight |
+| Shapes | Cards radius 24 with no border; pill buttons and tags; circular icon buttons 40–44 |
+| Card shadow | **Chosen by the user** (Account → Appearance); **default: no shadow**. 3 options: **no shadow** · **typical** `0 6px 6px hsl(0deg 0% 0% / 0.3)` · **optimized** `0 1px 1px, 0 2px 2px, 0 4px 4px, 0 8px 8px, 0 16px 16px`, all in `hsl(0deg 0% 0% / 0.075)`. Applies to all cards (white, dark and lime), always with horizontal offset 0. Source: [Josh W. Comeau](https://www.joshwcomeau.com/css/designing-shadows/) |
+| Charts | No Y axis and no grid; a single highlighted data point with diagonal hatching + lime label |
+| Semantic | Rejection / warning `#F5B544` and error `#E5484D`, only as an 8 px dot or a 3 px left border |
+| Per-view rules | Max. 1 dark card and 1 lime card |
+
+Decide and document:
+- [x] **Colors:** see table.
+- [x] **Typography:** Inter, the design system's 12-style scale.
+- [x] **Spacing, radii, borders and shadows:** see 1.1.
+- [x] **Base components:** see 1.2.
+- [x] **Iconography:** see 1.3.
+- [x] **Bot tone of voice:** neutral and brief.
+- [x] **Per-business theming:** each business configures the color and logo of its widget and public link (module C).
+- [x] **Askit logo and identity:** see 1.4.
+- [x] **Dark mode:** see 1.5.
+- [x] **Languages:** the sample texts in the Spanish plan are in Spanish, but each one has its English version (5.6).
+
+#### 1.1 Spacing, radii, borders and shadows
+
+Values taken from the canvas designs.
+
+| Token | Value |
+|---|---|
+| Base unit | **4 px**. Scale: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48. 2, 6, 10 and 14 are allowed inside small components (tags, list rows) |
+| Gap between cards | 16 px on desktop and tablet, 12 px on mobile |
+| Card padding | 20 px on desktop and tablet, 16 px on mobile |
+| Page margins | 32 px desktop · 24 px tablet · 16 px mobile |
+| Radii | Card 24 · large panel (landing) 32 · inset block, long text input and bubble 16 · active segment and source chip 12 · value label 8 · buttons, single-line inputs and tags `9999` (pill) |
+| Borders | Cards have no border. Borders are only used on: secondary outline button (1 px `rgba(0,0,0,0.25–0.35)`), upload area (1 px dashed `rgba(0,0,0,0.25)`), dividers (1 px `#E8E8E8`) and states (3 px amber or red left border) |
+| UI shadows (fixed) | Active segment: `0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.04)` · mobile bottom bar: `0 -1px 0 rgba(0,0,0,.04), 0 -8px 24px rgba(0,0,0,.06)` · side menu and popovers: `0 16px 48px rgba(0,0,0,.18)` · widget window: `0 16px 40px rgba(0,0,0,.16)` |
+| Card shadow | User preference (see table above) |
+| Screen sizes | Mobile < 640 px · tablet 640–1024 px · desktop ≥ 1024 px |
+| Minimum touch target | 40 × 40 px (44 on mobile) |
+
+#### 1.2 Base components
+
+| Component | Specification |
+|---|---|
+| Primary button | Pill `#262626` (or `#000000` on the landing), white text 14–15 px / 400, height 44 (48 on large CTAs) |
+| Secondary button | Pill `#F2F2F2` on the card, or `#FFFFFF` on an inset block; or a 1 px outline on colored backgrounds |
+| Icon button | 40–44 px circle, `#F2F2F2`, 18 px icon; active in `#262626` with a white icon |
+| Single-line input | 48 px pill, `#E8E8E8` background, no border, 16 px text (avoids zoom on iOS), placeholder `#5E5E5E`, visible or accessible label |
+| Textarea | Radius 16, `#E8E8E8` background (or white on lime), padding 14 × 16, text 16 / 22 |
+| Upload area | Inset block radius 16 with a dashed border; icon, "Drag or choose files", accepted formats and space used out of the 10 MB. Invalid file: message in the area with a red left border, file name and accepted formats |
+| Status badge | 24–28 px pill with an 8 px dot: ready (`#1C1C1C`), processing (`#8C8C8C`), warning (`#F5B544`), error (`#E5484D`). Color never goes alone: always with text |
+| Customer bubble | `#E8E8E8`, radius `16 16 4 16`, right-aligned, max. 80% of the width |
+| Bot bubble | `#F2F2F2` on a white card (white on gray backgrounds), radius `4 16 16 16`. Rejection: 3 px amber left border. Made-up answer (no-documents mode): red left border |
+| Source chip | Radius 12, `#E8E8E8`, 13 px file icon + "file · page/row/slide" |
+| Cited passage | Inset block with the chunk highlighted in `#E1F2AE` |
+| Suggested questions | 40 px `#E8E8E8` pills in a horizontally scrolling row |
+| Segmented control | `#E8E8E8` container radius 16, padding 4; active segment white radius 12 with the segment shadow. Used for with / without documents and for the card shadow |
+| Toggle | 48 × 28 px; on lime, off `#8C8C8C`; 22 px white knob |
+| Value label (charts) | 24 px tall, radius 8, 11 px / 500, lime background and black text |
+| Toast | `#262626` pill with 14 px white text, bottom center (above the bottom bar on mobile), 4 s; error with a red dot. *No design in the canvas yet* |
+| Empty state | Block with diagonal hatching, a short message and one main action (e.g. "Upload your first document") |
+| Loading skeleton | `#E8E8E8` blocks shaped like the final content with a soft opacity pulse (no animated shimmer). Respects `prefers-reduced-motion`. *No design in the canvas yet* |
+| Bottom bar (mobile) | See Phase 2 |
+| Side menu (mobile and tablet) | 300 px wide, white, radius `0 24 24 0`, dimmed background `rgba(0,0,0,0.32)`; active row in a `#E1F2AE` pill |
+
+#### 1.3 Iconography
+
+- Line icons from the **Lucide** library (the strokes in the designs are Lucide's): `viewBox` 24, 2 px stroke, rounded caps and joins, no fill.
+- Sizes: 13–16 px inside chips and buttons with text · 18 px in icon buttons · 20–22 px in the bottom bar and the menu button.
+- Color: inherits the text color (`currentColor`). Never lime as an icon color (lime only appears in the logo's visor, see 1.4).
+- Standalone icons get an `aria-label`; icons next to text get `aria-hidden`.
+- Icons in use: overview (grid), documents (file), conversations (message-circle), assistant (bot), widget (code), test (sparkles), uncovered (help-circle), usage (activity), billing (credit-card), account (user), support (headphones), notifications (bell), menu (menu), close (x), send (arrow-right), upload (download/upload), search (search), filters (sliders).
+
+#### 1.4 Logo and identity (approved 2026-11-02)
+
+- **Logo:** "Bubble bot" (option 21 of 25 explored). A bot head shaped like a chat bubble, ink outline (`#1C1C1C`) and a lime visor (`#C7F33C`) with two eyes.
+- **Name:** "askit" in lowercase, Inter Display Medium, −1.5% letter spacing, converted to outlines.
+- **Versions:** horizontal (main), stacked, symbol and name only; each in color, on dark, black and white. A small version of the symbol for 16–24 px.
+- **Favicon and app icon:** `#1C1C1C` tile with the bot in `#F2F2F2` and a lime visor.
+- **Widget button (default):** 56 px lime circle with the bot in ink. Each business can change the color (theming, module C).
+- **Rules:** clear space X = visor height; minimum 80 px for the horizontal version and 24 px for the symbol; lime never as text and, on a light background, always with an ink border.
+- **Tagline:** "Respuestas reales, 24/7." in Spanish and "Real answers, 24/7." in English (both approved; the English one on 2026-11-03). Set in Inter 300, on the Open Graph image and the LinkedIn banner.
+- **Files:** brand kit v1 in the project files, `logo/askit-kit-de-marca-v1/` (and `.zip`): SVG/PNG logos, favicon, app icons, widget button, "Funciona con askit" badges, social images, `web/head.html` and `site.webmanifest`. Brand guide: https://claude.ai/artifact/DsHTvBtV4xfszG1tFnKW3m
+
+#### 1.5 Dark mode (decided 2026-11-03)
+
+The design system has a dark version. **Light stays the default.** The theme is chosen between **light, dark or system** (follows `prefers-color-scheme`) and is applied with the `data-theme` attribute on the root, changing only the token values: components don't change. Implemented in `main` of the `askit` repo (commit `e51fca6`).
+
+| Token | Light | Dark |
+|---|---|---|
+| Canvas | `#E4E4E4` | `#0F0F0F` |
+| Card | `#FFFFFF` | `#1A1A1A` |
+| Inset | `#E8E8E8` | `#242424` |
+| Controls | `#FFFFFF` / `#F2F2F2` | `#2E2E2E` |
+| Raised | — | `#383838` |
+| Featured card (inverse) | `#262626` with white text | `#F2F2F2` with black text: **the dark card turns light** |
+| Ink | `#1C1C1C` | `#FFFFFF` |
+| Text | `#1C1C1C` | `#F5F5F5` |
+| Secondary text | `#5E5E5E` | `#A3A3A3` |
+| Divider | `#E8E8E8` | `#2E2E2E` |
+| Hatch | — | `#5A5A5A` |
+| Neutral (processing, toggle off) | `#8C8C8C` | `#737373` |
+| Lime | `#C7F33C` | `#C7F33C` (unchanged) |
+| Pale lime | `#E1F2AE` | `rgba(199,243,60,.22)` |
+| Outline / dashed border | black at .25–.35 / .25 | white at .3 / .25 |
+| Dimmed background (scrim) | `rgba(0,0,0,0.32)` | `rgba(0,0,0,.6)` |
+
+- Usage rules don't change: lime never as text, max. ~10% of the view, max. 1 featured card and 1 lime card per view.
+- Semantic colors (amber and red) stay the same.
+- **Undecided:** where the user picks the theme (proposal: Account → Appearance, next to the card shadow), and whether the landing and the widget offer it too.
+
+**Deliverable:** tokens (CSS variables / Tailwind config) in light and dark + reference page + brand kit v1. ✅ All delivered.
+
+**Done when:** the tokens and base components are in code and the reference page is approved. ✅ Approved on 2026-11-03.
+
+### Phase 2 — UI designs (before coding)
+
+**Pro plan dashboard — 10 sections** (designed in the "Askit UI concept" canvas, rows "Pro 1–10"):
+
+| # | Section | What it contains |
+|---|---|---|
+| 1 | Overview | Month metrics, questions per day, setup checklist, uncovered questions and latest questions |
+| 2 | Documents | Upload 7 formats, "How to prepare your documents" guide next to the upload area (5.4), paste FAQ, list with status (ready / processing / error) and filter |
+| 3 | Conversations | History with filter (with source / not in documents / off topic), detail with citation and passage |
+| 4 | Assistant | Name, greeting, answer language, rejection message, contact channel (greeting, rejection, channel and suggested questions in ES and EN), show sources, suggested questions, live preview |
+| 5 | Widget & link | Snippet, allowed domains, appearance (color, position, logo), preview and public link with QR |
+| 6 | Test my bot | Private chat with with / without documents mode, retrieved passages with their relevance, latency / tokens / cost |
+| 7 | Uncovered questions | On-topic questions the bot rejected, map by day, editor to answer them once |
+| 8 | Usage | Consumption against plan limits, cumulative curve for the month, by channel / language / result |
+| 9 | Billing | Pro plan, payment method, billing details, invoices and cancellation (via Polar) |
+| 10 | Account | Profile (Clerk), dashboard language, time zone, **appearance (card shadow: no shadow / typical / optimized; the light / dark / system theme switcher is still to be decided, see 1.5)**, notifications, export and delete data (Law 1581) |
+
+Section names appear in English in the canvas; in the app they are in the chosen language (5.6).
+
+Navigation (mobile and tablet details below):
+- **Desktop (≥ 1024 px):** sections 1–5 in top tabs; 6–10 in the side icon rail.
+- **Tablet (640–1024 px):** sections 1–5 in top tabs, on their own row; 6–10 and Support in the side menu with a hamburger.
+- **Mobile (< 640 px):** sections 1–5 in the fixed bottom bar; 6–10 and Support in the side menu with a hamburger.
+
+**Mobile version (390 px)** — canvas, row "Mobile 1–10". Rules: one column (gap 12), title at 32 px, KPIs in a swipeable carousel, full-width action buttons, inputs at 16 px (avoids iOS zoom).
+- **Fixed bottom bar** (full width, white, rounded top corners) with the 5 main sections: Overview, Documents, Chats (Conversations), Assistant and Widget. Each tab has an icon and a label; the active one has a pale lime pill behind the icon.
+- **Side menu (drawer)** that opens with the header's hamburger button and closes with the X or by tapping outside. It holds the tools: Test my bot, Uncovered questions, Usage, Billing, Account, and Support at the bottom.
+- **Cards same as on desktop:** white cards (`#FFFFFF`); the dark and lime ones stay. The shadow follows the same user preference (no shadow / typical / optimized). In the canvas each mobile screen has the `shadow` setting.
+- Conversations goes from list to detail with a back button; in Widget & link the public link comes first (on a phone it's what gets shared most).
+
+**Tablet version (834 px, iPad and Android tablets)** — canvas, row "Tablet 1–10". Screen sizes: mobile < 640 px · tablet 640–1024 px · desktop ≥ 1024 px.
+- Tabs for the 5 sections at the top, as on desktop, on their own row.
+- Tools (Test my bot, Uncovered questions, Usage, Billing, Account, Support) in the side menu with a hamburger, as on mobile.
+- Cards in 2–3 columns depending on content: KPIs in twos or threes; charts and long lists full width; Conversations and Uncovered questions with list and detail side by side.
+- Same white cards and same shadow preference (`shadow` setting on each screen).
+
+**White cards variant** — canvas, row "Pro 1–10 (white cards)". Same 10 desktop screens; neutral cards (`#F2F2F2`) become white (`#FFFFFF`); the dark card (`#262626`) and the lime one stay. Inside a white card, elements that were white (circular buttons, bot bubbles, avatar, site preview) become `#F2F2F2` so they don't get lost. Tabs, the rail and header buttons stay `#F2F2F2`.
+
+**White cards + shadow variant** — canvas, row "Pro 1–10 (white cards + shadow)". Same as the previous one, with a shadow on all cards (white, dark and lime), taken from [Designing Beautiful Shadows in CSS](https://www.joshwcomeau.com/css/designing-shadows/) (Josh W. Comeau). By default it uses the *typical* shadow: `0 6px 6px hsl(0deg 0% 0% / 0.3)`, which is the article's "traditional" shadow. Each screen's `shadow` setting lets you switch to the *optimized* shadow (5 layers): `0 1px 1px`, `0 2px 2px`, `0 4px 4px`, `0 8px 8px` and `0 16px 16px`, all in `hsl(0deg 0% 0% / 0.075)`. Both use horizontal offset 0, like the rest of the system's shadows (a single light source, from above). In the canvas, the switcher also has `small`, `medium` and `large` (the article's elevations), but only for comparison: only no shadow, *typical* and *optimized* go into the product.
+
+Screens:
+- [x] Waitlist landing (v4 in the canvas, with "waitlist" / "live" modes).
+- [ ] Chat (customer view) with the sources panel.
+- [ ] With / without RAG comparison view.
+- [ ] Widget: floating bubble + chat window (desktop and mobile browser).
+- [ ] Document management, with the "How to prepare your documents" guide next to the upload area.
+- [ ] Business settings (includes the contact channel).
+- [ ] Demo business selector.
+- [ ] ES / EN language switcher on the landing, the dashboard and the widget.
+
+States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
+
+**Done when:** all screens and states are designed and approved.
+
+### Phase 3 — Domain + waitlist landing
+- [x] Name chosen: **Askit**.
+- [x] Domain bought: **askit.site** (Hostinger), for 1 year. Renewal: around October 18–20, 2027 (price to be noted; left for later).
+- [ ] Point askit.site's DNS to Vercel.
+- [x] Landing design in **Lime / Neutral**: hero with the dashboard inside a phone, floating cards, Features section with the dashboard inside a laptop and a 3-feature carousel, how it works, comparison with a generic bot, pricing, FAQ and waitlist. It has two modes: `waitlist` (before launch) and `live` (CTA to the demo).
+- [ ] Landing in **English and Spanish** (`/es` and `/en`, language switcher, `hreflang`), with the tagline in each language: "Respuestas reales, 24/7." and "Real answers, 24/7.".
+- [ ] Landing: value proposition with the tagline "Real answers, 24/7.", a visual demo (gif or short video), a **name + email** form, confirmation message.
+- [ ] Use brand kit v1 (1.4): logo, favicon, app icons, `site.webmanifest` and `head.html` tags in `apps/web/public/`; Open Graph image with the tagline. The English Open Graph image and LinkedIn banner still need to be added to the kit (today they're only in Spanish).
+- [ ] Reuse Xtrakto's waitlist (form, validation and flow); saving and the email go through the Askit API (see 7).
+- [ ] Consent checkbox + data processing policy (Law 1581 of 2012, habeas data), in both languages.
+- [ ] Validation, no duplicates, anti-spam (honeypot and rate limit).
+- [x] Notice to subscribers when it's ready: **one email** (via Resend), in the language they signed up with.
+- [x] Form with an optional **business type** field.
+
+**Done when:** the landing is published on the domain and stores sign-ups.
+
+**Right after Phase 3 — Polar.sh account:** Polar asks for the published landing to approve the seller account, so the application is made as soon as the landing is live.
+- [ ] Apply for the seller account on Polar.sh with the published landing; confirm that it approves it from Colombia and how it pays out (bank transfer or PayPal).
+- Runs in parallel with Phase 4; it must be approved before building the checkout (Phase 8).
+
+### Phase 4 — Document ingestion
+- [ ] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text.
+- [ ] One extractor per format behind a common interface (`extract(file) → [blocks with text + location]`).
+- [ ] Text extraction → chunking by format (section 5.4; size and overlap to be measured) → embeddings → storage with `business_id`.
+- [ ] Detect scanned PDFs with no text and flag them with an error.
+- [ ] Visible status: pending / processing / ready / error.
+- [ ] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3).
+- [ ] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document or the account is deleted (Law 1581).
+- [ ] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted.
+
+**Done when:** an uploaded document shows as "ready" and its chunks can be retrieved.
+
+### Phase 5 — RAG chat with sources
+- [ ] Top-k retrieval filtered by `business_id`.
+- [ ] Answer with clickable citations (document + chunk).
+- [ ] Suggested questions.
+- [ ] Side-by-side **with / without RAG** comparison mode.
+- [ ] Answer streaming (optional).
+
+**Done when:** a documented question is answered correctly with its source visible.
+
+### Phase 6 — Guardrails
+- [ ] Similarity threshold.
+- [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
+- [ ] Reply for "off topic".
+- [ ] Citation validation.
+- [ ] Isolation test between businesses.
+
+**Done when:** the dinosaur question and a nonexistent policy are rejected without making anything up.
+
+### Phase 7 — Evaluation + public demo
+- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic and attempts to mix businesses.
+- [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
+- [ ] Repeatable script to compare configurations (chunking, top-k, model).
+- [ ] Sign-up and sign-in with **Clerk** (required to enter the demo).
+- [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3).
+- [ ] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (this phase) and updated in Phase 8. See 7.3.
+
+**Done when:** there are measured results and the public demo is online.
+
+### Phase 8 — SaaS: sign-up, subscription and customer dashboard
+- [ ] **Polar.sh** seller account approved (applied for right after Phase 3, because it requires the published landing).
+- [ ] **Pro** plan checkout via Polar from the same Clerk account + webhooks that turn access on/off.
+- [ ] CTA in the demo: "Create your assistant" → sign-up → payment.
+- [ ] Customer dashboard: create their business, upload documents, configure name and greeting (in both languages), test their bot.
+- [ ] Channel for the business's customers: **public link** (`askit.site/c/<business>`) + **embeddable widget** for websites (`<script>`). See 5.5.
+- [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance.
+- [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized). Saved to the user's account, applied with a CSS variable (`--card-shadow`) and changes instantly, without reloading.
+- [ ] Plan limits enforced in the backend (10 MB, 2,000 questions/month, 10 test questions, spam block). See 10.3.
+- [ ] Terms of service and privacy policy, in English and Spanish.
+
+**Done when:** a new user can sign up, pay, upload their documents and share their bot with a link.
+
+### Phase 9 — More demo businesses
+- [ ] Add 2 fictional businesses reusing the same engine.
+- [ ] Show on video that they don't get mixed up.
+
+### Post-MVP — Services
+See section 10.
+
+---
+
+## 9. LinkedIn content
+
+**Editorial pattern:** real problem → what I tried → what I changed → visible result → why it matters.
+**Alternate:** posts for non-technical people (business owners) and more technical posts (recruiters and developers).
+**Start early:** don't wait for the app to be finished; the design system itself is already content.
+
+| Post topic | What the video shows |
+|---|---|
+| The problem | Generic chatbot vs one that checks the real policies |
+| Made-up price | Without RAG the model makes up a price; with RAG it shows the real one and its source |
+| What RAG is | A question, the chunks found and the answer, in plain words |
+| Reducing made-up answers | A question with no answer in the documents and how the system recognizes it doesn't know |
+| Off topic | The dinosaur question and how it's rejected |
+| Better retrieval | Same question with barely relevant chunks vs with useful context |
+| Not mixing businesses | A query to the restaurant that never retrieves the clinic's policy |
+| Controlling costs | Tokens and cost per query with different configurations (real measurements) |
+| Better speed | Response time before and after an optimization |
+| Designing a good UI | A non-technical person uploads documents and tries the assistant |
+
+---
+
+## 10. Business model
+
+### 10.1 SaaS (main)
+
+**Flow:** landing → sign-up (Clerk) → demo with *La Terraza* → "Create your assistant" → payment (Polar, same account) → own dashboard.
+
+| Item | Decision |
+|---|---|
+| Authentication | **Clerk** (login only) |
+| Plans | **A single plan: Pro** |
+| Billing | **Polar.sh** (Merchant of Record) |
+| Free trial | **The demo** (*La Terraza*), with Clerk sign-up to enter and **10 queries per day per user**. No trial: if they like it, they pay right away |
+| Price and limits | **USD 19.99/month**. Limits in 10.3 |
+
+**Why not Clerk Billing:** it only uses Stripe, and Stripe doesn't accept businesses in Colombia without setting up a company in the US or the UK. Also: USD only, doesn't handle taxes, isn't a MoR, doesn't support 3D Secure (those payments fail) and doesn't allow refunds. A MoR handles billing and taxes and pays out to Colombia by bank transfer or PayPal.
+
+### 10.2 Services (complementary)
+
+Virality isn't needed: one conversation with a company that has the problem is worth more than lots of likes.
+
+| Service | What it includes |
+|---|---|
+| Proof of concept | Adapt the chatbot to a business's documents and check whether it resolves their frequent questions |
+| Custom implementation | Configure sources, adapt the look and deploy a version for their customers |
+| Maintenance and improvement | Add documents, review wrong answers, evaluate quality, control usage cost |
+
+Prices are set after validating the scope with potential clients (they depend on query volume, integrations and privacy requirements).
+
+
+### 10.3 Pro plan: price, limits and protection
+
+| Item | Decision |
+|---|---|
+| Price | **USD 19.99/month** |
+| Documents | Unlimited, as long as the total doesn't exceed **10 MB** per account |
+| Invalid formats | Rejected with a message that names the file and lists the accepted formats (PDF, TXT, MD, DOCX, PPTX, XLSX, CSV) |
+| Customer questions | **2,000 per month** (calculation below) |
+| Test chat (Test my bot, the owner's) | Doesn't count toward the limit; cap of **10 questions per day** |
+| Public demo (*La Terraza*) | Not part of the Pro plan: it's the free trial. **10 queries per day per signed-up user** (Clerk). It's a different limit from the test chat: that one is the owner testing their own bot; this one is any signed-up user trying *La Terraza* |
+| When limits reset | Daily ones (10 demo queries, 10 test chat questions) at **00:00 UTC**, the same for everyone; the dashboard shows that time in the user's time zone. The monthly one (2,000) follows the subscription's **Polar billing cycle**, not the calendar month (decided 2026-11-03) |
+| On reaching the limit | The chat is blocked until the next billing cycle. The visitor sees "Chat isn't available right now", without the contact channel. The owner gets an email and a dashboard notice at **80%** and **100%** |
+| Spam | **1 hour** block (see below) |
+
+**Calculation of the 2,000 questions** (prices checked on 2026-10-21):
+- **LLM:** DeepSeek V4.1 Flash costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours; off-peak it's half. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
+- **Embeddings:** Voyage, within the free plan.
+- **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
+- **Result:** of USD 19.99, ≈ USD 18 remain; minus 3.2 for the LLM, ≈ **USD 15 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone.
+- To be revisited with the real tokens measured in Phase 7.
+
+**Spam protection in the chat:**
+- **What counts as spam:** more than ~8 messages per minute, or the same message 3 times in a row. Thresholds are tuned with real usage.
+- **Block:** 1 hour, applied at once to every available identifier.
+  - **Widget or link visitor** (anonymous): a visitor ID signed by the server and stored in the browser (cookie), plus the IP.
+  - **Demo user:** their Clerk ID, plus the IP.
+- **IP alone isn't enough**, and it's blocked with a higher threshold: many people share an IP (the restaurant's wifi, a mobile network), and blocking by IP alone would affect legitimate customers. Combining visitor ID, account and IP is the safest: clearing cookies isn't enough to get around the block, and a shared IP doesn't block everyone.
+- Blocked messages don't count toward the 2,000 limit.
+
+---
+
+## 11. Open decisions
+
+- [x] Project name: **Askit**. Domain bought: **askit.site**.
+- [x] Demo business for v1: **restaurant** (*La Terraza*).
+- [x] Stack: **Option A** — Next.js + Python/FastAPI.
+- [x] LLM: **DeepSeek** (for now).
+- [x] Embeddings model: **Voyage `voyage-4`** (plan B: Gemini Embedding, free tier).
+- [x] Hosting: frontend on **Vercel** (domain at Hostinger with DNS to Vercel), Python on **Railway**, Postgres on **Neon**.
+- [x] Language: **English and Spanish**, both the app and the content. **Everything a person sees goes in both languages** (see 5.6, 2026-11-03). The bot answers in the language it's asked in (Voyage is multilingual; include questions in both languages in the evaluation set).
+- [x] Optional **business type** field on the waitlist: yes.
+- [x] RAG: **mixed** — framework for ingestion, query by hand (see 7.2).
+- [x] Model: **SaaS** with a single plan; login with **Clerk**.
+- [x] Billing provider (MoR): **Polar.sh**.
+- [x] Plan name: **Pro**.
+- [x] Pro plan price: **USD 19.99/month**. Limits in 10.3; revisited with the real costs from Phase 7.
+- [x] Trial: **the public demo is the free trial**; no trial period. If they like it, they pay right away.
+- [x] Tool for the UI designs: Claude's design canvas ("Askit UI concept").
+- [x] App design system: **Lime / Neutral** (light mode). Tokens in Phase 1.
+- [x] The landing also uses **Lime / Neutral** (the dark v4 is discarded).
+- [x] Pro dashboard: **white cards**; the user picks the shadow with a 3-option control: **no shadow**, ***typical*** and ***optimized***.
+- [x] Default card shadow: **no shadow**.
+- [x] On reaching the question limit: **the chat is blocked** and the owner is notified (see 10.3).
+- [x] The test chat **doesn't count** toward the limit; it has its own cap of **10 questions**.
+- [x] The 10 test questions are **per day**.
+- [x] Bot tone: **neutral and brief**.
+- [x] Widget and public link with each business's **color and logo**.
+- [x] Mobile: the bottom bar holds the 5 main sections; the tools (including Account and Support) go in a side menu with a hamburger button.
+- [x] Repository: **monorepo** `askit` without Turborepo or Nx — `apps/web` (Next.js + TS, Vercel), `apps/api` (Python + FastAPI, Railway), `docs/`, `eval/`, `README.md` (see 7.4). *(2026-11-02)*
+- [x] Email: **Resend** (see 7.3). *(2026-11-02)*
+- [x] **"How to prepare your documents"** guide: yes, next to the upload area (see 5.4). *(2026-11-02)*
+- [x] *La Terraza* demo limit: **10 queries per day per signed-up user**; different from the owner's test chat cap (see 10.3). *(2026-11-02)*
+- [x] Contact channel: when the bot doesn't know something on topic, **it offers the business's channel** if configured; when the monthly limit is reached the chat is blocked without showing it (see section 6). *(2026-11-02)*
+- [x] Logo: **"Bubble bot"** (option 21) and brand kit v1 approved (see 1.4). *(2026-11-02)*
+- [x] Tagline: **"Respuestas reales, 24/7."** *(2026-11-02)*
+- [x] English tagline: **"Real answers, 24/7."** *(2026-11-03)*
+- [x] Polar.sh account: applied for **right after Phase 3**, because it requires the published landing. *(2026-11-02)*
+- [x] Design system with **dark mode**; light stays the default; light / dark / system theme (see 1.5). *(2026-11-03)*
+- [x] Only the **API** touches the database, including the waitlist; all emails go out from the API (see 7). *(2026-11-03)*
+- [x] Original files in **Cloudflare R2** (private bucket), deleted with the document or the account (see 7 and Phase 4). *(2026-11-03)*
+- [x] **Row-Level Security** in Postgres as a second barrier for per-business isolation (see 7). *(2026-11-03)*
+- [x] Daily limits at 00:00 UTC; monthly limit follows the Polar billing cycle (see 10.3). *(2026-11-03)*
+- [ ] Renewal price of the askit.site domain: left for later.
+- [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
+
+---
+
+## 12. Changelog
+
+- **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
+- **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
+- **2026-11-03 (v29)** — Design system with dark mode (new 1.5): values for each token in light and dark, the featured card turns light in dark mode and lime doesn't change. Light stays the default; light / dark / system theme via `data-theme`, already implemented on the `fase-1-design-system` branch. Still open: where the user picks the theme.
+- **2026-11-03 (v28)** — English tagline approved: "Real answers, 24/7." (header, 1.4, 5.6, Phase 3 and section 11). Remaining task: add the English Open Graph image and LinkedIn banner to the brand kit.
+- **2026-11-03 (v27)** — The app supports English and Spanish, and everything a person sees goes in both languages. New section 5.6: what gets translated, how the language is chosen (`/es` and `/en` routes, account language, browser language in the widget), owner content in both languages, documents in a single language with multilingual answers, and implementation with translation files. Adjustments in 5.1, section 6 (English rejections), Phase 1, Phase 2 (language switcher), Phase 3 (bilingual landing), Phases 7 and 8, 7.3 (Clerk, Polar, Resend) and section 11. The English tagline is still not approved and is now needed for the landing.
+- **2026-11-02 (v26)** — Decisions of 2026-11-02: `askit` monorepo without Turborepo/Nx (new 7.4; Vercel and Railway Root Directory in 7.3); email with Resend; "How to prepare your documents" guide next to the upload area, with the recommended format order (5.4); *La Terraza* demo limit of 10 queries per day per signed-up user, different from the owner's test chat (Phase 7, 10.1, 10.3); the contact channel is no longer optional when the bot doesn't know something on topic, and isn't shown when the monthly limit is reached (section 6, module D, Phase 6). The "Bubble bot" logo is chosen (option 21 of 25) and brand kit v1 is delivered: SVG/PNG logos, favicon, app icons, widget button, badges, social images and brand guide (new 1.4). Tagline approved: "Respuestas reales, 24/7.". Polar.sh verification moves to right after Phase 3 (requires the published landing). Fixes: header date, Phase 2 navigation for desktop, tablet and mobile; the domain renewal price is left for later.
+- **2026-10-21 (v25)** — New task in Phase 7 and section 7.3: production deployment document (`DEPLOYMENT.md`) with platforms, configuration and example environment variables.
+- **2026-10-21 (v24)** — Price goes up to USD 19.99/month; default shadow: no shadow; 10 test questions per day. Design system documented: spacing, radii, borders, UI shadows, base components and iconography (1.1–1.3).
+- **2026-10-21 (v23)** — Tablet version of the Pro dashboard (10 screens at 834 px) and screen sizes defined.
+- **2026-10-21 (v22)** — The mobile dashboard uses the same white cards and the same shadow preference as desktop.
+- **2026-10-21 (v21)** — Mobile: the main sections move to the bottom bar and the tools to a side menu with a hamburger (replaces the More tab).
+- **2026-10-21 (v20)** — Answers to open decisions: price of USD 14.99, Pro plan limits (10 MB, 2,000 questions/month, 10 test questions), spam block, chat blocked on reaching the limit, neutral and brief tone, per-business theming, More tab on mobile, off-topic questions visible separately. New section 10.3.
+- **2026-10-21 (v19)** — New section 6.1: unanswered questions are logged, grouped and shown to the owner so they can add them to their documents. Mobile dashboard bottom bar redesigned as a tab bar with labels.
+- **2026-10-20 (v18)** — White cards in the Pro dashboard. New user preference in Account: card shadow (no shadow / typical / optimized).
+- **2026-10-20 (v17)** — Pro dashboard variant with white cards and shadow (*typical* by default, *optimized* optional).
+- **2026-10-20 (v16)** — Desktop Pro dashboard variant with white cards (10 screens).
+- **2026-10-20 (v15)** — Landing redesigned in Lime / Neutral, with the product inside a laptop and a phone; `waitlist` and `live` modes.
+- **2026-10-20 (v14)** — Mobile version of the Pro dashboard (10 screens at 390 px).
+- **2026-10-20 (v13)** — New Lime / Neutral design system for the app; earlier designs discarded. Pro dashboard with 10 designed sections.
+- **2026-10-19 (v12)** — Visual direction chosen (dark grid, indigo `#4F5BFF`, Plus Jakarta Sans); initial tokens in Phase 1; landing v4 designed.
+- **2026-10-19 (v11)** — Module E: embeddable widget for websites only (script); mobile apps outside the MVP.
+- **2026-10-19 (v10)** — The demo requires sign-up with Clerk; Clerk moves to Phase 7.
+- **2026-10-19 (v9)** — Billing with Polar.sh, Pro plan, the public demo is the free trial (no trial period).
+- **2026-10-19 (v8)** — SaaS vision: demo → sign-up (Clerk) → single-plan subscription. Billing through a Merchant of Record instead of Clerk Billing. New Phase 8 (SaaS); more demo businesses moves to Phase 9.
+- **2026-10-19 (v7)** — Name: Askit. Domain bought: askit.site. Phase 0 complete.
+- **2026-10-19 (v6)** — Mixed RAG: framework for ingestion, query by hand.
+- **2026-10-19 (v5)** — v1 demo: restaurant. Language: English and Spanish.
+- **2026-10-19 (v4)** — Embeddings decided: Voyage `voyage-4`.
+- **2026-10-19 (v3)** — Frontend decided on Vercel with the domain at Hostinger; embeddings costs and recommendation changed to Voyage `voyage-4`.
+- **2026-10-19 (v2)** — Supported formats expanded (PDF, TXT, MD, DOCX, PPTX, XLSX, CSV); a single rejection rule for everything not in the documents; stack (option A), LLM (DeepSeek) and hosting (Vercel/Hostinger, Railway, Neon) decided; embeddings options.
+- **2026-10-19** — Initial version: goals, scope, flow, architecture, phases 0–8, content plan and monetization.
