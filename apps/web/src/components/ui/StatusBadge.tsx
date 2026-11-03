@@ -1,0 +1,34 @@
+import type { ReactNode } from "react";
+import { cx } from "@/lib/cx";
+
+export type Status = "ready" | "processing" | "warning" | "error";
+
+const dot: Record<Status, string> = {
+  ready: "bg-fg",
+  processing: "bg-neutral",
+  warning: "bg-warning",
+  error: "bg-danger",
+};
+
+// Color never goes alone: the dot always comes with a text label.
+export function StatusBadge({
+  status,
+  children,
+  className,
+}: {
+  status: Status;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cx(
+        "inline-flex h-7 items-center gap-2 rounded-full bg-control px-3 text-label text-fg",
+        className,
+      )}
+    >
+      <span aria-hidden className={cx("size-2 rounded-full", dot[status])} />
+      {children}
+    </span>
+  );
+}

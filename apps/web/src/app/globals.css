@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Lime / Neutral design system (plan, Phase 1).
+ * Light mode only. Only the tokens below exist: Tailwind's default colors,
+ * text sizes and radii are cleared so every class maps to a design token.
+ */
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Surfaces: canvas → card → inset → controls; inverse = the dark card */
+  --color-canvas: #e4e4e4;
+  --color-card: #ffffff;
+  --color-inset: #e8e8e8;
+  --color-control: #f2f2f2;
+  --color-inverse: #262626;
+  --color-ink: #000000;
+
+  /* Single accent. Never as text; at most ~10% of a view */
+  --color-lime: #c7f33c;
+  --color-lime-pale: #e1f2ae;
+
+  /* Text */
+  --color-fg: #1c1c1c;
+  --color-fg-muted: #5e5e5e;
+
+  /* Lines, hatch, "processing" and "off" grey */
+  --color-separator: #e8e8e8;
+  --color-neutral: #8c8c8c;
+  --color-outline: rgb(0 0 0 / 0.3);
+  --color-dash: rgb(0 0 0 / 0.25);
+  --color-scrim: rgb(0 0 0 / 0.32);
+
+  /* Semantic: only as an 8px dot or a 3px left border */
+  --color-warning: #f5b544;
+  --color-danger: #e5484d;
+
+  /* Typography: 12-style scale, hierarchy by size, not weight */
+  --font-*: initial;
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --text-*: initial;
+  --text-kpi-hero: 56px;
+  --text-kpi-hero--line-height: 56px;
+  --text-kpi-hero--letter-spacing: -0.04em;
+  --text-kpi-hero--font-weight: 300;
+  --text-display: 48px;
+  --text-display--line-height: 52px;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 300;
+  --text-heading: 34px;
+  --text-heading--line-height: 40px;
+  --text-heading--letter-spacing: -0.02em;
+  --text-title: 28px;
+  --text-title--line-height: 34px;
+  --text-title--letter-spacing: -0.02em;
+  --text-card-title: 20px;
+  --text-card-title--line-height: 26px;
+  --text-card-title--letter-spacing: -0.01em;
+  --text-name: 18px;
+  --text-name--line-height: 24px;
+  --text-name--letter-spacing: -0.01em;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-micro: 11px;
+  --text-micro--line-height: 14px;
+  --text-micro--font-weight: 500;
+
+  /* Radii: value tag 8 · segment and source chip 12 · inner block, long input
+     and bubble 16 · card 24 · large landing panel 32 · pills 9999 */
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Fixed UI shadows. Card shadow is a user preference: see --card-shadow */
+  --shadow-*: initial;
+  --shadow-segment: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.04);
+  --shadow-bottom-bar: 0 -1px 0 rgb(0 0 0 / 0.04), 0 -8px 24px rgb(0 0 0 / 0.06);
+  --shadow-popover: 0 16px 48px rgb(0 0 0 / 0.18);
+  --shadow-widget: 0 16px 40px rgb(0 0 0 / 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-toast-in: toast-in 200ms var(--ease-out);
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  /* Screens: mobile < 640 · tablet 640–1024 · desktop ≥ 1024 */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-lg: 1024px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Card shadow: chosen by the user (Account → Appearance), default none.
+ * Set data-card-shadow on any ancestor; cards read --card-shadow.
+ */
+:root,
+[data-card-shadow="none"] {
+  --card-shadow: none;
+}
+[data-card-shadow="typical"] {
+  --card-shadow: 0 6px 6px hsl(0deg 0% 0% / 0.3);
+}
+[data-card-shadow="optimized"] {
+  --card-shadow:
+    0 1px 1px hsl(0deg 0% 0% / 0.075), 0 2px 2px hsl(0deg 0% 0% / 0.075),
+    0 4px 4px hsl(0deg 0% 0% / 0.075), 0 8px 8px hsl(0deg 0% 0% / 0.075),
+    0 16px 16px hsl(0deg 0% 0% / 0.075);
+}
+
+@utility shadow-card {
+  box-shadow: var(--card-shadow);
+}
+
+/* Diagonal hatch: highlighted data point and empty states */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-neutral) 0 1.25px,
+    transparent 1.25px 6px
+  );
+}
+
+/* Unit prefix or suffix next to a big number ($, m, MB) */
+@utility text-unit {
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 }

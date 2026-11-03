@@ -11,6 +11,7 @@
     "check:i18n": "node scripts/check-messages.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.67.0",
     "next": "16.4.4",
     "next-intl": "^4.14.9",
     "react": "19.3.0",

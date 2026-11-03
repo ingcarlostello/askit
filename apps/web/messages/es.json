@@ -5,11 +5,275 @@
   },
   "HomePage": {
     "title": "Askit",
-    "tagline": "Respuestas reales, 24/7."
+    "tagline": "Respuestas reales, 24/7.",
+    "designSystemLink": "Ver el design system"
   },
   "LocaleSwitcher": {
     "label": "Idioma",
     "en": "EN",
     "es": "ES"
+  },
+  "DesignSystem": {
+    "metaTitle": "Design system · Askit",
+    "eyebrow": "Askit · Lime / Neutral",
+    "title": "Design system",
+    "intro": "Tokens y componentes base de la app Askit: superficies neutras, un único acento lima, Inter e iconos Lucide. Todo lo que ves en esta página es el código real.",
+    "cardShadow": {
+      "label": "Sombra de las tarjetas",
+      "none": "Sin sombra",
+      "typical": "Typical",
+      "optimized": "Optimized",
+      "hint": "Se aplica al instante a todas las tarjetas de esta página."
+    },
+    "sections": {
+      "colors": {
+        "title": "Color",
+        "description": "La elevación se da por tono: canvas, luego tarjeta, luego bloque interno y luego controles. El lima es el único acento."
+      },
+      "typography": {
+        "title": "Tipografía",
+        "description": "Inter en 300, 400 y 500. La jerarquía se da por tamaño, no por negrita."
+      },
+      "spacing": {
+        "title": "Espaciado, radios y bordes",
+        "description": "Unidad base de 4 px. Las tarjetas no llevan borde; los bordes solo van en botones con contorno, la zona de carga, separadores y estados."
+      },
+      "shadows": {
+        "title": "Sombras",
+        "description": "El usuario elige la sombra de las tarjetas en Account → Apariencia. La predeterminada es sin sombra. Las sombras de la interfaz son fijas."
+      },
+      "icons": {
+        "title": "Iconos",
+        "description": "Iconos de línea de Lucide: trazo de 2 px, extremos redondeados, sin relleno, del mismo color que el texto. Nunca en lima."
+      },
+      "components": {
+        "title": "Componentes",
+        "description": "Componentes base para el panel, la demo y el widget. Todos los textos salen de los archivos de traducción."
+      }
+    },
+    "colors": {
+      "groups": {
+        "surfaces": "Superficies",
+        "accent": "Acento",
+        "text": "Texto",
+        "semantic": "Estados",
+        "lines": "Líneas y capas"
+      },
+      "items": {
+        "canvas": { "name": "Canvas", "usage": "Fondo de la app" },
+        "card": { "name": "Tarjeta", "usage": "Tarjetas y menú lateral" },
+        "inset": { "name": "Interno", "usage": "Bloques dentro de una tarjeta, inputs" },
+        "control": { "name": "Control", "usage": "Botones directo sobre la tarjeta" },
+        "inverse": { "name": "Inverso", "usage": "Tarjeta oscura, botón primario, toast" },
+        "ink": { "name": "Tinta", "usage": "Botón primario en la landing" },
+        "lime": { "name": "Lima", "usage": "Etiqueta de valor, toggle, una tarjeta lima" },
+        "limePale": { "name": "Lima pálido", "usage": "Fila activa del menú, pasaje resaltado" },
+        "fg": { "name": "Texto", "usage": "Texto, títulos, números" },
+        "fgMuted": { "name": "Texto secundario", "usage": "Notas y placeholders (AA)" },
+        "warning": { "name": "Advertencia", "usage": "Rechazo, advertencia: punto o borde izquierdo" },
+        "danger": { "name": "Error", "usage": "Errores: punto o borde izquierdo" },
+        "neutral": { "name": "Neutro", "usage": "Rayado, procesando, toggle apagado" },
+        "separator": { "name": "Separador", "usage": "Divisores de 1 px" },
+        "outline": { "name": "Contorno", "usage": "Borde del botón con contorno" },
+        "dash": { "name": "Línea discontinua", "usage": "Borde de la zona de carga" },
+        "scrim": { "name": "Fondo oscurecido", "usage": "Detrás del menú lateral" }
+      },
+      "limeRule": "El lima nunca se usa como texto y ocupa como máximo un 10 % de la vista. El texto sobre lima siempre es negro. Máximo una tarjeta oscura y una tarjeta lima por vista."
+    },
+    "typography": {
+      "samples": {
+        "kpi-hero": "1.284",
+        "display": "Tus documentos",
+        "heading": "312 respuestas",
+        "title": "Preguntas sin responder",
+        "card-title": "Conversaciones de esta semana",
+        "name": "La Terraza",
+        "body": "Askit responde solo con tus documentos y cita la fuente.",
+        "body-sm": "Sube un archivo PDF, Word, Excel o Markdown.",
+        "label": "Preguntas respondidas",
+        "caption": "Actualizado hace 5 minutos",
+        "micro": "+9 %"
+      },
+      "kpiLabel": "Espacio usado",
+      "kpiSub": "de 10 MB del plan Pro"
+    },
+    "spacing": {
+      "scaleTitle": "Escala de espaciado",
+      "smallSteps": "Dentro de componentes pequeños, como tags y filas de lista, se permiten 2, 6, 10 y 14.",
+      "layoutTitle": "Diseño de página",
+      "layoutColumns": "Escritorio · tablet · móvil, en px",
+      "rules": {
+        "cardGap": "Separación entre tarjetas",
+        "cardPadding": "Relleno de tarjeta",
+        "pageMargin": "Márgenes de página",
+        "breakpoints": "Anchos de pantalla",
+        "touchTarget": "Área táctil mínima"
+      }
+    },
+    "radii": {
+      "title": "Radios",
+      "items": {
+        "valueTag": "Etiqueta de valor",
+        "segment": "Segmento activo, chip de fuente",
+        "inner": "Bloque interno, textarea, burbuja",
+        "card": "Tarjeta",
+        "panel": "Panel grande de la landing",
+        "pill": "Botones, inputs, tags"
+      }
+    },
+    "borders": {
+      "title": "Bordes",
+      "outline": "Botón con contorno",
+      "dashed": "Zona de carga",
+      "separator": "Separador",
+      "state": "Borde de estado",
+      "note": "Las tarjetas nunca llevan borde."
+    },
+    "shadows": {
+      "default": "Predeterminada",
+      "uiTitle": "Sombras de la interfaz (fijas)",
+      "ui": {
+        "segment": "Segmento activo",
+        "bottomBar": "Barra inferior móvil",
+        "popover": "Menú lateral y popovers",
+        "widget": "Ventana del widget"
+      }
+    },
+    "icons": {
+      "overview": "Resumen",
+      "documents": "Documentos",
+      "conversations": "Conversaciones",
+      "assistant": "Asistente",
+      "widget": "Widget",
+      "test": "Probar",
+      "uncovered": "Sin responder",
+      "usage": "Uso",
+      "billing": "Facturación",
+      "account": "Cuenta",
+      "support": "Soporte",
+      "notifications": "Notificaciones",
+      "menu": "Menú",
+      "close": "Cerrar",
+      "send": "Enviar",
+      "upload": "Subir",
+      "download": "Descargar",
+      "search": "Buscar",
+      "filters": "Filtros"
+    },
+    "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
+    "components": {
+      "buttons": {
+        "title": "Botones",
+        "spec": "Píldora de 44 px de alto (48 en CTAs grandes), texto de 14 px",
+        "primary": "Guardar cambios",
+        "secondary": "Cancelar",
+        "outline": "Exportar",
+        "withIcon": "Continuar",
+        "disabled": "Desactivado",
+        "onInset": "Secundario sobre un bloque interno",
+        "landing": "Probar la demo"
+      },
+      "iconButtons": {
+        "title": "Botones de icono",
+        "spec": "Círculo de 40–44 px, icono de 18 px; activo en oscuro"
+      },
+      "inputs": {
+        "title": "Campos de texto",
+        "spec": "Píldora de 48 px y textarea con radio 16, texto de 16 px",
+        "businessLabel": "Nombre del negocio",
+        "businessPlaceholder": "La Terraza",
+        "searchLabel": "Buscar conversaciones",
+        "searchPlaceholder": "Buscar conversaciones…",
+        "greetingLabel": "Saludo",
+        "greetingPlaceholder": "¡Hola! Pregúntame por el menú, el horario o las reservas."
+      },
+      "upload": {
+        "title": "Zona de carga",
+        "spec": "Bloque interno con borde discontinuo; un archivo no válido muestra un borde izquierdo rojo",
+        "cta": "Arrastra o elige archivos",
+        "formats": "PDF, Word, Excel, CSV, PowerPoint, TXT o Markdown",
+        "usage": "{used} MB de {total} MB usados",
+        "errorTitle": "No se puede subir {file}."
+      },
+      "chat": {
+        "title": "Chat",
+        "spec": "Burbujas del cliente y del bot, chips de fuente, pasaje citado y preguntas sugeridas",
+        "question": "¿Tienen opciones vegetarianas?",
+        "answer": "Sí. El menú tiene tres platos vegetarianos: risotto de champiñones, ensalada caprese y vegetales a la parrilla.",
+        "page": "pág. {n}",
+        "row": "fila {n}",
+        "passage": "Platos vegetarianos: <mark>risotto de champiñones, ensalada caprese y vegetales a la parrilla</mark>. Pregunta por las opciones veganas.",
+        "offTopic": "¿Me recomiendas un hotel cerca?",
+        "refusal": "Eso no está en mi base de datos. Puedes preguntarle al restaurante por WhatsApp.",
+        "invented": "Claro, el Hotel Central queda a dos cuadras.",
+        "inventedNote": "Respuesta inventada: modo sin documentos",
+        "suggestedLabel": "Preguntas sugeridas",
+        "suggested1": "¿Cuál es el horario?",
+        "suggested2": "¿Hacen reservas?",
+        "suggested3": "¿Hay parqueadero?",
+        "suggested4": "¿Tienen menú infantil?"
+      },
+      "status": {
+        "title": "Badge de estado",
+        "spec": "Píldora con punto de 8 px; el color nunca va solo",
+        "ready": "Listo",
+        "processing": "Procesando",
+        "warning": "Revisar",
+        "error": "Error"
+      },
+      "segmented": {
+        "title": "Control segmentado",
+        "spec": "Contenedor interno con radio 16; segmento activo blanco, radio 12",
+        "label": "Modo de respuesta",
+        "with": "Con documentos",
+        "without": "Sin documentos"
+      },
+      "toggle": {
+        "title": "Toggle",
+        "spec": "48 × 28; lima encendido, gris apagado",
+        "sources": "Mostrar fuentes",
+        "emails": "Avisos por correo"
+      },
+      "valueTag": {
+        "title": "Etiqueta de valor y gráficos",
+        "spec": "Sin eje Y ni grid; una sola barra destacada con rayado y etiqueta lima",
+        "chartLabel": "Preguntas por día"
+      },
+      "toast": {
+        "title": "Toast",
+        "spec": "Píldora oscura abajo al centro durante 4 segundos; los errores llevan un punto rojo",
+        "show": "Mostrar toast",
+        "showError": "Mostrar error",
+        "message": "Cambios guardados",
+        "error": "No pudimos guardar los cambios"
+      },
+      "emptyState": {
+        "title": "Estado vacío",
+        "spec": "Bloque con rayado, un mensaje corto y una acción principal",
+        "message": "Todavía no has subido documentos.",
+        "action": "Sube tu primer documento"
+      },
+      "skeleton": {
+        "title": "Skeleton de carga",
+        "spec": "Bloques grises con la forma del contenido, pulso suave, quieto con movimiento reducido"
+      },
+      "sideMenu": {
+        "title": "Menú lateral",
+        "spec": "Móvil y tablet: hoja blanca de 300 px sobre la página oscurecida; fila activa en lima pálido",
+        "open": "Abrir menú",
+        "label": "Menú principal",
+        "close": "Cerrar menú"
+      },
+      "cards": {
+        "whiteTitle": "Tarjeta blanca",
+        "whiteBody": "Radio 24, sin borde, relleno de 20 px (16 en móvil).",
+        "darkLabel": "Respuestas este mes",
+        "darkBody": "Tarjeta oscura: una por vista",
+        "limeTitle": "Tarjeta lima",
+        "limeLabel": "Mensaje de rechazo",
+        "limePlaceholder": "Eso no está en mi base de datos.",
+        "rule": "Máximo una tarjeta oscura y una tarjeta lima por vista."
+      }
+    }
   }
 }

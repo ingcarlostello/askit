@@ -10,14 +10,17 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label={t("label")} className="flex gap-2 text-sm">
+    <nav
+      aria-label={t("label")}
+      className="inline-flex gap-1 rounded-full bg-control p-1"
+    >
       {routing.locales.map((locale) => (
         <Link
           key={locale}
           href={pathname}
           locale={locale}
           aria-current={locale === current ? "true" : undefined}
-          className="rounded px-2 py-1 uppercase aria-[current]:font-semibold aria-[current]:underline"
+          className="grid h-10 min-w-12 place-items-center rounded-full px-3 text-label text-fg-muted transition-colors duration-120 hover:text-fg aria-[current]:bg-inverse aria-[current]:text-white"
         >
           {t(locale)}
         </Link>

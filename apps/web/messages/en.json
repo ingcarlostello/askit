@@ -5,11 +5,275 @@
   },
   "HomePage": {
     "title": "Askit",
-    "tagline": "Real answers, 24/7."
+    "tagline": "Real answers, 24/7.",
+    "designSystemLink": "See the design system"
   },
   "LocaleSwitcher": {
     "label": "Language",
     "en": "EN",
     "es": "ES"
+  },
+  "DesignSystem": {
+    "metaTitle": "Design system · Askit",
+    "eyebrow": "Askit · Lime / Neutral",
+    "title": "Design system",
+    "intro": "Tokens and base components for the Askit app: neutral surfaces, one lime accent, Inter, and Lucide icons. Everything on this page is the real code.",
+    "cardShadow": {
+      "label": "Card shadow",
+      "none": "No shadow",
+      "typical": "Typical",
+      "optimized": "Optimized",
+      "hint": "Applies to every card on this page, instantly."
+    },
+    "sections": {
+      "colors": {
+        "title": "Color",
+        "description": "Elevation comes from tone: canvas, then card, then inset block, then controls. Lime is the only accent."
+      },
+      "typography": {
+        "title": "Typography",
+        "description": "Inter at 300, 400 and 500. Hierarchy comes from size, not weight."
+      },
+      "spacing": {
+        "title": "Spacing, radii and borders",
+        "description": "4 px base unit. Cards have no border; borders are only for outline buttons, the upload zone, separators and states."
+      },
+      "shadows": {
+        "title": "Shadows",
+        "description": "The user picks the card shadow in Account → Appearance. The default is no shadow. UI shadows are fixed."
+      },
+      "icons": {
+        "title": "Icons",
+        "description": "Lucide line icons: 2 px stroke, round caps, no fill, same color as the text. Never lime."
+      },
+      "components": {
+        "title": "Components",
+        "description": "Base components for the panel, the demo and the widget. Every label comes from the translation files."
+      }
+    },
+    "colors": {
+      "groups": {
+        "surfaces": "Surfaces",
+        "accent": "Accent",
+        "text": "Text",
+        "semantic": "States",
+        "lines": "Lines and overlays"
+      },
+      "items": {
+        "canvas": { "name": "Canvas", "usage": "App background" },
+        "card": { "name": "Card", "usage": "Cards and side menu" },
+        "inset": { "name": "Inset", "usage": "Blocks inside a card, inputs" },
+        "control": { "name": "Control", "usage": "Buttons right on a card" },
+        "inverse": { "name": "Inverse", "usage": "Dark card, primary button, toast" },
+        "ink": { "name": "Ink", "usage": "Primary button on the landing" },
+        "lime": { "name": "Lime", "usage": "Value tag, toggle, one lime card" },
+        "limePale": { "name": "Pale lime", "usage": "Active menu row, highlighted passage" },
+        "fg": { "name": "Text", "usage": "Body text, titles, numbers" },
+        "fgMuted": { "name": "Secondary text", "usage": "Notes and placeholders (AA)" },
+        "warning": { "name": "Warning", "usage": "Refusal, warning: dot or left border" },
+        "danger": { "name": "Error", "usage": "Errors: dot or left border" },
+        "neutral": { "name": "Neutral", "usage": "Hatch, processing, toggle off" },
+        "separator": { "name": "Separator", "usage": "1 px dividers" },
+        "outline": { "name": "Outline", "usage": "Outline button border" },
+        "dash": { "name": "Dashed line", "usage": "Upload zone border" },
+        "scrim": { "name": "Scrim", "usage": "Behind the side menu" }
+      },
+      "limeRule": "Lime is never used for text and covers at most about 10% of a view. Text on lime is always black. At most one dark card and one lime card per view."
+    },
+    "typography": {
+      "samples": {
+        "kpi-hero": "1,284",
+        "display": "Your documents",
+        "heading": "312 answers",
+        "title": "Unanswered questions",
+        "card-title": "Conversations this week",
+        "name": "La Terraza",
+        "body": "Askit answers only from your documents and cites the source.",
+        "body-sm": "Upload a PDF, Word, Excel or Markdown file.",
+        "label": "Questions answered",
+        "caption": "Updated 5 minutes ago",
+        "micro": "+9%"
+      },
+      "kpiLabel": "Space used",
+      "kpiSub": "of 10 MB on the Pro plan"
+    },
+    "spacing": {
+      "scaleTitle": "Spacing scale",
+      "smallSteps": "2, 6, 10 and 14 are allowed inside small components like tags and list rows.",
+      "layoutTitle": "Layout",
+      "layoutColumns": "Desktop · tablet · mobile, in px",
+      "rules": {
+        "cardGap": "Gap between cards",
+        "cardPadding": "Card padding",
+        "pageMargin": "Page margins",
+        "breakpoints": "Screen widths",
+        "touchTarget": "Minimum touch area"
+      }
+    },
+    "radii": {
+      "title": "Radii",
+      "items": {
+        "valueTag": "Value tag",
+        "segment": "Active segment, source chip",
+        "inner": "Inner block, textarea, bubble",
+        "card": "Card",
+        "panel": "Large landing panel",
+        "pill": "Buttons, inputs, tags"
+      }
+    },
+    "borders": {
+      "title": "Borders",
+      "outline": "Outline button",
+      "dashed": "Upload zone",
+      "separator": "Separator",
+      "state": "State border",
+      "note": "Cards never have a border."
+    },
+    "shadows": {
+      "default": "Default",
+      "uiTitle": "UI shadows (fixed)",
+      "ui": {
+        "segment": "Active segment",
+        "bottomBar": "Mobile bottom bar",
+        "popover": "Side menu and popovers",
+        "widget": "Widget window"
+      }
+    },
+    "icons": {
+      "overview": "Overview",
+      "documents": "Documents",
+      "conversations": "Conversations",
+      "assistant": "Assistant",
+      "widget": "Widget",
+      "test": "Test",
+      "uncovered": "Unanswered",
+      "usage": "Usage",
+      "billing": "Billing",
+      "account": "Account",
+      "support": "Support",
+      "notifications": "Notifications",
+      "menu": "Menu",
+      "close": "Close",
+      "send": "Send",
+      "upload": "Upload",
+      "download": "Download",
+      "search": "Search",
+      "filters": "Filters"
+    },
+    "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
+    "components": {
+      "buttons": {
+        "title": "Buttons",
+        "spec": "Pill, 44 px tall (48 for big CTAs), 14 px text",
+        "primary": "Save changes",
+        "secondary": "Cancel",
+        "outline": "Export",
+        "withIcon": "Continue",
+        "disabled": "Disabled",
+        "onInset": "Secondary on an inset block",
+        "landing": "Try the demo"
+      },
+      "iconButtons": {
+        "title": "Icon buttons",
+        "spec": "40–44 px circle, 18 px icon; active in dark"
+      },
+      "inputs": {
+        "title": "Inputs",
+        "spec": "48 px pill and textarea with radius 16, 16 px text",
+        "businessLabel": "Business name",
+        "businessPlaceholder": "La Terraza",
+        "searchLabel": "Search conversations",
+        "searchPlaceholder": "Search conversations…",
+        "greetingLabel": "Greeting",
+        "greetingPlaceholder": "Hi! Ask me about the menu, hours or bookings."
+      },
+      "upload": {
+        "title": "Upload zone",
+        "spec": "Inset block with a dashed border; an invalid file shows a red left border",
+        "cta": "Drag or choose files",
+        "formats": "PDF, Word, Excel, CSV, PowerPoint, TXT or Markdown",
+        "usage": "{used} MB of {total} MB used",
+        "errorTitle": "{file} can’t be uploaded."
+      },
+      "chat": {
+        "title": "Chat",
+        "spec": "Customer and bot bubbles, source chips, quoted passage and suggested questions",
+        "question": "Do you have vegetarian options?",
+        "answer": "Yes. The menu has three vegetarian dishes: mushroom risotto, Caprese salad and grilled vegetables.",
+        "page": "p. {n}",
+        "row": "row {n}",
+        "passage": "Vegetarian dishes: <mark>mushroom risotto, Caprese salad and grilled vegetables</mark>. Ask about vegan options.",
+        "offTopic": "Can you recommend a hotel nearby?",
+        "refusal": "That’s not in my database. You can ask the restaurant on WhatsApp.",
+        "invented": "Sure, the Hotel Central is two blocks away.",
+        "inventedNote": "Made-up answer: no-documents mode",
+        "suggestedLabel": "Suggested questions",
+        "suggested1": "What are your hours?",
+        "suggested2": "Do you take bookings?",
+        "suggested3": "Is there parking?",
+        "suggested4": "Do you have a kids’ menu?"
+      },
+      "status": {
+        "title": "Status badge",
+        "spec": "Pill with an 8 px dot; color never goes alone",
+        "ready": "Ready",
+        "processing": "Processing",
+        "warning": "Check it",
+        "error": "Error"
+      },
+      "segmented": {
+        "title": "Segmented control",
+        "spec": "Inset container with radius 16; active segment white, radius 12",
+        "label": "Answer mode",
+        "with": "With documents",
+        "without": "Without documents"
+      },
+      "toggle": {
+        "title": "Toggle",
+        "spec": "48 × 28; lime when on, grey when off",
+        "sources": "Show sources",
+        "emails": "Email alerts"
+      },
+      "valueTag": {
+        "title": "Value tag and charts",
+        "spec": "No Y axis or grid; one highlighted bar with hatch and a lime tag",
+        "chartLabel": "Questions per day"
+      },
+      "toast": {
+        "title": "Toast",
+        "spec": "Dark pill at the bottom center for 4 seconds; errors get a red dot",
+        "show": "Show toast",
+        "showError": "Show error",
+        "message": "Changes saved",
+        "error": "We couldn’t save your changes"
+      },
+      "emptyState": {
+        "title": "Empty state",
+        "spec": "Hatched block, a short message and one main action",
+        "message": "You haven’t uploaded any documents yet.",
+        "action": "Upload your first document"
+      },
+      "skeleton": {
+        "title": "Loading skeleton",
+        "spec": "Grey blocks shaped like the content, soft pulse, still with reduced motion"
+      },
+      "sideMenu": {
+        "title": "Side menu",
+        "spec": "Mobile and tablet: 300 px white sheet over a dimmed page; active row in pale lime",
+        "open": "Open menu",
+        "label": "Main menu",
+        "close": "Close menu"
+      },
+      "cards": {
+        "whiteTitle": "White card",
+        "whiteBody": "Radius 24, no border, 20 px padding (16 on mobile).",
+        "darkLabel": "Answers this month",
+        "darkBody": "Dark card: one per view",
+        "limeTitle": "Lime card",
+        "limeLabel": "Fallback message",
+        "limePlaceholder": "That’s not in my database.",
+        "rule": "At most one dark card and one lime card per view."
+      }
+    }
   }
 }
