@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Askit",
+    "description": "Un chatbot de atención al cliente que responde solo con los documentos de tu negocio."
+  },
+  "HomePage": {
+    "title": "Askit",
+    "tagline": "Respuestas reales, 24/7."
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "en": "EN",
+    "es": "ES"
+  }
+}

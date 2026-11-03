@@ -1,0 +1,19 @@
+# Each app has its own .gitignore (apps/web, apps/api). This one covers the whole repo.
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Secrets: only .env.example files are committed
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
