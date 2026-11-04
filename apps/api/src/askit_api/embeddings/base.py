@@ -1,0 +1,20 @@
+from collections.abc import Sequence
+from typing import Protocol
+
+
+class EmbeddingError(Exception):
+    """The provider failed, or answered something unusable, after its own
+    retries. Not part of the HTTP contract: processing tries the document again
+    later (ADR 0003). The message names a status or a reason, never the text."""
+
+
+class EmbeddingProvider(Protocol):
+    """Turns text into vectors (rules, 2 and 17). Documents and questions must
+    go through the same model, which every chunk records."""
+
+    @property
+    def model(self) -> str: ...
+
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        """One vector per text, in the same order. Raises EmbeddingError."""
+        ...
