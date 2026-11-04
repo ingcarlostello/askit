@@ -21,6 +21,14 @@ class Settings(BaseSettings):
     allowed_origins: Annotated[list[str], NoDecode] = Field(min_length=1)
     # Public keys of the Clerk instance that signs session tokens (rules, 8).
     clerk_jwks_url: str = Field(pattern=r"^https://\S+$")
+    # Cloudflare R2: the private bucket for the original files (rules, 16).
+    r2_account_id: str = Field(min_length=1)
+    r2_access_key_id: SecretStr = Field(min_length=1)
+    r2_secret_access_key: SecretStr = Field(min_length=1)
+    r2_bucket: str = Field(min_length=1)
+    # Storage per account in MB (1 MB = 1,048,576 bytes), originals included
+    # (plan, 10.3). An environment variable so production can tune it (rules, 10).
+    max_storage_mb: int = Field(gt=0)
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

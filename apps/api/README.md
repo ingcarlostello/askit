@@ -20,8 +20,9 @@ src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
-├── documents/     documents and chunks (pgvector), isolated by business
+├── documents/     upload, list, replace, delete and paste text; documents and chunks (pgvector)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
+├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -45,6 +46,22 @@ Every table with a `business_id` has a Row-Level Security policy for `askit_app`
 Dashboard endpoints take the Clerk session token in `Authorization: Bearer <token>`. The API checks it against Clerk's public keys (`CLERK_JWKS_URL`): RS256 signature, lifetime, a session id, and an authorized party (`azp`) among `ALLOWED_ORIGINS`. The owner's id comes only from that token. Any rejection is the same `401 UNAUTHORIZED`; if Clerk can't be reached, the request fails with a 500 instead of signing the person out.
 
 `GET /businesses/me` returns the signed-in owner's business and creates it on the first call: one business per Clerk account, until Phase 8 creates it after payment.
+
+## Documents
+
+Dashboard endpoints, all for the signed-in owner's business (never a business id from the client):
+
+- `GET /documents`: the documents, newest first, with `storage_used_bytes` and `storage_limit_bytes`.
+- `POST /documents`: one file per request (multipart field `file`), so the browser can show each one's progress.
+- `POST /documents/text`: a pasted text (`title`, `text`), saved as Markdown.
+- `PUT /documents/{id}/file`: a new version of a document.
+- `DELETE /documents/{id}`: the document, its chunks and its original.
+
+**Validation:** each upload is checked by extension **and** by real content (`ingestion/detection.py`). Then the account's total, originals included, must stay within `MAX_STORAGE_MB`; a lock per business makes simultaneous uploads take turns.
+
+**Storage:** the original goes to the private R2 bucket at `businesses/<business_id>/documents/<document_id>`, never under its file name. The document starts as `pending`; processing comes in sub-phase 4d.
+
+**Size guard:** no request may be bigger than the storage allowance plus 64 KB (`413 REQUEST_TOO_LARGE`), and a body without a declared length is refused (`411`).
 
 ## Waitlist
 

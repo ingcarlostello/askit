@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Final
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,8 +12,15 @@ from askit_api.core.db import create_engine, create_session_factory
 from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_handlers
 from askit_api.core.logging import configure_logging
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
+from askit_api.core.request_limits import RequestSizeLimitMiddleware
+from askit_api.documents.constants import BYTES_PER_MB
+from askit_api.documents.router import router as documents_router
+from askit_api.storage.r2 import R2Storage
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
+
+# Room for the multipart envelope around the largest valid upload.
+UPLOAD_OVERHEAD_BYTES: Final = 64 * 1024
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -33,9 +41,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
+    app.state.file_storage = R2Storage(
+        account_id=settings.r2_account_id,
+        access_key_id=settings.r2_access_key_id.get_secret_value(),
+        secret_access_key=settings.r2_secret_access_key.get_secret_value(),
+        bucket=settings.r2_bucket,
+    )
 
     register_exception_handlers(app)
-    # Added last so it wraps everything, including the 500 responses.
+    # No request may be bigger than the whole storage allowance of an account.
+    app.add_middleware(
+        RequestSizeLimitMiddleware,
+        max_bytes=settings.max_storage_mb * BYTES_PER_MB + UPLOAD_OVERHEAD_BYTES,
+    )
+    # Added after the size limit so it wraps it, and wraps everything else too,
+    # including the 500 responses.
     app.add_middleware(UnexpectedErrorMiddleware)
     app.add_middleware(
         CORSMiddleware,
@@ -50,4 +70,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(waitlist_router)
     app.include_router(businesses_router)
+    app.include_router(documents_router)
     return app

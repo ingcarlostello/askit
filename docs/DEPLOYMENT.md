@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist) and the parts of Phase 4 built so far (Clerk sign-in, still on its development instance). Polar, DeepSeek, Voyage, Resend, Cloudflare R2 and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist) and the parts of Phase 4 built so far (Clerk sign-in, still on its development instance, and Cloudflare R2). Polar, DeepSeek, Voyage, Resend and Sentry are added in the phases that use them.
 
 ## Overview
 
@@ -67,8 +67,13 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
 | `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`) | No |
 | `CLERK_JWKS_URL` | `https://clerk.askit.site/.well-known/jwks.json` | Public keys of the Clerk instance that signs dashboard session tokens (see Clerk below) | No |
+| `R2_ACCOUNT_ID` | `0123abcd…` (32 hex characters) | Cloudflare account that holds the bucket (see Cloudflare R2 below) | No |
+| `R2_ACCESS_KEY_ID` | `xxxxxxxx…` (32 characters) | Access key of the production R2 token | Yes |
+| `R2_SECRET_ACCESS_KEY` | `xxxxxxxx…` (64 characters) | Secret of the production R2 token | Yes |
+| `R2_BUCKET` | `askit-documents` | Private bucket for the originals | No |
+| `MAX_STORAGE_MB` | `10` | Storage per account in MB (1 MB = 1,048,576 bytes), originals included (plan, 10.3) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL` is new in Phase 4: set it **before** Phase 4 reaches `main`, or the API won't start.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables and `MAX_STORAGE_MB` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start.
 
 **Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 
@@ -100,6 +105,23 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
 **Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key.
+
+## Cloudflare R2 (original files)
+
+The API keeps the original of every uploaded document, so it can be re-indexed when chunking or the embedding model changes (rules, 16). Only the API touches R2; the web never holds its keys.
+
+- **Account:** the owner's Cloudflare account, with the R2 subscription (free tier: 10 GB of storage, 1 million Class A and 10 million Class B operations a month; billed only above that).
+- **Buckets:** both **private** (no public access, no custom domain), location automatic (Eastern North America), Standard storage class.
+  - `askit-documents-dev`: local development.
+  - `askit-documents`: production.
+- **Object keys:** `businesses/<business_id>/documents/<document_id>`, never the file name. Deleting a document deletes its object.
+- **Tokens:** Account API tokens (R2 → Manage API tokens), permission **Object Read & Write**, each scoped to **one bucket**:
+  - `askit-api-dev`: only `askit-documents-dev`, for `apps/api/.env`.
+  - The production token, only `askit-documents`, for Railway (created at the close of Phase 4).
+- **Secret handling:** Cloudflare shows the secret once. If it is lost, roll the token, then update `.env` or Railway.
+- **Endpoint:** `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com`, region `auto` (built by the API from `R2_ACCOUNT_ID`).
+
+**Check:** with the token's keys, putting, reading and deleting a small object works in its bucket, and putting one in the other bucket returns `AccessDenied`.
 
 ## Hostinger (domain and DNS)
 

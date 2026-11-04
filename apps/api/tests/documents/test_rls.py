@@ -1,72 +1,21 @@
 """Row-Level Security on documents and chunks, tested on its own: the queries
 here are deliberately unfiltered, so only the policies keep businesses apart."""
 
-from dataclasses import dataclass
 from uuid import UUID
 
 import pytest
 from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.exc import DBAPIError, IntegrityError
-from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from askit_api.core.db import bind_business
 from askit_api.documents.constants import EMBEDDING_DIMENSIONS
 from askit_api.documents.models import Chunk, Document
+from tests.documents.seed import ZERO_EMBEDDING, SeededBusiness
 
 pytestmark = pytest.mark.db
 
 type Sessions = async_sessionmaker[AsyncSession]
-
-ZERO_EMBEDDING = "[" + ",".join(["0"] * EMBEDDING_DIMENSIONS) + "]"
-
-
-@dataclass(frozen=True)
-class SeededBusiness:
-    id: UUID
-    document_id: UUID
-
-
-async def seed_business(connection: AsyncConnection, owner_user_id: str) -> SeededBusiness:
-    """As the owner (no RLS): a business with one document and one chunk."""
-    business_id = (
-        await connection.execute(
-            text("INSERT INTO businesses (owner_user_id) VALUES (:owner) RETURNING id"),
-            {"owner": owner_user_id},
-        )
-    ).scalar_one()
-    document_id = (
-        await connection.execute(
-            text(
-                "INSERT INTO documents (business_id, file_name, format, source, size_bytes)"
-                " VALUES (:business_id, 'menu.pdf', 'pdf', 'upload', 1024) RETURNING id"
-            ),
-            {"business_id": business_id},
-        )
-    ).scalar_one()
-    await connection.execute(
-        text(
-            "INSERT INTO chunks (business_id, document_id, position, source_name, content,"
-            " location, embedding, embedding_model) VALUES (:business_id, :document_id, 0,"
-            " 'menu.pdf', 'Paella: 18 USD', CAST(:location AS jsonb),"
-            " CAST(:embedding AS vector), 'voyage-4')"
-        ),
-        {
-            "business_id": business_id,
-            "document_id": document_id,
-            "location": '{"kind": "page", "page": 1}',
-            "embedding": ZERO_EMBEDDING,
-        },
-    )
-    return SeededBusiness(id=business_id, document_id=document_id)
-
-
-@pytest.fixture
-async def businesses(db_engine: AsyncEngine) -> tuple[SeededBusiness, SeededBusiness]:
-    async with db_engine.begin() as connection:
-        return (
-            await seed_business(connection, "user_owner_a"),
-            await seed_business(connection, "user_owner_b"),
-        )
 
 
 async def visible_business_ids(session: AsyncSession) -> tuple[set[UUID], set[UUID]]:

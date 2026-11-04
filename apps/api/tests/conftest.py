@@ -20,10 +20,12 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
+from askit_api.documents.router import get_file_storage
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
 WEB_ORIGIN = "http://localhost:3000"
+TEST_STORAGE_MB = 1
 # Never fetched: tests replace the key source with a local key.
 TEST_JWKS_URL = "https://example.clerk.accounts.dev/.well-known/jwks.json"
 API_DIR = Path(__file__).resolve().parents[1]
@@ -77,6 +79,19 @@ def bearer(user_id: str = "user_owner_a") -> dict[str, str]:
     return {"Authorization": f"Bearer {issue_token(user_id)}"}
 
 
+class InMemoryStorage:
+    """Stands in for R2: tests never call real external services (rules, 18)."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    async def put(self, key: str, data: bytes, content_type: str) -> None:
+        self.objects[key] = data
+
+    async def delete(self, key: str) -> None:
+        self.objects.pop(key, None)
+
+
 def make_settings(database_url: str | None = None) -> Settings:
     return Settings(
         # Unused by tests that don't touch the database: the engine connects lazily.
@@ -84,13 +99,26 @@ def make_settings(database_url: str | None = None) -> Settings:
         internal_api_secret=SecretStr(INTERNAL_SECRET),
         allowed_origins=[WEB_ORIGIN],
         clerk_jwks_url=TEST_JWKS_URL,
+        # Never used: tests replace the storage with InMemoryStorage.
+        r2_account_id="test-account",
+        r2_access_key_id=SecretStr("test-key"),
+        r2_secret_access_key=SecretStr("test-secret"),
+        r2_bucket="test-bucket",
+        # Small, so the storage limit is easy to reach in tests.
+        max_storage_mb=TEST_STORAGE_MB,
     )
 
 
 @pytest.fixture
-async def app() -> AsyncIterator[FastAPI]:
+def storage() -> InMemoryStorage:
+    return InMemoryStorage()
+
+
+@pytest.fixture
+async def app(storage: InMemoryStorage) -> AsyncIterator[FastAPI]:
     app = create_app(make_settings(TEST_APP_DATABASE_URL))
     app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
+    app.dependency_overrides[get_file_storage] = lambda: storage
     # Runs the lifespan, so the app's engine is disposed after each test.
     async with app.router.lifespan_context(app):
         yield app
