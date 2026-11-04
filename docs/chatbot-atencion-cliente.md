@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v32 (Phase 3 close) and v33 (sub-phase 2a approved) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases) was written here first; copy it to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phases 1 and 3 finished on 2026-11-03
-> **Version:** v32
-> **Last updated:** 2026-11-03
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
+> **Version:** v34
+> **Last updated:** 2026-11-04
 
 ---
 
@@ -122,13 +122,13 @@ A chat page hosted at `askit.site/embed/<business>`:
 
 | Format | Suggested Python library | How it is chunked |
 |---|---|---|
-| PDF (.pdf) | `pymupdf` or `pdfplumber` | By paragraphs/sections; store the page number for the citation |
+| PDF (.pdf) | Chosen in sub-phase 4b (`pymupdf` is AGPL-3.0; proposal: `pypdf`, BSD) | By paragraphs/sections; store the page number for the citation |
 | Text (.txt) | native | By paragraphs |
 | Markdown (.md) | native | By headings (`#`, `##`); the heading serves as the citation title |
 | Word (.docx) | `python-docx` | By headings and paragraphs; tables converted to text |
 | PowerPoint (.pptx) | `python-pptx` | One slide = one chunk (title + text + notes) |
-| Excel (.xlsx) | `openpyxl` / `pandas` | By rows or groups of rows, repeating the column headers in each chunk; store sheet and row for the citation |
-| CSV (.csv) | `pandas` | Same as Excel |
+| Excel (.xlsx) | `openpyxl` | By rows or groups of rows, repeating the column headers in each chunk; store sheet and row for the citation |
+| CSV (.csv) | native (`csv`) | Same as Excel |
 
 **Notes:**
 - Excel and CSV are **tabular data** (e.g. a catalog with prices): they are not chunked like running text. Each row must include its column names ("Product: X · Price: Y · Warranty: Z") so the embedding makes sense.
@@ -289,14 +289,14 @@ Reference: 1M tokens ≈ 1,500 pages. At MVP scale, any of them costs cents.
 - Use the **same model** for documents and questions.
 - Check prices on each provider's website when deciding: they change often.
 
-### 7.2 Framework vs by hand — decided: mixed approach
+### 7.2 Framework vs by hand — decided: by hand, with each format's library
 
 | Part | How it's done | Why |
 |---|---|---|
-| **Ingestion** (read the 7 formats and chunk them) | Framework/library (e.g. LlamaIndex readers) | It's the heavy, repetitive work; it adds nothing to the demo |
+| **Ingestion** (read the 7 formats and chunk them) | Each format's own library (5.4), one extractor per format, **no RAG framework** (architecture rules, D17; updated 2026-11-04) | Fewer dependencies and full control of the chunk metadata and citations |
 | **Query** (pgvector search with `business_id`, rejection threshold, prompt, citations, with/without RAG mode, token and cost metrics) | By hand (~150 lines) | It's what sets the demo apart and what's shown on LinkedIn; full control and easy to debug |
 
-**Rule:** ingestion must deliver chunks with our own metadata (`business_id`, `source`, location: page/slide/sheet-row/section). That way the framework can be swapped without touching the query.
+**Rule:** ingestion must deliver chunks with our own metadata (`business_id`, `source`, location: page/slide/sheet-row/section). That way an extractor can be swapped without touching the query.
 
 ### 7.4 Repository — decided: monorepo
 
@@ -336,8 +336,8 @@ A separate document, in the repository (`docs/`, see 7.4), that lists **every pl
 | **Hostinger** (domain) | DNS records for `askit.site` pointing to Vercel (A / CNAME) and to the backend if it uses a subdomain (e.g. `api.askit.site` → Railway) | — |
 | **Vercel** (Next.js) | Project with Root Directory `apps/web`, domain `askit.site`, variables per environment (Production / Preview) | `NEXT_PUBLIC_API_URL=https://api.askit.site` · `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_xxxxxxxx` · `CLERK_SECRET_KEY=sk_live_xxxxxxxx` · `NEXT_PUBLIC_APP_URL=https://askit.site` |
 | **Railway** (FastAPI) | Service with Root Directory `apps/api`, domain `api.askit.site`, start command, health check (`/health`) | `DATABASE_URL=postgresql://user:pass@host/db?sslmode=require` · `DEEPSEEK_API_KEY=sk-xxxxxxxx` · `DEEPSEEK_MODEL=deepseek-flash` · `VOYAGE_API_KEY=pa-xxxxxxxx` · `CLERK_JWKS_URL=https://xxxx.clerk.accounts.dev/.well-known/jwks.json` · `POLAR_ACCESS_TOKEN=polar_oat_xxxxxxxx` · `POLAR_WEBHOOK_SECRET=whsec_xxxxxxxx` · `R2_ACCOUNT_ID=xxxxxxxx` · `R2_ACCESS_KEY_ID=xxxxxxxx` · `R2_SECRET_ACCESS_KEY=xxxxxxxx` · `R2_BUCKET=askit-documents` · `RESEND_API_KEY=re_xxxxxxxx` · `EMAIL_FROM=hola@askit.site` · `ALLOWED_ORIGINS=https://askit.site` · `SIMILARITY_THRESHOLD=0.xx` · `MAX_STORAGE_MB=10` · `MONTHLY_QUESTION_LIMIT=2000` · `TEST_QUESTIONS_PER_DAY=10` · `DEMO_QUESTIONS_PER_DAY=10` · `SPAM_BLOCK_MINUTES=60` |
-| **Neon** (Postgres) | Project and database, `pgvector` extension enabled, pooled connection string, production branch separate from the development one | (Railway's `DATABASE_URL`) |
-| **Clerk** | Production instance, domain `askit.site`, sign-in and redirect URLs, login providers, Spanish and English localization | (keys in Vercel and Railway) |
+| **Neon** (Postgres) | Project and database, `pgvector` extension (created by the API's migrations), direct connection string (see `DEPLOYMENT.md`), production branch separate from the development one | (Railway's `DATABASE_URL`) |
+| **Clerk** | Development instance for local work (Phase 4). Production instance at the close of Phase 4: domain `askit.site`, sign-in and redirect URLs, login providers, Spanish and English localization, invite-only access until Phase 8 | (keys in Vercel and Railway) |
 | **Polar.sh** | "Pro" product at USD 19.99/month with a description in English and Spanish, checkout success URL (check whether the checkout can be shown in Spanish; if not, note it as an exception), webhook endpoint and subscribed events | (token and secret in Railway) |
 | **DeepSeek** | API key, balance and spending alerts | (key in Railway) |
 | **Voyage AI** | API key, free plan usage | (key in Railway) |
@@ -577,16 +577,37 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - Runs in parallel with Phase 4; it must be approved before building the checkout (Phase 8).
 
 ### Phase 4 — Document ingestion
-- [ ] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text.
-- [ ] One extractor per format behind a common interface (`extract(file) → [blocks with text + location]`).
-- [ ] Text extraction → chunking by format (section 5.4; size and overlap to be measured) → embeddings → storage with `business_id`.
-- [ ] Detect scanned PDFs with no text and flag them with an error.
-- [ ] Visible status: pending / processing / ready / error.
-- [ ] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3).
-- [ ] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document or the account is deleted (Law 1581).
-- [ ] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted.
 
-**Done when:** an uploaded document shows as "ready" and its chunks can be retrieved.
+**Split into sub-phases (decided 2026-11-04).** Each one is a reviewable commit. They all live on the branch `feat/4-document-ingestion` and reach `main` at the close of the phase, once production is configured.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **4a** | API: verifies Clerk session tokens, creates the owner's business, `documents` and `chunks` tables with pgvector and Row-Level Security |
+| **4b** | API: one extractor per format, detection by actual content (magic bytes), chunking by format, synthetic fixtures |
+| **4c** | API: upload, list, replace, delete and paste text; originals in R2; validation; 10 MB limit |
+| **4d** | API: Voyage embeddings and the background task (pending → processing → ready / error), idempotent, recovering each business's stuck documents |
+| **4e** | Web: sign-in and sign-out with Clerk (EN / ES), protected routes and the dashboard shell |
+| **4f** | Web: the Documents screen designed in sub-phase 2a, with all its states |
+| **Close** | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
+
+- [ ] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e).
+- [ ] **One business per Clerk account**; until Phase 8 creates it after payment, it's created on the owner's first dashboard visit (4a).
+- [ ] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text (4c).
+- [ ] One extractor per format behind a common interface (`extract(file) → [blocks with text + location]`) (4b).
+- [ ] Text extraction → chunking by format (section 5.4; size and overlap to be measured) → embeddings (Voyage `voyage-4`, 1024 dimensions) → storage with `business_id` (4b, 4d).
+- [ ] Detect scanned PDFs with no text and flag them with an error (4b).
+- [ ] Visible status: pending / processing / ready / error (4d, 4f). On screen, pending shows as "Queued"; "Uploading %" exists only in the browser.
+- [ ] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3) (4c).
+- [ ] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document or the account is deleted (Law 1581) (4c).
+- [ ] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted (4c, 4f).
+- [ ] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c).
+- [ ] Dashboard shell (top tabs, side rail, side menu, mobile bottom bar) with only the Documents section active (4e).
+- [ ] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f).
+- [ ] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close).
+
+**Open for 4b:** the PDF library. `pymupdf` is AGPL-3.0, which would require publishing the service's source code; the proposal is `pypdf` (BSD), recorded in an ADR.
+
+**Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
 
 ### Phase 5 — RAG chat with sources
 - [ ] Top-k retrieval filtered by `business_id`.
@@ -610,7 +631,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic and attempts to mix businesses.
 - [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
 - [ ] Repeatable script to compare configurations (chunking, top-k, model).
-- [ ] Sign-up and sign-in with **Clerk** (required to enter the demo).
+- [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate (an owner allowlist or the subscription): otherwise every signed-up user gets a business.
 - [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3).
 - [ ] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (this phase) and updated in Phase 8. See 7.3.
 
@@ -620,11 +641,11 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [ ] **Polar.sh** seller account approved (applied for right after Phase 3, because it requires the published landing).
 - [ ] **Pro** plan checkout via Polar from the same Clerk account + webhooks that turn access on/off.
 - [ ] CTA in the demo: "Create your assistant" → sign-up → payment.
-- [ ] Customer dashboard: create their business, upload documents, configure name and greeting (in both languages), test their bot.
+- [ ] Customer dashboard: create their business after payment (until then it's created on the first dashboard visit, Phase 4), upload documents, configure name and greeting (in both languages), test their bot.
 - [ ] Channel for the business's customers: **public link** (`askit.site/c/<business>`) + **embeddable widget** for websites (`<script>`). See 5.5.
 - [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance.
 - [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized). Saved to the user's account, applied with a CSS variable (`--card-shadow`) and changes instantly, without reloading.
-- [ ] Plan limits enforced in the backend (10 MB, 2,000 questions/month, 10 test questions, spam block). See 10.3.
+- [ ] Plan limits enforced in the backend (2,000 questions/month, 10 test questions, spam block; the 10 MB storage limit is enforced since Phase 4). See 10.3.
 - [ ] Terms of service and privacy policy, in English and Spanish.
 
 **Done when:** a new user can sign up, pay, upload their documents and share their bot with a link.
@@ -729,7 +750,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Hosting: frontend on **Vercel** (domain at Hostinger with DNS to Vercel), Python on **Railway**, Postgres on **Neon**.
 - [x] Language: **English and Spanish**, both the app and the content. **Everything a person sees goes in both languages** (see 5.6, 2026-11-03). The bot answers in the language it's asked in (Voyage is multilingual; include questions in both languages in the evaluation set).
 - [x] Optional **business type** field on the waitlist: yes.
-- [x] RAG: **mixed** — framework for ingestion, query by hand (see 7.2).
+- [x] RAG: **by hand** — each format's own library for ingestion (no framework), query by hand (see 7.2). *(updated 2026-11-04)*
 - [x] Model: **SaaS** with a single plan; login with **Clerk**.
 - [x] Billing provider (MoR): **Polar.sh**.
 - [x] Plan name: **Pro**.
@@ -760,6 +781,11 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Original files in **Cloudflare R2** (private bucket), deleted with the document or the account (see 7 and Phase 4). *(2026-11-03)*
 - [x] **Row-Level Security** in Postgres as a second barrier for per-business isolation (see 7). *(2026-11-03)*
 - [x] Daily limits at 00:00 UTC; monthly limit follows the Polar billing cycle (see 10.3). *(2026-11-03)*
+- [x] Clerk sign-in for the dashboard moves to **Phase 4**; the sign-up required for the demo stays in Phase 7. *(2026-11-04)*
+- [x] **One business per Clerk account** in the MVP. *(2026-11-04)*
+- [x] Embeddings with **1024 dimensions** (`voyage-4` default). *(2026-11-04)*
+- [x] Phase 4 reaches `main` at its close; the dashboard is **invite-only** in Clerk until Phase 8. *(2026-11-04)*
+- [ ] PDF library (sub-phase 4b): `pymupdf` is AGPL-3.0; proposal `pypdf` (BSD).
 - [ ] Renewal price of the askit.site domain: left for later.
 - [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
 
@@ -770,6 +796,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - **2026-11-03 (v32)** — Phase 3 finished: the landing is live at askit.site (Vercel) and stores sign-ups through the API at api.askit.site (Railway, US East) in Neon (`askit` project, branches main/dev/test; the API connects as `askit_app`, which can't bypass RLS). Decisions: a single email (the launch notice), no confirmation email at sign-up; the site always opens in English; the visual demo moves to Phase 7; terms, privacy, data policy and refunds published in both languages, with the controller domiciled in Bogotá D.C.; `hola@askit.site` forwards to the owner's inbox. Follow-ups listed under Phase 3. Next: apply for the Polar.sh seller account.
 - **2026-11-03 (v32, cont.)** — Phase 2 split into sub-phases 2a–2d, each designed right before the phase that builds it; the Pro dashboard is built one section per phase (Phases 4–8). Local Docker Postgres + pgvector is added only when it pays off (most likely Phase 4, for the isolation and RLS tests); until then development uses the Neon `dev` and `test` branches.
 - **2026-11-04 (v33)** — Sub-phase 2a approved: the Documents section of the Pro dashboard is designed in a new canvas, "Askit · Fase 2a · Documents" (19 boards). It covers desktop, tablet and mobile with documents (EN / ES); the empty and loading states; and rejected file, 10 MB full and confirm delete, on desktop in EN / ES and on mobile in ES. Decisions: the dark KPI card shows storage used ("X MB of 10 MB · Pro plan") instead of a document count. The upload zone shows "10 MB in total", with no per-file limit, and shows a progress bar only while a file uploads (gone when it finishes). The "How to prepare your documents" guide follows the order of 5.4. Each row shows ready (with passages), processing, queued, uploading %, or error with a translated reason. "Re-index all documents" is removed, because re-indexing is our operation; each row keeps "Replace" (EN / ES). The brand kit v1 logo is used. Tablet is drawn only in the main state, because it shares the desktop layout; the other mobile states are drawn only in ES, the longer text, while the app supports both languages everywhere. Dark mode is not drawn and is checked in code in Phase 4. Follow-up: copy v33 to the Spanish plan. Next: Phase 4.
+- **2026-11-04 (v34)** — Phase 4 expanded into sub-phases 4a–4f plus a production close, all on the branch `feat/4-document-ingestion` and merged into `main` at the close. Basic Clerk sign-in (sign in, sign out, the API verifies the session token) moves from Phase 7 to Phase 4; Phase 7 keeps the sign-up required for the demo and adds a dashboard gate before opening sign-ups. Decisions: one business per Clerk account, created on the first dashboard visit until Phase 8; Voyage `voyage-4` with 1024 dimensions; API statuses pending / processing / ready / error, with pending shown as "Queued"; no Docker yet, and tests run on the Neon `test` branch also as `askit_app`, so Row-Level Security is tested for real; the dashboard is invite-only until Phase 8. Corrections: ingestion uses each format's own library with no framework (7.2 and 11, matching the architecture rules, D17); Neon uses the direct connection and pgvector is created by the migrations. Open for 4b: the PDF library (`pymupdf` is AGPL-3.0; proposal `pypdf`). Follow-up: copy v34 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
