@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. This copy matches v31.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v32 was written here first (Phase 3 close); copy it to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phase 1 (design system) finished on 2026-11-03
-> **Version:** v31
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03
+> **Version:** v32
 > **Last updated:** 2026-11-03
 
 ---
@@ -537,17 +537,25 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 **Done when:** all screens and states are designed and approved.
 
-### Phase 3 — Domain + waitlist landing
+### Phase 3 — Domain + waitlist landing ✅ (finished on 2026-11-03)
 - [x] Name chosen: **Askit**.
 - [x] Domain bought: **askit.site** (Hostinger), for 1 year. Renewal: around October 18–20, 2027 (price to be noted; left for later).
-- [ ] Point askit.site's DNS to Vercel.
+- [x] Point askit.site's DNS to Vercel (`api.askit.site` → Railway; records in `docs/DEPLOYMENT.md`).
 - [x] Landing design in **Lime / Neutral**: hero with the dashboard inside a phone, floating cards, Features section with the dashboard inside a laptop and a 3-feature carousel, how it works, comparison with a generic bot, pricing, FAQ and waitlist. It has two modes: `waitlist` (before launch) and `live` (CTA to the demo).
-- [ ] Landing in **English and Spanish** (`/es` and `/en`, language switcher, `hreflang`), with the tagline in each language: "Respuestas reales, 24/7." and "Real answers, 24/7.".
-- [ ] Landing: value proposition with the tagline "Real answers, 24/7.", a visual demo (gif or short video), a **name + email** form, confirmation message.
-- [ ] Use brand kit v1 (1.4): logo, favicon, app icons, `site.webmanifest` and `head.html` tags in `apps/web/public/`; Open Graph image with the tagline. The English Open Graph image and LinkedIn banner still need to be added to the kit (today they're only in Spanish).
-- [ ] Reuse Xtrakto's waitlist (form, validation and flow); saving and the email go through the Askit API (see 7).
-- [ ] Consent checkbox + data processing policy (Law 1581 of 2012, habeas data), in both languages.
-- [ ] Validation, no duplicates, anti-spam (honeypot and rate limit).
+- [x] Landing in **English and Spanish** (`/es` and `/en`, language switcher, `hreflang`), with the tagline in each language. The site always opens in English; Spanish is one click away (decided 2026-11-03).
+- [x] Landing: value proposition with the tagline, a **name + email** form, confirmation message. The visual demo (gif or short video) moves to Phase 7: it can only be recorded once the demo works; until then the landing shows the designed product screens.
+- [x] Use brand kit v1 (1.4) in `apps/web/public/`; Open Graph image per language (the English one was made from the Spanish design). Still to add to the kit: the English LinkedIn banner.
+- [x] Waitlist form, validation and flow; saving goes through the Askit API (`POST /waitlist`, server-to-server with a shared secret).
+- [x] Consent checkbox + data processing policy (Law 1581 of 2012), plus terms, privacy and refunds pages, in both languages.
+- [x] Validation, no duplicates (same answer for a new and an existing email), anti-spam (honeypot and 5 sign-ups per IP every 10 minutes).
+- [x] `hola@askit.site` forwards to the owner's inbox (ImprovMX).
+
+**Phase 3 follow-ups:**
+- [ ] Add the owner's phone to the data policy (Decreto 1377 asks for it) as soon as there is one.
+- [ ] Before 2026-12-01: move the API's pre-deploy command and health check from `railway.json` to the Railway service settings (Railway retires Config as Code that day).
+- [ ] Gmail filter so mail to `@askit.site` never goes to Spam (owner).
+- [ ] English LinkedIn banner for the brand kit.
+- A test sign-up (`prueba-produccion@example.com`) stays in production on purpose.
 - [x] Notice to subscribers when it's ready: **one email** (via Resend), in the language they signed up with.
 - [x] Form with an optional **business type** field.
 
@@ -747,6 +755,8 @@ Prices are set after validating the scope with potential clients (they depend on
 ---
 
 ## 12. Changelog
+
+- **2026-11-03 (v32)** — Phase 3 finished: the landing is live at askit.site (Vercel) and stores sign-ups through the API at api.askit.site (Railway, US East) in Neon (`askit` project, branches main/dev/test; the API connects as `askit_app`, which can't bypass RLS). Decisions: a single email (the launch notice), no confirmation email at sign-up; the site always opens in English; the visual demo moves to Phase 7; terms, privacy, data policy and refunds published in both languages, with the controller domiciled in Bogotá D.C.; `hola@askit.site` forwards to the owner's inbox. Follow-ups listed under Phase 3. Next: apply for the Polar.sh seller account.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
