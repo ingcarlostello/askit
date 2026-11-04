@@ -535,7 +535,18 @@ Screens:
 
 States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
 
-**Done when:** all screens and states are designed and approved.
+**Split into sub-phases (decided 2026-11-03).** Each remaining screen is designed right before the phase that builds it, not all at once:
+
+| Sub-phase | What is designed | Before |
+|---|---|---|
+| **2a** | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
+| **2b** | Chat (customer view) with the sources panel; "not in the documents" and off-topic states | Phase 5 |
+| **2c** | With / without RAG comparison (Test my bot) and the demo business selector | Phases 5 and 7 |
+| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget | Phase 8 |
+
+**The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
+
+**Done when:** all screens and states are designed and approved (each sub-phase closes when its screens are approved).
 
 ### Phase 3 — Domain + waitlist landing ✅ (finished on 2026-11-03)
 - [x] Name chosen: **Askit**.
@@ -757,6 +768,7 @@ Prices are set after validating the scope with potential clients (they depend on
 ## 12. Changelog
 
 - **2026-11-03 (v32)** — Phase 3 finished: the landing is live at askit.site (Vercel) and stores sign-ups through the API at api.askit.site (Railway, US East) in Neon (`askit` project, branches main/dev/test; the API connects as `askit_app`, which can't bypass RLS). Decisions: a single email (the launch notice), no confirmation email at sign-up; the site always opens in English; the visual demo moves to Phase 7; terms, privacy, data policy and refunds published in both languages, with the controller domiciled in Bogotá D.C.; `hola@askit.site` forwards to the owner's inbox. Follow-ups listed under Phase 3. Next: apply for the Polar.sh seller account.
+- **2026-11-03 (v32, cont.)** — Phase 2 split into sub-phases 2a–2d, each designed right before the phase that builds it; the Pro dashboard is built one section per phase (Phases 4–8). Local Docker Postgres + pgvector is added only when it pays off (most likely Phase 4, for the isolation and RLS tests); until then development uses the Neon `dev` and `test` branches.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
