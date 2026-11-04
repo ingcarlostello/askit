@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (sub-phase 4a done) and v36 (sub-phase 4b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done) and v37 (4c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v36
+> **Version:** v37
 > **Last updated:** 2026-11-04
 
 ---
@@ -584,7 +584,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|
 | **4a** ✅ | API: verifies Clerk session tokens, creates the owner's business, `documents` and `chunks` tables with pgvector and Row-Level Security |
 | **4b** ✅ | API: one extractor per format, detection by actual content (magic bytes), chunking by format, synthetic fixtures |
-| **4c** | API: upload, list, replace, delete and paste text; originals in R2; validation; 10 MB limit |
+| **4c** ✅ | API: upload, list, replace, delete and paste text; originals in R2; validation; 10 MB limit |
 | **4d** | API: Voyage embeddings and the background task (pending → processing → ready / error), idempotent, recovering each business's stuck documents |
 | **4e** | Web: sign-in and sign-out with Clerk (EN / ES), protected routes and the dashboard shell |
 | **4f** | Web: the Documents screen designed in sub-phase 2a, with all its states |
@@ -592,15 +592,15 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 - [ ] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e).
 - [x] **One business per Clerk account**; until Phase 8 creates it after payment, it's created on the owner's first dashboard visit (4a). *(2026-11-04)*
-- [ ] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text (4c).
+- [x] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text (4c). *(2026-11-04)*
 - [x] One extractor per format behind a common interface (`extract(file) → [blocks with text + location]`) (4b). *(2026-11-04)*
 - [ ] Text extraction → chunking by format (section 5.4; size and overlap to be measured) → embeddings (Voyage `voyage-4`, 1024 dimensions) → storage with `business_id` (4b, 4d).
 - [x] Detect scanned PDFs with no text and flag them with an error (4b). *(2026-11-04)*
 - [ ] Visible status: pending / processing / ready / error (4d, 4f). On screen, pending shows as "Queued"; "Uploading %" exists only in the browser.
-- [ ] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3) (4c).
-- [ ] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document or the account is deleted (Law 1581) (4c).
+- [x] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3) (4c). *(2026-11-04)*
+- [x] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document is deleted (Law 1581); account deletion comes with the Account section in Phase 8 (4c). *(2026-11-04)*
 - [ ] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted (4c, 4f).
-- [ ] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c).
+- [x] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c). *(2026-11-04)*
 - [ ] Dashboard shell (top tabs, side rail, side menu, mobile bottom bar) with only the Documents section active (4e).
 - [ ] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f).
 - [ ] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close).
@@ -797,6 +797,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - **2026-11-04 (v34)** — Phase 4 expanded into sub-phases 4a–4f plus a production close, all on the branch `feat/4-document-ingestion` and merged into `main` at the close. Basic Clerk sign-in (sign in, sign out, the API verifies the session token) moves from Phase 7 to Phase 4; Phase 7 keeps the sign-up required for the demo and adds a dashboard gate before opening sign-ups. Decisions: one business per Clerk account, created on the first dashboard visit until Phase 8; Voyage `voyage-4` with 1024 dimensions; API statuses pending / processing / ready / error, with pending shown as "Queued"; no Docker yet, and tests run on the Neon `test` branch also as `askit_app`, so Row-Level Security is tested for real; the dashboard is invite-only until Phase 8. Corrections: ingestion uses each format's own library with no framework (7.2 and 11, matching the architecture rules, D17); Neon uses the direct connection and pgvector is created by the migrations. Open for 4b: the PDF library (`pymupdf` is AGPL-3.0; proposal `pypdf`). Follow-up: copy v34 to the Spanish plan.
 - **2026-11-04 (v35)** — Sub-phase 4a done, on the branch `feat/4-document-ingestion`. The API verifies Clerk session tokens (development instance "Askit") and `GET /businesses/me` returns the owner's business, created on the first call. New tables: `businesses`; `documents` and `chunks` with pgvector (`vector(1024)`) and Row-Level Security for `askit_app`. Each transaction is scoped to one business, even after mid-request commits; a composite foreign key keeps each chunk on a document of its own business. How it works is recorded in the first ADR (`docs/adr/0001`), and rule 16 now also allows `set_config(..., true)`. Tests run the API as `askit_app` on the Neon `test` branch: 48 passing, including 9 isolation tests. Follow-ups: the dashboard gate before Phase 7 opens sign-ups; in 4c, test the query filter on its own. Next: 4b (extractors and chunking). Follow-up: copy v35 to the Spanish plan.
 - **2026-11-04 (v36)** — Sub-phase 4b done. The API detects each upload's real format by its content: a renamed file fails with `CONTENT_MISMATCH`, an old .doc/.xls/.ppt with `UNSUPPORTED_FORMAT` (save it as .docx/.xlsx/.pptx), a damaged or password-protected file with `FILE_UNREADABLE`. One extractor per format: PDF by page, Word by heading section with tables as text, PowerPoint by slide with its notes, Excel and CSV by row with the column names (Spanish ";" CSVs and Windows text included), Markdown by heading, TXT whole. A scanned PDF or an empty file fails with `NO_EXTRACTABLE_TEXT`. Chunks never mix two pages, slides, rows or sections; long blocks split by paragraphs at up to 1,500 characters with 200 of overlap (to be measured in Phase 7). Decision: `pypdf` for PDF instead of `pymupdf` (AGPL-3.0), recorded in ADR 0002; CSV with the standard library instead of `pandas`. Synthetic La Terraza files are built in memory by the tests. Next: 4c (upload, R2, validation, 10 MB). Follow-up: copy v36 to the Spanish plan.
+- **2026-11-04 (v37)** — Sub-phase 4c done. Cloudflare R2 is set up: two private buckets in Eastern North America, `askit-documents-dev` and `askit-documents`, and a token for development that can only read and write the development bucket (checked: the production bucket answers `AccessDenied`). The production token is created at the close of Phase 4. The API now lists, uploads (one file per request, for per-file progress), replaces and deletes documents, and saves a pasted text as Markdown, always for the signed-in owner's business. Each upload is checked by extension and real content, then against the account's storage (`MAX_STORAGE_MB`, 10 MB, originals included), with a lock per business so simultaneous uploads can't both pass. The original goes to R2 by ids; deleting a document deletes its chunks and its original. A document starts as pending (processing is 4d), and replacing one drops its old chunks. Requests bigger than the whole allowance are refused before being read. New error codes: `DOCUMENT_NOT_FOUND`, `EMPTY_FILE`, `INVALID_FILE_NAME`, `STORAGE_LIMIT_REACHED`, `REQUEST_TOO_LARGE`. The query filter is now tested on its own as the owner role, next to the RLS tests: 108 tests passing. Next: 4d (Voyage and the background processing). Follow-up: copy v37 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
