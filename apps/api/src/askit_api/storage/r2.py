@@ -41,5 +41,12 @@ class R2Storage:
             ContentType=content_type,
         )
 
+    async def get(self, key: str) -> bytes:
+        return await asyncio.to_thread(self._read, key)
+
     async def delete(self, key: str) -> None:
         await asyncio.to_thread(self._client.delete_object, Bucket=self._bucket, Key=key)
+
+    def _read(self, key: str) -> bytes:
+        # Reading the body is network I/O too, so it stays in the worker thread.
+        return self._client.get_object(Bucket=self._bucket, Key=key)["Body"].read()

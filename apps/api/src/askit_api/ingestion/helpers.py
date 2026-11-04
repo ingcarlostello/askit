@@ -1,11 +1,18 @@
 import re
 from collections.abc import Sequence
+from typing import TypeIs
 
+from askit_api.ingestion.constants import FORMAT_BY_EXTENSION, DocumentFormat
 from askit_api.ingestion.exceptions import ContentMismatchError
 
 # Spaces, tabs and no-break spaces (U+00A0, common in text from Word and PDF).
 _BLANK_RUNS = re.compile(r"[ \t" + chr(0xA0) + "]+")
 _EXTRA_NEWLINES = re.compile(r"\n{3,}")
+
+
+def is_document_format(value: str) -> TypeIs[DocumentFormat]:
+    """For a format read back from the database, where it is a plain string."""
+    return value in FORMAT_BY_EXTENSION.values()
 
 
 def normalize_text(text: str) -> str:

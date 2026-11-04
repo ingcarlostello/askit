@@ -5,12 +5,14 @@ from httpx import AsyncClient, Response
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from askit_api.documents.constants import BYTES_PER_MB
+from askit_api.documents.constants import BYTES_PER_MB, MAX_PROCESSING_ATTEMPTS
 from askit_api.documents.helpers import storage_key
-from tests.conftest import TEST_STORAGE_MB, InMemoryStorage, bearer
+from askit_api.embeddings.base import EmbeddingError
+from tests.conftest import TEST_STORAGE_MB, FakeEmbeddings, InMemoryStorage, bearer
 from tests.ingestion.builders import make_docx, make_pdf
 
 PDF = make_pdf([["Carta de primavera", "Paella 18 USD"]])
+MARKDOWN = b"# Horarios\nDe 12 a 23."
 LIMIT = TEST_STORAGE_MB * BYTES_PER_MB
 
 
@@ -23,6 +25,33 @@ async def upload(
 async def my_business_id(client: AsyncClient, owner: str = "user_owner_a") -> UUID:
     response = await client.get("/businesses/me", headers=bearer(owner))
     return UUID(response.json()["id"])
+
+
+async def statuses(
+    client: AsyncClient, owner: str = "user_owner_a"
+) -> list[tuple[str, str | None, int]]:
+    response = await client.get("/documents", headers=bearer(owner))
+    return [
+        (document["status"], document["error_code"], document["chunk_count"])
+        for document in response.json()["documents"]
+    ]
+
+
+async def lose_the_run(db_engine: AsyncEngine, document_id: str, *, attempts: int = 1) -> None:
+    """Leaves the document as a restart in the middle of processing would: a
+    run that started an hour ago and never finished."""
+    async with db_engine.begin() as connection:
+        await connection.execute(
+            text("DELETE FROM chunks WHERE document_id = :id"), {"id": document_id}
+        )
+        await connection.execute(
+            text(
+                "UPDATE documents SET status = 'processing', chunk_count = 0,"
+                " processing_attempts = :attempts,"
+                " processing_started_at = now() - interval '1 hour' WHERE id = :id"
+            ),
+            {"id": document_id, "attempts": attempts},
+        )
 
 
 async def test_rejects_a_request_without_a_session_token(client: AsyncClient) -> None:
@@ -203,3 +232,77 @@ async def test_an_owner_cannot_see_or_touch_another_owner_documents(
     assert deleted.status_code == replaced.status_code == 404
     assert deleted.json()["error"]["code"] == "DOCUMENT_NOT_FOUND"
     assert list(storage.objects.values()) == [PDF]
+
+
+@pytest.mark.db
+async def test_processes_an_upload_after_answering(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    uploaded = await upload(client, "horarios.md", MARKDOWN)
+
+    assert uploaded.json()["status"] == "pending"
+    assert await statuses(client) == [("ready", None, 1)]
+
+
+@pytest.mark.db
+async def test_listing_retries_a_failed_document_once_its_wait_in_the_queue_is_over(
+    client: AsyncClient, db_engine: AsyncEngine, embeddings: FakeEmbeddings
+) -> None:
+    embeddings.error = EmbeddingError("status 503")
+    document_id = (await upload(client, "horarios.md", MARKDOWN)).json()["id"]
+    embeddings.error = None
+
+    too_soon = await statuses(client)
+    runs_before_the_wait = len(embeddings.calls)
+    async with db_engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE documents SET updated_at = now() - interval '1 hour' WHERE id = :id"),
+            {"id": document_id},
+        )
+    await statuses(client)
+    retried = await statuses(client)
+
+    assert too_soon == [("pending", None, 0)]
+    assert runs_before_the_wait == 1
+    assert retried == [("ready", None, 1)]
+
+
+@pytest.mark.db
+async def test_listing_queues_again_a_document_whose_run_was_lost(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    document_id = (await upload(client, "horarios.md", MARKDOWN)).json()["id"]
+    await lose_the_run(db_engine, document_id)
+
+    await statuses(client)
+    recovered = await statuses(client)
+
+    assert recovered == [("ready", None, 1)]
+
+
+@pytest.mark.db
+async def test_listing_ends_in_error_a_lost_document_without_attempts_left(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    document_id = (await upload(client, "horarios.md", MARKDOWN)).json()["id"]
+    await lose_the_run(db_engine, document_id, attempts=MAX_PROCESSING_ATTEMPTS)
+
+    assert await statuses(client) == [("error", "PROCESSING_FAILED", 0)]
+
+
+@pytest.mark.db
+async def test_listing_never_touches_another_owner_documents(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    other_id = (await upload(client, "horarios.md", MARKDOWN, owner="user_owner_b")).json()["id"]
+    await lose_the_run(db_engine, other_id)
+
+    await statuses(client, owner="user_owner_a")
+
+    async with db_engine.connect() as connection:
+        status = (
+            await connection.execute(
+                text("SELECT status FROM documents WHERE id = :id"), {"id": other_id}
+            )
+        ).scalar_one()
+    assert status == "processing"

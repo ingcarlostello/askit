@@ -72,8 +72,9 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `R2_SECRET_ACCESS_KEY` | `xxxxxxxx…` (64 characters) | Secret of the production R2 token | Yes |
 | `R2_BUCKET` | `askit-documents` | Private bucket for the originals | No |
 | `MAX_STORAGE_MB` | `10` | Storage per account in MB (1 MB = 1,048,576 bytes), originals included (plan, 10.3) | No |
+| `VOYAGE_API_KEY` | `pa-xxxxxxxx…` | Production key of the Voyage AI account, for embeddings (see Voyage AI below) | Yes |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables and `MAX_STORAGE_MB` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start.
 
 **Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 
@@ -122,6 +123,22 @@ The API keeps the original of every uploaded document, so it can be re-indexed w
 - **Endpoint:** `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com`, region `auto` (built by the API from `R2_ACCOUNT_ID`).
 
 **Check:** with the token's keys, putting, reading and deleting a small object works in its bucket, and putting one in the other bucket returns `AccessDenied`.
+
+## Voyage AI (embeddings)
+
+The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions), so documents can be searched by meaning (plan, 7.1). Only the API calls Voyage; the web never holds its key.
+
+- **Account:** the owner's Voyage AI account (dashboard.voyageai.com). The first 200 million `voyage-4` tokens are free, then USD 0.06 per million.
+- **Payment method:** required before production.
+  - Without one, the account gets only 3 requests and 10,000 tokens a minute, too little for long documents.
+  - With one (usage tier 1), `voyage-4` allows 2,000 requests and 8 million tokens a minute, and the free tokens still apply.
+- **Keys** (Voyage dashboard → API keys), so each one can be revoked on its own:
+  - one for development, in `apps/api/.env`;
+  - one for production, in Railway, created at the close of Phase 4.
+- **Calls:** the HTTP API directly (`askit_api.embeddings.voyage`), up to 128 chunks per request. Rate limits (429), server errors and network failures are retried after 2, 10 and 30 seconds. If they keep failing, the document goes back to the queue (ADR 0003).
+- **Changing the model:** documents and questions must use the same model, which every chunk records. A new model means re-embedding every chunk from the originals in R2.
+
+**Check:** a document uploaded in the dashboard reaches `ready`, and the API log shows `voyage_embeddings texts=… tokens=…` lines and no `voyage_retry`.
 
 ## Hostinger (domain and DNS)
 

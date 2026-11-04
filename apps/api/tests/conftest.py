@@ -1,6 +1,6 @@
 import os
 import time
-from collections.abc import AsyncIterator, Iterator, Mapping
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
 from pathlib import Path
 
 import jwt
@@ -20,7 +20,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
-from askit_api.documents.router import get_file_storage
+from askit_api.documents.constants import EMBEDDING_DIMENSIONS
+from askit_api.documents.router import get_embedding_provider, get_file_storage
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
@@ -88,8 +89,32 @@ class InMemoryStorage:
     async def put(self, key: str, data: bytes, content_type: str) -> None:
         self.objects[key] = data
 
+    async def get(self, key: str) -> bytes:
+        return self.objects[key]
+
     async def delete(self, key: str) -> None:
         self.objects.pop(key, None)
+
+
+class FakeEmbeddings:
+    """Stands in for Voyage (rules, 18). A text's vector repeats the text's
+    length, so runs are repeatable and a test can tell vectors apart."""
+
+    model = "fake-embeddings"
+
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+        # Set by a test: awaited in the middle of a call, or raised by it.
+        self.during_call: Callable[[], Awaitable[None]] | None = None
+        self.error: Exception | None = None
+
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        self.calls.append(list(texts))
+        if self.during_call is not None:
+            await self.during_call()
+        if self.error is not None:
+            raise self.error
+        return [[float(len(text))] * EMBEDDING_DIMENSIONS for text in texts]
 
 
 def make_settings(database_url: str | None = None) -> Settings:
@@ -106,6 +131,8 @@ def make_settings(database_url: str | None = None) -> Settings:
         r2_bucket="test-bucket",
         # Small, so the storage limit is easy to reach in tests.
         max_storage_mb=TEST_STORAGE_MB,
+        # Never used: tests replace the provider with FakeEmbeddings.
+        voyage_api_key=SecretStr("test-voyage-key"),
     )
 
 
@@ -115,10 +142,16 @@ def storage() -> InMemoryStorage:
 
 
 @pytest.fixture
-async def app(storage: InMemoryStorage) -> AsyncIterator[FastAPI]:
+def embeddings() -> FakeEmbeddings:
+    return FakeEmbeddings()
+
+
+@pytest.fixture
+async def app(storage: InMemoryStorage, embeddings: FakeEmbeddings) -> AsyncIterator[FastAPI]:
     app = create_app(make_settings(TEST_APP_DATABASE_URL))
     app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
     app.dependency_overrides[get_file_storage] = lambda: storage
+    app.dependency_overrides[get_embedding_provider] = lambda: embeddings
     # Runs the lifespan, so the app's engine is disposed after each test.
     async with app.router.lifespan_context(app):
         yield app

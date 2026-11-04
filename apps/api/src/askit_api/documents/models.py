@@ -46,6 +46,12 @@ class Document(Base):
         ),
         CheckConstraint("size_bytes >= 0", name="size_bytes_not_negative"),
         CheckConstraint("chunk_count >= 0", name="chunk_count_not_negative"),
+        CheckConstraint("processing_attempts >= 0", name="processing_attempts_not_negative"),
+        # The start time tells one processing run from the next (ADR 0003).
+        CheckConstraint(
+            "(status = 'processing') = (processing_started_at IS NOT NULL)",
+            name="started_at_with_processing",
+        ),
         # Target of the chunks' foreign key, so a chunk can only point at a
         # document of its own business.
         UniqueConstraint("business_id", "id"),
@@ -62,9 +68,13 @@ class Document(Base):
     # A stable code the web translates (rules, 15); set only when status is error.
     error_code: Mapped[str | None] = mapped_column(String(ERROR_CODE_MAX_LENGTH))
     chunk_count: Mapped[int] = mapped_column(server_default=text("0"))
-    # Lets a document stuck in processing after a restart be found (rules, 5).
+    # Set only while processing: it identifies the run, and shows when one
+    # died, e.g. in a restart (rules, 5).
     processing_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Runs of the current version; a replace starts again from 0.
+    processing_attempts: Mapped[int] = mapped_column(server_default=text("0"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # For a pending document, when it joined the queue.
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

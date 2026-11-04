@@ -2,6 +2,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Final
 
+import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,8 +14,9 @@ from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_
 from askit_api.core.logging import configure_logging
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.core.request_limits import RequestSizeLimitMiddleware
-from askit_api.documents.constants import BYTES_PER_MB
+from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
+from askit_api.embeddings.voyage import VoyageEmbeddings
 from askit_api.storage.r2 import R2Storage
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
@@ -29,10 +31,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging()
     # The engine connects lazily, on the first query.
     engine = create_engine(settings.database_url)
+    # One HTTP client for the external APIs; it also opens connections lazily.
+    http_client = httpx.AsyncClient()
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         yield
+        await http_client.aclose()
         await engine.dispose()
 
     app = FastAPI(title="Askit API", lifespan=lifespan)
@@ -46,6 +51,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         access_key_id=settings.r2_access_key_id.get_secret_value(),
         secret_access_key=settings.r2_secret_access_key.get_secret_value(),
         bucket=settings.r2_bucket,
+    )
+    app.state.embedding_provider = VoyageEmbeddings(
+        http_client,
+        api_key=settings.voyage_api_key.get_secret_value(),
+        dimensions=EMBEDDING_DIMENSIONS,
     )
 
     register_exception_handlers(app)

@@ -1,3 +1,4 @@
+from datetime import timedelta
 from typing import Final
 
 from askit_api.ingestion.constants import DocumentFormat
@@ -27,3 +28,14 @@ CONTENT_TYPES: Final[dict[DocumentFormat, str]] = {
     "md": "text/markdown; charset=utf-8",
     "txt": "text/plain; charset=utf-8",
 }
+
+# Background processing (rules, 5; ADR 0003).
+# A run still going after this long is taken for dead, e.g. by a restart.
+STUCK_PROCESSING_AFTER: Final = timedelta(minutes=15)
+# A queued document whose task never ran (lost in a restart), or that waits
+# for another attempt after a passing failure.
+STUCK_IN_QUEUE_AFTER: Final = timedelta(minutes=2)
+# Runs of one version of a document before it ends in error.
+MAX_PROCESSING_ATTEMPTS: Final = 3
+# The error of a document that failed for reasons other than its content.
+PROCESSING_FAILED: Final = "PROCESSING_FAILED"

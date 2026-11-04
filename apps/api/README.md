@@ -20,7 +20,8 @@ src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
-├── documents/     upload, list, replace, delete and paste text; documents and chunks (pgvector)
+├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
+├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
 ├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
 └── waitlist/      router → service → repository, plus models, schemas, constants
@@ -59,7 +60,22 @@ Dashboard endpoints, all for the signed-in owner's business (never a business id
 
 **Validation:** each upload is checked by extension **and** by real content (`ingestion/detection.py`). Then the account's total, originals included, must stay within `MAX_STORAGE_MB`; a lock per business makes simultaneous uploads take turns.
 
-**Storage:** the original goes to the private R2 bucket at `businesses/<business_id>/documents/<document_id>`, never under its file name. The document starts as `pending`; processing comes in sub-phase 4d.
+**Storage:** the original goes to the private R2 bucket at `businesses/<business_id>/documents/<document_id>`, never under its file name. The document starts as `pending`.
+
+**Processing:** after the response, a background task (`documents/processing.py`) does the following:
+
+- reads the original from R2;
+- extracts the text and splits it into chunks (`ingestion/`);
+- embeds the chunks with Voyage `voyage-4`, 1024 dimensions (`embeddings/`);
+- saves them in one transaction, with the document `ready`.
+
+The task takes only ids, so running it twice changes nothing. A document replaced or deleted while processing keeps the new version, or nothing. How a run handles failures:
+
+- A file that can't be read ends in `error` with its code (`FILE_UNREADABLE`, `NO_EXTRACTABLE_TEXT`).
+- Any other failure (Voyage or R2 down) puts the document back in the queue.
+- After 3 attempts it ends with `PROCESSING_FAILED`.
+
+`GET /documents` queues again that business's documents whose task was lost, for example in a restart: 2 minutes queued, or 15 processing. Details: `docs/adr/0003-background-document-processing.md`.
 
 **Size guard:** no request may be bigger than the storage allowance plus 64 KB (`413 REQUEST_TOO_LARGE`), and a body without a declared length is refused (`411`).
 
@@ -76,7 +92,7 @@ uv run mypy
 uv run --env-file .env pytest
 ```
 
-Database tests run on a Neon branch reserved for tests and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so. To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Tests never call Clerk: they sign their own tokens with a local key.
+Database tests run on a Neon branch reserved for tests and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so. To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Tests never call Clerk, R2 or Voyage: they sign their own tokens with a local key and use in-memory fakes for storage and embeddings.
 
 ## OpenAPI
 

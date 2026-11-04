@@ -9,6 +9,15 @@ from askit_api.ingestion.constants import DocumentFormat
 
 type DocumentStatus = Literal["pending", "processing", "ready", "error"]
 type DocumentSource = Literal["upload", "paste"]
+# Why a document ended in error: the file itself (ingestion.exceptions), or
+# processing failed on every attempt (PROCESSING_FAILED, documents.constants).
+type DocumentErrorCode = Literal[
+    "UNSUPPORTED_FORMAT",
+    "CONTENT_MISMATCH",
+    "FILE_UNREADABLE",
+    "NO_EXTRACTABLE_TEXT",
+    "PROCESSING_FAILED",
+]
 
 
 class DocumentOut(BaseModel):
@@ -21,7 +30,7 @@ class DocumentOut(BaseModel):
     size_bytes: int
     status: DocumentStatus
     # A stable code the web translates (rules, 15); only when status is "error".
-    error_code: str | None
+    error_code: DocumentErrorCode | None
     chunk_count: int
     created_at: datetime
     updated_at: datetime

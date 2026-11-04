@@ -1,11 +1,17 @@
 import logging
+from collections.abc import Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.documents import repository
-from askit_api.documents.constants import CONTENT_TYPES
+from askit_api.documents.constants import (
+    CONTENT_TYPES,
+    MAX_PROCESSING_ATTEMPTS,
+    STUCK_IN_QUEUE_AFTER,
+    STUCK_PROCESSING_AFTER,
+)
 from askit_api.documents.exceptions import (
     DocumentNotFoundError,
     EmptyFileError,
@@ -58,7 +64,32 @@ class DocumentsService:
     async def list(self, business_id: UUID) -> DocumentList:
         documents = await repository.list_documents(self._session, business_id)
         used = await repository.storage_used(self._session, business_id)
+        # The request stays open while its background tasks run: it must not
+        # keep a database connection meanwhile.
+        await self._session.commit()
         return DocumentList(documents, used, self._limit)
+
+    async def requeue_stuck(self, business_id: UUID) -> Sequence[UUID]:
+        """Queues again this business's documents whose processing was lost (a
+        restart) or failed for a passing reason, and returns their ids to
+        schedule. Those with no attempts left end in error (ADR 0003)."""
+        failed = await repository.fail_stuck_documents(
+            self._session,
+            business_id,
+            running_for=STUCK_PROCESSING_AFTER,
+            max_attempts=MAX_PROCESSING_ATTEMPTS,
+        )
+        requeued = await repository.requeue_stuck_documents(
+            self._session,
+            business_id,
+            queued_for=STUCK_IN_QUEUE_AFTER,
+            running_for=STUCK_PROCESSING_AFTER,
+            max_attempts=MAX_PROCESSING_ATTEMPTS,
+        )
+        await self._session.commit()
+        if failed or requeued:
+            logger.info("stuck_documents requeued=%s failed=%s", len(requeued), len(failed))
+        return requeued
 
     async def upload(self, business_id: UUID, incoming: IncomingFile) -> Document:
         """Validates by extension and real content, checks the storage limit,
@@ -76,7 +107,9 @@ class DocumentsService:
     ) -> Document:
         """A new version of a document: same id and storage key, back to pending."""
         valid = _validate(incoming)
-        document = await self._get(business_id, document_id)
+        # Locked first: a run saving its chunks finishes before they are
+        # dropped, and a later one finds the document changed (ADR 0003).
+        document = await self._get(business_id, document_id, lock=True)
         await repository.lock_storage(self._session, business_id)
         await self._check_room(business_id, len(valid.data), freed_bytes=document.size_bytes)
 
@@ -90,10 +123,13 @@ class DocumentsService:
         document.error_code = None
         document.chunk_count = 0
         document.processing_started_at = None
+        document.processing_attempts = 0
         await self._session.flush()
+        # Before the commit: a read after it would hold a connection while the
+        # background task runs.
+        await self._session.refresh(document)
         await self._store(document, valid)
         await self._session.commit()
-        await self._session.refresh(document)
         logger.info("document_replaced document_id=%s format=%s", document.id, document.format)
         return document
 
@@ -133,8 +169,10 @@ class DocumentsService:
         )
         return document
 
-    async def _get(self, business_id: UUID, document_id: UUID) -> Document:
-        document = await repository.find_document(self._session, business_id, document_id)
+    async def _get(self, business_id: UUID, document_id: UUID, *, lock: bool = False) -> Document:
+        document = await repository.find_document(
+            self._session, business_id, document_id, for_update=lock
+        )
         if document is None:
             raise DocumentNotFoundError()
         return document

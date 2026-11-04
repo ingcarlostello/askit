@@ -71,13 +71,15 @@ export interface paths {
         /**
          * List Documents
          * @description The business's documents, newest first, and how much storage they use.
+         *     Documents whose processing was lost or failed for a passing reason are
+         *     queued again first (ADR 0003).
          */
         get: operations["list_documents_documents_get"];
         put?: never;
         /**
          * Upload Document
          * @description One file per request, so the browser can show each one's progress.
-         *     The document is created pending; processing comes after (sub-phase 4d).
+         *     The document is created pending and processed after the response.
          */
         post: operations["upload_document_documents_post"];
         delete?: never;
@@ -116,7 +118,8 @@ export interface paths {
         get?: never;
         /**
          * Replace Document
-         * @description A new version of the document; it goes back to pending.
+         * @description A new version of the document; it goes back to pending and is processed
+         *     after the response.
          */
         put: operations["replace_document_documents__document_id__file_put"];
         post?: never;
@@ -176,6 +179,8 @@ export interface components {
         /** @enum {string} */
         BusinessType: "restaurant" | "store" | "services" | "other";
         /** @enum {string} */
+        DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
+        /** @enum {string} */
         DocumentFormat: "pdf" | "docx" | "pptx" | "xlsx" | "csv" | "md" | "txt";
         /** DocumentListOut */
         DocumentListOut: {
@@ -200,8 +205,7 @@ export interface components {
             /** Size Bytes */
             size_bytes: number;
             status: components["schemas"]["DocumentStatus"];
-            /** Error Code */
-            error_code: string | null;
+            error_code: components["schemas"]["DocumentErrorCode"] | null;
             /** Chunk Count */
             chunk_count: number;
             /**

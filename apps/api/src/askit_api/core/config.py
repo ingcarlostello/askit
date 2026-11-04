@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     # Storage per account in MB (1 MB = 1,048,576 bytes), originals included
     # (plan, 10.3). An environment variable so production can tune it (rules, 10).
     max_storage_mb: int = Field(gt=0)
+    # Voyage AI, the embedding provider (rules, 17). Only the API holds it.
+    voyage_api_key: SecretStr = Field(min_length=1)
 
     @field_validator("allowed_origins", mode="before")
     @classmethod
