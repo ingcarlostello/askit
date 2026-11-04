@@ -53,7 +53,7 @@ Work follows the phases of the living plan (`docs/chatbot-atencion-cliente.md`, 
 2. **Human gates.** If the phase needs a decision, an account, a credential, a payment or anything else only the human can provide, stop and wait for the human before writing code.
 3. **Scope.** Implement only what the phase asks. No work from later phases, no speculative abstractions, no dependencies the phase doesn't need. If work from a later phase turns out to be required, stop and propose a reordering.
 4. **Checks.** Finish by running the checks of section 20 of the architecture rules for every app the phase touched. Everything must pass, and the reply reports the result.
-   - Web (`apps/web`): `npm run lint`, `npm run typecheck`, `npm run check:i18n`, plus `npm test` once Vitest is set up.
+   - Web (`apps/web`): `npm run lint`, `npm run typecheck`, `npm run check:i18n`, `npm test`.
    - API (`apps/api`): `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`.
 5. **Plan update.** Mark the phase as done in the plan and add an entry to its changelog (section 12) with what was done, deviations and follow-ups.
 6. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push.

@@ -900,6 +900,57 @@
   },
   "documents": {
     "metaTitle": "Documents · Askit",
-    "title": "Documents"
+    "title": "Documents",
+    "summary": {
+      "storage": "Space used",
+      "storageUsed": "{value, number, ::.#}<unit>MB</unit>",
+      "storageOf": "of {limit, number} MB · Pro plan",
+      "passages": "Passages your assistant can search",
+      "passagesShort": "Passages to search",
+      "passagesFrom": "{count, plural, =0 {Nothing to search yet} one {From # ready document} other {From # ready documents}}",
+      "attention": "Needs your attention",
+      "attentionCount": "{count, plural, =0 {Nothing to review} one {# document can’t be read} other {# documents can’t be read}}"
+    },
+    "list": {
+      "title": "All documents",
+      "subtitle": "Your assistant only answers with what’s in these files",
+      "searchLabel": "Search documents",
+      "searchPlaceholder": "Search documents…",
+      "filterLabel": "Filter by status",
+      "filters": {
+        "all": "All {count}",
+        "ready": "Ready {count}",
+        "progress": "In progress {count}",
+        "error": "Errors {count}"
+      },
+      "noMatch": "No documents with this status.",
+      "noSearchMatch": "No documents match your search.",
+      "emptyTitle": "You haven’t uploaded any documents yet.",
+      "emptyDetail": "Start with your menu, opening hours or FAQs. Your assistant will answer only with what they say.",
+      "loading": "Loading documents",
+      "loadError": "We couldn’t load your documents. Try again in a moment.",
+      "retry": "Try again"
+    },
+    "row": {
+      "size": {
+        "kb": "{value, number, integer} KB",
+        "mb": "{value, number, ::.#} MB"
+      },
+      "pasted": "Pasted text · {size}",
+      "status": {
+        "ready": "Ready · {count, plural, one {# passage} other {# passages}}",
+        "pending": "Queued",
+        "processing": "Processing…",
+        "unreadable": "Can’t be read",
+        "failed": "Couldn’t process"
+      },
+      "errors": {
+        "unsupportedFormat": "Askit can’t read this format. Save it as PDF, Word, PowerPoint, Excel, CSV, Markdown or text and upload it again.",
+        "contentMismatch": "Its content doesn’t match its extension, as if it had been renamed. Upload the original file.",
+        "fileUnreadable": "It can’t be opened: it’s damaged or password-protected. Fix it and upload it again.",
+        "noExtractableText": "It’s a scanned image with no text. Upload the original file or paste the text.",
+        "processingFailed": "We couldn’t process it, even after trying again. Replace it to try once more."
+      }
+    }
   }
 }

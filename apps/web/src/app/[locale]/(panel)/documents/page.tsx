@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { DocumentsOverview } from "@/features/documents/components/DocumentsOverview";
+import { DocumentsSkeleton } from "@/features/documents/components/DocumentsSkeleton";
 
 type Props = PageProps<"/[locale]/documents">;
 
@@ -9,11 +12,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-// The screen designed in 2a arrives in sub-phase 4f.
+// Design 2a. Adding, replacing and deleting documents arrive in sub-phase 4g.
 export default async function DocumentsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("documents");
 
-  return <h1 className="text-heading font-light sm:text-display">{t("title")}</h1>;
+  return (
+    <div className="flex flex-col gap-3 sm:gap-7">
+      <h1 className="text-heading font-light sm:text-display">{t("title")}</h1>
+      <Suspense fallback={<DocumentsSkeleton />}>
+        <DocumentsOverview />
+      </Suspense>
+    </div>
+  );
 }

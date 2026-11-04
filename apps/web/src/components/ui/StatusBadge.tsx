@@ -13,17 +13,21 @@ const dot: Record<Status, string> = {
 // Color never goes alone: the dot always comes with a text label.
 export function StatusBadge({
   status,
+  on = "card",
   children,
   className,
 }: {
   status: Status;
+  /** Control color on a card; raised (white) on an inset block, like a list row. */
+  on?: "card" | "inset";
   children: ReactNode;
   className?: string;
 }) {
   return (
     <span
       className={cx(
-        "inline-flex h-7 items-center gap-2 rounded-full bg-control px-3 text-label text-fg",
+        "inline-flex h-7 items-center gap-2 rounded-full px-3 text-label whitespace-nowrap text-fg",
+        on === "card" ? "bg-control" : "bg-raised",
         className,
       )}
     >

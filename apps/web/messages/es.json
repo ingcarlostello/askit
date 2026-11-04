@@ -900,6 +900,57 @@
   },
   "documents": {
     "metaTitle": "Documentos · Askit",
-    "title": "Documentos"
+    "title": "Documentos",
+    "summary": {
+      "storage": "Espacio usado",
+      "storageUsed": "{value, number, ::.#}<unit>MB</unit>",
+      "storageOf": "de {limit, number} MB · plan Pro",
+      "passages": "Pasajes que tu asistente puede consultar",
+      "passagesShort": "Pasajes para consultar",
+      "passagesFrom": "{count, plural, =0 {Todavía no hay nada que consultar} one {De # documento listo} other {De # documentos listos}}",
+      "attention": "Necesita tu atención",
+      "attentionCount": "{count, plural, =0 {Nada por revisar} one {# documento no se puede leer} other {# documentos no se pueden leer}}"
+    },
+    "list": {
+      "title": "Todos los documentos",
+      "subtitle": "Tu asistente solo responde con lo que hay en estos archivos",
+      "searchLabel": "Buscar documentos",
+      "searchPlaceholder": "Buscar documentos…",
+      "filterLabel": "Filtrar por estado",
+      "filters": {
+        "all": "Todos {count}",
+        "ready": "Listos {count}",
+        "progress": "En proceso {count}",
+        "error": "Con error {count}"
+      },
+      "noMatch": "No hay documentos con este estado.",
+      "noSearchMatch": "Ningún documento coincide con tu búsqueda.",
+      "emptyTitle": "Todavía no has subido documentos.",
+      "emptyDetail": "Empieza con tu carta, tus horarios o tus preguntas frecuentes. Tu asistente responderá solo con lo que digan.",
+      "loading": "Cargando documentos",
+      "loadError": "No pudimos cargar tus documentos. Inténtalo de nuevo en un momento.",
+      "retry": "Intentar de nuevo"
+    },
+    "row": {
+      "size": {
+        "kb": "{value, number, integer} KB",
+        "mb": "{value, number, ::.#} MB"
+      },
+      "pasted": "Texto pegado · {size}",
+      "status": {
+        "ready": "Listo · {count, plural, one {# pasaje} other {# pasajes}}",
+        "pending": "En cola",
+        "processing": "Procesando…",
+        "unreadable": "No se puede leer",
+        "failed": "No se pudo procesar"
+      },
+      "errors": {
+        "unsupportedFormat": "Askit no lee este formato. Guárdalo como PDF, Word, PowerPoint, Excel, CSV, Markdown o texto y vuelve a subirlo.",
+        "contentMismatch": "Su contenido no coincide con su extensión, como si le hubieran cambiado el nombre. Sube el archivo original.",
+        "fileUnreadable": "No se puede abrir: está dañado o tiene contraseña. Corrígelo y vuelve a subirlo.",
+        "noExtractableText": "Es una imagen escaneada sin texto. Sube el archivo original o pega el texto.",
+        "processingFailed": "No pudimos procesarlo, ni siquiera al reintentar. Reemplázalo para intentarlo otra vez."
+      }
+    }
   }
 }

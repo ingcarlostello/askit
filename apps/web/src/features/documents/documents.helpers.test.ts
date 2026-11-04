@@ -1,0 +1,145 @@
+import { describe, expect, it } from "vitest";
+import {
+  countByFilter,
+  fileSize,
+  filterDocuments,
+  isAnyInProgress,
+  matchesQuery,
+  parseStatusFilter,
+  summarizeDocuments,
+  toMegabytes,
+  usedPercent,
+} from "./documents.helpers";
+import type { DocumentStatus, StatusFilter } from "./documents.types";
+
+const MB = 1024 * 1024;
+
+function doc(file_name: string, status: DocumentStatus, chunk_count = 0) {
+  return { file_name, status, chunk_count };
+}
+
+const DOCS = [
+  doc("Carta primavera.pdf", "ready", 38),
+  doc("platos.xlsx", "ready", 64),
+  doc("horarios.md", "pending"),
+  doc("eventos-privados.pptx", "processing"),
+  doc("carta-escaneada.pdf", "error"),
+];
+
+describe("summarizeDocuments", () => {
+  it("counts the passages of ready documents only, and the ones in error", () => {
+    // A document queued again for re-indexing keeps its old chunks meanwhile.
+    const requeued = doc("folleto.pdf", "pending", 5);
+
+    expect(summarizeDocuments([...DOCS, requeued])).toEqual({
+      passages: 102,
+      readyCount: 2,
+      errorCount: 1,
+    });
+  });
+});
+
+describe("filterDocuments", () => {
+  it.each<[StatusFilter, string[]]>([
+    [
+      "all",
+      [
+        "Carta primavera.pdf",
+        "platos.xlsx",
+        "horarios.md",
+        "eventos-privados.pptx",
+        "carta-escaneada.pdf",
+      ],
+    ],
+    ["ready", ["Carta primavera.pdf", "platos.xlsx"]],
+    ["progress", ["horarios.md", "eventos-privados.pptx"]],
+    ["error", ["carta-escaneada.pdf"]],
+  ])("keeps the %s documents", (filter, names) => {
+    expect(filterDocuments(DOCS, filter, "").map((d) => d.file_name)).toEqual(names);
+  });
+
+  it("searches within the status filter", () => {
+    const docs = [...DOCS, doc("Menú de vinos.pdf", "ready", 3)];
+
+    expect(filterDocuments(docs, "error", "carta").map((d) => d.file_name)).toEqual([
+      "carta-escaneada.pdf",
+    ]);
+  });
+});
+
+describe("countByFilter", () => {
+  it("counts the documents of each filter", () => {
+    expect(countByFilter(DOCS)).toEqual({ all: 5, ready: 2, progress: 2, error: 1 });
+  });
+});
+
+describe("matchesQuery", () => {
+  it.each([
+    ["Carta primavera.pdf", "   ", true],
+    ["Carta primavera.pdf", "PRIMA", true],
+    ["Menú de vinos.pdf", "menu", true],
+    ["Alergenos.docx", "alérgenos", true],
+    ["horarios.md", "carta", false],
+  ])("%s matches %j: %s", (name, query, expected) => {
+    expect(matchesQuery(name, query)).toBe(expected);
+  });
+});
+
+describe("parseStatusFilter", () => {
+  it.each<[string | null, StatusFilter]>([
+    ["ready", "ready"],
+    ["progress", "progress"],
+    ["error", "error"],
+    [null, "all"],
+    ["", "all"],
+    ["deleted", "all"],
+  ])("reads %j as %s", (value, expected) => {
+    expect(parseStatusFilter(value)).toBe(expected);
+  });
+});
+
+describe("isAnyInProgress", () => {
+  it.each<[DocumentStatus[], boolean]>([
+    [["ready", "pending"], true],
+    [["processing"], true],
+    [["ready", "error"], false],
+    [[], false],
+  ])("%j: %s", (statuses, expected) => {
+    expect(isAnyInProgress(statuses.map((status) => ({ status })))).toBe(expected);
+  });
+});
+
+describe("fileSize", () => {
+  it.each([
+    [500, { unit: "kb", value: 1 }],
+    [12 * 1024, { unit: "kb", value: 12 }],
+    [MB - 1, { unit: "mb", value: 1 }],
+    [MB, { unit: "mb", value: 1 }],
+    [1.25 * MB, { unit: "mb", value: 1.3 }],
+  ])("%d bytes is %j", (bytes, expected) => {
+    expect(fileSize(bytes)).toEqual(expected);
+  });
+});
+
+describe("toMegabytes", () => {
+  it.each([
+    [0, 0],
+    // A few KB still show as used space.
+    [12 * 1024, 0.1],
+    [3.44 * MB, 3.4],
+    [10 * MB, 10],
+  ])("%d bytes is %d MB", (bytes, expected) => {
+    expect(toMegabytes(bytes)).toBe(expected);
+  });
+});
+
+describe("usedPercent", () => {
+  it.each([
+    [0, 100, 0],
+    [34, 100, 34],
+    [150, 100, 100],
+    [5, 0, 0],
+  ])("%d of %d is %d%%", (used, limit, expected) => {
+    expect(usedPercent(used, limit)).toBe(expected);
+  });
+});

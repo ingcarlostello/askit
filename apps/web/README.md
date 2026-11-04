@@ -21,11 +21,17 @@ Open http://localhost:3000. It always redirects to `/en`; Spanish is at `/es` (l
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript without emitting |
 | `npm run check:i18n` | Fails if a key exists in one language and not the other |
+| `npm test` | Vitest unit tests (`src/**/*.test.ts`, next to the file they test) |
 | `npm run gen:api-types` | Regenerates `src/lib/api/schema.d.ts` from the running API's OpenAPI (http://localhost:8000). Run it after any API schema change |
 
 ## Talking to the API
 
-All calls go through `src/lib/api/client.ts`, typed with the generated `schema.d.ts` (never edit it by hand). Server-to-server calls carry `INTERNAL_API_SECRET`; the waitlist action also forwards the visitor's IP (`src/utils/client-ip.utils.ts`) so the API can rate-limit per visitor.
+All calls go through `src/lib/api/client.ts`, typed with the generated `schema.d.ts` (never edit it by hand). Two kinds of calls:
+
+- **Server-to-server** (`apiPost`): they carry `INTERNAL_API_SECRET`. The waitlist action also forwards the visitor's IP (`src/utils/client-ip.utils.ts`), so the API can rate-limit per visitor.
+- **Dashboard reads** (`apiGet`): they carry the owner's Clerk session token (`getSessionToken` in `src/lib/auth/session.ts`), which the API verifies. Each feature's `*.service.ts` makes them from the server, for example `listDocuments`.
+
+The Documents page reads its list on the server and filters and searches it in the browser. The filter and the search live in the URL (`?status=…&q=…`), updated with `history.replaceState`. While a document is queued or processing, the page refreshes itself every few seconds.
 
 ## Dashboard sign-in
 

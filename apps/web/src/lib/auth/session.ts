@@ -12,3 +12,10 @@ export async function requireOwner(locale: string): Promise<string> {
   }
   return userId;
 }
+
+// The owner's Clerk session token, which the API verifies on each request
+// (sub-phase 4a). Null when signed out. Read per request, never cached.
+export async function getSessionToken(): Promise<string | null> {
+  const { getToken } = await auth();
+  return getToken();
+}
