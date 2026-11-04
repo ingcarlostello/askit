@@ -644,7 +644,7 @@
       "sections": {
         "operator": {
           "title": "Quién presta el servicio",
-          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bucaramanga, Santander, Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bogotá D.C., Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
         },
         "service": {
           "title": "Qué es Askit",
@@ -700,7 +700,7 @@
         },
         "law": {
           "title": "Ley aplicable",
-          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bucaramanga, salvo que la ley te permita acudir a otro juez.</p>"
+          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bogotá D.C., salvo que la ley te permita acudir a otro juez.</p>"
         },
         "contact": {
           "title": "Contacto",
@@ -716,7 +716,7 @@
       "sections": {
         "who": {
           "title": "Quiénes somos",
-          "body": "<p>Askit es operado por Carlos Tello desde Bucaramanga, Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello desde Bogotá D.C., Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
         },
         "collect": {
           "title": "Qué datos recogemos",
@@ -760,7 +760,7 @@
       "sections": {
         "controller": {
           "title": "Responsable del Tratamiento",
-          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
+          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bogotá D.C., Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
         },
         "scope": {
           "title": "Alcance",

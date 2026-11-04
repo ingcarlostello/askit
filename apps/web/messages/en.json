@@ -644,7 +644,7 @@
       "sections": {
         "operator": {
           "title": "Who provides the service",
-          "body": "<p>Askit is operated by Carlos Tello, an individual domiciled in Bucaramanga, Santander, Colombia. You can write to us at <mail>{email}</mail>.</p>"
+          "body": "<p>Askit is operated by Carlos Tello, an individual domiciled in Bogotá D.C., Colombia. You can write to us at <mail>{email}</mail>.</p>"
         },
         "service": {
           "title": "What Askit is",
@@ -700,7 +700,7 @@
         },
         "law": {
           "title": "Governing law",
-          "body": "<p>These terms are governed by the laws of Colombia. Any dispute will be settled by the courts of Bucaramanga, unless the law allows you to go to another court.</p>"
+          "body": "<p>These terms are governed by the laws of Colombia. Any dispute will be settled by the courts of Bogotá D.C., unless the law allows you to go to another court.</p>"
         },
         "contact": {
           "title": "Contact",
@@ -716,7 +716,7 @@
       "sections": {
         "who": {
           "title": "Who we are",
-          "body": "<p>Askit is operated by Carlos Tello from Bucaramanga, Colombia. For anything about privacy, write to us at <mail>{email}</mail>.</p>"
+          "body": "<p>Askit is operated by Carlos Tello from Bogotá D.C., Colombia. For anything about privacy, write to us at <mail>{email}</mail>.</p>"
         },
         "collect": {
           "title": "What we collect",
@@ -760,7 +760,7 @@
       "sections": {
         "controller": {
           "title": "Data controller",
-          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual domiciled in Bucaramanga, Santander, Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>.</p>"
+          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual domiciled in Bogotá D.C., Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>.</p>"
         },
         "scope": {
           "title": "Scope",
