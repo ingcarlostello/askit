@@ -21,6 +21,7 @@ src/askit_api/
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
 ├── documents/     documents and chunks (pgvector), isolated by business
+├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/

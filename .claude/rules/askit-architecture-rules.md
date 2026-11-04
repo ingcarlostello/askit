@@ -523,7 +523,7 @@ class StorageLimitReachedError(AppError):
 
 ## 17. RAG, LLMs and embeddings
 
-The query path is written by hand (plan 7.2). Ingestion uses **each format's library directly**, with no RAG framework: `pymupdf` (PDF), `python-docx` (DOCX), `python-pptx` (PPTX), `openpyxl` and `pandas` (XLSX, CSV), and the standard library for TXT and MD. Each library is used only inside its extractor.
+The query path is written by hand (plan 7.2). Ingestion uses **each format's library directly**, with no RAG framework: `pypdf` (PDF, [ADR 0002](../../docs/adr/0002-pdf-library.md)), `python-docx` (DOCX), `python-pptx` (PPTX), `openpyxl` (XLSX), and the standard library for CSV, TXT and MD. Each library is used only inside its extractor.
 
 ### Providers
 
@@ -624,7 +624,7 @@ Rules from the Xtrakto version that depended on its stack were left open in v1. 
 | D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote | No invented number; no CI without a remote | 18 |
 | D15 | Global client state | No library | The four lower levels are enough | 11 |
 | D16 | How `eval/` runs configurations | Evaluation endpoint that exists only in development | Compares chunking, top-k and models through the real pipeline | 1 |
-| D17 | Ingestion library | Format libraries directly (pymupdf, python-docx, python-pptx, openpyxl, pandas), no LlamaIndex | Fewer dependencies, full control of chunk metadata and citations | 17 |
+| D17 | Ingestion library | Format libraries directly (pypdf, python-docx, python-pptx, openpyxl, stdlib csv), no LlamaIndex. PDF changed from pymupdf to pypdf on 2026-11-04 (ADR 0002) | Fewer dependencies, full control of chunk metadata and citations | 17 |
 
 ### What changed from the Xtrakto rules
 
