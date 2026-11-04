@@ -1,0 +1,37 @@
+import { UserButton } from "@clerk/nextjs";
+import type { ReactNode } from "react";
+import { AskitLogo } from "@/components/brand/AskitLogo";
+import { Link } from "@/i18n/navigation";
+import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
+import { BottomBar } from "./BottomBar";
+import { SectionTabs } from "./SectionTabs";
+import { ToolsMenu } from "./ToolsMenu";
+import { ToolsRail } from "./ToolsRail";
+
+// The Pro dashboard's frame (plan, Phase 2; design 2a). Sections: top tabs on
+// desktop and tablet (their own row on tablet), the bottom bar on mobile.
+// Tools: the side rail on desktop, the side menu on tablet and mobile.
+export function DashboardShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-1 flex-col">
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
+        <div className="flex items-center gap-1 lg:contents">
+          <ToolsMenu className="-ml-2.5 lg:hidden" />
+          <Link href={DASHBOARD_HOME_PATH} className="shrink-0 rounded-full">
+            <AskitLogo title="Askit" className="h-7 sm:h-8" />
+          </Link>
+        </div>
+        <SectionTabs className="order-3 hidden basis-full sm:block lg:order-none lg:grow lg:basis-105" />
+        {/* The account menu (profile, sign out); its 44px box keeps the header steady while Clerk loads. */}
+        <div className="ml-auto grid size-11 place-items-center">
+          <UserButton />
+        </div>
+      </header>
+      <div className="flex flex-1 gap-6 px-4 pt-2 pb-3 sm:px-6 sm:pb-10 lg:px-8 lg:pt-3 lg:pb-12">
+        <ToolsRail className="hidden lg:flex" />
+        <main className="min-w-0 flex-1">{children}</main>
+      </div>
+      <BottomBar className="sm:hidden" />
+    </div>
+  );
+}

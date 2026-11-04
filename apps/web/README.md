@@ -27,6 +27,14 @@ Open http://localhost:3000. It always redirects to `/en`; Spanish is at `/es` (l
 
 All calls go through `src/lib/api/client.ts`, typed with the generated `schema.d.ts` (never edit it by hand). Server-to-server calls carry `INTERNAL_API_SECRET`; the waitlist action also forwards the visitor's IP (`src/utils/client-ip.utils.ts`) so the API can rate-limit per visitor.
 
+## Dashboard sign-in
+
+Clerk signs owners in, only on the dashboard and on `/[locale]/sign-in` and `/[locale]/sign-up` (route groups `(panel)` and `(auth)`); the landing never loads it. `src/lib/auth/AuthProvider.tsx` configures it per language (Clerk's EN/ES texts, with a few overrides from the `auth.clerk` messages) and in Lime / Neutral (the `--clerk-*` variables in `globals.css`).
+
+- `src/proxy.ts` runs Clerk's middleware, which only makes the session readable, and then next-intl.
+- The dashboard layout (`src/app/[locale]/(panel)/layout.tsx`) checks the session before rendering anything (`requireOwner` in `src/lib/auth/session.ts`), so a signed-out visitor gets a redirect to the sign-in page in their language. Code that reads data checks the session again. Why: `docs/adr/0004-dashboard-sign-in.md`.
+- The dashboard frame lives in `src/features/dashboard`. `dashboard.constants.ts` lists the sections and tools; a section without an `href` shows as "Coming soon" until the phase that builds it.
+
 ## Legal pages
 
 `/[locale]/terms`, `/privacy`, `/data-policy` and `/refunds` (route group `src/app/[locale]/(legal)`), rendered by `src/features/legal`. Their texts live in the `legal` namespace of `messages/*.json`; the date they were last updated is `LEGAL_UPDATED_AT` in `legal.constants.ts` and must match `DATA_POLICY_VERSION` in the API.

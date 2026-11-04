@@ -848,5 +848,58 @@
         }
       }
     }
+  },
+  "auth": {
+    "signInTitle": "Sign in · Askit",
+    "signUpTitle": "Create your account · Askit",
+    "clerk": {
+      "emailPlaceholder": "Enter your email address",
+      "passwordPlaceholder": "Enter your password",
+      "newPasswordPlaceholder": "Create a password",
+      "signUpLink": "Sign up"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "sections": "Sections",
+      "tools": "Tools",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "soon": "Coming soon"
+    },
+    "sections": {
+      "overview": {
+        "label": "Overview",
+        "short": "Overview"
+      },
+      "documents": {
+        "label": "Documents",
+        "short": "Documents"
+      },
+      "conversations": {
+        "label": "Conversations",
+        "short": "Chats"
+      },
+      "assistant": {
+        "label": "Assistant",
+        "short": "Assistant"
+      },
+      "widget": {
+        "label": "Widget & link",
+        "short": "Widget"
+      }
+    },
+    "tools": {
+      "test": "Test my bot",
+      "uncovered": "Uncovered questions",
+      "usage": "Usage",
+      "billing": "Billing",
+      "account": "Account",
+      "support": "Support"
+    }
+  },
+  "documents": {
+    "metaTitle": "Documents · Askit",
+    "title": "Documents"
   }
 }

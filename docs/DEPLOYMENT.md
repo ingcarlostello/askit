@@ -92,16 +92,19 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `NEXT_PUBLIC_APP_URL` | `https://askit.site` | Public URL of the web app, for metadata, the sitemap and social images | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
+| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
 
-Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing.
+Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
 **Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`.
 
 ## Clerk (dashboard sign-in)
 
 - **Application:** `Askit`, in the owner's Clerk workspace.
-- **Development instance** (`*.clerk.accounts.dev`): local work during Phase 4. Its JWKS URL goes in `apps/api/.env`; the web's keys are added with the sign-in pages (sub-phase 4e).
-- **Production instance:** set up at the close of Phase 4, on the domain `askit.site` (Clerk shows the DNS records for Hostinger), with **invite-only** access until Phase 8: only invited owners can sign up.
+- **Development instance** (`*.clerk.accounts.dev`): local work during Phase 4. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local`. Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
+- **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
+- **Production instance:** set up at the close of Phase 4, on the domain `askit.site` (Clerk shows the DNS records for Hostinger), with **invite-only** access until Phase 8: only invited owners can sign up. Each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 

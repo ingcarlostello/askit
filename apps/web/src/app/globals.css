@@ -1,3 +1,6 @@
+/* Clerk's styles go between Tailwind's base and its utilities (see
+   src/lib/auth/AuthProvider.tsx), so utility classes can restyle them. */
+@layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
 
 /*
@@ -204,6 +207,26 @@
 
 @utility shadow-card {
   box-shadow: var(--card-shadow);
+}
+
+/*
+ * Clerk (dashboard sign-in, sign-up and account menu) in Lime / Neutral, in
+ * both themes. Clerk reads these variables; pill shapes are set in
+ * src/lib/auth/AuthProvider.tsx.
+ */
+:root {
+  --clerk-color-primary: --theme(--color-inverse);
+  --clerk-color-primary-foreground: --theme(--color-on-inverse);
+  --clerk-color-foreground: --theme(--color-fg);
+  --clerk-color-muted-foreground: --theme(--color-fg-muted);
+  --clerk-color-background: --theme(--color-card);
+  --clerk-color-input: --theme(--color-inset);
+  --clerk-color-input-foreground: --theme(--color-fg);
+  --clerk-color-neutral: --theme(--color-fg);
+  --clerk-color-danger: --theme(--color-danger);
+  --clerk-color-warning: --theme(--color-warning);
+  --clerk-font-family: --theme(--font-sans);
+  --clerk-border-radius: --theme(--radius-lg);
 }
 
 /* Diagonal hatch: highlighted data point and empty states */
