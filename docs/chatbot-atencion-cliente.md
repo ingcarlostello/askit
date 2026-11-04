@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases) was written here first; copy it to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases) and v35 (sub-phase 4a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v34
+> **Version:** v35
 > **Last updated:** 2026-11-04
 
 ---
@@ -582,7 +582,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Sub-phase | What it delivers |
 |---|---|
-| **4a** | API: verifies Clerk session tokens, creates the owner's business, `documents` and `chunks` tables with pgvector and Row-Level Security |
+| **4a** ✅ | API: verifies Clerk session tokens, creates the owner's business, `documents` and `chunks` tables with pgvector and Row-Level Security |
 | **4b** | API: one extractor per format, detection by actual content (magic bytes), chunking by format, synthetic fixtures |
 | **4c** | API: upload, list, replace, delete and paste text; originals in R2; validation; 10 MB limit |
 | **4d** | API: Voyage embeddings and the background task (pending → processing → ready / error), idempotent, recovering each business's stuck documents |
@@ -591,7 +591,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **Close** | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
 
 - [ ] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e).
-- [ ] **One business per Clerk account**; until Phase 8 creates it after payment, it's created on the owner's first dashboard visit (4a).
+- [x] **One business per Clerk account**; until Phase 8 creates it after payment, it's created on the owner's first dashboard visit (4a). *(2026-11-04)*
 - [ ] Upload of PDF, TXT, MD, DOCX, PPTX, XLSX and CSV, and pasting text (4c).
 - [ ] One extractor per format behind a common interface (`extract(file) → [blocks with text + location]`) (4b).
 - [ ] Text extraction → chunking by format (section 5.4; size and overlap to be measured) → embeddings (Voyage `voyage-4`, 1024 dimensions) → storage with `business_id` (4b, 4d).
@@ -797,6 +797,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - **2026-11-03 (v32, cont.)** — Phase 2 split into sub-phases 2a–2d, each designed right before the phase that builds it; the Pro dashboard is built one section per phase (Phases 4–8). Local Docker Postgres + pgvector is added only when it pays off (most likely Phase 4, for the isolation and RLS tests); until then development uses the Neon `dev` and `test` branches.
 - **2026-11-04 (v33)** — Sub-phase 2a approved: the Documents section of the Pro dashboard is designed in a new canvas, "Askit · Fase 2a · Documents" (19 boards). It covers desktop, tablet and mobile with documents (EN / ES); the empty and loading states; and rejected file, 10 MB full and confirm delete, on desktop in EN / ES and on mobile in ES. Decisions: the dark KPI card shows storage used ("X MB of 10 MB · Pro plan") instead of a document count. The upload zone shows "10 MB in total", with no per-file limit, and shows a progress bar only while a file uploads (gone when it finishes). The "How to prepare your documents" guide follows the order of 5.4. Each row shows ready (with passages), processing, queued, uploading %, or error with a translated reason. "Re-index all documents" is removed, because re-indexing is our operation; each row keeps "Replace" (EN / ES). The brand kit v1 logo is used. Tablet is drawn only in the main state, because it shares the desktop layout; the other mobile states are drawn only in ES, the longer text, while the app supports both languages everywhere. Dark mode is not drawn and is checked in code in Phase 4. Follow-up: copy v33 to the Spanish plan. Next: Phase 4.
 - **2026-11-04 (v34)** — Phase 4 expanded into sub-phases 4a–4f plus a production close, all on the branch `feat/4-document-ingestion` and merged into `main` at the close. Basic Clerk sign-in (sign in, sign out, the API verifies the session token) moves from Phase 7 to Phase 4; Phase 7 keeps the sign-up required for the demo and adds a dashboard gate before opening sign-ups. Decisions: one business per Clerk account, created on the first dashboard visit until Phase 8; Voyage `voyage-4` with 1024 dimensions; API statuses pending / processing / ready / error, with pending shown as "Queued"; no Docker yet, and tests run on the Neon `test` branch also as `askit_app`, so Row-Level Security is tested for real; the dashboard is invite-only until Phase 8. Corrections: ingestion uses each format's own library with no framework (7.2 and 11, matching the architecture rules, D17); Neon uses the direct connection and pgvector is created by the migrations. Open for 4b: the PDF library (`pymupdf` is AGPL-3.0; proposal `pypdf`). Follow-up: copy v34 to the Spanish plan.
+- **2026-11-04 (v35)** — Sub-phase 4a done, on the branch `feat/4-document-ingestion`. The API verifies Clerk session tokens (development instance "Askit") and `GET /businesses/me` returns the owner's business, created on the first call. New tables: `businesses`; `documents` and `chunks` with pgvector (`vector(1024)`) and Row-Level Security for `askit_app`. Each transaction is scoped to one business, even after mid-request commits; a composite foreign key keeps each chunk on a document of its own business. How it works is recorded in the first ADR (`docs/adr/0001`), and rule 16 now also allows `set_config(..., true)`. Tests run the API as `askit_app` on the Neon `test` branch: 48 passing, including 9 isolation tests. Follow-ups: the dashboard gate before Phase 7 opens sign-ups; in 4c, test the query filter on its own. Next: 4b (extractors and chunking). Follow-up: copy v35 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
