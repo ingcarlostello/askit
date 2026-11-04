@@ -159,7 +159,7 @@ The guide is also written in English and Spanish (5.6).
 - Pro dashboard: the 10 sections, empty states, errors, toasts, the "How to prepare your documents" guide.
 - Widget and public link: greeting, buttons, fixed texts.
 - Fixed bot messages: rejections (section 6), contact channel and blocked chat.
-- Emails (Resend): waitlist confirmation, launch notice and limit warnings at 80% and 100%.
+- Emails (Resend): launch notice to the waitlist and limit warnings at 80% and 100%. There is no confirmation email at sign-up (decided 2026-11-03, v32).
 - Legal texts: terms of service, privacy policy and data processing policy (Law 1581).
 - Brand: tagline ("Respuestas reales, 24/7." / "Real answers, 24/7.", see 1.4), Open Graph image and "Funciona con / Powered by askit" badges (already in ES and EN in the kit).
 
@@ -243,7 +243,7 @@ Every question the bot couldn't answer is saved and shown to the business owner.
 | Database | PostgreSQL + pgvector | Neon | Documents, chunks, embeddings and the owning business's `business_id` |
 | LLM | DeepSeek (API, for now) | — | Answer generation |
 | Embeddings | Voyage `voyage-4` (see 7.1) | — | Vectorizing documents and questions |
-| Email | Resend | — (sent from the API) | Waitlist confirmation and limit warnings to the owner |
+| Email | Resend | — (sent from the API) | Launch notice to the waitlist and limit warnings to the owner |
 | Original files | Cloudflare R2 (private bucket) | — | Keep the file the owner uploads so it can be reindexed |
 
 Everything lives in a **monorepo** (see 7.4).
@@ -257,7 +257,7 @@ Everything lives in a **monorepo** (see 7.4).
 - Every retrieval query filters by `business_id`.
 - Document operations check permissions.
 - **Row-Level Security** in Postgres as a second barrier (decided 2026-11-03): every table with `business_id` has a policy that only shows the rows of the request's business. It's in addition to the filter, not a replacement.
-- **Only the API touches the database** (decided 2026-11-03), including the waitlist: the landing form calls an API endpoint and the confirmation email goes out from the API. The web app has no `DATABASE_URL` and no Resend key.
+- **Only the API touches the database** (decided 2026-11-03), including the waitlist: the landing form calls an API endpoint, and the API sends every email (the launch notice; there is no confirmation email at sign-up). The web app has no `DATABASE_URL` and no Resend key.
 - Explicit test: a query to the restaurant **never** retrieves the clinic's policy.
 
 **Decided:** Option A (Next.js + FastAPI). It diversifies the portfolio compared to Xtrakto (all TypeScript).

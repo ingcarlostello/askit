@@ -62,7 +62,7 @@ No Turborepo, Nx or `packages/`: two apps in two languages with nothing to share
 ### Dependency rules
 
 - **Always** let the two apps talk only over HTTP. `apps/web` calls the API's public endpoints; it never imports Python code, reads API files or shares a database model with it.
-- **Always** treat `apps/api` as the single owner of the database, R2 and email: schema, migrations, queries, pgvector, files and Resend. This includes the waitlist: the landing's form calls an API endpoint, and the confirmation email is sent from the API. `apps/web` has no `DATABASE_URL` and no Resend key.
+- **Always** treat `apps/api` as the single owner of the database, R2 and email: schema, migrations, queries, pgvector, files and Resend. This includes the waitlist: the landing's form calls an API endpoint, and the API sends every email (the launch notice; there is no confirmation email at sign-up). `apps/web` has no `DATABASE_URL` and no Resend key.
 - **Never** import from `apps/*` inside `eval/`. Evaluation scripts call the API like a client, so they measure what users get. To compare configurations (chunking, top-k, threshold, model), the API exposes an **evaluation endpoint that only exists in development**: it accepts overrides, and in production it is not registered at all (it doesn't exist, not just "forbidden").
 - **Never** create a shared package "just in case". If real code ever needs sharing, it is an ADR first.
 - A change that touches web and API at the same time goes in one PR (plan 7.4), with the API change first in the commit order.
