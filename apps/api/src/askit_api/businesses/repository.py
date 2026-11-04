@@ -1,0 +1,21 @@
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from askit_api.businesses.models import Business
+
+
+async def find_by_owner(session: AsyncSession, owner_user_id: str) -> Business | None:
+    statement = select(Business).where(Business.owner_user_id == owner_user_id)
+    return (await session.execute(statement)).scalar_one_or_none()
+
+
+async def insert_unless_owned(session: AsyncSession, owner_user_id: str) -> Business | None:
+    """Creates the owner's business, or returns None if they already have one."""
+    statement = (
+        insert(Business)
+        .values(owner_user_id=owner_user_id)
+        .on_conflict_do_nothing(index_elements=[Business.owner_user_id])
+        .returning(Business)
+    )
+    return (await session.execute(statement)).scalar_one_or_none()

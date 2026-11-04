@@ -41,10 +41,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Business
+         * @description The signed-in owner's business, created on the first call.
+         */
+        get: operations["get_my_business_businesses_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BusinessOut */
+        BusinessOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** @enum {string} */
         BusinessType: "restaurant" | "store" | "services" | "other";
         /** ErrorDetail */
@@ -158,6 +191,35 @@ export interface operations {
             };
             /** @description Too many sign-ups from this IP */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_my_business_businesses_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

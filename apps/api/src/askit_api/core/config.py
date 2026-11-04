@@ -16,8 +16,11 @@ class Settings(BaseSettings):
     database_url: str = Field(min_length=1)
     # Shared with the web server: proves a server-to-server call is ours.
     internal_api_secret: SecretStr = Field(min_length=INTERNAL_SECRET_MIN_LENGTH)
-    # Comma-separated, e.g. "http://localhost:3000,https://askit.site".
+    # Comma-separated, e.g. "http://localhost:3000,https://askit.site". Also the
+    # origins allowed to have issued a Clerk session token (its `azp` claim).
     allowed_origins: Annotated[list[str], NoDecode] = Field(min_length=1)
+    # Public keys of the Clerk instance that signs session tokens (rules, 8).
+    clerk_jwks_url: str = Field(pattern=r"^https://\S+$")
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

@@ -18,7 +18,8 @@ Open http://localhost:8000/health (returns `{"status": "ok"}`) or http://localho
 ```text
 src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
-├── core/          config (settings), db, errors, security, rate_limit, logging, i18n
+├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
+├── businesses/    the owner's business (GET /businesses/me)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -33,6 +34,12 @@ Each feature package has the same roles (see `.claude/rules/askit-architecture-r
 
 New migration: `uv run --env-file .env alembic revision -m "describe the change"`. Never edit a migration that already ran on Neon; add a new one.
 
+## Dashboard sign-in
+
+Dashboard endpoints take the Clerk session token in `Authorization: Bearer <token>`. The API checks it against Clerk's public keys (`CLERK_JWKS_URL`): RS256 signature, lifetime, a session id, and an authorized party (`azp`) among `ALLOWED_ORIGINS`. The owner's id comes only from that token. Any rejection is the same `401 UNAUTHORIZED`; if Clerk can't be reached, the request fails with a 500 instead of signing the person out.
+
+`GET /businesses/me` returns the signed-in owner's business and creates it on the first call: one business per Clerk account, until Phase 8 creates it after payment.
+
 ## Waitlist
 
 `POST /waitlist` is called only by the web server, never by a browser: it requires the `X-Internal-Secret` header (`INTERNAL_API_SECRET`, the same value in Vercel and Railway). The web forwards the visitor's IP in `X-Client-IP`, used only in memory to allow 5 sign-ups per IP every 10 minutes. A new email and one already on the list both get `202`, so the API never reveals who signed up. No email is sent at sign-up: the only email is the launch notice.
@@ -46,7 +53,7 @@ uv run mypy
 uv run --env-file .env pytest
 ```
 
-Database tests need `TEST_DATABASE_URL` (a Neon branch reserved for tests, as the owner role); without it they are skipped and pytest says so.
+Database tests run on a Neon branch reserved for tests and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so. To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Tests never call Clerk: they sign their own tokens with a local key.
 
 ## OpenAPI
 

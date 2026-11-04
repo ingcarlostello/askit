@@ -4,6 +4,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from askit_api.businesses.router import router as businesses_router
+from askit_api.core.auth import JwksSigningKeySource
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_handlers
@@ -29,6 +31,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.session_factory = create_session_factory(engine)
     app.state.waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
+    # Fetches Clerk's public keys lazily, on the first dashboard request.
+    app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
 
     register_exception_handlers(app)
     # Added last so it wraps everything, including the 500 responses.
@@ -45,4 +49,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(waitlist_router)
+    app.include_router(businesses_router)
     return app

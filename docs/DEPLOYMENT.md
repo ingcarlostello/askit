@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist). Clerk, Polar, DeepSeek, Voyage, Resend, Cloudflare R2 and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist) and the parts of Phase 4 built so far (Clerk sign-in, still on its development instance). Polar, DeepSeek, Voyage, Resend, Cloudflare R2 and Sentry are added in the phases that use them.
 
 ## Overview
 
@@ -44,6 +44,8 @@ MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_app_role_password
 
 Running step 2 again rotates the password (then update `DATABASE_URL` where it is used).
 
+On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATABASE_URL`, next to `TEST_DATABASE_URL` (the owner): the API under test connects as `askit_app`, so the tests exercise Row-Level Security as in production.
+
 **Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
 
 ## Railway (API)
@@ -62,11 +64,12 @@ Running step 2 again rotates the password (then update `DATABASE_URL` where it i
 | `DATABASE_URL` | `postgresql://askit_app:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, role `askit_app`, direct connection | Yes |
 | `MIGRATIONS_DATABASE_URL` | `postgresql://askit_owner:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, owner role. Only the pre-deploy migration uses it | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
-| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser | No |
+| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`) | No |
+| `CLERK_JWKS_URL` | `https://clerk.askit.site/.well-known/jwks.json` | Public keys of the Clerk instance that signs dashboard session tokens (see Clerk below) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL` is new in Phase 4: set it **before** Phase 4 reaches `main`, or the API won't start.
 
-**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`, and `curl -X POST https://api.askit.site/waitlist` without the secret returns `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
+**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 
 ## Vercel (web)
 
@@ -86,6 +89,16 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing.
 
 **Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`.
+
+## Clerk (dashboard sign-in)
+
+- **Application:** `Askit`, in the owner's Clerk workspace.
+- **Development instance** (`*.clerk.accounts.dev`): local work during Phase 4. Its JWKS URL goes in `apps/api/.env`; the web's keys are added with the sign-in pages (sub-phase 4e).
+- **Production instance:** set up at the close of Phase 4, on the domain `askit.site` (Clerk shows the DNS records for Hostinger), with **invite-only** access until Phase 8: only invited owners can sign up.
+- **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
+- Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
+
+**Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key.
 
 ## Hostinger (domain and DNS)
 
