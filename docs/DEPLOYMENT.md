@@ -48,8 +48,9 @@ Running step 2 again rotates the password (then update `DATABASE_URL` where it i
 
 ## Railway (API)
 
-- **Project:** `askit`, service `api`, connected to the GitHub repository, branch `main`, region **US East (Virginia)**.
-- **Root Directory:** `apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
+- **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
+- **Root Directory:** `/apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
+- **Follow-up before 2026-12-01:** Railway retires Config as Code on that date. Move the pre-deploy command and health check below into the service settings (or Railway's Infrastructure as Code) before then.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
 - **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
@@ -71,7 +72,9 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 
 - **Project:** `askit`, connected to the GitHub repository; production branch `main`, a preview per branch.
 - **Root Directory:** `apps/web`. Framework Next.js; install and build commands are the defaults (`npm install`, `npm run build`).
-- **Domains:** `askit.site` (production) and `www.askit.site` redirecting to it.
+- **Domains:** `askit.site` (production) and `www.askit.site` redirecting to it (307). The `*.vercel.app` URLs are behind Vercel Authentication; only the custom domain is public.
+- **Variable types:** `NEXT_PUBLIC_*` must be type **Config** (Vercel refuses to save a public variable as Secret, and a Secret can't be switched later: delete and recreate it). `INTERNAL_API_SECRET` is **Secret**.
+- `NEXT_PUBLIC_*` values are baked in at build time: after changing one, redeploy.
 
 | Variable | Example | What it is | Public |
 |---|---|---|---|
@@ -90,13 +93,14 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 
 | Type | Name | Value | For |
 |---|---|---|---|
-| `A` | `@` | The IP Vercel shows for the domain (e.g. `76.76.21.21`) | Web |
-| `CNAME` | `www` | The target Vercel shows (e.g. `cname.vercel-dns.com`) | Web |
+| `A` | `@` | The IP Vercel shows for the domain (e.g. `216.198.79.1`) | Web |
+| `CNAME` | `www` | `askit.site` (resolves to Vercel's IP; Vercel also accepts the target it shows) | Web |
+| `TXT` | `_vercel` | `vc-domain-verify=askit.site,…` and `vc-domain-verify=www.askit.site,…` (two records) | Vercel domain check: the domain was linked to another Vercel account before |
 | `CNAME` | `api` | The target Railway shows (e.g. `xxxxxxxx.up.railway.app`) | API |
 | `TXT` | `_railway-verify.api` | The value Railway shows | API domain check |
 | `MX` / `TXT` | `@` | The records of the email forwarding service (below) | Email |
 
-Remove any default `A`/`CNAME` records Hostinger created for `@` and `www` (parking page) before adding Vercel's.
+Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
 
 **Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP and `nslookup api.askit.site 1.1.1.1` returns Railway's target.
 
@@ -104,6 +108,15 @@ Remove any default `A`/`CNAME` records Hostinger created for `@` and `www` (park
 
 `hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox, and nothing is sent from it yet. Sending (the launch email) is set up with Resend when the demo opens.
 
-The forwarding service, its MX/TXT records and the destination inbox are recorded here when it is set up.
+- **Service:** ImprovMX (free plan), account of the owner's Gmail. Domain `askit.site` with the catch-all alias `*@askit.site` → the owner's Gmail (covers `hola@`).
+- **Records in Hostinger:**
+
+| Type | Name | Priority | Value |
+|---|---|---|---|
+| `MX` | `@` | 10 | `mx1.improvmx.com` |
+| `MX` | `@` | 20 | `mx2.improvmx.com` |
+| `TXT` | `@` | — | `v=spf1 include:spf.improvmx.com ~all` |
+
+- The free plan only receives. Replying as `hola@askit.site` needs SMTP (ImprovMX Premium or Resend); when Resend is added for the launch email, its `include:` goes into this same SPF record (one SPF record per domain).
 
 **Check:** an email sent to `hola@askit.site` from another account arrives in the owner's inbox.
