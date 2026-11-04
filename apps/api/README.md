@@ -20,6 +20,7 @@ src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
+├── documents/     documents and chunks (pgvector), isolated by business
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -33,6 +34,10 @@ Each feature package has the same roles (see `.claude/rules/askit-architecture-r
 - `DATABASE_URL`: `askit_app`, which owns nothing, so it can never bypass Row-Level Security. Migrations grant it only what the API needs.
 
 New migration: `uv run --env-file .env alembic revision -m "describe the change"`. Never edit a migration that already ran on Neon; add a new one.
+
+## Isolation between businesses
+
+Every table with a `business_id` has a Row-Level Security policy for `askit_app`, on top of the `business_id` filter in each query. Call `bind_business(session, business_id)` (`core/db.py`) at the start of the request: from then on, every transaction of that session sees and writes only that business's rows, even after a commit. An unbound session sees nothing. Details and reasons: `docs/adr/0001-business-scoped-sessions-for-rls.md`.
 
 ## Dashboard sign-in
 

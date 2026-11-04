@@ -493,7 +493,7 @@ class StorageLimitReachedError(AppError):
 - **Always** filter retrieval (pgvector search) by `business_id` **inside the SQL query**, never by filtering results afterwards.
 - **Always** keep an explicit test that a question to one business never retrieves another business's chunks (plan 7, Phase 6).
 - **Always** enable **Row-Level Security** as a second barrier on every table that has a `business_id`, with a policy that compares it to the current business of the transaction.
-  - The API sets that value per transaction with `SET LOCAL` (never a plain `SET`, which would leak to the next request through the connection pool).
+  - The API sets that value per transaction with `SET LOCAL`, or `set_config(..., true)`, its form with bind parameters (never a plain `SET` or `set_config(..., false)`, which would leak to the next request through the connection pool). How it is wired: [ADR 0001](../../docs/adr/0001-business-scoped-sessions-for-rls.md).
   - The app connects with a database role that does **not** own the tables and cannot bypass RLS; migrations run with a separate owner role.
   - RLS never replaces the `business_id` filter in the query: both are required, and the isolation test checks each one on its own.
   - Tables without `business_id` (accounts, waitlist, processed webhook events) are only reached by their own service.

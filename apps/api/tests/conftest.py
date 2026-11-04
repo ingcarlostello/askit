@@ -15,11 +15,11 @@ from jwt import PyJWK
 from jwt.algorithms import RSAAlgorithm
 from pydantic import SecretStr
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
-from askit_api.core.db import create_engine
+from askit_api.core.db import create_engine, create_session_factory
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
@@ -121,6 +121,16 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
     """
     engine = create_engine(migrated_database_url)
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE waitlist_entries, businesses"))
+        await connection.execute(text("TRUNCATE waitlist_entries, businesses, documents, chunks"))
     yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
+async def app_sessions(db_engine: AsyncEngine) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """Sessions as askit_app, built like the API's, so Row-Level Security applies."""
+    if TEST_APP_DATABASE_URL is None:
+        pytest.skip("TEST_APP_DATABASE_URL is not set")
+    engine = create_engine(TEST_APP_DATABASE_URL)
+    yield create_session_factory(engine)
     await engine.dispose()

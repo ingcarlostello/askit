@@ -31,6 +31,7 @@ The browser never calls the API for the waitlist: the web server does, with a sh
   - `askit_app` is the API's role (`DATABASE_URL`). It owns nothing and only has the grants each migration gives it, so it can never bypass Row-Level Security.
   - **Never create `askit_app` from the Neon console, CLI or API:** roles made there get `BYPASSRLS` and membership in `neon_superuser`, which reads and writes every table. Migration `0001` creates it in SQL, without login.
 - **Connection strings:** use the **direct** (non-pooled) one for both roles, with `?sslmode=require`.
+- **Extensions:** `vector` (pgvector), created by migration `0003` as `askit_owner`. Nothing to enable in the console.
 
 Set up a new branch (or rebuild one):
 
