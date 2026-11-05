@@ -52,8 +52,8 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
-- **Root Directory:** `/apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
-- **Follow-up before 2026-12-01:** Railway retires Config as Code on that date. Move the pre-deploy command and health check below into the service settings (or Railway's Infrastructure as Code) before then.
+- **Root Directory:** `/apps/api`.
+- **Service settings, not a config file:** the pre-deploy command and the health check below are set in the service's Settings → Deploy. The repository has no Railway config file: Config as Code retires on 2026-12-01, and the old `railway.json` was never read (no config file path was set), so until 2026-11-04 the pre-deploy step didn't run. Phase 4's migrations ran once it was set in the settings.
 - **Plan:** the account is on Railway's trial (on 2026-11-04 it showed 29 days or USD 4.97 left). Move to a paid plan before it ends, or the API goes offline.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.

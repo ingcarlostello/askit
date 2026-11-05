@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done) and v43 (Phase 4 end-to-end test) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test) and v44 (Phase 4 finished) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v43
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
+> **Version:** v44
 > **Last updated:** 2026-11-04
 
 ---
@@ -563,7 +563,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 **Phase 3 follow-ups:**
 - [ ] Add the owner's phone to the data policy (Decreto 1377 asks for it) as soon as there is one.
-- [ ] Before 2026-12-01: move the API's pre-deploy command and health check from `railway.json` to the Railway service settings (Railway retires Config as Code that day).
+- [x] Before 2026-12-01: move the API's pre-deploy command and health check from `railway.json` to the Railway service settings (Railway retires Config as Code that day). *(2026-11-04, at the close of Phase 4; `railway.json` deleted)*
 - [ ] Gmail filter so mail to `@askit.site` never goes to Spam (owner).
 - [ ] English LinkedIn banner for the brand kit.
 - A test sign-up (`prueba-produccion@example.com`) stays in production on purpose.
@@ -590,7 +590,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **4f** ✅ | Web: the Documents screen designed in sub-phase 2a, read-only: summary cards, the list with search and status filter (in the URL), its states (empty, loading, error, no match) and automatic refresh while documents process; the API client that sends the owner's session (moved from 4e); Vitest |
 | **4g** ✅ | Web: upload and replace files straight from the browser to the API, with progress; rejected file; the "Add documents" card with the "How to prepare your documents" guide; the "10 MB full" state (split from 4f on 2026-11-04) |
 | **4h** ✅ | Web: paste text and delete a document with confirmation, both through server actions (split from 4g on 2026-11-04) |
-| **Close** | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
+| **Close** ✅ | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
 
 - [x] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e). *(2026-11-04)*
 - [x] **One business per Clerk account**; until Phase 8 creates it after payment, it's created on the owner's first dashboard visit (4a). *(2026-11-04)*
@@ -605,7 +605,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c). *(2026-11-04)*
 - [x] Dashboard shell (top tabs, side rail, side menu, mobile bottom bar) with only the Documents section active (4e). *(2026-11-04)*
 - [x] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f, 4g, 4h). *(2026-11-04)*
-- [ ] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close).
+- [x] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close). *(2026-11-04)*
 
 **Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
 
@@ -837,6 +837,18 @@ Prices are set after validating the scope with potential clients (they depend on
   - **The rest:** search and status filter (kept in the URL after a reload); replace; delete (cancel, Escape, confirm); the storage limit (with a local 1 MB limit, a file was turned down in the browser and by the API); EN / ES, light / dark, mobile, tablet and desktop.
   - **Fix:** on phones 375 px wide or less, the mobile bottom bar cut "Documentos" to "Document…". Its labels no longer truncate, as in design 2a, so they stay whole down to 360 px; at 320 px, "Resumen" and "Documentos" touch.
   - **Follow-ups:** one small file once took 22 s to process, while every other took 2–3 s and it didn't happen again; the processing log should time each step (R2, extraction, Voyage, saving) so such a delay can be traced. Before the public demo (Phase 7): every page, the landing included, sends the browser all the app's messages, legal texts included; each layout should pass only the ones its client components use. Copy v43 to the Spanish plan.
+- **2026-11-04 (v44)** — Phase 4 finished: the close put it in production, merged into `main` through pull request #2.
+  - **Clerk:** a production instance on `askit.site`, copied from development, with its five DNS records in Hostinger (DNS, SSL and email verified). Sign-up is **invite-only** until Phase 8. Sign-in is by email, with a code or a password. Decision: Google is off in production, because it needs our own OAuth client from Google Cloud; it comes back when the demo opens sign-ups (Phase 7).
+  - **Keys:** a production R2 token limited to the `askit-documents` bucket, and a production Voyage key, both in Railway. The `pk_live_`/`sk_live_` keys are in Vercel Production; Preview keeps the development keys.
+  - **Deviation:** Railway wasn't reading `apps/api/railway.json`, so the pre-deploy migration never ran and the new API started on the Phase 3 schema. The pre-deploy command (`alembic upgrade head`) and the health check are now set in the service's settings, and migrations 0002–0004 ran on Neon `main` (pgvector, tables, Row-Level Security). `DEPLOYMENT.md` is corrected.
+  - **Checked on askit.site:** the owner accepted the invitation and signed in. A synthetic Markdown reached "Ready · 3 passages"; its chunks were stored in Neon `main` with the business, section, a 1,024-dimension `voyage-4` embedding. Deleting it left 0 documents and 0 chunks.
+  - **Follow-ups:**
+    - Railway's trial ends around 2026-12-04: move to a paid plan before then, or the API goes offline.
+    - `apps/api/railway.json`, which Railway never read, is deleted.
+    - The production dashboard redirects signed-out visitors inside the streamed page (a `NEXT_REDIRECT` the browser follows), not with an HTTP 307 as locally; nothing of the dashboard shows, but check why.
+    - Copy v44 to the Spanish plan.
+
+  Next: Phase 5 (RAG chat with sources).
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
