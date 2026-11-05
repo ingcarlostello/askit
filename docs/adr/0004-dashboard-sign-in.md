@@ -1,8 +1,10 @@
 # ADR 0004: Dashboard sign-in with Clerk — where the session is checked
 
-- **Status:** accepted
+- **Status:** accepted, amended by [ADR 0005](0005-dashboard-redirect-in-proxy.md)
 - **Date:** 2026-11-04
 - **Phase:** 4e
+
+> **Amended:** the 307 described below only held in development. In a production build Next sends the root layout first, so the layout's redirect came after a 200. The proxy now redirects signed-out visitors before rendering; the layout and data-read checks stay as the protection (ADR 0005).
 
 ## Context
 
