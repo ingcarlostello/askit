@@ -7,6 +7,9 @@ import { useDashboardSections } from "../hooks/use-dashboard-sections";
 
 const ITEM = "flex min-h-14 flex-col items-center justify-center gap-1 text-caption";
 const ICON = "grid h-8 w-14 place-items-center rounded-full";
+// Never cut: on a 360 px phone "Documentos" is a few pixels wider than its
+// fifth of the bar, and the centered text borrows them from its neighbors.
+const LABEL = "whitespace-nowrap";
 
 // Mobile: the five main sections in a bar fixed to the bottom of the screen.
 // The open one has a pale lime pill behind its icon.
@@ -30,7 +33,7 @@ export function BottomBar({ className }: { className?: string }) {
                 <span className={ICON}>
                   <Icon size={20} aria-hidden />
                 </span>
-                <span className="max-w-full truncate">{shortLabel}</span>
+                <span className={LABEL}>{shortLabel}</span>
                 <span className="sr-only">, {t("soon")}</span>
               </span>
             ) : (
@@ -42,7 +45,7 @@ export function BottomBar({ className }: { className?: string }) {
                 <span className={cx(ICON, isActive && "bg-lime-pale")}>
                   <Icon size={20} aria-hidden />
                 </span>
-                <span className="max-w-full truncate">{shortLabel}</span>
+                <span className={LABEL}>{shortLabel}</span>
               </Link>
             )}
           </li>
