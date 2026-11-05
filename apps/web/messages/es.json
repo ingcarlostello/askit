@@ -228,7 +228,8 @@
       "filters": "Filtros",
       "replace": "Reemplazar",
       "lock": "Bloqueado",
-      "chevron": "Desplegar"
+      "chevron": "Desplegar",
+      "delete": "Eliminar"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1017,6 +1018,39 @@
         "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites o sube un archivo más pequeño.",
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
         "failed": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "paste": {
+      "button": "Pegar texto",
+      "title": "Pegar texto",
+      "subtitle": "¿No tienes el archivo? Pega preguntas y respuestas, o cualquier texto.",
+      "titleLabel": "Título",
+      "titlePlaceholder": "Horario de festivos",
+      "textLabel": "Texto",
+      "textPlaceholder": "¿Abren el 24 de diciembre?\nSí, de 12:00 a 18:00.",
+      "save": "Guardar como documento",
+      "saving": "Guardando…",
+      "errors": {
+        "titleRequired": "Ponle un título, por ejemplo «Horario de festivos».",
+        "titleTooLong": "Usa un título más corto, de hasta {max} caracteres.",
+        "titleInvalid": "Escribe el título en una sola línea.",
+        "textRequired": "Pega o escribe el texto.",
+        "textTooLong": "El texto es demasiado largo: hasta {maxChars, number} caracteres.",
+        "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites.",
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "delete": {
+      "button": "Eliminar {name}",
+      "title": "¿Eliminar {name}?",
+      "body": "Tu asistente dejará de responder con él y el archivo original también se borra de Askit. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar documento",
+      "deleting": "Eliminando…",
+      "errors": {
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo eliminar. Inténtalo de nuevo en un momento."
       }
     }
   }

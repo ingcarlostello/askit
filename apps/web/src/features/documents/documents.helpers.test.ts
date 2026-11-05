@@ -8,6 +8,7 @@ import {
   isAnyInProgress,
   matchesQuery,
   parseStatusFilter,
+  pasteErrorKey,
   summarizeDocuments,
   toMegabytes,
   uploadErrorKey,
@@ -191,5 +192,17 @@ describe("uploadErrorKey", () => {
     ["INTERNAL_ERROR", ".pdf", "failed"],
   ])("%s for %j shows %s", (code, extension, expected) => {
     expect(uploadErrorKey(code, extension)).toBe(expected);
+  });
+});
+
+describe("pasteErrorKey", () => {
+  it.each([
+    ["STORAGE_LIMIT_REACHED", "noRoom"],
+    ["REQUEST_TOO_LARGE", "noRoom"],
+    ["UNAUTHORIZED", "signedOut"],
+    ["NETWORK_ERROR", "failed"],
+    ["VALIDATION_ERROR", "failed"],
+  ])("%s shows %s", (code, expected) => {
+    expect(pasteErrorKey(code)).toBe(expected);
   });
 });

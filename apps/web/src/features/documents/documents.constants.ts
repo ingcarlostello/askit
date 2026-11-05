@@ -6,6 +6,12 @@ export const STATUS_FILTERS = ["all", "ready", "progress", "error"] as const;
 export const STATUS_FILTER_PARAM = "status";
 export const SEARCH_PARAM = "q";
 
+// A pasted text, as the API takes it (apps/api, documents/constants.py).
+export const PASTE_TITLE_MAX_LENGTH = 120;
+export const PASTE_TEXT_MAX_CHARS = 200_000;
+// The "Paste text" card, which the header's button scrolls to.
+export const PASTE_SECTION_ID = "paste-text";
+
 // "How to prepare your documents", from best to worst (plan, 5.4). The last
 // one, a scanned PDF, can't be read.
 export const GUIDE_ITEMS = ["markdown", "word", "sheet", "text", "pdf", "slides", "scanned"] as const;

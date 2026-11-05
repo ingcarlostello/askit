@@ -3,10 +3,11 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { appIcons, Button, EmptyState, SegmentedControl } from "@/components/ui";
+import { appIcons, Button, ConfirmDialog, EmptyState, SegmentedControl } from "@/components/ui";
 import { SEARCH_PARAM, STATUS_FILTER_PARAM, STATUS_FILTERS } from "../documents.constants";
 import { countByFilter, filterDocuments, matchesQuery, parseStatusFilter } from "../documents.helpers";
 import type { DocumentItem, StatusFilter } from "../documents.types";
+import { useDeleteDocument } from "../hooks/use-delete-document";
 import { DocumentRow } from "./DocumentRow";
 import { useDocumentsWorkspace } from "./DocumentsWorkspace";
 import { UploadRow } from "./UploadRow";
@@ -25,7 +26,9 @@ function replaceParam(name: string, value: string) {
 // shows as its upload until the new version arrives.
 export function DocumentsList({ documents }: { documents: DocumentItem[] }) {
   const t = useTranslations("documents.list");
+  const tDelete = useTranslations("documents.delete");
   const { uploads, cancel, openFilePicker, pickReplacement } = useDocumentsWorkspace();
+  const deletion = useDeleteDocument();
   const searchParams = useSearchParams();
   const filter = parseStatusFilter(searchParams.get(STATUS_FILTER_PARAM));
   // Local too, so typing never waits for the URL to update.
@@ -94,7 +97,12 @@ export function DocumentsList({ documents }: { documents: DocumentItem[] }) {
             <UploadRow key={upload.key} upload={upload} onCancel={() => cancel(upload.key)} />
           ))}
           {shown.map((item) => (
-            <DocumentRow key={item.id} item={item} onReplace={() => pickReplacement(item)} />
+            <DocumentRow
+              key={item.id}
+              item={item}
+              onReplace={() => pickReplacement(item)}
+              onDelete={() => deletion.ask(item)}
+            />
           ))}
         </ul>
       ) : (
@@ -102,6 +110,17 @@ export function DocumentsList({ documents }: { documents: DocumentItem[] }) {
           {query.trim() ? t("noSearchMatch") : t("noMatch")}
         </p>
       )}
+      <ConfirmDialog
+        open={deletion.target !== null}
+        title={tDelete("title", { name: deletion.target?.file_name ?? "" })}
+        description={tDelete("body")}
+        confirmLabel={deletion.isPending ? tDelete("deleting") : tDelete("confirm")}
+        cancelLabel={tDelete("cancel")}
+        onConfirm={deletion.confirm}
+        onCancel={deletion.cancel}
+        isPending={deletion.isPending}
+        error={deletion.error ? tDelete(`errors.${deletion.error}`) : undefined}
+      />
     </>
   );
 }

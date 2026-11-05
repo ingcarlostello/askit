@@ -228,7 +228,8 @@
       "filters": "Filters",
       "replace": "Replace",
       "lock": "Locked",
-      "chevron": "Expand"
+      "chevron": "Expand",
+      "delete": "Delete"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1017,6 +1018,39 @@
         "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need, or upload a smaller file.",
         "signedOut": "Your session has ended. Reload the page and sign in again.",
         "failed": "It couldn’t be uploaded. Check your connection and try again."
+      }
+    },
+    "paste": {
+      "button": "Paste text",
+      "title": "Paste text",
+      "subtitle": "No file? Paste questions and answers, or any text.",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Holiday hours",
+      "textLabel": "Text",
+      "textPlaceholder": "Are you open on 24 December?\nYes, from 12:00 to 18:00.",
+      "save": "Save as a document",
+      "saving": "Saving…",
+      "errors": {
+        "titleRequired": "Give it a title, for example “Holiday hours”.",
+        "titleTooLong": "Use a shorter title, up to {max} characters.",
+        "titleInvalid": "Write the title on one line.",
+        "textRequired": "Paste or write the text.",
+        "textTooLong": "The text is too long: up to {maxChars, number} characters.",
+        "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be saved. Check your connection and try again."
+      }
+    },
+    "delete": {
+      "button": "Delete {name}",
+      "title": "Delete {name}?",
+      "body": "Your assistant will stop answering with it, and the original file is deleted from Askit too. This can’t be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete document",
+      "deleting": "Deleting…",
+      "errors": {
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be deleted. Try again in a moment."
       }
     }
   }

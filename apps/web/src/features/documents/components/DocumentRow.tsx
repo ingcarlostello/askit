@@ -18,9 +18,11 @@ const BADGE: Record<DocumentStatus, Status> = {
   error: "error",
 };
 
-// Format, name, size and status, and "Replace". A document in error also says
-// why and what to do.
-export function DocumentRow({ item, onReplace }: { item: DocumentItem; onReplace: () => void }) {
+type DocumentRowProps = { item: DocumentItem; onReplace: () => void; onDelete: () => void };
+
+// Format, name, size and status, with "Replace" and "Delete". A document in
+// error also says why and what to do.
+export function DocumentRow({ item, onReplace, onDelete }: DocumentRowProps) {
   const t = useTranslations("documents");
   const size = fileSize(item.size_bytes);
   const sizeText = t(`row.size.${size.unit}`, { value: size.value });
@@ -48,12 +50,20 @@ export function DocumentRow({ item, onReplace }: { item: DocumentItem; onReplace
       <StatusBadge status={BADGE[item.status]} on="inset" className="shrink-0">
         {statusText}
       </StatusBadge>
-      <IconButton
-        icon={appIcons.replace}
-        label={t("upload.replace", { name: item.file_name })}
-        on="inset"
-        onClick={onReplace}
-      />
+      <div className="flex shrink-0 gap-1.5">
+        <IconButton
+          icon={appIcons.replace}
+          label={t("upload.replace", { name: item.file_name })}
+          on="inset"
+          onClick={onReplace}
+        />
+        <IconButton
+          icon={appIcons.delete}
+          label={t("delete.button", { name: item.file_name })}
+          on="inset"
+          onClick={onDelete}
+        />
+      </div>
     </li>
   );
 }

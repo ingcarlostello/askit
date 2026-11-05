@@ -56,7 +56,7 @@ export async function apiPost<P extends PostPath>(
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
-// Dashboard reads, on behalf of the signed-in owner: `token` is their Clerk
+// Dashboard calls, on behalf of the signed-in owner: `token` is their Clerk
 // session token, which the API verifies (src/lib/auth/session.ts).
 export async function apiGet<P extends GetPath>(
   path: P,
@@ -66,4 +66,21 @@ export async function apiGet<P extends GetPath>(
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;
+}
+
+export async function apiPostAsOwner<P extends PostPath>(
+  path: P,
+  body: PostBody<P>,
+  token: string,
+): Promise<Result<unknown, ApiError>> {
+  return send(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+}
+
+// `path` carries its ids already, each one URL-encoded.
+export async function apiDeleteAsOwner(path: string, token: string): Promise<Result<unknown, ApiError>> {
+  return send(path, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
 }

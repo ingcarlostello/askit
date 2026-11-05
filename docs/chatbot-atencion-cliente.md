@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done) and v41 (4g done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done) and v42 (4h done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v41
+> **Version:** v42
 > **Last updated:** 2026-11-04
 
 ---
@@ -589,7 +589,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **4e** ✅ | Web: sign-in and sign-out with Clerk (EN / ES), protected routes and the dashboard shell |
 | **4f** ✅ | Web: the Documents screen designed in sub-phase 2a, read-only: summary cards, the list with search and status filter (in the URL), its states (empty, loading, error, no match) and automatic refresh while documents process; the API client that sends the owner's session (moved from 4e); Vitest |
 | **4g** ✅ | Web: upload and replace files straight from the browser to the API, with progress; rejected file; the "Add documents" card with the "How to prepare your documents" guide; the "10 MB full" state (split from 4f on 2026-11-04) |
-| **4h** | Web: paste text and delete a document with confirmation, both through server actions (split from 4g on 2026-11-04) |
+| **4h** ✅ | Web: paste text and delete a document with confirmation, both through server actions (split from 4g on 2026-11-04) |
 | **Close** | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
 
 - [x] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e). *(2026-11-04)*
@@ -601,10 +601,10 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Visible status: pending / processing / ready / error (4d, 4f). On screen, pending shows as "Queued"; "Uploading %" exists only in the browser (4g). *(2026-11-04)*
 - [x] Limit of **10 MB in total per account**, with unlimited documents as long as it's not exceeded (see 10.3) (4c). *(2026-11-04)*
 - [x] Store the original file in **Cloudflare R2** (private bucket) so it can be reindexed if the chunking or the embeddings model changes. It's deleted when the document is deleted (Law 1581); account deletion comes with the Account section in Phase 8 (4c). *(2026-11-04)*
-- [ ] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted (4c, 4g).
+- [x] Validate the format by extension and by actual content. If an invalid file is uploaded, show which one it is and which formats are accepted (4c, 4g). *(2026-11-04)*
 - [x] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c). *(2026-11-04)*
 - [x] Dashboard shell (top tabs, side rail, side menu, mobile bottom bar) with only the Documents section active (4e). *(2026-11-04)*
-- [ ] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f, 4g).
+- [x] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f, 4g, 4h). *(2026-11-04)*
 - [ ] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close).
 
 **Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
@@ -824,6 +824,12 @@ Prices are set after validating the scope with potential clients (they depend on
   - The full state, on a local API with a 1 MB limit.
 
   Desktop, tablet and mobile, EN / ES. 60 Vitest tests. Changes: the rejected-file notice sits above the upload zone, not inside it; the rows use two buttons (Replace, and Delete in 4h) on mobile too, instead of a "more" menu. Next: 4h (paste text, delete). Follow-up: copy v41 to the Spanish plan.
+- **2026-11-04 (v42)** — Sub-phase 4h done: the Documents screen of design 2a is complete. Both new operations are server actions, checked with Zod and sent to the API with the owner's session; neither calls the API from the browser.
+  - **Paste text:** a card under "Add documents". Its title is required, up to 120 characters and on one line; its text is up to 200,000 characters, the same rules as the API. Each field says what to fix, and what was typed stays when something fails. A text that doesn't fit in the storage gets the same message as an upload. Once saved, the form empties and the document arrives queued. "Paste text" in the title scrolls to the card; on mobile it shares the width with "Upload files".
+  - **Delete:** each row asks first, in a confirmation dialog: centered on tablet and desktop, a bottom sheet on mobile with the confirm button on top. The dialog is a new base component, `ConfirmDialog`, on a native `<dialog>` like the side menu, so no shadcn yet. A document already deleted elsewhere counts as deleted.
+  - **Full storage:** saving text is paused too.
+
+  Checked in the browser with a real account against the local API, Neon `dev`, R2 and Voyage: the empty form's errors; a pasted FAQ that reached "Ready · 2 passages"; cancelling with Escape; deleting from the mobile sheet, which left the account at 0 documents and 0 bytes. 76 Vitest tests. Next: the close of Phase 4 (production: Clerk invite-only, R2 and Voyage, variables in Railway and Vercel, then `main`). Follow-up: copy v42 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.

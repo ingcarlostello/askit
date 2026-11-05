@@ -18,6 +18,7 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
+  Trash2,
   Upload,
   User,
   X,
@@ -48,6 +49,7 @@ export const appIcons = {
   search: Search,
   filters: SlidersHorizontal,
   replace: RefreshCw,
+  delete: Trash2,
   lock: Lock,
   chevron: ChevronDown,
 } satisfies Record<string, LucideIcon>;

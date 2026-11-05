@@ -10,6 +10,7 @@ import { DocumentsRefresher } from "./DocumentsRefresher";
 import { DocumentsSummary } from "./DocumentsSummary";
 import { DocumentsTitle } from "./DocumentsTitle";
 import { DocumentsWorkspace } from "./DocumentsWorkspace";
+import { PasteTextCard } from "./PasteTextCard";
 import { PreparationGuide } from "./PreparationGuide";
 
 // The whole page, read with the owner's session (design 2a). Tablet and
@@ -45,7 +46,10 @@ export async function DocumentsOverview() {
               </div>
               <DocumentsList documents={list.documents} />
             </Card>
-            <AddDocumentsCard guide={<PreparationGuide />} className="min-w-0 grow basis-80 sm:order-first" />
+            <div className="flex min-w-0 grow basis-80 flex-col gap-3 sm:order-first sm:gap-4">
+              <AddDocumentsCard guide={<PreparationGuide />} />
+              <PasteTextCard />
+            </div>
           </div>
         </div>
       </div>

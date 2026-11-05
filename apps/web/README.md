@@ -30,6 +30,7 @@ All calls go through `src/lib/api/client.ts`, typed with the generated `schema.d
 
 - **Server-to-server** (`apiPost`): they carry `INTERNAL_API_SECRET`. The waitlist action also forwards the visitor's IP (`src/utils/client-ip.utils.ts`), so the API can rate-limit per visitor.
 - **Dashboard reads** (`apiGet`): they carry the owner's Clerk session token (`getSessionToken` in `src/lib/auth/session.ts`), which the API verifies. Each feature's `*.service.ts` makes them from the server, for example `listDocuments`.
+- **Dashboard writes** (`apiPostAsOwner`, `apiDeleteAsOwner`): server actions validate the input with Zod and call the API with the same session token. Two of them so far: pasting text and deleting a document (`src/features/documents/actions`).
 - **Uploads** (`uploadDocumentFile` in `src/lib/api/upload.ts`): the only call that goes straight from the browser to the API, with the session token from Clerk in the browser. It needs upload progress, which `fetch` can't report, and server actions take at most 1 MB. The API's `ALLOWED_ORIGINS` must include the web's origin (CORS).
 
 The Documents page reads its list on the server and filters and searches it in the browser. The filter and the search live in the URL (`?status=…&q=…`), updated with `history.replaceState`. While a document is queued or processing, the page refreshes itself every few seconds.

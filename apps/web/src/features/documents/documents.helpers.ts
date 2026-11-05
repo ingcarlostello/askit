@@ -9,7 +9,7 @@ import {
   type UploadErrorKey,
   type UploadProblem,
 } from "./documents.constants";
-import type { DocumentItem, DocumentStatus, StatusFilter } from "./documents.types";
+import type { DocumentItem, DocumentStatus, PasteFormError, StatusFilter } from "./documents.types";
 
 const IN_PROGRESS: readonly DocumentStatus[] = ["pending", "processing"];
 
@@ -118,4 +118,11 @@ export function uploadErrorKey(code: string, extension: string): UploadErrorKey 
     return "legacyFormat";
   }
   return UPLOAD_ERROR_KEYS[code] ?? "failed";
+}
+
+// Which message explains why a pasted text wasn't saved.
+export function pasteErrorKey(code: string): PasteFormError {
+  if (code === "STORAGE_LIMIT_REACHED" || code === "REQUEST_TOO_LARGE") return "noRoom";
+  if (code === "UNAUTHORIZED") return "signedOut";
+  return "failed";
 }
