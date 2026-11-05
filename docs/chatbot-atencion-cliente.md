@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done) and v42 (4h done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done) and v43 (Phase 4 end-to-end test) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v42
+> **Version:** v43
 > **Last updated:** 2026-11-04
 
 ---
@@ -830,6 +830,13 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Full storage:** saving text is paused too.
 
   Checked in the browser with a real account against the local API, Neon `dev`, R2 and Voyage: the empty form's errors; a pasted FAQ that reached "Ready · 2 passages"; cancelling with Escape; deleting from the mobile sheet, which left the account at 0 documents and 0 bytes. 76 Vitest tests. Next: the close of Phase 4 (production: Clerk invite-only, R2 and Voyage, variables in Railway and Vercel, then `main`). Follow-up: copy v42 to the Spanish plan.
+- **2026-11-04 (v43)** — End-to-end test of Phase 4 before the close, in the browser with a real account against the local API and web, Neon `dev`, R2 and Voyage. The synthetic La Terraza files were deleted afterwards: the account is back at 0 documents, 0 chunks and 0 objects in R2.
+  - **Signed out:** the dashboard redirects to sign-in in each language (a real 307) and the API answers 401. The landing loads nothing from Clerk. Signing out leads to the landing, and the dashboard asks to sign in again.
+  - **Formats:** one file per format (PDF, DOCX, PPTX, XLSX, CSV, MD, TXT) and a pasted text reached "Ready". A .doc was turned down in the browser and a renamed file by the API. A scanned PDF ended in error with its reason. A 580 KB Markdown showed "Processing…" and turned "Ready · 600 passages" without a reload. "Queued" didn't show: the background task picked every document up at once. The header button, the upload zone and drag and drop all upload.
+  - **Database and R2:** every chunk carries the business, its location (page, slide, row, section or whole document; Excel rows also name their sheet), a 1,024-dimension `voyage-4` embedding, and its accents intact. Connected as `askit_app`, Row-Level Security shows nothing when bound to another business or to none. Each document has one private object in R2, updated on replace and removed on delete.
+  - **The rest:** search and status filter (kept in the URL after a reload); replace; delete (cancel, Escape, confirm); the storage limit (with a local 1 MB limit, a file was turned down in the browser and by the API); EN / ES, light / dark, mobile, tablet and desktop.
+  - **Fix:** on phones 375 px wide or less, the mobile bottom bar cut "Documentos" to "Document…". Its labels no longer truncate, as in design 2a, so they stay whole down to 360 px; at 320 px, "Resumen" and "Documentos" touch.
+  - **Follow-ups:** one small file once took 22 s to process, while every other took 2–3 s and it didn't happen again; the processing log should time each step (R2, extraction, Voyage, saving) so such a delay can be traced. Before the public demo (Phase 7): every page, the landing included, sends the browser all the app's messages, legal texts included; each layout should pass only the ones its client components use. Copy v43 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
