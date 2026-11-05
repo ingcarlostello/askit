@@ -11,6 +11,10 @@ const envSchema = z.object({
   INTERNAL_API_SECRET: z.string().min(32),
   // "waitlist" before launch, "live" once the demo is open.
   LANDING_MODE: z.enum(["waitlist", "live"]).default("waitlist"),
+  // Clerk, the dashboard sign-in. Clerk reads both itself; they are checked
+  // here so the app refuses to start without them.
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().regex(/^pk_(test|live)_\S+$/),
+  CLERK_SECRET_KEY: z.string().regex(/^sk_(test|live)_\S+$/),
 });
 
 export const env = envSchema.parse({
@@ -18,6 +22,8 @@ export const env = envSchema.parse({
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   INTERNAL_API_SECRET: process.env.INTERNAL_API_SECRET,
   LANDING_MODE: process.env.LANDING_MODE,
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+  CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
 });
 
 export type LandingMode = typeof env.LANDING_MODE;

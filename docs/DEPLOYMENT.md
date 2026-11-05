@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist). Clerk, Polar, DeepSeek, Voyage, Resend, Cloudflare R2 and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist) and Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI). Polar, DeepSeek, Resend and Sentry are added in the phases that use them.
 
 ## Overview
 
@@ -31,6 +31,7 @@ The browser never calls the API for the waitlist: the web server does, with a sh
   - `askit_app` is the API's role (`DATABASE_URL`). It owns nothing and only has the grants each migration gives it, so it can never bypass Row-Level Security.
   - **Never create `askit_app` from the Neon console, CLI or API:** roles made there get `BYPASSRLS` and membership in `neon_superuser`, which reads and writes every table. Migration `0001` creates it in SQL, without login.
 - **Connection strings:** use the **direct** (non-pooled) one for both roles, with `?sslmode=require`.
+- **Extensions:** `vector` (pgvector), created by migration `0003` as `askit_owner`. Nothing to enable in the console.
 
 Set up a new branch (or rebuild one):
 
@@ -44,6 +45,8 @@ MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_app_role_password
 
 Running step 2 again rotates the password (then update `DATABASE_URL` where it is used).
 
+On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATABASE_URL`, next to `TEST_DATABASE_URL` (the owner): the API under test connects as `askit_app`, so the tests exercise Row-Level Security as in production.
+
 **Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
 
 ## Railway (API)
@@ -51,6 +54,7 @@ Running step 2 again rotates the password (then update `DATABASE_URL` where it i
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
 - **Root Directory:** `/apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
 - **Follow-up before 2026-12-01:** Railway retires Config as Code on that date. Move the pre-deploy command and health check below into the service settings (or Railway's Infrastructure as Code) before then.
+- **Plan:** the account is on Railway's trial (on 2026-11-04 it showed 29 days or USD 4.97 left). Move to a paid plan before it ends, or the API goes offline.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
 - **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
@@ -62,11 +66,18 @@ Running step 2 again rotates the password (then update `DATABASE_URL` where it i
 | `DATABASE_URL` | `postgresql://askit_app:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, role `askit_app`, direct connection | Yes |
 | `MIGRATIONS_DATABASE_URL` | `postgresql://askit_owner:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, owner role. Only the pre-deploy migration uses it | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
-| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser | No |
+| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`) | No |
+| `CLERK_JWKS_URL` | `https://clerk.askit.site/.well-known/jwks.json` | Public keys of the Clerk instance that signs dashboard session tokens (see Clerk below) | No |
+| `R2_ACCOUNT_ID` | `0123abcd…` (32 hex characters) | Cloudflare account that holds the bucket (see Cloudflare R2 below) | No |
+| `R2_ACCESS_KEY_ID` | `xxxxxxxx…` (32 characters) | Access key of the production R2 token | Yes |
+| `R2_SECRET_ACCESS_KEY` | `xxxxxxxx…` (64 characters) | Secret of the production R2 token | Yes |
+| `R2_BUCKET` | `askit-documents` | Private bucket for the originals | No |
+| `MAX_STORAGE_MB` | `10` | Storage per account in MB (1 MB = 1,048,576 bytes), originals included (plan, 10.3) | No |
+| `VOYAGE_API_KEY` | `pa-xxxxxxxx…` | Production key of the Voyage AI account, for embeddings (see Voyage AI below) | Yes |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start.
 
-**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`, and `curl -X POST https://api.askit.site/waitlist` without the secret returns `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
+**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 
 ## Vercel (web)
 
@@ -82,10 +93,58 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `NEXT_PUBLIC_APP_URL` | `https://askit.site` | Public URL of the web app, for metadata, the sitemap and social images | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
+| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
 
-Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing.
+Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
 **Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`.
+
+## Clerk (dashboard sign-in)
+
+- **Application:** `Askit`, in the owner's Clerk workspace.
+- **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
+- **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
+- **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
+  - **Invite-only** until Phase 8 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
+  - **Sign-in methods:** email, with a code or a password. Google is off: in production it needs the owner's own OAuth client from Google Cloud, so it comes back when the demo opens sign-ups (Phase 7).
+- **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
+- Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
+
+**Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key, and the dashboard shows the production domain verified (DNS, SSL and email).
+
+## Cloudflare R2 (original files)
+
+The API keeps the original of every uploaded document, so it can be re-indexed when chunking or the embedding model changes (rules, 16). Only the API touches R2; the web never holds its keys.
+
+- **Account:** the owner's Cloudflare account, with the R2 subscription (free tier: 10 GB of storage, 1 million Class A and 10 million Class B operations a month; billed only above that).
+- **Buckets:** both **private** (no public access, no custom domain), location automatic (Eastern North America), Standard storage class.
+  - `askit-documents-dev`: local development.
+  - `askit-documents`: production.
+- **Object keys:** `businesses/<business_id>/documents/<document_id>`, never the file name. Deleting a document deletes its object.
+- **Tokens:** Account API tokens (R2 → Manage API tokens), permission **Object Read & Write**, each scoped to **one bucket**:
+  - `askit-api-dev`: only `askit-documents-dev`, for `apps/api/.env`.
+  - The production token, only `askit-documents`, for Railway (created at the close of Phase 4).
+- **Secret handling:** Cloudflare shows the secret once. If it is lost, roll the token, then update `.env` or Railway.
+- **Endpoint:** `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com`, region `auto` (built by the API from `R2_ACCOUNT_ID`).
+
+**Check:** with the token's keys, putting, reading and deleting a small object works in its bucket, and putting one in the other bucket returns `AccessDenied`.
+
+## Voyage AI (embeddings)
+
+The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions), so documents can be searched by meaning (plan, 7.1). Only the API calls Voyage; the web never holds its key.
+
+- **Account:** the owner's Voyage AI account (dashboard.voyageai.com). The first 200 million `voyage-4` tokens are free, then USD 0.06 per million.
+- **Payment method:** required before production.
+  - Without one, the account gets only 3 requests and 10,000 tokens a minute, too little for long documents.
+  - With one (usage tier 1), `voyage-4` allows 2,000 requests and 8 million tokens a minute, and the free tokens still apply.
+- **Keys** (Voyage dashboard → API keys), so each one can be revoked on its own:
+  - one for development, in `apps/api/.env`;
+  - one for production, in Railway, created at the close of Phase 4.
+- **Calls:** the HTTP API directly (`askit_api.embeddings.voyage`), up to 128 chunks per request. Rate limits (429), server errors and network failures are retried after 2, 10 and 30 seconds. If they keep failing, the document goes back to the queue (ADR 0003).
+- **Changing the model:** documents and questions must use the same model, which every chunk records. A new model means re-embedding every chunk from the originals in R2.
+
+**Check:** a document uploaded in the dashboard reaches `ready`, and the API log shows `voyage_embeddings texts=… tokens=…` lines and no `voyage_retry`.
 
 ## Hostinger (domain and DNS)
 
@@ -99,10 +158,17 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 | `CNAME` | `api` | The target Railway shows (e.g. `xxxxxxxx.up.railway.app`) | API |
 | `TXT` | `_railway-verify.api` | The value Railway shows | API domain check |
 | `MX` / `TXT` | `@` | The records of the email forwarding service (below) | Email |
+| `CNAME` | `clerk` | `frontend-api.clerk.services` | Clerk sign-in (Frontend API) |
+| `CNAME` | `accounts` | `accounts.clerk.services` | Clerk Account Portal |
+| `CNAME` | `clkmail` | `mail.ghdm3w4uuhld.clerk.services` | Clerk's emails (codes, invitations) |
+| `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
+| `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
 
-**Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP and `nslookup api.askit.site 1.1.1.1` returns Railway's target.
+The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a new instance shows new values.
+
+**Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP, `nslookup api.askit.site 1.1.1.1` returns Railway's target and `nslookup clerk.askit.site 1.1.1.1` returns `frontend-api.clerk.services`.
 
 ## Email forwarding (`hola@askit.site`)
 

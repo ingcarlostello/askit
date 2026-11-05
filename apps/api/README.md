@@ -18,7 +18,12 @@ Open http://localhost:8000/health (returns `{"status": "ok"}`) or http://localho
 ```text
 src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
-├── core/          config (settings), db, errors, security, rate_limit, logging, i18n
+├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
+├── businesses/    the owner's business (GET /businesses/me)
+├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
+├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
+├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
+├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -33,6 +38,47 @@ Each feature package has the same roles (see `.claude/rules/askit-architecture-r
 
 New migration: `uv run --env-file .env alembic revision -m "describe the change"`. Never edit a migration that already ran on Neon; add a new one.
 
+## Isolation between businesses
+
+Every table with a `business_id` has a Row-Level Security policy for `askit_app`, on top of the `business_id` filter in each query. Call `bind_business(session, business_id)` (`core/db.py`) at the start of the request: from then on, every transaction of that session sees and writes only that business's rows, even after a commit. An unbound session sees nothing. Details and reasons: `docs/adr/0001-business-scoped-sessions-for-rls.md`.
+
+## Dashboard sign-in
+
+Dashboard endpoints take the Clerk session token in `Authorization: Bearer <token>`. The API checks it against Clerk's public keys (`CLERK_JWKS_URL`): RS256 signature, lifetime, a session id, and an authorized party (`azp`) among `ALLOWED_ORIGINS`. The owner's id comes only from that token. Any rejection is the same `401 UNAUTHORIZED`; if Clerk can't be reached, the request fails with a 500 instead of signing the person out.
+
+`GET /businesses/me` returns the signed-in owner's business and creates it on the first call: one business per Clerk account, until Phase 8 creates it after payment.
+
+## Documents
+
+Dashboard endpoints, all for the signed-in owner's business (never a business id from the client):
+
+- `GET /documents`: the documents, newest first, with `storage_used_bytes` and `storage_limit_bytes`.
+- `POST /documents`: one file per request (multipart field `file`), so the browser can show each one's progress.
+- `POST /documents/text`: a pasted text (`title`, `text`), saved as Markdown.
+- `PUT /documents/{id}/file`: a new version of a document.
+- `DELETE /documents/{id}`: the document, its chunks and its original.
+
+**Validation:** each upload is checked by extension **and** by real content (`ingestion/detection.py`). Then the account's total, originals included, must stay within `MAX_STORAGE_MB`; a lock per business makes simultaneous uploads take turns.
+
+**Storage:** the original goes to the private R2 bucket at `businesses/<business_id>/documents/<document_id>`, never under its file name. The document starts as `pending`.
+
+**Processing:** after the response, a background task (`documents/processing.py`) does the following:
+
+- reads the original from R2;
+- extracts the text and splits it into chunks (`ingestion/`);
+- embeds the chunks with Voyage `voyage-4`, 1024 dimensions (`embeddings/`);
+- saves them in one transaction, with the document `ready`.
+
+The task takes only ids, so running it twice changes nothing. A document replaced or deleted while processing keeps the new version, or nothing. How a run handles failures:
+
+- A file that can't be read ends in `error` with its code (`FILE_UNREADABLE`, `NO_EXTRACTABLE_TEXT`).
+- Any other failure (Voyage or R2 down) puts the document back in the queue.
+- After 3 attempts it ends with `PROCESSING_FAILED`.
+
+`GET /documents` queues again that business's documents whose task was lost, for example in a restart: 2 minutes queued, or 15 processing. Details: `docs/adr/0003-background-document-processing.md`.
+
+**Size guard:** no request may be bigger than the storage allowance plus 64 KB (`413 REQUEST_TOO_LARGE`), and a body without a declared length is refused (`411`).
+
 ## Waitlist
 
 `POST /waitlist` is called only by the web server, never by a browser: it requires the `X-Internal-Secret` header (`INTERNAL_API_SECRET`, the same value in Vercel and Railway). The web forwards the visitor's IP in `X-Client-IP`, used only in memory to allow 5 sign-ups per IP every 10 minutes. A new email and one already on the list both get `202`, so the API never reveals who signed up. No email is sent at sign-up: the only email is the launch notice.
@@ -46,7 +92,7 @@ uv run mypy
 uv run --env-file .env pytest
 ```
 
-Database tests need `TEST_DATABASE_URL` (a Neon branch reserved for tests, as the owner role); without it they are skipped and pytest says so.
+Database tests run on a Neon branch reserved for tests and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so. To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Tests never call Clerk, R2 or Voyage: they sign their own tokens with a local key and use in-memory fakes for storage and embeddings.
 
 ## OpenAPI
 

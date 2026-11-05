@@ -62,7 +62,7 @@ No Turborepo, Nx or `packages/`: two apps in two languages with nothing to share
 ### Dependency rules
 
 - **Always** let the two apps talk only over HTTP. `apps/web` calls the API's public endpoints; it never imports Python code, reads API files or shares a database model with it.
-- **Always** treat `apps/api` as the single owner of the database, R2 and email: schema, migrations, queries, pgvector, files and Resend. This includes the waitlist: the landing's form calls an API endpoint, and the confirmation email is sent from the API. `apps/web` has no `DATABASE_URL` and no Resend key.
+- **Always** treat `apps/api` as the single owner of the database, R2 and email: schema, migrations, queries, pgvector, files and Resend. This includes the waitlist: the landing's form calls an API endpoint, and the API sends every email (the launch notice; there is no confirmation email at sign-up). `apps/web` has no `DATABASE_URL` and no Resend key.
 - **Never** import from `apps/*` inside `eval/`. Evaluation scripts call the API like a client, so they measure what users get. To compare configurations (chunking, top-k, threshold, model), the API exposes an **evaluation endpoint that only exists in development**: it accepts overrides, and in production it is not registered at all (it doesn't exist, not just "forbidden").
 - **Never** create a shared package "just in case". If real code ever needs sharing, it is an ADR first.
 - A change that touches web and API at the same time goes in one PR (plan 7.4), with the API change first in the commit order.
@@ -493,7 +493,7 @@ class StorageLimitReachedError(AppError):
 - **Always** filter retrieval (pgvector search) by `business_id` **inside the SQL query**, never by filtering results afterwards.
 - **Always** keep an explicit test that a question to one business never retrieves another business's chunks (plan 7, Phase 6).
 - **Always** enable **Row-Level Security** as a second barrier on every table that has a `business_id`, with a policy that compares it to the current business of the transaction.
-  - The API sets that value per transaction with `SET LOCAL` (never a plain `SET`, which would leak to the next request through the connection pool).
+  - The API sets that value per transaction with `SET LOCAL`, or `set_config(..., true)`, its form with bind parameters (never a plain `SET` or `set_config(..., false)`, which would leak to the next request through the connection pool). How it is wired: [ADR 0001](../../docs/adr/0001-business-scoped-sessions-for-rls.md).
   - The app connects with a database role that does **not** own the tables and cannot bypass RLS; migrations run with a separate owner role.
   - RLS never replaces the `business_id` filter in the query: both are required, and the isolation test checks each one on its own.
   - Tables without `business_id` (accounts, waitlist, processed webhook events) are only reached by their own service.
@@ -523,7 +523,7 @@ class StorageLimitReachedError(AppError):
 
 ## 17. RAG, LLMs and embeddings
 
-The query path is written by hand (plan 7.2). Ingestion uses **each format's library directly**, with no RAG framework: `pymupdf` (PDF), `python-docx` (DOCX), `python-pptx` (PPTX), `openpyxl` and `pandas` (XLSX, CSV), and the standard library for TXT and MD. Each library is used only inside its extractor.
+The query path is written by hand (plan 7.2). Ingestion uses **each format's library directly**, with no RAG framework: `pypdf` (PDF, [ADR 0002](../../docs/adr/0002-pdf-library.md)), `python-docx` (DOCX), `python-pptx` (PPTX), `openpyxl` (XLSX), and the standard library for CSV, TXT and MD. Each library is used only inside its extractor.
 
 ### Providers
 
@@ -624,7 +624,7 @@ Rules from the Xtrakto version that depended on its stack were left open in v1. 
 | D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote | No invented number; no CI without a remote | 18 |
 | D15 | Global client state | No library | The four lower levels are enough | 11 |
 | D16 | How `eval/` runs configurations | Evaluation endpoint that exists only in development | Compares chunking, top-k and models through the real pipeline | 1 |
-| D17 | Ingestion library | Format libraries directly (pymupdf, python-docx, python-pptx, openpyxl, pandas), no LlamaIndex | Fewer dependencies, full control of chunk metadata and citations | 17 |
+| D17 | Ingestion library | Format libraries directly (pypdf, python-docx, python-pptx, openpyxl, stdlib csv), no LlamaIndex. PDF changed from pymupdf to pypdf on 2026-11-04 (ADR 0002) | Fewer dependencies, full control of chunk metadata and citations | 17 |
 
 ### What changed from the Xtrakto rules
 

@@ -16,8 +16,21 @@ class Settings(BaseSettings):
     database_url: str = Field(min_length=1)
     # Shared with the web server: proves a server-to-server call is ours.
     internal_api_secret: SecretStr = Field(min_length=INTERNAL_SECRET_MIN_LENGTH)
-    # Comma-separated, e.g. "http://localhost:3000,https://askit.site".
+    # Comma-separated, e.g. "http://localhost:3000,https://askit.site". Also the
+    # origins allowed to have issued a Clerk session token (its `azp` claim).
     allowed_origins: Annotated[list[str], NoDecode] = Field(min_length=1)
+    # Public keys of the Clerk instance that signs session tokens (rules, 8).
+    clerk_jwks_url: str = Field(pattern=r"^https://\S+$")
+    # Cloudflare R2: the private bucket for the original files (rules, 16).
+    r2_account_id: str = Field(min_length=1)
+    r2_access_key_id: SecretStr = Field(min_length=1)
+    r2_secret_access_key: SecretStr = Field(min_length=1)
+    r2_bucket: str = Field(min_length=1)
+    # Storage per account in MB (1 MB = 1,048,576 bytes), originals included
+    # (plan, 10.3). An environment variable so production can tune it (rules, 10).
+    max_storage_mb: int = Field(gt=0)
+    # Voyage AI, the embedding provider (rules, 17). Only the API holds it.
+    voyage_api_key: SecretStr = Field(min_length=1)
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

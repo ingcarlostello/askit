@@ -225,7 +225,11 @@
       "upload": "Subir",
       "download": "Descargar",
       "search": "Buscar",
-      "filters": "Filtros"
+      "filters": "Filtros",
+      "replace": "Reemplazar",
+      "lock": "Bloqueado",
+      "chevron": "Desplegar",
+      "delete": "Eliminar"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -846,6 +850,207 @@
           "title": "Quién procesa el reembolso",
           "body": "<p>Los pagos los procesa <polar>Polar</polar>, el comerciante registrado (merchant of record) de Askit. Si el reembolso procede, Polar lo devuelve al mismo medio de pago. El tiempo en que lo veas reflejado depende de tu banco o del emisor de tu tarjeta.</p>"
         }
+      }
+    }
+  },
+  "auth": {
+    "signInTitle": "Iniciar sesión · Askit",
+    "signUpTitle": "Crea tu cuenta · Askit",
+    "clerk": {
+      "emailPlaceholder": "Escribe tu correo electrónico",
+      "passwordPlaceholder": "Escribe tu contraseña",
+      "newPasswordPlaceholder": "Crea una contraseña",
+      "signUpLink": "Regístrate"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "sections": "Secciones",
+      "tools": "Herramientas",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "soon": "Próximamente"
+    },
+    "sections": {
+      "overview": {
+        "label": "Resumen",
+        "short": "Resumen"
+      },
+      "documents": {
+        "label": "Documentos",
+        "short": "Documentos"
+      },
+      "conversations": {
+        "label": "Conversaciones",
+        "short": "Chats"
+      },
+      "assistant": {
+        "label": "Asistente",
+        "short": "Asistente"
+      },
+      "widget": {
+        "label": "Widget y enlace",
+        "short": "Widget"
+      }
+    },
+    "tools": {
+      "test": "Probar mi bot",
+      "uncovered": "Preguntas sin responder",
+      "usage": "Uso",
+      "billing": "Facturación",
+      "account": "Cuenta",
+      "support": "Soporte"
+    }
+  },
+  "documents": {
+    "metaTitle": "Documentos · Askit",
+    "title": "Documentos",
+    "summary": {
+      "storage": "Espacio usado",
+      "storageUsed": "{value, number, ::.#}<unit>MB</unit>",
+      "storageOf": "de {limit, number} MB · plan Pro",
+      "passages": "Pasajes que tu asistente puede consultar",
+      "passagesShort": "Pasajes para consultar",
+      "passagesFrom": "{count, plural, =0 {Todavía no hay nada que consultar} one {De # documento listo} other {De # documentos listos}}",
+      "attention": "Necesita tu atención",
+      "attentionCount": "{count, plural, =0 {Nada por revisar} one {# documento no se puede leer} other {# documentos no se pueden leer}}"
+    },
+    "list": {
+      "title": "Todos los documentos",
+      "subtitle": "Tu asistente solo responde con lo que hay en estos archivos",
+      "searchLabel": "Buscar documentos",
+      "searchPlaceholder": "Buscar documentos…",
+      "filterLabel": "Filtrar por estado",
+      "filters": {
+        "all": "Todos {count}",
+        "ready": "Listos {count}",
+        "progress": "En proceso {count}",
+        "error": "Con error {count}"
+      },
+      "noMatch": "No hay documentos con este estado.",
+      "noSearchMatch": "Ningún documento coincide con tu búsqueda.",
+      "emptyTitle": "Todavía no has subido documentos.",
+      "emptyDetail": "Empieza con tu carta, tus horarios o tus preguntas frecuentes. Tu asistente responderá solo con lo que digan.",
+      "loading": "Cargando documentos",
+      "loadError": "No pudimos cargar tus documentos. Inténtalo de nuevo en un momento.",
+      "retry": "Intentar de nuevo",
+      "emptyAction": "Sube tu primer documento"
+    },
+    "row": {
+      "size": {
+        "kb": "{value, number, integer} KB",
+        "mb": "{value, number, ::.#} MB"
+      },
+      "pasted": "Texto pegado · {size}",
+      "status": {
+        "ready": "Listo · {count, plural, one {# pasaje} other {# pasajes}}",
+        "pending": "En cola",
+        "processing": "Procesando…",
+        "unreadable": "No se puede leer",
+        "failed": "No se pudo procesar"
+      },
+      "errors": {
+        "unsupportedFormat": "Askit no lee este formato. Guárdalo como PDF, Word, PowerPoint, Excel, CSV, Markdown o texto y vuelve a subirlo.",
+        "contentMismatch": "Su contenido no coincide con su extensión, como si le hubieran cambiado el nombre. Sube el archivo original.",
+        "fileUnreadable": "No se puede abrir: está dañado o tiene contraseña. Corrígelo y vuelve a subirlo.",
+        "noExtractableText": "Es una imagen escaneada sin texto. Sube el archivo original o pega el texto.",
+        "processingFailed": "No pudimos procesarlo, ni siquiera al reintentar. Reemplázalo para intentarlo otra vez."
+      }
+    },
+    "add": {
+      "title": "Agregar documentos",
+      "drop": "Arrastra o elige archivos",
+      "choose": "Elige archivos",
+      "formats": "PDF, Word, PowerPoint, Excel, CSV, Markdown o texto · {limit, number} MB en total",
+      "paused": "La carga está en pausa hasta que liberes espacio"
+    },
+    "guide": {
+      "title": "Cómo preparar tus documentos",
+      "intro": "Askit responde mejor cuando cada idea tiene un título claro. De mejor a peor:",
+      "cantRead": "No se puede leer",
+      "items": {
+        "markdown": {
+          "name": "Markdown o preguntas frecuentes pegadas",
+          "why": "Cada título o pregunta se vuelve un pasaje con un título claro."
+        },
+        "word": {
+          "name": "Word con estilos de título",
+          "why": "Título 1 y Título 2 lo dividen en secciones."
+        },
+        "sheet": {
+          "name": "Excel o CSV, una fila por cosa",
+          "why": "Un plato, un producto o una sede por fila, con nombres de columna claros."
+        },
+        "text": {
+          "name": "Texto plano (.txt)",
+          "why": "Funciona, pero sin títulos las fuentes son menos precisas."
+        },
+        "pdf": {
+          "name": "PDF digital",
+          "why": "Se lee, pero las columnas, encabezados y pies de página se pueden mezclar."
+        },
+        "slides": {
+          "name": "PowerPoint",
+          "why": "Una diapositiva por pasaje; suelen tener poco texto."
+        },
+        "scanned": {
+          "name": "PDF escaneado",
+          "why": "Es una imagen: sube el archivo original o pega el texto."
+        }
+      }
+    },
+    "upload": {
+      "button": "Subir archivos",
+      "uploading": "Subiendo · {sent, number, percent}",
+      "cancel": "Cancelar la subida de {name}",
+      "replace": "Reemplazar {name}",
+      "fullTitle": "Ya usaste tus {limit, number} MB",
+      "fullBody": "Elimina un documento que ya no necesites para agregar otros. El texto pegado también cuenta.",
+      "rejectedTitle": "No se puede subir {name}.",
+      "formats": "Askit lee PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown (.md) y texto (.txt).",
+      "errors": {
+        "legacyFormat": "{extension, select, doc {.doc es un formato antiguo de Word. Ábrelo en Word, guárdalo como .docx y vuelve a subirlo.} xls {.xls es un formato antiguo de Excel. Ábrelo en Excel, guárdalo como .xlsx y vuelve a subirlo.} other {.ppt es un formato antiguo de PowerPoint. Ábrelo en PowerPoint, guárdalo como .pptx y vuelve a subirlo.}}",
+        "unsupportedFormat": "{extension, select, none {Askit no puede leer archivos sin extensión.} other {Askit no puede leer archivos .{extension}.}}",
+        "contentMismatch": "Su contenido no coincide con su extensión, como si le hubieran cambiado el nombre. Sube el archivo original.",
+        "fileUnreadable": "No se puede abrir: está dañado o tiene contraseña. Corrígelo y vuelve a subirlo.",
+        "emptyFile": "El archivo está vacío.",
+        "invalidName": "Su nombre no se puede usar. Cámbialo y vuelve a subirlo.",
+        "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites o sube un archivo más pequeño.",
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "paste": {
+      "button": "Pegar texto",
+      "title": "Pegar texto",
+      "subtitle": "¿No tienes el archivo? Pega preguntas y respuestas, o cualquier texto.",
+      "titleLabel": "Título",
+      "titlePlaceholder": "Horario de festivos",
+      "textLabel": "Texto",
+      "textPlaceholder": "¿Abren el 24 de diciembre?\nSí, de 12:00 a 18:00.",
+      "save": "Guardar como documento",
+      "saving": "Guardando…",
+      "errors": {
+        "titleRequired": "Ponle un título, por ejemplo «Horario de festivos».",
+        "titleTooLong": "Usa un título más corto, de hasta {max} caracteres.",
+        "titleInvalid": "Escribe el título en una sola línea.",
+        "textRequired": "Pega o escribe el texto.",
+        "textTooLong": "El texto es demasiado largo: hasta {maxChars, number} caracteres.",
+        "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites.",
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "delete": {
+      "button": "Eliminar {name}",
+      "title": "¿Eliminar {name}?",
+      "body": "Tu asistente dejará de responder con él y el archivo original también se borra de Askit. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar documento",
+      "deleting": "Eliminando…",
+      "errors": {
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo eliminar. Inténtalo de nuevo en un momento."
       }
     }
   }

@@ -225,7 +225,11 @@
       "upload": "Upload",
       "download": "Download",
       "search": "Search",
-      "filters": "Filters"
+      "filters": "Filters",
+      "replace": "Replace",
+      "lock": "Locked",
+      "chevron": "Expand",
+      "delete": "Delete"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -846,6 +850,207 @@
           "title": "Who processes the refund",
           "body": "<p>Payments are processed by <polar>Polar</polar>, Askit’s merchant of record. If the refund applies, Polar sends it back to the same payment method. How long it takes to show up depends on your bank or card issuer.</p>"
         }
+      }
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in · Askit",
+    "signUpTitle": "Create your account · Askit",
+    "clerk": {
+      "emailPlaceholder": "Enter your email address",
+      "passwordPlaceholder": "Enter your password",
+      "newPasswordPlaceholder": "Create a password",
+      "signUpLink": "Sign up"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "sections": "Sections",
+      "tools": "Tools",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "soon": "Coming soon"
+    },
+    "sections": {
+      "overview": {
+        "label": "Overview",
+        "short": "Overview"
+      },
+      "documents": {
+        "label": "Documents",
+        "short": "Documents"
+      },
+      "conversations": {
+        "label": "Conversations",
+        "short": "Chats"
+      },
+      "assistant": {
+        "label": "Assistant",
+        "short": "Assistant"
+      },
+      "widget": {
+        "label": "Widget & link",
+        "short": "Widget"
+      }
+    },
+    "tools": {
+      "test": "Test my bot",
+      "uncovered": "Uncovered questions",
+      "usage": "Usage",
+      "billing": "Billing",
+      "account": "Account",
+      "support": "Support"
+    }
+  },
+  "documents": {
+    "metaTitle": "Documents · Askit",
+    "title": "Documents",
+    "summary": {
+      "storage": "Space used",
+      "storageUsed": "{value, number, ::.#}<unit>MB</unit>",
+      "storageOf": "of {limit, number} MB · Pro plan",
+      "passages": "Passages your assistant can search",
+      "passagesShort": "Passages to search",
+      "passagesFrom": "{count, plural, =0 {Nothing to search yet} one {From # ready document} other {From # ready documents}}",
+      "attention": "Needs your attention",
+      "attentionCount": "{count, plural, =0 {Nothing to review} one {# document can’t be read} other {# documents can’t be read}}"
+    },
+    "list": {
+      "title": "All documents",
+      "subtitle": "Your assistant only answers with what’s in these files",
+      "searchLabel": "Search documents",
+      "searchPlaceholder": "Search documents…",
+      "filterLabel": "Filter by status",
+      "filters": {
+        "all": "All {count}",
+        "ready": "Ready {count}",
+        "progress": "In progress {count}",
+        "error": "Errors {count}"
+      },
+      "noMatch": "No documents with this status.",
+      "noSearchMatch": "No documents match your search.",
+      "emptyTitle": "You haven’t uploaded any documents yet.",
+      "emptyDetail": "Start with your menu, opening hours or FAQs. Your assistant will answer only with what they say.",
+      "loading": "Loading documents",
+      "loadError": "We couldn’t load your documents. Try again in a moment.",
+      "retry": "Try again",
+      "emptyAction": "Upload your first document"
+    },
+    "row": {
+      "size": {
+        "kb": "{value, number, integer} KB",
+        "mb": "{value, number, ::.#} MB"
+      },
+      "pasted": "Pasted text · {size}",
+      "status": {
+        "ready": "Ready · {count, plural, one {# passage} other {# passages}}",
+        "pending": "Queued",
+        "processing": "Processing…",
+        "unreadable": "Can’t be read",
+        "failed": "Couldn’t process"
+      },
+      "errors": {
+        "unsupportedFormat": "Askit can’t read this format. Save it as PDF, Word, PowerPoint, Excel, CSV, Markdown or text and upload it again.",
+        "contentMismatch": "Its content doesn’t match its extension, as if it had been renamed. Upload the original file.",
+        "fileUnreadable": "It can’t be opened: it’s damaged or password-protected. Fix it and upload it again.",
+        "noExtractableText": "It’s a scanned image with no text. Upload the original file or paste the text.",
+        "processingFailed": "We couldn’t process it, even after trying again. Replace it to try once more."
+      }
+    },
+    "add": {
+      "title": "Add documents",
+      "drop": "Drag or choose files",
+      "choose": "Choose files",
+      "formats": "PDF, Word, PowerPoint, Excel, CSV, Markdown or text · {limit, number} MB in total",
+      "paused": "Uploads are paused until you free up space"
+    },
+    "guide": {
+      "title": "How to prepare your documents",
+      "intro": "Askit answers better when each idea has a clear title. From best to worst:",
+      "cantRead": "Can’t be read",
+      "items": {
+        "markdown": {
+          "name": "Markdown or a pasted FAQ",
+          "why": "Each heading or question becomes a passage with a clear title."
+        },
+        "word": {
+          "name": "Word with heading styles",
+          "why": "Heading 1 and Heading 2 split it into sections."
+        },
+        "sheet": {
+          "name": "Excel or CSV, one row per item",
+          "why": "One dish, product or location per row, with clear column names."
+        },
+        "text": {
+          "name": "Plain text (.txt)",
+          "why": "Works, but without titles the sources are less precise."
+        },
+        "pdf": {
+          "name": "Digital PDF",
+          "why": "Readable, but columns, headers and footers can get mixed up."
+        },
+        "slides": {
+          "name": "PowerPoint",
+          "why": "One slide per passage; slides usually have little text."
+        },
+        "scanned": {
+          "name": "Scanned PDF",
+          "why": "It’s an image: upload the original file or paste the text."
+        }
+      }
+    },
+    "upload": {
+      "button": "Upload files",
+      "uploading": "Uploading · {sent, number, percent}",
+      "cancel": "Cancel the upload of {name}",
+      "replace": "Replace {name}",
+      "fullTitle": "You’ve used your {limit, number} MB",
+      "fullBody": "Delete a document you no longer need to add new ones. Pasted text counts too.",
+      "rejectedTitle": "{name} can’t be uploaded.",
+      "formats": "Askit reads PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown (.md) and text (.txt).",
+      "errors": {
+        "legacyFormat": "{extension, select, doc {.doc is an old Word format. Open it in Word, save it as .docx and upload it again.} xls {.xls is an old Excel format. Open it in Excel, save it as .xlsx and upload it again.} other {.ppt is an old PowerPoint format. Open it in PowerPoint, save it as .pptx and upload it again.}}",
+        "unsupportedFormat": "{extension, select, none {Askit can’t read files without an extension.} other {Askit can’t read .{extension} files.}}",
+        "contentMismatch": "Its content doesn’t match its extension, as if it had been renamed. Upload the original file.",
+        "fileUnreadable": "It can’t be opened: it’s damaged or password-protected. Fix it and upload it again.",
+        "emptyFile": "The file is empty.",
+        "invalidName": "Its name can’t be used. Rename it and upload it again.",
+        "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need, or upload a smaller file.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be uploaded. Check your connection and try again."
+      }
+    },
+    "paste": {
+      "button": "Paste text",
+      "title": "Paste text",
+      "subtitle": "No file? Paste questions and answers, or any text.",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Holiday hours",
+      "textLabel": "Text",
+      "textPlaceholder": "Are you open on 24 December?\nYes, from 12:00 to 18:00.",
+      "save": "Save as a document",
+      "saving": "Saving…",
+      "errors": {
+        "titleRequired": "Give it a title, for example “Holiday hours”.",
+        "titleTooLong": "Use a shorter title, up to {max} characters.",
+        "titleInvalid": "Write the title on one line.",
+        "textRequired": "Paste or write the text.",
+        "textTooLong": "The text is too long: up to {maxChars, number} characters.",
+        "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be saved. Check your connection and try again."
+      }
+    },
+    "delete": {
+      "button": "Delete {name}",
+      "title": "Delete {name}?",
+      "body": "Your assistant will stop answering with it, and the original file is deleted from Askit too. This can’t be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete document",
+      "deleting": "Deleting…",
+      "errors": {
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be deleted. Try again in a moment."
       }
     }
   }

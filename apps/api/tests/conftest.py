@@ -1,27 +1,120 @@
 import os
-from collections.abc import AsyncIterator, Iterator
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
 from pathlib import Path
 
+import jwt
 import pytest
 from alembic import command
 from alembic.config import Config
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
+from jwt import PyJWK
+from jwt.algorithms import RSAAlgorithm
 from pydantic import SecretStr
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
+from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
-from askit_api.core.db import create_engine
+from askit_api.core.db import create_engine, create_session_factory
+from askit_api.documents.constants import EMBEDDING_DIMENSIONS
+from askit_api.documents.router import get_embedding_provider, get_file_storage
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
+WEB_ORIGIN = "http://localhost:3000"
+TEST_STORAGE_MB = 1
+# Never fetched: tests replace the key source with a local key.
+TEST_JWKS_URL = "https://example.clerk.accounts.dev/.well-known/jwks.json"
 API_DIR = Path(__file__).resolve().parents[1]
 
 # Tests that touch the database run against a real Postgres (rules, 18): a Neon
-# branch reserved for tests, connected as the owner role. They are skipped when
-# TEST_DATABASE_URL is not set.
+# branch reserved for tests. Migrations, cleanup and checks use the owner role;
+# the API under test connects as askit_app, so Row-Level Security applies as in
+# production. Both URLs are needed; without them the database tests are skipped.
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+TEST_APP_DATABASE_URL = os.environ.get("TEST_APP_DATABASE_URL")
+
+# Stands in for the Clerk instance: signs the tokens the tests send.
+TEST_SIGNING_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+TEST_JWK = PyJWK(
+    RSAAlgorithm.to_jwk(TEST_SIGNING_KEY.public_key(), as_dict=True), algorithm="RS256"
+)
+
+
+class StaticSigningKeySource:
+    async def get_signing_key(self, token: str) -> PyJWK:
+        return TEST_JWK
+
+
+def issue_token(
+    user_id: str = "user_owner_a",
+    *,
+    key: RSAPrivateKey | str = TEST_SIGNING_KEY,
+    algorithm: str = "RS256",
+    claims: Mapping[str, object] | None = None,
+) -> str:
+    """A Clerk-like session token. `claims` overrides the defaults; a claim set
+    to None is left out."""
+    now = int(time.time())
+    payload: dict[str, object] = {
+        "sub": user_id,
+        "sid": "sess_test",
+        "azp": WEB_ORIGIN,
+        "iat": now,
+        "nbf": now,
+        "exp": now + 60,
+        **(claims or {}),
+    }
+    return jwt.encode(
+        {name: value for name, value in payload.items() if value is not None},
+        key,
+        algorithm=algorithm,
+    )
+
+
+def bearer(user_id: str = "user_owner_a") -> dict[str, str]:
+    return {"Authorization": f"Bearer {issue_token(user_id)}"}
+
+
+class InMemoryStorage:
+    """Stands in for R2: tests never call real external services (rules, 18)."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    async def put(self, key: str, data: bytes, content_type: str) -> None:
+        self.objects[key] = data
+
+    async def get(self, key: str) -> bytes:
+        return self.objects[key]
+
+    async def delete(self, key: str) -> None:
+        self.objects.pop(key, None)
+
+
+class FakeEmbeddings:
+    """Stands in for Voyage (rules, 18). A text's vector repeats the text's
+    length, so runs are repeatable and a test can tell vectors apart."""
+
+    model = "fake-embeddings"
+
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+        # Set by a test: awaited in the middle of a call, or raised by it.
+        self.during_call: Callable[[], Awaitable[None]] | None = None
+        self.error: Exception | None = None
+
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        self.calls.append(list(texts))
+        if self.during_call is not None:
+            await self.during_call()
+        if self.error is not None:
+            raise self.error
+        return [[float(len(text))] * EMBEDDING_DIMENSIONS for text in texts]
 
 
 def make_settings(database_url: str | None = None) -> Settings:
@@ -29,13 +122,39 @@ def make_settings(database_url: str | None = None) -> Settings:
         # Unused by tests that don't touch the database: the engine connects lazily.
         database_url=database_url or "postgresql://unused:unused@localhost:5432/unused",
         internal_api_secret=SecretStr(INTERNAL_SECRET),
-        allowed_origins=["http://localhost:3000"],
+        allowed_origins=[WEB_ORIGIN],
+        clerk_jwks_url=TEST_JWKS_URL,
+        # Never used: tests replace the storage with InMemoryStorage.
+        r2_account_id="test-account",
+        r2_access_key_id=SecretStr("test-key"),
+        r2_secret_access_key=SecretStr("test-secret"),
+        r2_bucket="test-bucket",
+        # Small, so the storage limit is easy to reach in tests.
+        max_storage_mb=TEST_STORAGE_MB,
+        # Never used: tests replace the provider with FakeEmbeddings.
+        voyage_api_key=SecretStr("test-voyage-key"),
     )
 
 
 @pytest.fixture
-def app() -> FastAPI:
-    return create_app(make_settings(TEST_DATABASE_URL))
+def storage() -> InMemoryStorage:
+    return InMemoryStorage()
+
+
+@pytest.fixture
+def embeddings() -> FakeEmbeddings:
+    return FakeEmbeddings()
+
+
+@pytest.fixture
+async def app(storage: InMemoryStorage, embeddings: FakeEmbeddings) -> AsyncIterator[FastAPI]:
+    app = create_app(make_settings(TEST_APP_DATABASE_URL))
+    app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
+    app.dependency_overrides[get_file_storage] = lambda: storage
+    app.dependency_overrides[get_embedding_provider] = lambda: embeddings
+    # Runs the lifespan, so the app's engine is disposed after each test.
+    async with app.router.lifespan_context(app):
+        yield app
 
 
 @pytest.fixture
@@ -46,8 +165,8 @@ async def client(app: FastAPI) -> AsyncIterator[AsyncClient]:
 
 @pytest.fixture(scope="session")
 def migrated_database_url() -> Iterator[str]:
-    if TEST_DATABASE_URL is None:
-        pytest.skip("TEST_DATABASE_URL is not set")
+    if TEST_DATABASE_URL is None or TEST_APP_DATABASE_URL is None:
+        pytest.skip("TEST_DATABASE_URL and TEST_APP_DATABASE_URL are not both set")
     config = Config(str(API_DIR / "alembic.ini"))
     config.attributes["database_url"] = TEST_DATABASE_URL
     command.upgrade(config, "head")
@@ -56,8 +175,23 @@ def migrated_database_url() -> Iterator[str]:
 
 @pytest.fixture
 async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
+    """Owner connection: empties the tables before each test and checks results.
+
+    The tables are listed one by one: a new table that references them makes
+    this fail loudly instead of being emptied by a silent CASCADE.
+    """
     engine = create_engine(migrated_database_url)
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE waitlist_entries"))
+        await connection.execute(text("TRUNCATE waitlist_entries, businesses, documents, chunks"))
     yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
+async def app_sessions(db_engine: AsyncEngine) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """Sessions as askit_app, built like the API's, so Row-Level Security applies."""
+    if TEST_APP_DATABASE_URL is None:
+        pytest.skip("TEST_APP_DATABASE_URL is not set")
+    engine = create_engine(TEST_APP_DATABASE_URL)
+    yield create_session_factory(engine)
     await engine.dispose()

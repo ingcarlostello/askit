@@ -10,6 +10,8 @@ type IconButtonProps = Omit<ComponentProps<"button">, "children"> & {
   size?: 40 | 44;
   /** Current view or selected filter: inverse circle and icon. */
   active?: boolean;
+  /** Control color on a card; raised (white) on an inset block, like a list row. */
+  on?: "card" | "inset";
 };
 
 export function IconButton({
@@ -17,6 +19,7 @@ export function IconButton({
   label,
   size = 40,
   active = false,
+  on = "card",
   className,
   type = "button",
   ...props
@@ -29,9 +32,9 @@ export function IconButton({
       className={cx(
         "inline-grid shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-120 ease-out disabled:pointer-events-none disabled:opacity-40",
         size === 40 ? "size-10" : "size-11",
-        active
-          ? "bg-inverse text-on-inverse"
-          : "bg-control text-fg hover:bg-inset",
+        active && "bg-inverse text-on-inverse",
+        !active && on === "card" && "bg-control text-fg hover:bg-inset",
+        !active && on === "inset" && "bg-raised text-fg hover:bg-control",
         className,
       )}
       {...props}

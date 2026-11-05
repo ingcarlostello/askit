@@ -3,13 +3,17 @@
 import type { LucideIcon } from "lucide-react";
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { cx } from "@/lib/cx";
 import { IconButton } from "./IconButton";
 
 export type SideMenuItem = {
-  href: string;
+  /** Null while the page doesn't exist yet: the row is shown with its hint. */
+  href: string | null;
   label: string;
   icon: LucideIcon;
   active?: boolean;
+  /** Why a row has no link, e.g. "Coming soon". */
+  hint?: string;
 };
 
 type SideMenuProps = {
@@ -20,7 +24,39 @@ type SideMenuProps = {
   items: SideMenuItem[];
   /** Logo or anything above the list. */
   header?: ReactNode;
+  /** A row kept at the bottom, below a divider (e.g. Support). */
+  footerItem?: SideMenuItem;
 };
+
+// A long label wraps and the row grows; icons and hints keep their size.
+const ROW = "flex min-h-11 items-center gap-3 rounded-full px-4 py-2 text-body-sm";
+
+function MenuRow({ item, onClose }: { item: SideMenuItem; onClose: () => void }) {
+  const { href, label, icon: Icon, active, hint } = item;
+  if (href === null) {
+    return (
+      <span aria-disabled className={cx(ROW, "text-fg-muted")}>
+        <Icon size={18} aria-hidden className="shrink-0" />
+        {label}
+        {hint && <span className="ml-auto shrink-0 text-caption">{hint}</span>}
+      </span>
+    );
+  }
+  return (
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      onClick={onClose}
+      className={cx(
+        ROW,
+        "text-fg transition-colors duration-120 hover:bg-control aria-[current=page]:bg-lime-pale",
+      )}
+    >
+      <Icon size={18} aria-hidden className="shrink-0" />
+      {label}
+    </a>
+  );
+}
 
 // Mobile and tablet menu: 300px card-colored sheet from the left over a dimmed page.
 // A native modal <dialog> handles focus, Escape and inert background.
@@ -31,6 +67,7 @@ export function SideMenu({
   closeLabel,
   items,
   header,
+  footerItem,
 }: SideMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -63,22 +100,19 @@ export function SideMenu({
             className="ml-auto"
           />
         </div>
-        <nav>
+        <nav className="flex flex-1 flex-col">
           <ul className="flex flex-col gap-1">
-            {items.map(({ href, label, icon: Icon, active }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={onClose}
-                  className="flex h-11 items-center gap-3 rounded-full px-4 text-body-sm text-fg transition-colors duration-120 hover:bg-control aria-[current=page]:bg-lime-pale"
-                >
-                  <Icon size={18} aria-hidden />
-                  {label}
-                </a>
+            {items.map((item) => (
+              <li key={item.label}>
+                <MenuRow item={item} onClose={onClose} />
               </li>
             ))}
           </ul>
+          {footerItem && (
+            <div className="mt-auto border-t border-separator pt-2">
+              <MenuRow item={footerItem} onClose={onClose} />
+            </div>
+          )}
         </nav>
       </div>
     </dialog>
