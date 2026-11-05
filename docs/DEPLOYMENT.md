@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist) and the parts of Phase 4 built so far (Clerk sign-in, still on its development instance, and Cloudflare R2). Polar, DeepSeek, Voyage, Resend and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist) and Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI). Polar, DeepSeek, Resend and Sentry are added in the phases that use them.
 
 ## Overview
 
@@ -54,6 +54,7 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
 - **Root Directory:** `/apps/api`. **Config file path:** `/apps/api/railway.json` (the config file doesn't follow the Root Directory).
 - **Follow-up before 2026-12-01:** Railway retires Config as Code on that date. Move the pre-deploy command and health check below into the service settings (or Railway's Infrastructure as Code) before then.
+- **Plan:** the account is on Railway's trial (on 2026-11-04 it showed 29 days or USD 4.97 left). Move to a paid plan before it ends, or the API goes offline.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
 - **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
@@ -102,13 +103,15 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 ## Clerk (dashboard sign-in)
 
 - **Application:** `Askit`, in the owner's Clerk workspace.
-- **Development instance** (`*.clerk.accounts.dev`): local work during Phase 4. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local`. Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
+- **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
 - **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
-- **Production instance:** set up at the close of Phase 4, on the domain `askit.site` (Clerk shows the DNS records for Hostinger), with **invite-only** access until Phase 8: only invited owners can sign up. Each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
+- **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
+  - **Invite-only** until Phase 8 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
+  - **Sign-in methods:** email, with a code or a password. Google is off: in production it needs the owner's own OAuth client from Google Cloud, so it comes back when the demo opens sign-ups (Phase 7).
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
-**Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key.
+**Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key, and the dashboard shows the production domain verified (DNS, SSL and email).
 
 ## Cloudflare R2 (original files)
 
@@ -155,10 +158,17 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 | `CNAME` | `api` | The target Railway shows (e.g. `xxxxxxxx.up.railway.app`) | API |
 | `TXT` | `_railway-verify.api` | The value Railway shows | API domain check |
 | `MX` / `TXT` | `@` | The records of the email forwarding service (below) | Email |
+| `CNAME` | `clerk` | `frontend-api.clerk.services` | Clerk sign-in (Frontend API) |
+| `CNAME` | `accounts` | `accounts.clerk.services` | Clerk Account Portal |
+| `CNAME` | `clkmail` | `mail.ghdm3w4uuhld.clerk.services` | Clerk's emails (codes, invitations) |
+| `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
+| `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
 
-**Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP and `nslookup api.askit.site 1.1.1.1` returns Railway's target.
+The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a new instance shows new values.
+
+**Check:** `nslookup askit.site 1.1.1.1` returns Vercel's IP, `nslookup api.askit.site 1.1.1.1` returns Railway's target and `nslookup clerk.askit.site 1.1.1.1` returns `frontend-api.clerk.services`.
 
 ## Email forwarding (`hola@askit.site`)
 
