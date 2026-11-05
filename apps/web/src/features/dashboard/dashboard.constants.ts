@@ -25,3 +25,9 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "billing", icon: "billing", href: null },
   { key: "account", icon: "account", href: null },
 ];
+
+// The dashboard pages that exist so far, without the locale. src/proxy.ts sends
+// a signed-out visitor from any of them to the sign-in page (ADR 0005).
+export const DASHBOARD_PATHS: readonly string[] = [...DASHBOARD_SECTIONS, ...DASHBOARD_TOOLS]
+  .map(({ href }) => href)
+  .filter((href) => href !== null);

@@ -39,9 +39,10 @@ The Documents page reads its list on the server and filters and searches it in t
 
 Clerk signs owners in, only on the dashboard and on `/[locale]/sign-in` and `/[locale]/sign-up` (route groups `(panel)` and `(auth)`); the landing never loads it. `src/lib/auth/AuthProvider.tsx` configures it per language (Clerk's EN/ES texts, with a few overrides from the `auth.clerk` messages) and in Lime / Neutral (the `--clerk-*` variables in `globals.css`).
 
-- `src/proxy.ts` runs Clerk's middleware, which only makes the session readable, and then next-intl.
-- The dashboard layout (`src/app/[locale]/(panel)/layout.tsx`) checks the session before rendering anything (`requireOwner` in `src/lib/auth/session.ts`), so a signed-out visitor gets a redirect to the sign-in page in their language. Code that reads data checks the session again. Why: `docs/adr/0004-dashboard-sign-in.md`.
-- The dashboard frame lives in `src/features/dashboard`. `dashboard.constants.ts` lists the sections and tools; a section without an `href` shows as "Coming soon" until the phase that builds it.
+- `src/proxy.ts` runs Clerk's middleware and then next-intl. A signed-out visitor who asks for a dashboard page gets an HTTP 307 to the sign-in page in their language there, before anything renders: in a production build, a redirect from the page itself would come after a 200 (`docs/adr/0005-dashboard-redirect-in-proxy.md`).
+- The dashboard layout (`src/app/[locale]/(panel)/layout.tsx`) checks the session again before rendering anything (`requireOwner` in `src/lib/auth/session.ts`), and so does code that reads data. Those checks are the protection; the proxy only gets the status code right. Why: `docs/adr/0004-dashboard-sign-in.md`.
+- The dashboard frame lives in `src/features/dashboard`. `dashboard.constants.ts` lists the sections and tools; a section without an `href` shows as "Coming soon" until the phase that builds it. Giving it an `href` also makes the proxy redirect signed-out visitors from it (`DASHBOARD_PATHS`).
+- Check this with a production build (`npm run build` and `npm run start`): `next dev` renders differently and always answers the 307 from the layout.
 
 ## Legal pages
 
