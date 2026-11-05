@@ -225,7 +225,10 @@
       "upload": "Subir",
       "download": "Descargar",
       "search": "Buscar",
-      "filters": "Filtros"
+      "filters": "Filtros",
+      "replace": "Reemplazar",
+      "lock": "Bloqueado",
+      "chevron": "Desplegar"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -929,7 +932,8 @@
       "emptyDetail": "Empieza con tu carta, tus horarios o tus preguntas frecuentes. Tu asistente responderá solo con lo que digan.",
       "loading": "Cargando documentos",
       "loadError": "No pudimos cargar tus documentos. Inténtalo de nuevo en un momento.",
-      "retry": "Intentar de nuevo"
+      "retry": "Intentar de nuevo",
+      "emptyAction": "Sube tu primer documento"
     },
     "row": {
       "size": {
@@ -950,6 +954,69 @@
         "fileUnreadable": "No se puede abrir: está dañado o tiene contraseña. Corrígelo y vuelve a subirlo.",
         "noExtractableText": "Es una imagen escaneada sin texto. Sube el archivo original o pega el texto.",
         "processingFailed": "No pudimos procesarlo, ni siquiera al reintentar. Reemplázalo para intentarlo otra vez."
+      }
+    },
+    "add": {
+      "title": "Agregar documentos",
+      "drop": "Arrastra o elige archivos",
+      "choose": "Elige archivos",
+      "formats": "PDF, Word, PowerPoint, Excel, CSV, Markdown o texto · {limit, number} MB en total",
+      "paused": "La carga está en pausa hasta que liberes espacio"
+    },
+    "guide": {
+      "title": "Cómo preparar tus documentos",
+      "intro": "Askit responde mejor cuando cada idea tiene un título claro. De mejor a peor:",
+      "cantRead": "No se puede leer",
+      "items": {
+        "markdown": {
+          "name": "Markdown o preguntas frecuentes pegadas",
+          "why": "Cada título o pregunta se vuelve un pasaje con un título claro."
+        },
+        "word": {
+          "name": "Word con estilos de título",
+          "why": "Título 1 y Título 2 lo dividen en secciones."
+        },
+        "sheet": {
+          "name": "Excel o CSV, una fila por cosa",
+          "why": "Un plato, un producto o una sede por fila, con nombres de columna claros."
+        },
+        "text": {
+          "name": "Texto plano (.txt)",
+          "why": "Funciona, pero sin títulos las fuentes son menos precisas."
+        },
+        "pdf": {
+          "name": "PDF digital",
+          "why": "Se lee, pero las columnas, encabezados y pies de página se pueden mezclar."
+        },
+        "slides": {
+          "name": "PowerPoint",
+          "why": "Una diapositiva por pasaje; suelen tener poco texto."
+        },
+        "scanned": {
+          "name": "PDF escaneado",
+          "why": "Es una imagen: sube el archivo original o pega el texto."
+        }
+      }
+    },
+    "upload": {
+      "button": "Subir archivos",
+      "uploading": "Subiendo · {sent, number, percent}",
+      "cancel": "Cancelar la subida de {name}",
+      "replace": "Reemplazar {name}",
+      "fullTitle": "Ya usaste tus {limit, number} MB",
+      "fullBody": "Elimina un documento que ya no necesites para agregar otros. El texto pegado también cuenta.",
+      "rejectedTitle": "No se puede subir {name}.",
+      "formats": "Askit lee PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown (.md) y texto (.txt).",
+      "errors": {
+        "legacyFormat": "{extension, select, doc {.doc es un formato antiguo de Word. Ábrelo en Word, guárdalo como .docx y vuelve a subirlo.} xls {.xls es un formato antiguo de Excel. Ábrelo en Excel, guárdalo como .xlsx y vuelve a subirlo.} other {.ppt es un formato antiguo de PowerPoint. Ábrelo en PowerPoint, guárdalo como .pptx y vuelve a subirlo.}}",
+        "unsupportedFormat": "{extension, select, none {Askit no puede leer archivos sin extensión.} other {Askit no puede leer archivos .{extension}.}}",
+        "contentMismatch": "Su contenido no coincide con su extensión, como si le hubieran cambiado el nombre. Sube el archivo original.",
+        "fileUnreadable": "No se puede abrir: está dañado o tiene contraseña. Corrígelo y vuelve a subirlo.",
+        "emptyFile": "El archivo está vacío.",
+        "invalidName": "Su nombre no se puede usar. Cámbialo y vuelve a subirlo.",
+        "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites o sube un archivo más pequeño.",
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo."
       }
     }
   }

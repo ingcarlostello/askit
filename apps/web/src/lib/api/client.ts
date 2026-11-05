@@ -1,11 +1,11 @@
 import "server-only";
 import { env } from "@/lib/env";
 import type { Result } from "@/lib/result.types";
-import type { components, paths } from "./schema";
+import { errorFrom, NETWORK_ERROR, type ApiError } from "./errors";
+import type { paths } from "./schema";
 
 // Types come from the API's OpenAPI (`npm run gen:api-types`), never by hand.
-export type ApiError = components["schemas"]["ErrorDetail"];
-type ErrorResponse = components["schemas"]["ErrorResponse"];
+export type { ApiError };
 
 type JsonPost<Body> = { post: { requestBody: { content: { "application/json": Body } } } };
 type PostPath = { [P in keyof paths]: paths[P] extends JsonPost<unknown> ? P : never }[keyof paths];
@@ -21,14 +21,6 @@ type RequestOptions = {
 };
 
 const TIMEOUT_MS = 10_000;
-const NETWORK_ERROR: ApiError = { code: "NETWORK_ERROR" };
-const UNEXPECTED_ERROR: ApiError = { code: "UNEXPECTED_ERROR" };
-
-function isErrorResponse(data: unknown): data is ErrorResponse {
-  if (typeof data !== "object" || data === null || !("error" in data)) return false;
-  const { error } = data;
-  return typeof error === "object" && error !== null && "code" in error && typeof error.code === "string";
-}
 
 // The single HTTP client to apps/api. Never throws for HTTP or network
 // failures: callers get a Result with a stable error code (rules, 15).
@@ -47,7 +39,7 @@ async function send(path: string, init: RequestInit): Promise<Result<unknown, Ap
   // Some endpoints answer with an empty body (e.g. 202 from the waitlist).
   const data: unknown = await response.json().catch(() => null);
   if (response.ok) return { ok: true, value: data };
-  return { ok: false, error: isErrorResponse(data) ? data.error : UNEXPECTED_ERROR };
+  return { ok: false, error: errorFrom(data) };
 }
 
 // Server-to-server calls from the web itself (the waitlist).

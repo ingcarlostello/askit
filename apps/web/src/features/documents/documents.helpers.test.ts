@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  checkUpload,
   countByFilter,
+  fileExtension,
   fileSize,
   filterDocuments,
   isAnyInProgress,
@@ -8,6 +10,7 @@ import {
   parseStatusFilter,
   summarizeDocuments,
   toMegabytes,
+  uploadErrorKey,
   usedPercent,
 } from "./documents.helpers";
 import type { DocumentStatus, StatusFilter } from "./documents.types";
@@ -141,5 +144,52 @@ describe("usedPercent", () => {
     [5, 0, 0],
   ])("%d of %d is %d%%", (used, limit, expected) => {
     expect(usedPercent(used, limit)).toBe(expected);
+  });
+});
+
+describe("fileExtension", () => {
+  it.each([
+    ["Carta.PDF", ".pdf"],
+    ["menu.tar.gz", ".gz"],
+    ["preguntas", ""],
+    [".env", ""],
+    ["notas.", ""],
+  ])("%s has %j", (name, expected) => {
+    expect(fileExtension(name)).toBe(expected);
+  });
+});
+
+describe("checkUpload", () => {
+  it.each([
+    ["carta-antigua.doc", 100, "LEGACY_FORMAT"],
+    ["logo.png", 100, "UNSUPPORTED_FORMAT"],
+    ["sin-extension", 100, "UNSUPPORTED_FORMAT"],
+    ["vacio.txt", 0, "EMPTY_FILE"],
+    ["catalogo.pdf", 1001, "NO_ROOM"],
+    ["catalogo.pdf", 1000, null],
+    ["Precios.XLSX", 10, null],
+  ])("%s of %d bytes, with 1000 free: %s", (name, size, expected) => {
+    expect(checkUpload({ name, size }, 1000)).toBe(expected);
+  });
+});
+
+describe("uploadErrorKey", () => {
+  it.each([
+    ["LEGACY_FORMAT", ".xls", "legacyFormat"],
+    // The API names old Office files UNSUPPORTED_FORMAT too.
+    ["UNSUPPORTED_FORMAT", ".ppt", "legacyFormat"],
+    ["UNSUPPORTED_FORMAT", ".png", "unsupportedFormat"],
+    ["CONTENT_MISMATCH", ".pdf", "contentMismatch"],
+    ["FILE_UNREADABLE", ".docx", "fileUnreadable"],
+    ["EMPTY_FILE", ".txt", "emptyFile"],
+    ["INVALID_FILE_NAME", "", "invalidName"],
+    ["NO_ROOM", ".pdf", "noRoom"],
+    ["STORAGE_LIMIT_REACHED", ".pdf", "noRoom"],
+    ["REQUEST_TOO_LARGE", ".pdf", "noRoom"],
+    ["UNAUTHORIZED", ".pdf", "signedOut"],
+    ["NETWORK_ERROR", ".pdf", "failed"],
+    ["INTERNAL_ERROR", ".pdf", "failed"],
+  ])("%s for %j shows %s", (code, extension, expected) => {
+    expect(uploadErrorKey(code, extension)).toBe(expected);
   });
 });

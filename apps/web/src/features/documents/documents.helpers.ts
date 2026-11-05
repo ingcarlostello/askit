@@ -1,5 +1,14 @@
 // Pure helpers of the Documents screen: no I/O, no clock (rules, 9).
-import { BYTES_PER_KB, BYTES_PER_MB, STATUS_FILTERS } from "./documents.constants";
+import {
+  ACCEPTED_EXTENSIONS,
+  BYTES_PER_KB,
+  BYTES_PER_MB,
+  LEGACY_OFFICE_EXTENSIONS,
+  STATUS_FILTERS,
+  UPLOAD_ERROR_KEYS,
+  type UploadErrorKey,
+  type UploadProblem,
+} from "./documents.constants";
 import type { DocumentItem, DocumentStatus, StatusFilter } from "./documents.types";
 
 const IN_PROGRESS: readonly DocumentStatus[] = ["pending", "processing"];
@@ -79,4 +88,34 @@ export function fileSize(bytes: number): { unit: "kb" | "mb"; value: number } {
 export function usedPercent(used: number, limit: number): number {
   if (limit <= 0) return 0;
   return Math.min(100, Math.max(0, (used / limit) * 100));
+}
+
+// ".pdf" from "Carta.PDF". Empty with no dot, for a hidden file like ".env",
+// or for a name ending in a dot.
+export function fileExtension(name: string): string {
+  const dot = name.lastIndexOf(".");
+  if (dot <= 0 || dot === name.length - 1) return "";
+  return name.slice(dot).toLowerCase();
+}
+
+// The first reason a file can't be uploaded, before sending it: its format,
+// an empty file, or no room left (the API checks it all again).
+export function checkUpload(
+  file: { name: string; size: number },
+  roomBytes: number,
+): UploadProblem | null {
+  const extension = fileExtension(file.name);
+  if (LEGACY_OFFICE_EXTENSIONS.includes(extension)) return "LEGACY_FORMAT";
+  if (!ACCEPTED_EXTENSIONS.includes(extension)) return "UNSUPPORTED_FORMAT";
+  if (file.size === 0) return "EMPTY_FILE";
+  if (file.size > roomBytes) return "NO_ROOM";
+  return null;
+}
+
+// Which message explains a rejected upload.
+export function uploadErrorKey(code: string, extension: string): UploadErrorKey {
+  if (code === "UNSUPPORTED_FORMAT" && LEGACY_OFFICE_EXTENSIONS.includes(extension)) {
+    return "legacyFormat";
+  }
+  return UPLOAD_ERROR_KEYS[code] ?? "failed";
 }

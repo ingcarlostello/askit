@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done) and v40 (4f done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done) and v41 (4g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 in progress
-> **Version:** v40
+> **Version:** v41
 > **Last updated:** 2026-11-04
 
 ---
@@ -439,7 +439,7 @@ Values taken from the canvas designs.
 - Sizes: 13–16 px inside chips and buttons with text · 18 px in icon buttons · 20–22 px in the bottom bar and the menu button.
 - Color: inherits the text color (`currentColor`). Never lime as an icon color (lime only appears in the logo's visor, see 1.4).
 - Standalone icons get an `aria-label`; icons next to text get `aria-hidden`.
-- Icons in use: overview (grid), documents (file), conversations (message-circle), assistant (bot), widget (code), test (sparkles), uncovered (help-circle), usage (activity), billing (credit-card), account (user), support (headphones), notifications (bell), menu (menu), close (x), send (arrow-right), upload (download/upload), search (search), filters (sliders).
+- Icons in use: overview (grid), documents (file), conversations (message-circle), assistant (bot), widget (code), test (sparkles), uncovered (help-circle), usage (activity), billing (credit-card), account (user), support (headphones), notifications (bell), menu (menu), close (x), send (arrow-right), upload (download/upload), search (search), filters (sliders), replace (refresh-cw), locked (lock), expand (chevron-down).
 
 #### 1.4 Logo and identity (approved 2026-11-02)
 
@@ -588,7 +588,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **4d** ✅ | API: Voyage embeddings and the background task (pending → processing → ready / error), idempotent, recovering each business's stuck documents |
 | **4e** ✅ | Web: sign-in and sign-out with Clerk (EN / ES), protected routes and the dashboard shell |
 | **4f** ✅ | Web: the Documents screen designed in sub-phase 2a, read-only: summary cards, the list with search and status filter (in the URL), its states (empty, loading, error, no match) and automatic refresh while documents process; the API client that sends the owner's session (moved from 4e); Vitest |
-| **4g** | Web: adding and managing documents: upload with progress straight from the browser to the API, rejected file, paste text, replace, delete with confirmation, and the "10 MB full" state (split from 4f on 2026-11-04) |
+| **4g** ✅ | Web: upload and replace files straight from the browser to the API, with progress; rejected file; the "Add documents" card with the "How to prepare your documents" guide; the "10 MB full" state (split from 4f on 2026-11-04) |
+| **4h** | Web: paste text and delete a document with confirmation, both through server actions (split from 4g on 2026-11-04) |
 | **Close** | Production: Clerk production instance (invite-only), R2 and Voyage, variables in Railway and Vercel; merge into `main` |
 
 - [x] Sign-in and sign-out with **Clerk** for the dashboard (moved from Phase 7 on 2026-11-04); the API verifies the session token (4a, 4e). *(2026-11-04)*
@@ -809,6 +810,20 @@ Prices are set after validating the scope with potential clients (they depend on
   - While a document is queued or processing, the page reads the list again every 4 seconds and stops when nothing is left; each read also lets the API recover a stuck document (ADR 0003).
 
   Checked end to end against the local API, Neon `dev`, R2 and Voyage with synthetic documents (deleted afterwards): a CSV went from "Processing…" to "Ready · 150 passages" without reloading, and a damaged PDF showed its reason. Checked on desktop, tablet and mobile, EN / ES, light and dark. Vitest is set up (`npm test`), with 35 tests of the screen's logic. `@types/node` moves to 22, the Node version the project requires (Vitest 5 asks for it). Changes: the "Upload your first document" button of the empty state and the actions of each row arrive with 4g; the search field shows a search icon instead of a submit button, since it filters as you type. Next: 4g (upload, paste, replace, delete). Follow-up: copy v40 to the Spanish plan.
+- **2026-11-04 (v41)** — Sub-phase 4g done, after splitting the old 4g in two (approved): 4g uploads and replaces files, 4h pastes text and deletes. Owners add documents three ways: "Upload files" next to the title, "Upload your first document" in the empty state, or the "Add documents" card (drag or choose; "Choose files" on mobile). Several files at once, each its own request, straight from the browser to the API with the Clerk session token. This is the dashboard's only direct call: it needs upload progress, and server actions take at most 1 MB.
+  - **While a file uploads:** it shows at the top of the list with a lime bar, "Uploading · 64%" and Cancel, and counts as "in progress". When it finishes, the list is read again and the row becomes the document, "Queued" and then "Ready".
+  - **Before sending:** a file is checked by its format (an old .doc/.xls/.ppt says how to save it as .docx/.xlsx/.pptx), by being empty and against the free space. Anything turned down there or by the API shows its name, the reason in plain words and the accepted formats.
+  - **Replace:** each row replaces its document with the same progress, and a new version frees the old one's space.
+  - **10 MB full:** uploads pause (the button disabled, a lock on the zone) with the amber notice.
+  - **Layout:** the "How to prepare your documents" guide (7 cases, from best to worst) sits under the upload zone. Tablet and desktop put "Add documents" beside or above the list; mobile shows the list first and the notices at the top.
+
+  Checked in the browser with a real account against the local API, Neon `dev`, R2 and Voyage, with synthetic files deleted afterwards:
+  - 4 files dropped at once: 2 uploaded, and a .doc and a .png turned down with their messages.
+  - A 662 KB text went to "Ready · 563 passages".
+  - A replacement from Markdown to CSV.
+  - The full state, on a local API with a 1 MB limit.
+
+  Desktop, tablet and mobile, EN / ES. 60 Vitest tests. Changes: the rejected-file notice sits above the upload zone, not inside it; the rows use two buttons (Replace, and Delete in 4h) on mobile too, instead of a "more" menu. Next: 4h (paste text, delete). Follow-up: copy v41 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.

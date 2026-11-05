@@ -225,7 +225,10 @@
       "upload": "Upload",
       "download": "Download",
       "search": "Search",
-      "filters": "Filters"
+      "filters": "Filters",
+      "replace": "Replace",
+      "lock": "Locked",
+      "chevron": "Expand"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -929,7 +932,8 @@
       "emptyDetail": "Start with your menu, opening hours or FAQs. Your assistant will answer only with what they say.",
       "loading": "Loading documents",
       "loadError": "We couldn’t load your documents. Try again in a moment.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "emptyAction": "Upload your first document"
     },
     "row": {
       "size": {
@@ -950,6 +954,69 @@
         "fileUnreadable": "It can’t be opened: it’s damaged or password-protected. Fix it and upload it again.",
         "noExtractableText": "It’s a scanned image with no text. Upload the original file or paste the text.",
         "processingFailed": "We couldn’t process it, even after trying again. Replace it to try once more."
+      }
+    },
+    "add": {
+      "title": "Add documents",
+      "drop": "Drag or choose files",
+      "choose": "Choose files",
+      "formats": "PDF, Word, PowerPoint, Excel, CSV, Markdown or text · {limit, number} MB in total",
+      "paused": "Uploads are paused until you free up space"
+    },
+    "guide": {
+      "title": "How to prepare your documents",
+      "intro": "Askit answers better when each idea has a clear title. From best to worst:",
+      "cantRead": "Can’t be read",
+      "items": {
+        "markdown": {
+          "name": "Markdown or a pasted FAQ",
+          "why": "Each heading or question becomes a passage with a clear title."
+        },
+        "word": {
+          "name": "Word with heading styles",
+          "why": "Heading 1 and Heading 2 split it into sections."
+        },
+        "sheet": {
+          "name": "Excel or CSV, one row per item",
+          "why": "One dish, product or location per row, with clear column names."
+        },
+        "text": {
+          "name": "Plain text (.txt)",
+          "why": "Works, but without titles the sources are less precise."
+        },
+        "pdf": {
+          "name": "Digital PDF",
+          "why": "Readable, but columns, headers and footers can get mixed up."
+        },
+        "slides": {
+          "name": "PowerPoint",
+          "why": "One slide per passage; slides usually have little text."
+        },
+        "scanned": {
+          "name": "Scanned PDF",
+          "why": "It’s an image: upload the original file or paste the text."
+        }
+      }
+    },
+    "upload": {
+      "button": "Upload files",
+      "uploading": "Uploading · {sent, number, percent}",
+      "cancel": "Cancel the upload of {name}",
+      "replace": "Replace {name}",
+      "fullTitle": "You’ve used your {limit, number} MB",
+      "fullBody": "Delete a document you no longer need to add new ones. Pasted text counts too.",
+      "rejectedTitle": "{name} can’t be uploaded.",
+      "formats": "Askit reads PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, Markdown (.md) and text (.txt).",
+      "errors": {
+        "legacyFormat": "{extension, select, doc {.doc is an old Word format. Open it in Word, save it as .docx and upload it again.} xls {.xls is an old Excel format. Open it in Excel, save it as .xlsx and upload it again.} other {.ppt is an old PowerPoint format. Open it in PowerPoint, save it as .pptx and upload it again.}}",
+        "unsupportedFormat": "{extension, select, none {Askit can’t read files without an extension.} other {Askit can’t read .{extension} files.}}",
+        "contentMismatch": "Its content doesn’t match its extension, as if it had been renamed. Upload the original file.",
+        "fileUnreadable": "It can’t be opened: it’s damaged or password-protected. Fix it and upload it again.",
+        "emptyFile": "The file is empty.",
+        "invalidName": "Its name can’t be used. Rename it and upload it again.",
+        "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need, or upload a smaller file.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "It couldn’t be uploaded. Check your connection and try again."
       }
     }
   }

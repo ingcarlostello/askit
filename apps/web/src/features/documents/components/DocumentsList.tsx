@@ -3,11 +3,13 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { appIcons, SegmentedControl } from "@/components/ui";
+import { appIcons, Button, EmptyState, SegmentedControl } from "@/components/ui";
 import { SEARCH_PARAM, STATUS_FILTER_PARAM, STATUS_FILTERS } from "../documents.constants";
-import { countByFilter, filterDocuments, parseStatusFilter } from "../documents.helpers";
+import { countByFilter, filterDocuments, matchesQuery, parseStatusFilter } from "../documents.helpers";
 import type { DocumentItem, StatusFilter } from "../documents.types";
 import { DocumentRow } from "./DocumentRow";
+import { useDocumentsWorkspace } from "./DocumentsWorkspace";
+import { UploadRow } from "./UploadRow";
 
 // Rewrites one search param in place. Next keeps useSearchParams in sync with
 // history.replaceState, and the server isn't asked again: the list is here.
@@ -18,16 +20,42 @@ function replaceParam(name: string, value: string) {
   window.history.replaceState(null, "", url);
 }
 
-// Search by name and filter by status; both live in the URL (rules, 11).
+// Search by name and filter by status, both in the URL (rules, 11). Files
+// uploading come first and count as in progress; a document being replaced
+// shows as its upload until the new version arrives.
 export function DocumentsList({ documents }: { documents: DocumentItem[] }) {
   const t = useTranslations("documents.list");
+  const { uploads, cancel, openFilePicker, pickReplacement } = useDocumentsWorkspace();
   const searchParams = useSearchParams();
   const filter = parseStatusFilter(searchParams.get(STATUS_FILTER_PARAM));
   // Local too, so typing never waits for the URL to update.
   const [query, setQuery] = useState(searchParams.get(SEARCH_PARAM) ?? "");
-  const counts = countByFilter(documents);
-  const shown = filterDocuments(documents, filter, query);
   const Search = appIcons.search;
+
+  if (documents.length === 0 && uploads.length === 0) {
+    return (
+      <EmptyState
+        message={t("emptyTitle")}
+        detail={t("emptyDetail")}
+        action={
+          <Button icon={appIcons.upload} onClick={openFilePicker} className="w-full sm:w-auto">
+            {t("emptyAction")}
+          </Button>
+        }
+      />
+    );
+  }
+
+  const replaced = new Set(uploads.map((upload) => upload.replaces));
+  const stored = documents.filter((document) => !replaced.has(document.id));
+  const counts = countByFilter(stored);
+  counts.all += uploads.length;
+  counts.progress += uploads.length;
+  const shownUploads =
+    filter === "all" || filter === "progress"
+      ? uploads.filter((upload) => matchesQuery(upload.name, query))
+      : [];
+  const shown = filterDocuments(stored, filter, query);
 
   return (
     <>
@@ -60,10 +88,13 @@ export function DocumentsList({ documents }: { documents: DocumentItem[] }) {
           }))}
         />
       </div>
-      {shown.length > 0 ? (
+      {shownUploads.length + shown.length > 0 ? (
         <ul className="flex flex-col gap-2">
+          {shownUploads.map((upload) => (
+            <UploadRow key={upload.key} upload={upload} onCancel={() => cancel(upload.key)} />
+          ))}
           {shown.map((item) => (
-            <DocumentRow key={item.id} item={item} />
+            <DocumentRow key={item.id} item={item} onReplace={() => pickReplacement(item)} />
           ))}
         </ul>
       ) : (

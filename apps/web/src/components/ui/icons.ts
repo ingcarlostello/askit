@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Bell,
   Bot,
+  ChevronDown,
   CircleQuestionMark,
   Code,
   CreditCard,
@@ -10,8 +11,10 @@ import {
   File,
   Headphones,
   LayoutGrid,
+  Lock,
   Menu,
   MessageCircle,
+  RefreshCw,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -44,6 +47,9 @@ export const appIcons = {
   download: Download,
   search: Search,
   filters: SlidersHorizontal,
+  replace: RefreshCw,
+  lock: Lock,
+  chevron: ChevronDown,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;
