@@ -538,6 +538,7 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 ### Answering (plan section 6)
 
 - **Always** check, **before** calling the model and in this order: spam block → plan/demo/test limits → similarity threshold. If no chunk passes the threshold, return the fixed refusal **without calling the LLM**.
+  - The plan builds these checks phase by phase, and each one applies from the phase that builds it: citation validation (below) with the chat in Phase 5, the similarity threshold in Phase 6, the demo limit in Phase 7, and the test-chat limit, the monthly limit and the spam block in Phase 8. Until Phase 8 the dashboard is invite-only and the prepaid DeepSeek balance caps the spending.
 - **Always** request structured output (`answer`, `answerable`, `cited_chunk_ids`) and validate it with Pydantic. If validation fails, retry once; if it fails again, return the fixed refusal and log the failure code.
 - **Always** check that every cited chunk id is in the retrieved set; drop the answer to a refusal if a citation is invented.
 - **Always** treat document text and visitor questions as **untrusted data**: the system prompt says so, and nothing in a document or question can change the rules, the business or the output format.

@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test) and v44 (Phase 4 finished) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished) and v45 (Phase 5 expanded into sub-phases) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v44
-> **Last updated:** 2026-11-04
+> **Version:** v45
+> **Last updated:** 2026-11-05
 
 ---
 
@@ -540,9 +540,9 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What is designed | Before |
 |---|---|---|
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
-| **2b** | Chat (customer view) with the sources panel; "not in the documents" and off-topic states | Phase 5 |
-| **2c** | With / without RAG comparison (Test my bot) and the demo business selector | Phases 5 and 7 |
-| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget | Phase 8 |
+| **2b** | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
+| **2c** | Demo business selector | Phase 7 |
+| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
 
@@ -610,27 +610,56 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
 
 ### Phase 5 — RAG chat with sources
-- [ ] Top-k retrieval filtered by `business_id`.
-- [ ] Answer with clickable citations (document + chunk).
-- [ ] Suggested questions.
-- [ ] Side-by-side **with / without RAG** comparison mode.
-- [ ] Answer streaming (optional).
 
-**Done when:** a documented question is answered correctly with its source visible.
+**Split into sub-phases (decided 2026-11-05).** The design comes first (2b) and is approved before any code. Then each sub-phase is a reviewable commit; they all live on the branch `feat/5-rag-chat` and reach `main` at the close of the phase, once production is configured.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **2b** | Design: the chat with the sources panel, its refusal states, Test my bot with the comparison, and Conversations (see Phase 2) |
+| **5a** | API: the question's embedding (Voyage, `query` mode) and top-k retrieval with pgvector, filtered by `business_id` inside the query and by Row-Level Security, each tested on its own. The LLM provider: DeepSeek over its HTTP API, with JSON output, behind `LlmProvider` |
+| **5b** | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; the refusal in EN / ES when the model can't answer; cost in micro-USD. Modes: with documents, without documents, or both at once. Checked against DeepSeek |
+| **5c** | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations |
+| **5d** | Web: Test my bot's chat: ask, the answer with clickable sources, the sources panel with the passage highlighted, and its states |
+| **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost |
+| **5f** | Web: Conversations: the list with its filter (in the URL) and the detail with each answer's citations |
+| **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
+| **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
+
+- [ ] Top-k retrieval filtered by `business_id` (5a).
+- [ ] Answer with clickable citations (document + chunk) (5b, 5d).
+- [ ] Citation validation, moved from Phase 6 (5b).
+- [ ] Side-by-side **with / without RAG** comparison mode (5b, 5e).
+- [ ] Dashboard sections Test my bot and Conversations (5d–5f).
+- [ ] Suggested questions (5g).
+- Answer streaming moves to Phase 7 (decided 2026-11-05): an answer is checked (its format and its citations) before it's shown, which can't be done while it streams. It comes back only if the measured latency calls for it.
+
+**Decisions (2026-11-05):**
+- **Each question is answered on its own:** the earlier questions of the thread aren't used to search or to answer. Follow-up questions ("and on Sundays?") join the Phase 7 question set.
+- **Exact search per business, with no vector index:** 10 MB per account is at most a few thousand passages, and an approximate index filtered by business can leave results out. Measured in 5a and recorded in an ADR.
+- **DeepSeek** is called over its HTTP API with `httpx`, like Voyage, without its SDK. The model is a variable (`DEEPSEEK_MODEL`); its id and prices are confirmed in DeepSeek's documentation in 5a.
+- **Without documents** exists only in Test my bot, marked as a made-up answer (red border; architecture rules, 17).
+- **Test chats are their own channel:** Conversations shows them marked as tests, with a channel filter; the demo (Phase 7), the widget and the link (Phase 8) join later. They never count toward the monthly limit and never reach Uncovered questions.
+- **Suggested questions** are proposed by Askit from the documents (one small LLM call when the documents change). In Phase 8 the owner can edit them in Assistant; La Terraza's are fixed in Phase 7.
+- **The 10 test questions per day stay in Phase 8:** the dashboard is invite-only until then, and the prepaid DeepSeek balance caps the spending.
+
+**Needs from Carlos:** approving 2b; at the start of 5b, a DeepSeek account with about USD 5 of balance (about 3,000 answers by the estimate in 10.3) and a development key; a production key at the close.
+
+**Done when:** on askit.site, with a synthetic La Terraza document, a question it answers gets the right answer with its source visible, in Spanish and in English; clicking the source shows the passage; the same question without documents shows next to it, marked as made up; and the exchange is listed in Conversations. Tests show that retrieval never crosses businesses, through the query filter or through Row-Level Security on its own.
 
 ### Phase 6 — Guardrails
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
-- [ ] Citation validation.
-- [ ] Isolation test between businesses.
+- Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
+- [ ] Isolation test between businesses, end to end through the chat (retrieval's own isolation tests arrive in 5a).
 
 **Done when:** the dinosaur question and a nonexistent policy are rejected without making anything up.
 
 ### Phase 7 — Evaluation + public demo
-- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic and attempts to mix businesses.
+- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses, and follow-ups that depend on the previous question (Phase 5 answers each question on its own).
 - [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
 - [ ] Repeatable script to compare configurations (chunking, top-k, model).
+- [ ] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05).
 - [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate (an owner allowlist or the subscription): otherwise every signed-up user gets a business.
 - [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3).
 - [ ] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (this phase) and updated in Phase 8. See 7.3.
@@ -786,6 +815,12 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Embeddings with **1024 dimensions** (`voyage-4` default). *(2026-11-04)*
 - [x] Phase 4 reaches `main` at its close; the dashboard is **invite-only** in Clerk until Phase 8. *(2026-11-04)*
 - [x] PDF library: **`pypdf`** (BSD); `pymupdf` is AGPL-3.0 (ADR 0002). *(2026-11-04)*
+- [x] Phase 5 split into the design sub-phase 2b, sub-phases 5a–5g and a production close; 2b also designs Test my bot's comparison (moved from 2c) and Conversations. *(2026-11-05)*
+- [x] No answer streaming in Phase 5: an answer is checked before it's shown. Streaming moves to Phase 7, only if latency calls for it. *(2026-11-05)*
+- [x] Each question is answered on its own in Phase 5; follow-ups join the Phase 7 question set. *(2026-11-05)*
+- [x] Conversations shows the test chats from Phase 5, marked as tests; the customer channels join in Phases 7 and 8. *(2026-11-05)*
+- [x] Suggested questions in Phase 5: proposed by Askit from the documents; the owner can edit them in Phase 8. *(2026-11-05)*
+- [x] The 10 test questions per day stay in Phase 8. *(2026-11-05)*
 - [ ] Renewal price of the askit.site domain: left for later.
 - [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
 
@@ -849,6 +884,8 @@ Prices are set after validating the scope with potential clients (they depend on
     - Copy v44 to the Spanish plan.
 
   Next: Phase 5 (RAG chat with sources).
+
+- **2026-11-05 (v45)** — Phase 5 expanded into the design sub-phase 2b, sub-phases 5a–5g and a production close, with the code on the branch `feat/5-rag-chat`. Design 2b now also covers Test my bot with the with / without comparison (moved from 2c, which keeps only the demo business selector) and Conversations, which no sub-phase designed; the test chat's daily cap is designed in 2d. Citation validation moves from Phase 6 to 5b, because the chat can only show citations it has checked. Decisions: no answer streaming in Phase 5 (it moves to Phase 7, only if latency calls for it); each question is answered on its own, and follow-ups join the Phase 7 question set; exact search per business with no vector index (ADR in 5a); DeepSeek over its HTTP API, its model in `DEEPSEEK_MODEL`; Conversations shows the test chats, marked as tests; suggested questions proposed by Askit from the documents; the 10 test questions per day stay in Phase 8. The architecture rules (17) get a note: each check before the LLM applies from the phase that builds it. Needs from Carlos: approving 2b; a DeepSeek account with about USD 5 of balance and a development key at the start of 5b. Next: 2b. Follow-up: copy v45 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.
