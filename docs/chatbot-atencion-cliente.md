@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished) and v45 (Phase 5 expanded into sub-phases) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved) and v47 (5a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v45
+> **Version:** v47
 > **Last updated:** 2026-11-05
 
 ---
@@ -209,7 +209,7 @@ When the monthly question limit is reached (10.3), the chat is blocked and the v
 **Implementation (don't rely on the prompt alone):**
 1. **Similarity threshold in retrieval:** if no chunk passes the threshold, the LLM isn't called → fixed reply, zero generation cost.
 2. **Strict system prompt:** answer only with the retrieved context.
-3. **Structured output** (JSON): answer + `answerable: true/false` + IDs of the cited chunks.
+3. **Structured output** (JSON): answer + `answerable: true/false` + IDs of the cited chunks, each with the exact sentence it relies on, which the chat highlights (design 2b).
 4. **Validate citations:** check that every cited chunk exists in the retrieved context.
 
 > ⚠️ The threshold is calibrated with the evaluation set (Phase 7): too high rejects valid questions, too low lets noise through.
@@ -525,8 +525,9 @@ Navigation (mobile and tablet details below):
 
 Screens:
 - [x] Waitlist landing (v4 in the canvas, with "waitlist" / "live" modes).
-- [ ] Chat (customer view) with the sources panel.
-- [ ] With / without RAG comparison view.
+- [x] Chat with the sources panel. *(2b, approved 2026-11-05: canvas "Askit · Fase 2b · Chat"; the demo and the widget reuse the panel without relevance or cost)*
+- [x] With / without RAG comparison view. *(2b, 2026-11-05)*
+- [x] Conversations, list and detail. *(2b, 2026-11-05)*
 - [ ] Widget: floating bubble + chat window (desktop and mobile browser).
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [ ] Business settings (includes the contact channel).
@@ -540,7 +541,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What is designed | Before |
 |---|---|---|
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
-| **2b** | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
+| **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
 | **2c** | Demo business selector | Phase 7 |
 | **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
 
@@ -615,17 +616,17 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Sub-phase | What it delivers |
 |---|---|
-| **2b** | Design: the chat with the sources panel, its refusal states, Test my bot with the comparison, and Conversations (see Phase 2) |
-| **5a** | API: the question's embedding (Voyage, `query` mode) and top-k retrieval with pgvector, filtered by `business_id` inside the query and by Row-Level Security, each tested on its own. The LLM provider: DeepSeek over its HTTP API, with JSON output, behind `LlmProvider` |
-| **5b** | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; the refusal in EN / ES when the model can't answer; cost in micro-USD. Modes: with documents, without documents, or both at once. Checked against DeepSeek |
-| **5c** | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations |
-| **5d** | Web: Test my bot's chat: ask, the answer with clickable sources, the sources panel with the passage highlighted, and its states |
-| **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost |
-| **5f** | Web: Conversations: the list with its filter (in the URL) and the detail with each answer's citations |
+| **2b** ✅ | Design: the chat with the sources panel, its refusal states, Test my bot with the comparison, and Conversations (see Phase 2). Approved on 2026-11-05: canvas "Askit · Fase 2b · Chat" |
+| **5a** ✅ | API: the question's embedding (Voyage, `query` mode) and top-k retrieval with pgvector, filtered by `business_id` inside the query and by Row-Level Security, each tested on its own. The LLM provider: DeepSeek over its HTTP API, with JSON output, behind `LlmProvider` |
+| **5b** | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages, each with the exact sentence it relies on) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; a sentence that isn't in its passage only loses its highlight; the refusal in EN / ES when the model can't answer; cost in micro-USD. Test my bot also gets the retrieved passages with their relevance, refusals included. Modes: with documents, or with and without documents side by side (2b). Checked against DeepSeek |
+| **5c** | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
+| **5d** | Web: Test my bot's chat as designed in 2b: ask, the answer with clickable sources, the sources panel with the sentence highlighted (beside the chat on desktop, a bottom sheet on tablet and mobile), the passages found for a refusal, and its states. The source chip grows to 40 px, the touch minimum |
+| **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
+| **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
 | **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
 | **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
 
-- [ ] Top-k retrieval filtered by `business_id` (5a).
+- [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
 - [ ] Answer with clickable citations (document + chunk) (5b, 5d).
 - [ ] Citation validation, moved from Phase 6 (5b).
 - [ ] Side-by-side **with / without RAG** comparison mode (5b, 5e).
@@ -636,7 +637,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Decisions (2026-11-05):**
 - **Each question is answered on its own:** the earlier questions of the thread aren't used to search or to answer. Follow-up questions ("and on Sundays?") join the Phase 7 question set.
 - **Exact search per business, with no vector index:** 10 MB per account is at most a few thousand passages, and an approximate index filtered by business can leave results out. Measured in 5a and recorded in an ADR.
-- **DeepSeek** is called over its HTTP API with `httpx`, like Voyage, without its SDK. The model is a variable (`DEEPSEEK_MODEL`); its id and prices are confirmed in DeepSeek's documentation in 5a.
+- **DeepSeek** is called over its HTTP API with `httpx`, like Voyage, without its SDK. The model is a variable (`DEEPSEEK_MODEL`). Confirmed in DeepSeek's documentation in 5a: the model is `deepseek-flash` (V4.1 Flash), called with thinking off (DeepSeek turns it on by default) and JSON output; prices in 10.3.
 - **Without documents** exists only in Test my bot, marked as a made-up answer (red border; architecture rules, 17).
 - **Test chats are their own channel:** Conversations shows them marked as tests, with a channel filter; the demo (Phase 7), the widget and the link (Phase 8) join later. They never count toward the monthly limit and never reach Uncovered questions.
 - **Suggested questions** are proposed by Askit from the documents (one small LLM call when the documents change). In Phase 8 the owner can edit them in Assistant; La Terraza's are fixed in Phase 7.
@@ -752,8 +753,8 @@ Prices are set after validating the scope with potential clients (they depend on
 | On reaching the limit | The chat is blocked until the next billing cycle. The visitor sees "Chat isn't available right now", without the contact channel. The owner gets an email and a dashboard notice at **80%** and **100%** |
 | Spam | **1 hour** block (see below) |
 
-**Calculation of the 2,000 questions** (prices checked on 2026-10-21):
-- **LLM:** DeepSeek V4.1 Flash costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours; off-peak it's half. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
+**Calculation of the 2,000 questions** (prices checked on 2026-10-21, and again on 2026-11-05):
+- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
 - **Embeddings:** Voyage, within the free plan.
 - **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
 - **Result:** of USD 19.99, ≈ USD 18 remain; minus 3.2 for the LLM, ≈ **USD 15 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone.
@@ -821,6 +822,8 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Conversations shows the test chats from Phase 5, marked as tests; the customer channels join in Phases 7 and 8. *(2026-11-05)*
 - [x] Suggested questions in Phase 5: proposed by Askit from the documents; the owner can edit them in Phase 8. *(2026-11-05)*
 - [x] The 10 test questions per day stay in Phase 8. *(2026-11-05)*
+- [x] Design 2b approved (canvas "Askit · Fase 2b · Chat"): a source opens its passage with the sentence the answer relies on highlighted, an exact quote the model returns with each citation; a quote that isn't in its passage only loses its highlight. *(2026-11-05)*
+- [x] Test my bot has two modes, with documents and side by side; the answer without documents only shows next to the real one, marked in red. *(2026-11-05)*
 - [ ] Renewal price of the askit.site domain: left for later.
 - [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
 
@@ -886,6 +889,36 @@ Prices are set after validating the scope with potential clients (they depend on
   Next: Phase 5 (RAG chat with sources).
 
 - **2026-11-05 (v45)** — Phase 5 expanded into the design sub-phase 2b, sub-phases 5a–5g and a production close, with the code on the branch `feat/5-rag-chat`. Design 2b now also covers Test my bot with the with / without comparison (moved from 2c, which keeps only the demo business selector) and Conversations, which no sub-phase designed; the test chat's daily cap is designed in 2d. Citation validation moves from Phase 6 to 5b, because the chat can only show citations it has checked. Decisions: no answer streaming in Phase 5 (it moves to Phase 7, only if latency calls for it); each question is answered on its own, and follow-ups join the Phase 7 question set; exact search per business with no vector index (ADR in 5a); DeepSeek over its HTTP API, its model in `DEEPSEEK_MODEL`; Conversations shows the test chats, marked as tests; suggested questions proposed by Askit from the documents; the 10 test questions per day stay in Phase 8. The architecture rules (17) get a note: each check before the LLM applies from the phase that builds it. Needs from Carlos: approving 2b; a DeepSeek account with about USD 5 of balance and a development key at the start of 5b. Next: 2b. Follow-up: copy v45 to the Spanish plan.
+
+- **2026-11-05 (v46)** — Sub-phase 2b approved: Test my bot and Conversations are designed in a new canvas, "Askit · Fase 2b · Chat" (23 boards, EN / ES). Test my bot shows an answer with sources, a "not in the documents" refusal and an off-topic question on desktop, tablet and mobile, plus the mobile sources sheet; the side-by-side comparison; and the first use with suggested questions, no ready documents, searching, error and loading. Conversations shows its list and detail on desktop, tablet and mobile, and its empty, loading and error states. Decisions:
+  - **Highlighted sentence:** a source opens its passage with the sentence the answer relies on highlighted. The model returns that sentence, an exact quote, with each citation (5b); a quote that isn't in its passage only loses its highlight. The architecture rules (17) now say so.
+  - **Two modes:** "With documents" and "Side by side". The answer without documents only shows next to the real one, with a red border and "Made up · no source", so 5b no longer has a without-documents-only mode.
+  - **Latency, tokens and cost** go under each answer, instead of the dark card of the concept.
+  - **Refusals in Test my bot:** "See passages found" shows what Askit found and its relevance; "Go to Documents" leads to adding what's missing.
+  - **Sources panel:** beside the chat on desktop, a bottom sheet on tablet and mobile. Relevance and cost only show in Test my bot; the demo and the widget will reuse the panel without them.
+  - **Source chip:** from 28 to 40 px, the touch minimum; white inside the bubble and dark while its passage is open. It's a Phase 1 component, changed in 5d.
+  - **Conversations:** a channel filter and an answer filter, conversations grouped by day, test chats marked "Test", and a question asked side by side keeps its answer without documents, folded in the detail (5c stores it). Until Phase 6 tells the two refusals apart, the answer filter has three options.
+
+  As in 2a, the canvas is drawn in light mode only; dark mode comes from the tokens and is checked in code. Its latency, token and cost figures are examples. Next: 5a. Follow-up: copy v46 to the Spanish plan.
+
+- **2026-11-05 (v47)** — Sub-phase 5a done, on the branch `feat/5-rag-chat`. The API can now find a business's passages for a question, and its LLM provider is ready for 5b; no endpoint uses them yet.
+  - **The question's embedding:** Voyage `voyage-4` in `query` mode, the same model as the chunks, which use `document` mode.
+  - **The search:** the 5 passages closest to the question, by cosine distance, with relevance = 1 − distance. It looks only in the business and only among chunks embedded with the question's model, and the id breaks ties. Exact search with no vector index, measured and recorded in ADR 0006: 3.5 ms for 1,000 chunks and 27 ms for 8,000 (a 10 MB plain-text account), on the 0.25 CU compute.
+  - **Isolation, each barrier tested on its own:**
+    - **Query filter alone:** as the owner role, which Row-Level Security doesn't apply to, the query's filter keeps out another business's passage identical to the question.
+    - **Row-Level Security alone:** as `askit_app`, the same search with no filter finds only the bound business's passages, and nothing when no business is bound.
+  - **DeepSeek:** `LlmProvider` and its DeepSeek client over HTTP with `httpx`.
+    - **The call:** JSON output, thinking off and temperature 0. Each call returns its tokens (cached input included) and its latency.
+    - **Retries:** rate limits, server errors and network failures are retried twice, after 1 and 3 seconds. A 402 (balance used up) is never retried.
+    - **Checked in DeepSeek's documentation on 2026-11-05:** the models are `deepseek-flash` (V4.1 Flash) and `deepseek-v4-pro`; thinking is on unless the request turns it off; the prices of 10.3 are unchanged, half off outside the peak hours.
+  - **Tests:** 159 passing on the Neon `test` branch, the API as `askit_app`.
+    - **Missing URLs:** both test URLs were missing from `apps/api/.env`. `TEST_DATABASE_URL` (the owner) came from Neon, and `TEST_APP_DATABASE_URL` from the password script, which rotated `askit_app`'s password on the `test` branch only.
+    - **A dropped connection:** a first full run had 3 failures and 1 error, all from connections Neon closed in the middle of a test, in document tests this sub-phase didn't touch. They passed when run again, and so did a second full run.
+  - **For 5b:**
+    - `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` arrive with the endpoint that uses them, and so does Carlos's development key.
+    - Proposal for the cost in micro-USD: the peak or off-peak price of the moment of the answer. Chinese public holidays aren't tracked, so an answer on one counts at the peak price, never below what it cost.
+
+  Next: 5b. Follow-up: copy v47 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.

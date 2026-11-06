@@ -104,9 +104,12 @@ class FakeEmbeddings:
 
     def __init__(self) -> None:
         self.calls: list[list[str]] = []
+        self.queries: list[str] = []
         # Set by a test: awaited in the middle of a call, or raised by it.
         self.during_call: Callable[[], Awaitable[None]] | None = None
         self.error: Exception | None = None
+        # Set by a test: the vector every question gets.
+        self.query_vector: list[float] | None = None
 
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         self.calls.append(list(texts))
@@ -115,6 +118,12 @@ class FakeEmbeddings:
         if self.error is not None:
             raise self.error
         return [[float(len(text))] * EMBEDDING_DIMENSIONS for text in texts]
+
+    async def embed_query(self, text: str) -> list[float]:
+        self.queries.append(text)
+        if self.error is not None:
+            raise self.error
+        return self.query_vector or [float(len(text))] * EMBEDDING_DIMENSIONS
 
 
 def make_settings(database_url: str | None = None) -> Settings:

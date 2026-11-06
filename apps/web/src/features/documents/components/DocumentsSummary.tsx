@@ -3,9 +3,10 @@ import { Card } from "@/components/ui";
 import { summarizeDocuments, toMegabytes, usedPercent } from "../documents.helpers";
 import type { DocumentList } from "../documents.types";
 
-// Mobile: the cards swipe sideways. Tablet and desktop: they share the row.
+// Mobile: the cards swipe sideways. Tablet: they share the row. Desktop: a
+// three-column grid that the row below reuses, so their edges line up.
 export const SUMMARY_ROW =
-  "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:gap-4 sm:overflow-visible sm:p-0";
+  "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:gap-4 sm:overflow-visible sm:p-0 lg:grid lg:grid-cols-3";
 export const SUMMARY_CARD =
   "flex min-h-37.5 w-59 shrink-0 snap-start flex-col gap-3 sm:min-h-45 sm:w-auto sm:shrink sm:grow sm:basis-65 sm:gap-4";
 const NUMBER = "text-display sm:text-kpi-hero";

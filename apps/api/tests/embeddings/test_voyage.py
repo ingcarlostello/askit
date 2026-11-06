@@ -87,6 +87,29 @@ async def test_asks_for_document_vectors_of_the_column_size() -> None:
     }
 
 
+async def test_asks_for_a_query_vector_for_a_question() -> None:
+    fake = FakeVoyage(vectors_for)
+
+    async with voyage_client(fake) as voyage:
+        vector = await voyage.embed_query("¿Tienen opciones vegetarianas?")
+
+    assert vector == [0.0] * 4
+    assert json.loads(fake.requests[0].content) == {
+        "input": ["¿Tienen opciones vegetarianas?"],
+        "model": "voyage-4",
+        "input_type": "query",
+        "output_dimension": 4,
+    }
+
+
+async def test_rejects_a_question_answer_without_its_vector() -> None:
+    fake = FakeVoyage(answer_with([]))
+
+    async with voyage_client(fake) as voyage:
+        with pytest.raises(EmbeddingError):
+            await voyage.embed_query("¿Abren los lunes?")
+
+
 async def test_sends_at_most_128_texts_per_request_and_keeps_their_order() -> None:
     fake = FakeVoyage(vectors_for)
     texts = [f"Plato {number}" for number in range(130)]

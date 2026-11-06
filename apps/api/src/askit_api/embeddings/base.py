@@ -18,3 +18,8 @@ class EmbeddingProvider(Protocol):
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         """One vector per text, in the same order. Raises EmbeddingError."""
         ...
+
+    async def embed_query(self, text: str) -> list[float]:
+        """The vector of a question, made to be compared with the documents'
+        vectors. Raises EmbeddingError."""
+        ...
