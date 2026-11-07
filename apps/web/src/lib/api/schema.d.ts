@@ -149,10 +149,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Test Question
+         * @description Test my bot: the owner asks the way a customer would. The answer cites
+         *     the business's passages, or is the fixed refusal; every passage the search
+         *     found comes with its relevance. A test question counts toward no limit.
+         */
+        post: operations["ask_test_question_chat_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @enum {string} */
+        AnswerMode: "documents" | "side_by_side";
+        BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
         /** Body_replace_document_documents__document_id__file_put */
         Body_replace_document_documents__document_id__file_put: {
             /** File */
@@ -178,6 +203,24 @@ export interface components {
         };
         /** @enum {string} */
         BusinessType: "restaurant" | "store" | "services" | "other";
+        /**
+         * CallUsageOut
+         * @description What an answer took, retries included (rules, 17).
+         */
+        CallUsageOut: {
+            /** Model */
+            model: string;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Cached Input Tokens */
+            cached_input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Cost Micro Usd */
+            cost_micro_usd: number;
+            /** Latency Ms */
+            latency_ms: number;
+        };
         /** @enum {string} */
         DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
         /** @enum {string} */
@@ -190,6 +233,17 @@ export interface components {
             storage_used_bytes: number;
             /** Storage Limit Bytes */
             storage_limit_bytes: number;
+        };
+        /**
+         * DocumentLocation
+         * @description No finer location: plain text, or what comes before the first heading.
+         */
+        DocumentLocation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "document";
         };
         /** DocumentOut */
         DocumentOut: {
@@ -264,6 +318,43 @@ export interface components {
         };
         /** @enum {string} */
         Locale: "en" | "es";
+        /** PageLocation */
+        PageLocation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "page";
+            /** Page */
+            page: number;
+        };
+        /**
+         * PassageOut
+         * @description A passage the search found, in order of relevance.
+         */
+        PassageOut: {
+            /**
+             * Chunk Id
+             * Format: uuid
+             */
+            chunk_id: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Source Name */
+            source_name: string;
+            location: components["schemas"]["BlockLocation"];
+            /** Content */
+            content: string;
+            /** Relevance */
+            relevance: number;
+            /** Cited */
+            cited: boolean;
+            /** Quote */
+            quote: string | null;
+        };
         /** PasteTextRequest */
         PasteTextRequest: {
             /** Title */
@@ -272,6 +363,58 @@ export interface components {
             text: string;
         };
         PersonName: string;
+        /** RowLocation */
+        RowLocation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "row";
+            /** Sheet */
+            sheet?: string | null;
+            /** Row */
+            row: number;
+        };
+        /** SectionLocation */
+        SectionLocation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "section";
+            /** Section */
+            section: string;
+        };
+        /** SlideLocation */
+        SlideLocation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "slide";
+            /** Slide */
+            slide: number;
+        };
+        /** TestAnswerOut */
+        TestAnswerOut: {
+            /** Answerable */
+            answerable: boolean;
+            /** Answer */
+            answer: string;
+            language: components["schemas"]["Locale"];
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
+            usage: components["schemas"]["CallUsageOut"];
+            without_documents: components["schemas"]["WithoutDocumentsOut"] | null;
+        };
+        /** TestQuestionRequest */
+        TestQuestionRequest: {
+            /** Question */
+            question: string;
+            /** @default documents */
+            mode: components["schemas"]["AnswerMode"];
+            locale: components["schemas"]["Locale"];
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -284,6 +427,15 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * WithoutDocumentsOut
+         * @description What the model makes up with no documents. Only shown in Test my bot.
+         */
+        WithoutDocumentsOut: {
+            /** Answer */
+            answer: string;
+            usage: components["schemas"]["CallUsageOut"];
         };
     };
     responses: never;
@@ -660,6 +812,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_test_question_chat_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestAnswerOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

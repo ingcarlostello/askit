@@ -1,4 +1,5 @@
 import time
+from collections.abc import Callable
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -33,23 +34,30 @@ async def test_accepts_a_token_without_an_authorized_party() -> None:
     assert user.user_id == "user_123"
 
 
+type Claims = Callable[[int], dict[str, object]]
+
+
+# Each case builds its claims from the time the test runs, not the time the
+# tests were collected: a long suite would otherwise turn "not yet valid" valid.
 @pytest.mark.parametrize(
     "claims",
     [
-        pytest.param({"exp": int(time.time()) - 60}, id="expired"),
-        pytest.param({"nbf": int(time.time()) + 60}, id="not-yet-valid"),
-        pytest.param({"exp": None}, id="no-expiry"),
-        pytest.param({"sub": None}, id="no-user"),
-        pytest.param({"sid": None}, id="no-session"),
-        pytest.param({"sub": ""}, id="empty-user"),
-        pytest.param({"azp": "https://evil.example"}, id="foreign-origin"),
-        pytest.param({"sts": "pending"}, id="pending-session"),
+        pytest.param(lambda now: {"exp": now - 60}, id="expired"),
+        pytest.param(lambda now: {"nbf": now + 60}, id="not-yet-valid"),
+        pytest.param(lambda _now: {"exp": None}, id="no-expiry"),
+        pytest.param(lambda _now: {"sub": None}, id="no-user"),
+        pytest.param(lambda _now: {"sid": None}, id="no-session"),
+        pytest.param(lambda _now: {"sub": ""}, id="empty-user"),
+        pytest.param(lambda _now: {"azp": "https://evil.example"}, id="foreign-origin"),
+        pytest.param(lambda _now: {"sts": "pending"}, id="pending-session"),
     ],
 )
-async def test_rejects_a_token_with_bad_claims(claims: dict[str, object]) -> None:
+async def test_rejects_a_token_with_bad_claims(claims: Claims) -> None:
     with pytest.raises(UnauthorizedError):
         await verify_session_token(
-            issue_token(claims=claims), StaticSigningKeySource(), AUTHORIZED_PARTIES
+            issue_token(claims=claims(int(time.time()))),
+            StaticSigningKeySource(),
+            AUTHORIZED_PARTIES,
         )
 
 

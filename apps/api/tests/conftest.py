@@ -17,11 +17,13 @@ from pydantic import SecretStr
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
+from askit_api.chat.router import get_llm_provider
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.documents.constants import EMBEDDING_DIMENSIONS
 from askit_api.documents.router import get_embedding_provider, get_file_storage
+from askit_api.llm.base import LlmCompletion
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
@@ -126,6 +128,33 @@ class FakeEmbeddings:
         return self.query_vector or [float(len(text))] * EMBEDDING_DIMENSIONS
 
 
+class FakeLlm:
+    """Stands in for DeepSeek (rules, 18). Each call takes the next reply of
+    its kind: with passages in the prompt, or without documents."""
+
+    model = "deepseek-flash"
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str]] = []
+        self.with_documents_replies: list[str] = []
+        self.without_documents_replies: list[str] = []
+
+    async def complete_json(self, *, system: str, user: str, max_tokens: int) -> LlmCompletion:
+        self.calls.append((system, user))
+        replies = (
+            self.with_documents_replies if "<passage" in user else self.without_documents_replies
+        )
+        return LlmCompletion(
+            content=replies.pop(0) if replies else "",
+            model=self.model,
+            finish_reason="stop",
+            input_tokens=1000,
+            cached_input_tokens=0,
+            output_tokens=100,
+            latency_ms=5,
+        )
+
+
 def make_settings(database_url: str | None = None) -> Settings:
     return Settings(
         # Unused by tests that don't touch the database: the engine connects lazily.
@@ -142,6 +171,9 @@ def make_settings(database_url: str | None = None) -> Settings:
         max_storage_mb=TEST_STORAGE_MB,
         # Never used: tests replace the provider with FakeEmbeddings.
         voyage_api_key=SecretStr("test-voyage-key"),
+        # Never used: tests replace the provider with FakeLlm.
+        deepseek_api_key=SecretStr("test-deepseek-key"),
+        deepseek_model="deepseek-flash",
     )
 
 
@@ -156,11 +188,19 @@ def embeddings() -> FakeEmbeddings:
 
 
 @pytest.fixture
-async def app(storage: InMemoryStorage, embeddings: FakeEmbeddings) -> AsyncIterator[FastAPI]:
+def llm() -> FakeLlm:
+    return FakeLlm()
+
+
+@pytest.fixture
+async def app(
+    storage: InMemoryStorage, embeddings: FakeEmbeddings, llm: FakeLlm
+) -> AsyncIterator[FastAPI]:
     app = create_app(make_settings(TEST_APP_DATABASE_URL))
     app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
     app.dependency_overrides[get_file_storage] = lambda: storage
     app.dependency_overrides[get_embedding_provider] = lambda: embeddings
+    app.dependency_overrides[get_llm_provider] = lambda: llm
     # Runs the lifespan, so the app's engine is disposed after each test.
     async with app.router.lifespan_context(app):
         yield app

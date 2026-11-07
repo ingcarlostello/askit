@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from askit_api.businesses.router import router as businesses_router
+from askit_api.chat.router import router as chat_router
 from askit_api.core.auth import JwksSigningKeySource
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
@@ -17,6 +18,7 @@ from askit_api.core.request_limits import RequestSizeLimitMiddleware
 from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
 from askit_api.embeddings.voyage import VoyageEmbeddings
+from askit_api.llm.deepseek import DeepSeekLlm
 from askit_api.storage.r2 import R2Storage
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
@@ -57,6 +59,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         api_key=settings.voyage_api_key.get_secret_value(),
         dimensions=EMBEDDING_DIMENSIONS,
     )
+    app.state.llm_provider = DeepSeekLlm(
+        http_client,
+        api_key=settings.deepseek_api_key.get_secret_value(),
+        model=settings.deepseek_model,
+    )
 
     register_exception_handlers(app)
     # No request may be bigger than the whole storage allowance of an account.
@@ -81,4 +88,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(waitlist_router)
     app.include_router(businesses_router)
     app.include_router(documents_router)
+    app.include_router(chat_router)
     return app

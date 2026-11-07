@@ -4,6 +4,8 @@ from fastapi import Request
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode
 
+from askit_api.llm.pricing import DeepSeekModel
+
 # Long enough that it can't be guessed; generate it with `openssl rand -hex 32`.
 INTERNAL_SECRET_MIN_LENGTH: Final = 32
 
@@ -31,6 +33,10 @@ class Settings(BaseSettings):
     max_storage_mb: int = Field(gt=0)
     # Voyage AI, the embedding provider (rules, 17). Only the API holds it.
     voyage_api_key: SecretStr = Field(min_length=1)
+    # DeepSeek, the LLM that writes the answers (rules, 17). Only the API holds it.
+    deepseek_api_key: SecretStr = Field(min_length=1)
+    # Only models whose price Askit knows (llm.pricing), so every answer's cost is.
+    deepseek_model: DeepSeekModel
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

@@ -20,9 +20,13 @@ src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
+├── chat/          Test my bot (POST /chat/test): the answer with its sources, or the fixed refusal
 ├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
 ├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
+├── llm/           LlmProvider protocol + DeepSeek (the only module that calls DeepSeek), prices
+├── prompts/       versioned prompts (answer.v1.md, …)
+├── retrieval/     the similarity search per business (ADR 0006)
 ├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
@@ -78,6 +82,17 @@ The task takes only ids, so running it twice changes nothing. A document replace
 `GET /documents` queues again that business's documents whose task was lost, for example in a restart: 2 minutes queued, or 15 processing. Details: `docs/adr/0003-background-document-processing.md`.
 
 **Size guard:** no request may be bigger than the storage allowance plus 64 KB (`413 REQUEST_TOO_LARGE`), and a body without a declared length is refused (`411`).
+
+## Test my bot
+
+`POST /chat/test` answers the owner's question the way the bot will answer customers:
+
+1. **Search:** the question is embedded with Voyage (`query` mode) and compared with the business's passages; the 5 closest come back with their relevance (ADR 0006). With none, the answer is the fixed refusal and DeepSeek isn't called.
+2. **Answer:** DeepSeek writes JSON with prompt `answer.v1`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
+3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown). A sentence that isn't in its passage only loses its highlight.
+4. **Side by side** (`"mode": "side_by_side"`): the same question also goes to DeepSeek without documents (prompt `answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
+
+Each answer carries its tokens, latency and cost in micro-USD, at the peak or off-peak price of its moment (`llm/pricing.py`). Test questions count toward no limit.
 
 ## Waitlist
 
