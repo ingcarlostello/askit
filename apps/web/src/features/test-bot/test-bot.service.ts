@@ -30,7 +30,7 @@ export async function askTestQuestion(input: AskQuestionInput): Promise<Result<T
       question: input.question,
       locale: input.locale,
       conversation_id: input.conversationId,
-      mode: "documents",
+      mode: input.mode,
     },
     token,
     { timeoutMs: ANSWER_TIMEOUT_MS },

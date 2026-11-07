@@ -1,4 +1,5 @@
 import type {
+  AnswerMode,
   AskError,
   ChatState,
   ChatTurn,
@@ -26,7 +27,7 @@ export function askErrorWhenActionThrows(isOnline: boolean): AskError {
 export const EMPTY_CHAT: ChatState = { conversationId: null, turns: [], sources: null };
 
 export type ChatAction =
-  | { type: "asked"; id: string; question: string }
+  | { type: "asked"; id: string; question: string; mode: AnswerMode }
   | { type: "answered"; id: string; answer: TestAnswer }
   | { type: "failed"; id: string; error: AskError }
   | { type: "retried"; id: string }
@@ -45,16 +46,20 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
     case "asked":
       return {
         ...state,
-        turns: [...state.turns, { id: action.id, question: action.question, status: "pending" }],
+        turns: [
+          ...state.turns,
+          { id: action.id, question: action.question, mode: action.mode, status: "pending" },
+        ],
       };
     case "answered":
       return {
         ...state,
         // Every answer names its conversation: the next question continues it.
         conversationId: action.answer.conversation_id,
-        turns: update(state.turns, action.id, ({ id, question }) => ({
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
           id,
           question,
+          mode,
           status: "answered",
           answer: action.answer,
         })),
@@ -64,9 +69,10 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         ...state,
         // A conversation that's gone can't be continued: trying again starts a new one.
         conversationId: action.error === "conversationLost" ? null : state.conversationId,
-        turns: update(state.turns, action.id, ({ id, question }) => ({
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
           id,
           question,
+          mode,
           status: "failed",
           error: action.error,
         })),
@@ -74,7 +80,13 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
     case "retried":
       return {
         ...state,
-        turns: update(state.turns, action.id, ({ id, question }) => ({ id, question, status: "pending" })),
+        // Asked again the way it was first asked, whatever the mode is now.
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
+          id,
+          question,
+          mode,
+          status: "pending",
+        })),
       };
     case "sourcesShown":
       return { ...state, sources: { turnId: action.turnId, open: action.open } };
@@ -103,9 +115,34 @@ export function sourcesView({ turns, sources }: ChatState): SourcesView | null {
   return {
     question: turn.question,
     answerable: turn.answer.answerable,
+    isCompared: turn.answer.without_documents !== null,
     passages: turn.answer.passages,
     open: sources.open,
   };
+}
+
+const MICRO_PER_USD = 1_000_000;
+
+// An answer's cost in the user's language, from the integer micro-USD the API
+// stores (rules, 14): "USD 0.00014", "0,000040 USD". Always two significant
+// digits, since most answers cost a hundredth of a cent and two costs side by
+// side must compare at a glance; an answer with no model call is just zero.
+// The amount reaches Intl as an exact decimal string, never a binary float.
+export function formatUsdCost(microUsd: number, locale: string): string {
+  const dollars = Math.trunc(microUsd / MICRO_PER_USD);
+  const micros = String(microUsd % MICRO_PER_USD).padStart(6, "0");
+  // Safe: an integer, a dot and six digits is a decimal numeric literal.
+  const amount = `${dollars}.${micros}` as Intl.StringNumericLiteral;
+  const digits =
+    microUsd === 0
+      ? { minimumFractionDigits: 0, maximumFractionDigits: 0 }
+      : { minimumSignificantDigits: 2, maximumSignificantDigits: 2 };
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+    currencyDisplay: "code",
+    ...digits,
+  }).format(amount);
 }
 
 export type QuoteParts = { before: string; quote: string; after: string };

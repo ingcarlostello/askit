@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useId } from "react";
 import { appIcons, CitedPassage } from "@/components/ui";
 import { cx } from "@/lib/cx";
@@ -10,14 +10,17 @@ import type { Passage } from "../test-bot.types";
 type PassageItemProps = { passage: Passage; isOpen: boolean; onToggle: () => void };
 
 // One passage the search found (design 2b): its document's format and name,
-// where it is and whether the answer cites it. Open, its text, with the
-// sentence the answer relies on highlighted.
+// where it is, how close it is to the question and whether the answer cites
+// it. Open, its text, with the sentence the answer relies on highlighted.
 export function PassageItem({ passage, isOpen, onToggle }: PassageItemProps) {
   const t = useTranslations("testBot.sources");
+  const format = useFormatter();
   const contentId = useId();
   const label = locationLabel(passage.location);
   const parts = splitAroundQuote(passage.content, passage.quote);
   const Chevron = appIcons.chevron;
+  // Relevance goes from 0 to 1, but a cosine can dip below 0: the bar stays in its track.
+  const barWidth = Math.round(Math.min(Math.max(passage.relevance, 0), 1) * 100);
 
   return (
     <li className="rounded-lg bg-control p-1">
@@ -39,12 +42,24 @@ export function PassageItem({ passage, isOpen, onToggle }: PassageItemProps) {
               {t(`location.${label.key}`, label.values)}
             </span>
           )}
-        </span>
-        {passage.cited && (
-          <span className="inline-flex h-5.5 shrink-0 items-center rounded-sm bg-lime-pale px-2 text-caption font-medium">
-            {t("cited")}
+          <span aria-hidden className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-raised">
+            <span
+              className={cx("block h-full rounded-full", passage.cited ? "bg-fg" : "bg-neutral")}
+              style={{ width: `${barWidth}%` }}
+            />
           </span>
-        )}
+        </span>
+        <span className="flex shrink-0 flex-col items-end gap-1">
+          <span className="text-label tabular-nums">
+            <span className="sr-only">{t("relevance")} </span>
+            {format.number(passage.relevance, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </span>
+          {passage.cited && (
+            <span className="inline-flex h-5.5 items-center rounded-sm bg-lime-pale px-2 text-caption font-medium">
+              {t("cited")}
+            </span>
+          )}
+        </span>
         <Chevron
           size={18}
           aria-hidden

@@ -4,15 +4,20 @@ import type { components } from "@/lib/api/schema";
 export type TestAnswer = components["schemas"]["TestAnswerOut"];
 export type Passage = components["schemas"]["PassageOut"];
 export type PassageLocation = Passage["location"];
+export type CallUsage = components["schemas"]["CallUsageOut"];
+// With documents only, or also without them, side by side (design 2b).
+export type AnswerMode = components["schemas"]["AnswerMode"];
 
 // Why a question got no answer: a key under testBot.errors.
 export type AskError = "signedOut" | "conversationLost" | "network" | "failed";
 
-// One question of the test chat and what became of it.
+// One question of the test chat, asked in one mode, and what became of it.
+type AskedQuestion = { id: string; question: string; mode: AnswerMode };
+
 export type ChatTurn =
-  | { id: string; question: string; status: "pending" }
-  | { id: string; question: string; status: "answered"; answer: TestAnswer }
-  | { id: string; question: string; status: "failed"; error: AskError };
+  | (AskedQuestion & { status: "pending" })
+  | (AskedQuestion & { status: "answered"; answer: TestAnswer })
+  | (AskedQuestion & { status: "failed"; error: AskError });
 
 // What the sources panel shows: the passages of one answered question, with
 // one of them open, or none ("See passages found").
@@ -22,6 +27,8 @@ export type SourcesSelection = { turnId: string; open: number | null };
 export type SourcesView = {
   question: string;
   answerable: boolean;
+  // Also answered without documents, which used none of these passages.
+  isCompared: boolean;
   passages: Passage[];
   open: number | null;
 };

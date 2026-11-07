@@ -4,11 +4,12 @@ import {
   askErrorWhenActionThrows,
   chatReducer,
   EMPTY_CHAT,
+  formatUsdCost,
   locationLabel,
   sourcesView,
   splitAroundQuote,
 } from "./test-bot.helpers";
-import type { ChatState, Passage, TestAnswer } from "./test-bot.types";
+import type { AnswerMode, ChatState, Passage, TestAnswer } from "./test-bot.types";
 
 const CONVERSATION = "7d1f6c2e-3b1a-4e5f-9c0d-2a8b6e4f1c3d";
 
@@ -44,14 +45,31 @@ function answer(conversationId = CONVERSATION): TestAnswer {
   };
 }
 
-function asked(state: ChatState = EMPTY_CHAT, id = "q1") {
-  return chatReducer(state, { type: "asked", id, question: "¿Tienen opciones vegetarianas?" });
+function asked(state: ChatState = EMPTY_CHAT, id = "q1", mode: AnswerMode = "documents") {
+  return chatReducer(state, { type: "asked", id, question: "¿Tienen opciones vegetarianas?", mode });
 }
 
 describe("chatReducer", () => {
   it("adds a question waiting for its answer", () => {
     expect(asked().turns).toEqual([
-      { id: "q1", question: "¿Tienen opciones vegetarianas?", status: "pending" },
+      { id: "q1", question: "¿Tienen opciones vegetarianas?", mode: "documents", status: "pending" },
+    ]);
+  });
+
+  it("remembers how each question was asked, so trying it again asks the same way", () => {
+    const failed = chatReducer(asked(EMPTY_CHAT, "q1", "side_by_side"), {
+      type: "failed",
+      id: "q1",
+      error: "failed",
+    });
+
+    const retried = chatReducer(failed, { type: "retried", id: "q1" });
+    const answered = chatReducer(retried, { type: "answered", id: "q1", answer: answer() });
+
+    expect([failed, retried, answered].map((state) => state.turns[0].mode)).toEqual([
+      "side_by_side",
+      "side_by_side",
+      "side_by_side",
     ]);
   });
 
@@ -71,6 +89,7 @@ describe("chatReducer", () => {
     expect(state.turns[1]).toEqual({
       id: "q2",
       question: "¿Tienen opciones vegetarianas?",
+      mode: "documents",
       status: "failed",
       error: "failed",
     });
@@ -148,15 +167,52 @@ describe("sourcesView", () => {
     expect(view).toEqual({
       question: "¿Tienen opciones vegetarianas?",
       answerable: true,
+      isCompared: false,
       passages: answer().passages,
       open: 1,
     });
+  });
+
+  it("knows when the question was also answered without documents", () => {
+    const compared: TestAnswer = {
+      ...answer(),
+      without_documents: { answer: "¡Claro! Pizza margarita.", usage: answer().usage },
+    };
+    const answered = chatReducer(asked(EMPTY_CHAT, "q1", "side_by_side"), {
+      type: "answered",
+      id: "q1",
+      answer: compared,
+    });
+
+    const view = sourcesView(chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 }));
+
+    expect(view?.isCompared).toBe(true);
   });
 
   it("is empty until a source is clicked", () => {
     const answered = chatReducer(asked(), { type: "answered", id: "q1", answer: answer() });
 
     expect(sourcesView(answered)).toBeNull();
+  });
+});
+
+describe("formatUsdCost", () => {
+  // Intl separates the amount and the code with a no-break space.
+  const format = (microUsd: number, locale: string) =>
+    formatUsdCost(microUsd, locale).replaceAll(" ", " ");
+
+  it.each([
+    ["en", 139, "USD 0.00014"],
+    ["es", 139, "0,00014 USD"],
+    ["en", 1284, "USD 0.0013"],
+    // Always two digits, so costs side by side compare at a glance.
+    ["es", 40, "0,000040 USD"],
+    ["en", 100, "USD 0.00010"],
+    ["es", 2_500_000, "2,5 USD"],
+    // No model call: nothing to compare, so just zero.
+    ["en", 0, "USD 0"],
+  ])("writes a cost in %s: %d micro-USD is %s", (locale, microUsd, expected) => {
+    expect(format(microUsd, locale)).toBe(expected);
   });
 });
 

@@ -1,5 +1,10 @@
+import type { AnswerMode } from "./test-bot.types";
+
 // The same limit as the API's TestQuestionRequest.
 export const QUESTION_MAX_LENGTH = 1000;
+
+// The API's answer modes, to check a question's; `satisfies` keeps them its own.
+export const ANSWER_MODES = ["documents", "side_by_side"] as const satisfies readonly AnswerMode[];
 
 // An answer takes a search and a model call, with one retry if the model's
 // reply is invalid (and twice that side by side): far longer than the API

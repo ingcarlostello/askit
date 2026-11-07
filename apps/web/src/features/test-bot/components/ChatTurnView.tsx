@@ -11,7 +11,14 @@ import {
 } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { locationLabel } from "../test-bot.helpers";
-import type { AskError, ChatTurn, SourcesSelection, TestAnswer } from "../test-bot.types";
+import type {
+  AnswerMode,
+  AskError,
+  ChatTurn,
+  SourcesSelection,
+  TestAnswer,
+} from "../test-bot.types";
+import { AnswerUsage } from "./AnswerUsage";
 
 type ChatTurnViewProps = {
   turn: ChatTurn;
@@ -32,6 +39,7 @@ export function ChatTurnView({ turn, selection, onShowSources, onRetry }: ChatTu
       {turn.status === "answered" && (
         <Answer
           answer={turn.answer}
+          mode={turn.mode}
           isShown={isShown}
           open={selection?.open ?? null}
           onShowSources={onShowSources}
@@ -60,18 +68,42 @@ function Searching() {
   );
 }
 
-type AnswerProps = {
-  answer: TestAnswer;
+const COLUMN_LABEL = "flex items-center gap-1.5 text-caption text-fg-muted";
+
+type SourcesProps = {
   /** The sources panel shows this question. */
   isShown: boolean;
   open: number | null;
   onShowSources: (open: number | null) => void;
 };
 
+type AnswerProps = SourcesProps & { answer: TestAnswer; mode: AnswerMode };
+
+// The answer as it was asked: with documents, or side by side with what the
+// model makes up without them (design 2b; two columns from tablet up).
+function Answer({ answer, mode, ...sources }: AnswerProps) {
+  const t = useTranslations("testBot.chat");
+  const withDocuments = <WithDocuments answer={answer} {...sources} />;
+  if (mode === "documents") return withDocuments;
+
+  return (
+    <div className="grid items-start gap-x-3 gap-y-5 sm:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-2">
+        <span className={COLUMN_LABEL}>
+          <appIcons.documents size={14} aria-hidden />
+          {t("withDocuments")}
+        </span>
+        {withDocuments}
+      </div>
+      <WithoutDocuments result={answer.without_documents} />
+    </div>
+  );
+}
+
 // The answer with a chip per cited source, which opens its passage in the
-// sources panel; or the refusal, with what Askit found and where to add
-// what's missing.
-function Answer({ answer, isShown, open, onShowSources }: AnswerProps) {
+// sources panel, and what it took; or the refusal, with what Askit found and
+// where to add what's missing.
+function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & { answer: TestAnswer }) {
   const t = useTranslations("testBot");
   // Each chip keeps its passage's place among all those found: the panel lists them all.
   const cited = answer.passages.flatMap((passage, index) => (passage.cited ? [{ passage, index }] : []));
@@ -100,26 +132,55 @@ function Answer({ answer, isShown, open, onShowSources }: AnswerProps) {
         )}
       </BotBubble>
       {!answer.answerable && (
+        <p className="flex items-start gap-2 text-label">
+          <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-warning" />
+          {t("chat.refusalHint")}
+        </p>
+      )}
+      <AnswerUsage usage={answer.usage} />
+      {!answer.answerable && (
+        <div className="flex flex-wrap gap-1.5">
+          <Button
+            variant={isEveryPassageShown ? "primary" : "secondary"}
+            icon={appIcons.search}
+            aria-pressed={isEveryPassageShown}
+            onClick={() => onShowSources(null)}
+          >
+            {t("chat.seePassages")}
+          </Button>
+          <Link href="/documents" className={buttonStyles({ variant: "secondary" })}>
+            <appIcons.documents size={16} aria-hidden />
+            {t("chat.goToDocuments")}
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// What the model says with no documents, only to compare: red border and its
+// warning. Null when that call failed; the real answer came back anyway.
+function WithoutDocuments({ result }: { result: TestAnswer["without_documents"] }) {
+  const t = useTranslations("testBot.chat");
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <span className={COLUMN_LABEL}>
+        <span aria-hidden className="size-2 rounded-full bg-danger" />
+        {t("withoutDocuments")}
+      </span>
+      {result ? (
         <>
+          <BotBubble tone="invented">
+            <p>{result.answer}</p>
+          </BotBubble>
           <p className="flex items-start gap-2 text-label">
-            <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-warning" />
-            {t("chat.refusalHint")}
+            <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-danger" />
+            {t("inventedHint")}
           </p>
-          <div className="flex flex-wrap gap-1.5">
-            <Button
-              variant={isEveryPassageShown ? "primary" : "secondary"}
-              icon={appIcons.search}
-              aria-pressed={isEveryPassageShown}
-              onClick={() => onShowSources(null)}
-            >
-              {t("chat.seePassages")}
-            </Button>
-            <Link href="/documents" className={buttonStyles({ variant: "secondary" })}>
-              <appIcons.documents size={16} aria-hidden />
-              {t("chat.goToDocuments")}
-            </Link>
-          </div>
+          <AnswerUsage usage={result.usage} />
         </>
+      ) : (
+        <p className="text-label text-fg-muted">{t("withoutDocumentsFailed")}</p>
       )}
     </div>
   );

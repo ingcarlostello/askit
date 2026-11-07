@@ -4,6 +4,9 @@ import { useLocale } from "next-intl";
 import { useReducer, useTransition } from "react";
 import { askTestQuestionAction } from "../actions/ask-test-question.action";
 import { askErrorWhenActionThrows, chatReducer, EMPTY_CHAT, sourcesView } from "../test-bot.helpers";
+import type { AnswerMode } from "../test-bot.types";
+
+type Question = { id: string; question: string; mode: AnswerMode };
 
 // Test my bot's chat and its sources panel. A question waits for its answer
 // before the next one can be sent; "New chat" forgets the conversation, which
@@ -13,10 +16,10 @@ export function useTestChat() {
   const [state, dispatch] = useReducer(chatReducer, EMPTY_CHAT);
   const [isPending, startTransition] = useTransition();
 
-  function send(id: string, question: string, conversationId: string | null) {
+  function send({ id, question, mode }: Question, conversationId: string | null) {
     startTransition(async () => {
       try {
-        const result = await askTestQuestionAction({ question, locale, conversationId });
+        const result = await askTestQuestionAction({ question, locale, conversationId, mode });
         dispatch(
           result.ok
             ? { type: "answered", id, answer: result.value }
@@ -29,17 +32,17 @@ export function useTestChat() {
     });
   }
 
-  function ask(question: string) {
-    const id = crypto.randomUUID();
-    dispatch({ type: "asked", id, question });
-    send(id, question, state.conversationId);
+  function ask(question: string, mode: AnswerMode) {
+    const asked = { id: crypto.randomUUID(), question, mode };
+    dispatch({ type: "asked", ...asked });
+    send(asked, state.conversationId);
   }
 
   function retry(id: string) {
     const turn = state.turns.find((candidate) => candidate.id === id);
     if (turn?.status !== "failed") return;
     dispatch({ type: "retried", id });
-    send(id, turn.question, state.conversationId);
+    send(turn, state.conversationId);
   }
 
   function newChat() {

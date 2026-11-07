@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added) and v53 (5h done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done) and v54 (5e done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v53
+> **Version:** v54
 > **Last updated:** 2026-11-07
 
 ---
@@ -623,7 +623,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5d1** ✅ | Web: Test my bot's chat as designed in 2b, after splitting the old 5d in two (approved 2026-11-07). The page and its link among the tools; ask and get the answer with its sources as chips; the refusal with its hint; searching, an error with "Try again", first use and no ready documents. The question goes through a server action with a longer timeout than the API client's 10 seconds. The source chip grows to 40 px, the touch minimum |
 | **5d2** ✅ | API + web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents". The API adds each passage's document format, for its label (decided 2026-11-07) |
 | **5h** ✅ | Web, plus an API test: two fixes found while recording an episode (added 2026-11-07), done before 5e so its new error messages follow them. **A rejected file's notice in view:** wherever the file came from (the upload zone at the bottom of the page on mobile, "Replace" on a row), the page jumps to the notice when it's out of view. **A server error doesn't blame the connection:** uploading a file, pasting a text and loading Test my bot say the problem is on Askit's side; only a browser upload that got no answer says "Check your connection", and the test chat says it only when the browser is offline. A test pins the API's readable 500 (`INTERNAL_ERROR` with its CORS header) |
-| **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
+| **5e** ✅ | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
 | **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
 | **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
 | **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
@@ -631,7 +631,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
 - [x] Answer with clickable citations (document + chunk) (5b, 5d1, 5d2). *(2026-11-07)*
 - [x] Citation validation, moved from Phase 6 (5b). *(2026-11-05)*
-- [ ] Side-by-side **with / without RAG** comparison mode (5b, 5e).
+- [x] Side-by-side **with / without RAG** comparison mode (5b, 5e). *(2026-11-07)*
 - [ ] Dashboard sections Test my bot and Conversations (5d–5f).
 - [ ] Suggested questions (5g).
 - Answer streaming moves to Phase 7 (decided 2026-11-05): an answer is checked (its format and its citations) before it's shown, which can't be done while it streams. It comes back only if the measured latency calls for it.
@@ -1058,6 +1058,23 @@ Prices are set after validating the scope with potential clients (they depend on
     - `migrations/env.py` could call `fileConfig(..., disable_existing_loggers=False)`, so migrating in the same process never silences the API's logs.
 
   Next: 5e (side by side, relevance and each answer's usage). Follow-up: copy v53 to the Spanish plan.
+
+- **2026-11-07 (v54)** — Sub-phase 5e done, on the branch `feat/5-rag-chat`. Test my bot now shows what each answer took, and compares it with what the model says without documents.
+  - **"With documents / Side by side"** in the chat's header (the Phase 1 `SegmentedControl`). It applies to the next questions: each answer shows the way it was asked, and "Try again" asks the same way.
+  - **Side by side:** two columns from tablet up, one under the other on mobile: "With your documents" and "Without documents", the latter with its red border and "Made up · no source. Your customers never get this answer.". If that call fails, its column says so; the API leaves it out and still sends the real answer.
+  - **Under each answer**, the made-up one too: latency, tokens and cost ("1.9 s · 704 tokens · USD 0.00011"), in the user's language.
+  - **The sources panel:** each passage's relevance, as a number and a bar (dark when cited), with "Relevance goes from 0 to 1…" at the foot. Side by side, it adds "The answer without documents didn't use any of these passages."
+  - **Decisions:**
+    - **The mode lives in the page:** each visit starts with "With documents", as the chat starts new.
+    - **The cost with exactly two significant digits** ("0,000040 USD"), not the design's four fixed decimals: most answers cost a hundredth of a cent and would all read "0,0001". Always two, so costs side by side compare at a glance; an answer with no model call reads "0". The integer micro-USD reaches `Intl` as an exact decimal string, never a binary float (architecture rules, 14).
+  - **Checked in the browser** with a real account against the local API and web, Neon `dev` and DeepSeek, with a synthetic La Terraza document deleted afterwards (the test conversations stay in `dev`): an answer with documents and its usage; side by side, a refusal and two answers; the panel's relevance and both notes; English and mobile (390 px) in a frame of the same page, tablet (834 px) and dark mode. Every cost on screen matched the usage record.
+    - **Fixed during the check:** allowing up to two significant digits, 40 micro-USD read "0,00004" next to "0,000037"; now always two.
+    - **Time and cost:** four questions, three of them side by side: seven DeepSeek calls, 450 micro-USD in all. The answers took 1.8–2.6 s; without documents, 1.0–1.4 s.
+    - **Seen:** without documents, the model invented the parking ("Yes, we have parking…"), but about dogs and Mondays it said it didn't know and suggested asking the restaurant. The fixed label still says "Made up · no source"; "No source" alone would fit both cases (to decide).
+    - **Seen:** after a few idle minutes, loading Documents took 10.2 s and the web gave up at its 10-second limit ("We couldn't load your documents"); the API answered 200 with no error, and trying again worked. Most likely Neon waking up and reconnecting. Not from 5e; to look at before the close, since Neon `main` also sleeps.
+  - **Checks:** web: lint, type check, i18n (709 keys) and Vitest (142 tests) pass. New tests: each question's mode through failure and retry, the panel's comparison flag, the cost in both languages, and the question's mode validation. The API didn't change.
+
+  Next: 5f (Conversations). Follow-up: copy v54 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

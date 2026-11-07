@@ -1077,7 +1077,15 @@
       "sources": "Fuentes",
       "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
       "seePassages": "Ver pasajes encontrados",
-      "goToDocuments": "Ir a Documentos"
+      "goToDocuments": "Ir a Documentos",
+      "mode": "Modo de respuesta",
+      "modeDocuments": "Con documentos",
+      "modeSideBySide": "Lado a lado",
+      "withDocuments": "Con tus documentos",
+      "withoutDocuments": "Sin documentos",
+      "inventedHint": "Inventada · sin fuente. Tus clientes nunca reciben esta respuesta.",
+      "withoutDocumentsFailed": "Esta vez no se pudo generar la respuesta sin documentos.",
+      "usage": "{seconds, number, ::.0} s · {tokens, plural, one {# token} other {# tokens}} · {cost}"
     },
     "composer": {
       "label": "Tu pregunta",
@@ -1108,6 +1116,9 @@
       "refusalNote": "Ninguno de estos pasajes responde la pregunta, así que tu asistente lo dijo en vez de adivinar.",
       "cited": "Citado",
       "close": "Cerrar fuentes",
+      "relevance": "Relevancia",
+      "relevanceNote": "La relevancia va de 0 a 1: qué tan cerca está un pasaje de la pregunta. Tu asistente solo puede citar estos pasajes.",
+      "compareNote": "La respuesta sin documentos no usó ninguno de estos pasajes.",
       "location": {
         "page": "Página {page}",
         "slide": "Diapositiva {slide}",

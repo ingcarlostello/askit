@@ -1077,7 +1077,15 @@
       "sources": "Sources",
       "refusalHint": "Not in your documents. If your customers ask it, add it to one.",
       "seePassages": "See passages found",
-      "goToDocuments": "Go to Documents"
+      "goToDocuments": "Go to Documents",
+      "mode": "Answer mode",
+      "modeDocuments": "With documents",
+      "modeSideBySide": "Side by side",
+      "withDocuments": "With your documents",
+      "withoutDocuments": "Without documents",
+      "inventedHint": "Made up · no source. Your customers never get this answer.",
+      "withoutDocumentsFailed": "The answer without documents couldn’t be made this time.",
+      "usage": "{seconds, number, ::.0} s · {tokens, plural, one {# token} other {# tokens}} · {cost}"
     },
     "composer": {
       "label": "Your question",
@@ -1108,6 +1116,9 @@
       "refusalNote": "None of these passages answers the question, so your assistant said so instead of guessing.",
       "cited": "Cited",
       "close": "Close sources",
+      "relevance": "Relevance",
+      "relevanceNote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
+      "compareNote": "The answer without documents didn’t use any of these passages.",
       "location": {
         "page": "Page {page}",
         "slide": "Slide {slide}",

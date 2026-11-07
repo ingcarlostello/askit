@@ -16,7 +16,8 @@ type SourcesPanelProps = {
 
 // Where an answer comes from (design 2b): every passage the search found for
 // one question, in order of relevance, the cited ones marked. Empty until a
-// source is clicked. The demo and the widget will reuse it (Phases 7 and 8).
+// source is clicked. The demo and the widget will reuse it without the
+// relevance (Phases 7 and 8).
 export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelProps) {
   const t = useTranslations("testBot.sources");
   const cited = view?.passages.filter((passage) => passage.cited).length ?? 0;
@@ -41,8 +42,10 @@ export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelPr
       </div>
       {view ? (
         <>
-          {!view.answerable && (
-            <p className="rounded-md bg-control px-4 py-3 text-label">{t("refusalNote")}</p>
+          {(!view.answerable || view.isCompared) && (
+            <p className="rounded-md bg-control px-4 py-3 text-label">
+              {t(view.answerable ? "compareNote" : "refusalNote")}
+            </p>
           )}
           <ul className="flex flex-col gap-2">
             {view.passages.map((passage, index) => (
@@ -54,6 +57,7 @@ export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelPr
               />
             ))}
           </ul>
+          <p className="text-caption text-fg-muted">{t("relevanceNote")}</p>
         </>
       ) : (
         <EmptyState message={t("empty")} />
