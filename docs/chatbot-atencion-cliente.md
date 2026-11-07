@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done) and v50 (5d1 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done) and v51 (5d2 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v50
+> **Version:** v51
 > **Last updated:** 2026-11-07
 
 ---
@@ -621,14 +621,14 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5b** ✅ | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages, each with the exact sentence it relies on) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; a sentence that isn't in its passage only loses its highlight; the refusal in EN / ES when the model can't answer; cost in micro-USD. Test my bot also gets the retrieved passages with their relevance, refusals included. Modes: with documents, or with and without documents side by side (2b). Checked against DeepSeek |
 | **5c** ✅ | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
 | **5d1** ✅ | Web: Test my bot's chat as designed in 2b, after splitting the old 5d in two (approved 2026-11-07). The page and its link among the tools; ask and get the answer with its sources as chips; the refusal with its hint; searching, an error with "Try again", first use and no ready documents. The question goes through a server action with a longer timeout than the API client's 10 seconds. The source chip grows to 40 px, the touch minimum |
-| **5d2** | Web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents" |
+| **5d2** ✅ | API + web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents". The API adds each passage's document format, for its label (decided 2026-11-07) |
 | **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
 | **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
 | **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
 | **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
 
 - [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
-- [ ] Answer with clickable citations (document + chunk) (5b, 5d).
+- [x] Answer with clickable citations (document + chunk) (5b, 5d1, 5d2). *(2026-11-07)*
 - [x] Citation validation, moved from Phase 6 (5b). *(2026-11-05)*
 - [ ] Side-by-side **with / without RAG** comparison mode (5b, 5e).
 - [ ] Dashboard sections Test my bot and Conversations (5d–5f).
@@ -1010,6 +1010,25 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** lint, type check, i18n (681 keys) and Vitest (116 tests) pass. New tests cover the chat's state, the location labels, the error codes, the question's validation and the tools' open link. The API didn't change.
 
   Next: 5d2 (the sources panel). Follow-up: copy v50 to the Spanish plan.
+
+- **2026-11-07 (v51)** — Sub-phase 5d2 done, on the branch `feat/5-rag-chat`. Each source in Test my bot now opens its passage, with the sentence the answer relies on highlighted.
+  - **The sources panel (design 2b):** beside the chat on desktop; a bottom sheet on tablet (centered, up to 640 px) and on mobile.
+    - Empty until a source is clicked. Then, for that question, every passage found in order of relevance, each with its document's format, name and place, the cited ones marked "Cited".
+    - One passage open at a time, with its text and the highlighted sentence.
+    - Under a refusal, the panel adds "None of these passages answers the question…", and the chat offers "See passages found" and "Go to Documents".
+  - **The API adds the format** (decided 2026-11-07, Carlos's choice among three options): the search joins each passage with its document, and `PassageOut` carries `format`. The sub-phase was planned as web only; the other options were taking the format from the documents list the page loads (owner pages only) or dropping the label.
+  - **Decisions:**
+    - **The panel changes on a click**, as its empty text says: a new answer doesn't replace what it shows. "New chat" empties it.
+    - **Kept in view on desktop:** the panel sticks to the top while the chat scrolls, and scrolls on its own when it's taller than the screen.
+    - **Focus:** a source moves the focus to its open passage ("See passages found", to the panel); closing the sheet gives it back to the source.
+    - **Relevance, latency, tokens and cost stay in 5e**, as planned: 5d2 is the panel the demo and the widget will reuse without them.
+    - `CitedPassage` (Phase 1) gets an `on` option: white inside a grey row.
+  - **Checked in the browser** with a real account against the local API and web, Neon `dev` and DeepSeek, with a synthetic La Terraza document deleted afterwards (the test conversations stay in `dev`): a chip opening its passage, one passage open at a time, a refusal with "See passages found" and "Go to Documents", the sheet on mobile (390 px) and tablet (834 px) closed with its button and with Escape, English, dark mode, "New chat", and the page with no documents. The loading skeleton wasn't seen: the page loads too fast.
+    - **Fixed:** the format label reached screen readers in lowercase ("md"), because only CSS made it uppercase.
+    - **Time and cost:** four questions, 70–139 micro-USD each and 410 in all, at the off-peak price. DeepSeek took 2.1–2.7 s.
+  - **Checks:** API: ruff, mypy and pytest (217 tests) pass, and the web's API types are regenerated. Web: lint, type check, i18n (696 keys) and Vitest (127 tests) pass. New tests cover the panel's state in the reducer and the highlight.
+
+  Next: 5e (side by side, relevance and each answer's usage). Follow-up: copy v51 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

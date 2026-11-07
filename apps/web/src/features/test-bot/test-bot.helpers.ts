@@ -1,4 +1,11 @@
-import type { AskError, ChatState, ChatTurn, PassageLocation, TestAnswer } from "./test-bot.types";
+import type {
+  AskError,
+  ChatState,
+  ChatTurn,
+  PassageLocation,
+  SourcesView,
+  TestAnswer,
+} from "./test-bot.types";
 
 // The API's error code as a key under testBot.errors.
 export function askErrorKey(code: string): AskError {
@@ -7,13 +14,16 @@ export function askErrorKey(code: string): AskError {
   return "failed";
 }
 
-export const EMPTY_CHAT: ChatState = { conversationId: null, turns: [] };
+export const EMPTY_CHAT: ChatState = { conversationId: null, turns: [], sources: null };
 
 export type ChatAction =
   | { type: "asked"; id: string; question: string }
   | { type: "answered"; id: string; answer: TestAnswer }
   | { type: "failed"; id: string; error: AskError }
   | { type: "retried"; id: string }
+  | { type: "sourcesShown"; turnId: string; open: number | null }
+  | { type: "passageToggled"; index: number }
+  | { type: "sourcesClosed" }
   | { type: "reset" };
 
 function update(turns: ChatTurn[], id: string, next: (turn: ChatTurn) => ChatTurn): ChatTurn[] {
@@ -30,6 +40,7 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       };
     case "answered":
       return {
+        ...state,
         // Every answer names its conversation: the next question continues it.
         conversationId: action.answer.conversation_id,
         turns: update(state.turns, action.id, ({ id, question }) => ({
@@ -41,6 +52,7 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       };
     case "failed":
       return {
+        ...state,
         // A conversation that's gone can't be continued: trying again starts a new one.
         conversationId: action.error === "conversationLost" ? null : state.conversationId,
         turns: update(state.turns, action.id, ({ id, question }) => ({
@@ -55,9 +67,48 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         ...state,
         turns: update(state.turns, action.id, ({ id, question }) => ({ id, question, status: "pending" })),
       };
+    case "sourcesShown":
+      return { ...state, sources: { turnId: action.turnId, open: action.open } };
+    case "passageToggled":
+      if (!state.sources) return state;
+      // One passage open at a time; clicking the open one closes it.
+      return {
+        ...state,
+        sources: {
+          ...state.sources,
+          open: state.sources.open === action.index ? null : action.index,
+        },
+      };
+    case "sourcesClosed":
+      return state.sources ? { ...state, sources: null } : state;
     case "reset":
       return EMPTY_CHAT;
   }
+}
+
+// What the sources panel shows; null until a source is clicked.
+export function sourcesView({ turns, sources }: ChatState): SourcesView | null {
+  if (!sources) return null;
+  const turn = turns.find((candidate) => candidate.id === sources.turnId);
+  if (turn?.status !== "answered") return null;
+  return {
+    question: turn.question,
+    answerable: turn.answer.answerable,
+    passages: turn.answer.passages,
+    open: sources.open,
+  };
+}
+
+export type QuoteParts = { before: string; quote: string; after: string };
+
+// The passage around the sentence the answer relies on, to highlight it. The
+// API sends the sentence exactly as it appears in the passage; null when
+// there's nothing to highlight.
+export function splitAroundQuote(content: string, quote: string | null): QuoteParts | null {
+  if (!quote) return null;
+  const start = content.indexOf(quote);
+  if (start === -1) return null;
+  return { before: content.slice(0, start), quote, after: content.slice(start + quote.length) };
 }
 
 // Where a passage is, as a key under testBot.location and its values; null

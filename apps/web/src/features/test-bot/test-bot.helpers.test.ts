@@ -1,8 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { askErrorKey, chatReducer, EMPTY_CHAT, locationLabel } from "./test-bot.helpers";
-import type { ChatState, TestAnswer } from "./test-bot.types";
+import {
+  askErrorKey,
+  chatReducer,
+  EMPTY_CHAT,
+  locationLabel,
+  sourcesView,
+  splitAroundQuote,
+} from "./test-bot.helpers";
+import type { ChatState, Passage, TestAnswer } from "./test-bot.types";
 
 const CONVERSATION = "7d1f6c2e-3b1a-4e5f-9c0d-2a8b6e4f1c3d";
+
+const GARDEN: Passage = {
+  chunk_id: "5c1e0f2a-8b3d-4e6f-9a7b-1c2d3e4f5a6b",
+  document_id: "9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b",
+  source_name: "carta.pdf",
+  format: "pdf",
+  location: { kind: "page", page: 2 },
+  content: "Del huerto. Risotto de hongos y lasaña de berenjena.",
+  relevance: 0.82,
+  cited: true,
+  quote: "Risotto de hongos y lasaña de berenjena.",
+};
 
 function answer(conversationId = CONVERSATION): TestAnswer {
   return {
@@ -11,7 +30,7 @@ function answer(conversationId = CONVERSATION): TestAnswer {
     answerable: true,
     answer: "Sí, risotto de hongos.",
     language: "es",
-    passages: [],
+    passages: [GARDEN, { ...GARDEN, chunk_id: "6d2f1a3b-9c4e-4f7a-8b8c-2d3e4f5a6b7c", cited: false }],
     usage: {
       model: "deepseek-flash",
       input_tokens: 660,
@@ -79,8 +98,90 @@ describe("chatReducer", () => {
 
   it("starts over with a new chat", () => {
     const answered = chatReducer(asked(), { type: "answered", id: "q1", answer: answer() });
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
 
-    expect(chatReducer(answered, { type: "reset" })).toEqual(EMPTY_CHAT);
+    expect(chatReducer(showing, { type: "reset" })).toEqual(EMPTY_CHAT);
+  });
+});
+
+describe("the sources in chatReducer", () => {
+  const answered = chatReducer(asked(), { type: "answered", id: "q1", answer: answer() });
+
+  it("shows a question's passages with the clicked source open", () => {
+    const state = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    expect(state.sources).toEqual({ turnId: "q1", open: 0 });
+  });
+
+  it("keeps showing them while another question gets its answer", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    const state = chatReducer(asked(showing, "q2"), { type: "answered", id: "q2", answer: answer() });
+
+    expect(state.sources).toEqual({ turnId: "q1", open: 0 });
+  });
+
+  it("opens one passage at a time, and closes the open one when it's clicked again", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: null });
+
+    const second = chatReducer(showing, { type: "passageToggled", index: 1 });
+    const none = chatReducer(second, { type: "passageToggled", index: 1 });
+
+    expect(second.sources).toEqual({ turnId: "q1", open: 1 });
+    expect(none.sources).toEqual({ turnId: "q1", open: null });
+  });
+
+  it("forgets the sources when the sheet closes", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    expect(chatReducer(showing, { type: "sourcesClosed" }).sources).toBeNull();
+  });
+});
+
+describe("sourcesView", () => {
+  it("has the question, the passages found and the open one", () => {
+    const answered = chatReducer(asked(), { type: "answered", id: "q1", answer: answer() });
+
+    const view = sourcesView(chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 1 }));
+
+    expect(view).toEqual({
+      question: "¿Tienen opciones vegetarianas?",
+      answerable: true,
+      passages: answer().passages,
+      open: 1,
+    });
+  });
+
+  it("is empty until a source is clicked", () => {
+    const answered = chatReducer(asked(), { type: "answered", id: "q1", answer: answer() });
+
+    expect(sourcesView(answered)).toBeNull();
+  });
+});
+
+describe("splitAroundQuote", () => {
+  it("splits the passage around the sentence the answer relies on", () => {
+    expect(splitAroundQuote(GARDEN.content, GARDEN.quote)).toEqual({
+      before: "Del huerto. ",
+      quote: "Risotto de hongos y lasaña de berenjena.",
+      after: "",
+    });
+  });
+
+  it("highlights the first place the sentence appears", () => {
+    expect(splitAroundQuote("Abrimos. Abrimos.", "Abrimos.")).toEqual({
+      before: "",
+      quote: "Abrimos.",
+      after: " Abrimos.",
+    });
+  });
+
+  it.each([
+    ["no sentence", null],
+    ["an empty sentence", ""],
+    ["a sentence that isn't in the passage", "Paella valenciana."],
+  ])("has nothing to highlight with %s", (_case, quote) => {
+    expect(splitAroundQuote(GARDEN.content, quote)).toBeNull();
   });
 });
 

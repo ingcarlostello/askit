@@ -1074,7 +1074,9 @@
       "introDetail": "Tu asistente responde solo con {count, plural, one {tu # documento listo} other {tus # documentos listos}} y muestra de dónde sale cada respuesta.",
       "searching": "Buscando en tus documentos…",
       "sources": "Fuentes",
-      "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno."
+      "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
+      "seePassages": "Ver pasajes encontrados",
+      "goToDocuments": "Ir a Documentos"
     },
     "composer": {
       "label": "Tu pregunta",
@@ -1094,6 +1096,23 @@
       "row": "fila {row}",
       "sheetRow": "{sheet}, fila {row}",
       "section": "{section}"
+    },
+    "sources": {
+      "title": "Fuentes",
+      "subtitle": "De dónde sale cada respuesta",
+      "for": "Para «{question}»",
+      "found": "{found, plural, one {# pasaje encontrado} other {# pasajes encontrados}} · {cited, plural, =0 {ninguno citado} one {# citado} other {# citados}}",
+      "empty": "Haz una pregunta y luego haz clic en una fuente para ver el pasaje de donde sale.",
+      "refusalNote": "Ninguno de estos pasajes responde la pregunta, así que tu asistente lo dijo en vez de adivinar.",
+      "cited": "Citado",
+      "close": "Cerrar fuentes",
+      "location": {
+        "page": "Página {page}",
+        "slide": "Diapositiva {slide}",
+        "row": "Fila {row}",
+        "sheetRow": "Hoja «{sheet}» · fila {row}",
+        "section": "Sección «{section}»"
+      }
     }
   }
 }

@@ -1074,7 +1074,9 @@
       "introDetail": "Your assistant answers only with your {count, plural, one {# ready document} other {# ready documents}} and shows where each answer comes from.",
       "searching": "Searching your documents…",
       "sources": "Sources",
-      "refusalHint": "Not in your documents. If your customers ask it, add it to one."
+      "refusalHint": "Not in your documents. If your customers ask it, add it to one.",
+      "seePassages": "See passages found",
+      "goToDocuments": "Go to Documents"
     },
     "composer": {
       "label": "Your question",
@@ -1094,6 +1096,23 @@
       "row": "row {row}",
       "sheetRow": "{sheet}, row {row}",
       "section": "{section}"
+    },
+    "sources": {
+      "title": "Sources",
+      "subtitle": "Where each answer comes from",
+      "for": "For “{question}”",
+      "found": "{found, plural, one {# passage found} other {# passages found}} · {cited, plural, =0 {none cited} other {# cited}}",
+      "empty": "Ask a question, then click a source to see the passage it comes from.",
+      "refusalNote": "None of these passages answers the question, so your assistant said so instead of guessing.",
+      "cited": "Cited",
+      "close": "Close sources",
+      "location": {
+        "page": "Page {page}",
+        "slide": "Slide {slide}",
+        "row": "Row {row}",
+        "sheetRow": "Sheet “{sheet}” · row {row}",
+        "section": "Section “{section}”"
+      }
     }
   }
 }
