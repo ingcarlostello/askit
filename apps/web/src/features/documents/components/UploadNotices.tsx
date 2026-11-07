@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 import type { UploadErrorKey } from "../documents.constants";
 import { fileExtension, toMegabytes, uploadErrorKey } from "../documents.helpers";
@@ -15,13 +16,28 @@ const NOTICE = "flex flex-col gap-1 rounded-md border-l-3 px-4 py-3 text-body-sm
 export function UploadNotices({ on }: { on: "page" | "card" }) {
   const t = useTranslations("documents.upload");
   const { rejections, isFull, limitBytes } = useDocumentsWorkspace();
+  const notices = useRef<HTMLDivElement>(null);
+
+  // A file turned down can be far from where the owner is looking: the API
+  // answers when the upload ends, and on mobile the notices sit above the list
+  // while the upload zone is below it. The notice only exists after this
+  // render, hence an effect. Only the copy on screen moves (one is hidden at
+  // each width), and "nearest" keeps the page still if it's already in view.
+  // Instant, not smooth: when the notice appears above the screen, Chrome's
+  // scroll anchoring shifts the page and can cancel a smooth scroll halfway.
+  useEffect(() => {
+    if (rejections.length > 0 && notices.current?.checkVisibility()) {
+      notices.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [rejections]);
+
   if (!isFull && rejections.length === 0) return null;
 
   const limit = toMegabytes(limitBytes);
   const background = on === "page" ? "bg-raised" : "bg-control";
 
   return (
-    <div className="flex flex-col gap-2">
+    <div ref={notices} className="flex scroll-my-4 flex-col gap-2">
       {isFull && (
         <div role="status" className={cx(NOTICE, background, "border-warning")}>
           <p className="font-medium">{t("fullTitle", { limit })}</p>
