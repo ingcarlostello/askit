@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done) and v51 (5d2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done) and v52 (fixes from the episode added) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v51
+> **Version:** v52
 > **Last updated:** 2026-11-07
 
 ---
@@ -622,6 +622,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5c** ✅ | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
 | **5d1** ✅ | Web: Test my bot's chat as designed in 2b, after splitting the old 5d in two (approved 2026-11-07). The page and its link among the tools; ask and get the answer with its sources as chips; the refusal with its hint; searching, an error with "Try again", first use and no ready documents. The question goes through a server action with a longer timeout than the API client's 10 seconds. The source chip grows to 40 px, the touch minimum |
 | **5d2** ✅ | API + web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents". The API adds each passage's document format, for its label (decided 2026-11-07) |
+| **5h** | Web: two fixes found while recording an episode (added 2026-11-07), done before 5e so its new error messages follow them. **A rejected file's notice in view:** a renamed file (a photo saved as `.pdf`) is turned down by the API after it uploads, and its notice shows where the owner may not be looking: at the top of the page on mobile, while the upload zone is at the bottom, and in "Add documents" when the file came from "Replace" on a row. The notice is brought into view. **A server error doesn't blame the connection:** the API already answers a 500 with `INTERNAL_ERROR` that the browser can read, but uploading a file, pasting a text and loading Test my bot still say "Check your connection" for it. Only a request that never reached the API says so; a server error says the problem is on Askit's side and to try again in a moment, in English and Spanish |
 | **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
 | **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
 | **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
@@ -649,6 +650,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** on askit.site, with a synthetic La Terraza document, a question it answers gets the right answer with its source visible, in Spanish and in English; clicking the source shows the passage; the same question without documents shows next to it, marked as made up; and the exchange is listed in Conversations. Tests show that retrieval never crosses businesses, through the query filter or through Row-Level Security on its own.
 
 ### Phase 6 — Guardrails
+- [ ] **Passages for documents without titles, first** (added 2026-11-07, found while recording an episode). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
@@ -1029,6 +1031,12 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, mypy and pytest (217 tests) pass, and the web's API types are regenerated. Web: lint, type check, i18n (696 keys) and Vitest (127 tests) pass. New tests cover the panel's state in the reducer and the highlight.
 
   Next: 5e (side by side, relevance and each answer's usage). Follow-up: copy v51 to the Spanish plan.
+
+- **2026-11-07 (v52)** — Three failures found while recording an episode, added to the plan (Carlos's decision). Checked in the code: all three still happened.
+  - **Sub-phase 5h (new, before 5e):** a rejected file's notice is brought into view, and a server error no longer says "Check your connection" (uploading a file, pasting a text, loading Test my bot). The API side was already right: a 500 reaches the browser as `INTERNAL_ERROR`. Before 5e so the new screens' error messages follow the fix.
+  - **Phase 6, first item:** passages for PDFs and plain text without titles, today one per page or per file below 1,500 characters. Before the similarity threshold, which depends on the passages' scores. How to split is decided when the phase starts.
+
+  Next: 5h. Follow-up: copy v52 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
