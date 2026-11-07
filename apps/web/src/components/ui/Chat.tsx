@@ -110,18 +110,23 @@ export function SourceChip({
   );
 }
 
-// Quoted fragment of a source document. Wrap the matching words in <mark>.
+// Quoted fragment of a source document, with its line breaks. Wrap the
+// matching words in <mark>.
 export function CitedPassage({
   children,
+  on = "card",
   className,
 }: {
   children: ReactNode;
+  /** Inset on a card; raised (white), with a smaller radius, inside a control-colored row. */
+  on?: "card" | "control";
   className?: string;
 }) {
   return (
     <blockquote
       className={cx(
-        "rounded-lg bg-inset p-4 text-body-sm text-fg [&_mark]:rounded-sm [&_mark]:bg-lime-pale [&_mark]:px-0.5 [&_mark]:text-fg",
+        "whitespace-pre-line p-4 text-body-sm text-fg [&_mark]:rounded-sm [&_mark]:bg-lime-pale [&_mark]:px-0.5 [&_mark]:text-fg",
+        on === "card" ? "rounded-lg bg-inset" : "rounded-md bg-raised",
         className,
       )}
     >
