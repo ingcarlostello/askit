@@ -58,30 +58,54 @@ export function BotBubble({
 
 type SourceChipProps = Omit<ComponentProps<"button">, "children"> & {
   file: string;
-  /** Page, row or slide, already translated: "p. 3", "fila 12"… */
-  location: string;
+  /** Page, row or slide, already translated: "p. 3", "fila 12"… None for a whole document. */
+  location?: string;
+  /** Its passage is the one open in the sources panel. */
+  active?: boolean;
 };
 
+// A source inside a bot bubble (design 2b): 40px, the touch minimum, white on
+// the bubble and dark while its passage is open. A button when it opens the
+// passage (onClick); a plain label otherwise. When the chip doesn't fit, the
+// file name is cut first: the location is what tells two chips of the same
+// document apart.
 export function SourceChip({
   file,
   location,
+  active = false,
   className,
   type = "button",
+  onClick,
   ...props
 }: SourceChipProps) {
+  const style = cx(
+    "inline-flex h-10 max-w-full items-center gap-1.5 rounded-md px-3.5 text-label",
+    active ? "bg-inverse text-on-inverse" : "bg-raised text-fg",
+    className,
+  );
+  const content = (
+    <>
+      <File size={14} aria-hidden className="shrink-0" />
+      <span className="truncate">{file}</span>
+      {location && (
+        <>
+          <span aria-hidden>·</span>
+          <span className="max-w-1/2 shrink-0 truncate">{location}</span>
+        </>
+      )}
+    </>
+  );
+
+  if (!onClick) return <span className={style}>{content}</span>;
   return (
     <button
       type={type}
-      className={cx(
-        "inline-flex h-7 max-w-full cursor-pointer items-center gap-1.5 rounded-md bg-inset px-2.5 text-caption text-fg transition-colors duration-120 hover:bg-control",
-        className,
-      )}
+      aria-pressed={active}
+      onClick={onClick}
+      className={cx(style, "cursor-pointer transition-colors duration-120", !active && "hover:bg-inset")}
       {...props}
     >
-      <File size={13} aria-hidden className="shrink-0" />
-      <span className="truncate">
-        {file} · {location}
-      </span>
+      {content}
     </button>
   );
 }
