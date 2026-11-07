@@ -1017,7 +1017,8 @@
         "invalidName": "Su nombre no se puede usar. Cámbialo y vuelve a subirlo.",
         "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites o sube un archivo más pequeño.",
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
-        "failed": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo."
+        "network": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo.",
+        "failed": "Algo falló de nuestro lado. Inténtalo de nuevo en un momento."
       }
     },
     "paste": {
@@ -1038,7 +1039,7 @@
         "textTooLong": "El texto es demasiado largo: hasta {maxChars, number} caracteres.",
         "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites.",
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
-        "failed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+        "failed": "No se pudo guardar: algo falló de nuestro lado. Inténtalo de nuevo en un momento."
       }
     },
     "delete": {
@@ -1058,7 +1059,7 @@
     "metaTitle": "Probar mi bot · Askit",
     "title": "Probar mi bot",
     "loading": "Cargando el chat de prueba",
-    "loadError": "No se pudieron cargar tus documentos. Revisa tu conexión y vuelve a intentarlo.",
+    "loadError": "No pudimos cargar tus documentos. Inténtalo de nuevo en un momento.",
     "retry": "Reintentar",
     "noDocuments": {
       "title": "Todavía no tienes documentos listos.",
@@ -1086,6 +1087,7 @@
     "errors": {
       "title": "Tu asistente no pudo responder",
       "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
       "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
       "retry": "Reintentar"

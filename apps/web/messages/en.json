@@ -1017,7 +1017,8 @@
         "invalidName": "Its name can’t be used. Rename it and upload it again.",
         "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need, or upload a smaller file.",
         "signedOut": "Your session has ended. Reload the page and sign in again.",
-        "failed": "It couldn’t be uploaded. Check your connection and try again."
+        "network": "It couldn’t be uploaded. Check your connection and try again.",
+        "failed": "Something went wrong on our side. Try again in a moment."
       }
     },
     "paste": {
@@ -1038,7 +1039,7 @@
         "textTooLong": "The text is too long: up to {maxChars, number} characters.",
         "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need.",
         "signedOut": "Your session has ended. Reload the page and sign in again.",
-        "failed": "It couldn’t be saved. Check your connection and try again."
+        "failed": "It couldn’t be saved: something went wrong on our side. Try again in a moment."
       }
     },
     "delete": {
@@ -1058,7 +1059,7 @@
     "metaTitle": "Test my bot · Askit",
     "title": "Test my bot",
     "loading": "Loading the test chat",
-    "loadError": "Your documents couldn’t be loaded. Check your connection and try again.",
+    "loadError": "We couldn’t load your documents. Try again in a moment.",
     "retry": "Try again",
     "noDocuments": {
       "title": "You don’t have any ready documents yet.",
@@ -1086,6 +1087,7 @@
     "errors": {
       "title": "Your assistant couldn’t answer",
       "failed": "Something went wrong on our side. Try again in a moment.",
+      "network": "It couldn’t be sent. Check your connection and try again.",
       "conversationLost": "This chat is no longer available. Try again to start a new one.",
       "signedOut": "Your session has ended. Reload the page and sign in again.",
       "retry": "Try again"

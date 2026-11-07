@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   askErrorKey,
+  askErrorWhenActionThrows,
   chatReducer,
   EMPTY_CHAT,
   locationLabel,
@@ -209,5 +210,15 @@ describe("askErrorKey", () => {
     ["INTERNAL_ERROR", "failed"],
   ])("turns %s into %s", (code, key) => {
     expect(askErrorKey(code)).toBe(key);
+  });
+});
+
+describe("askErrorWhenActionThrows", () => {
+  it("blames the connection when the browser is offline", () => {
+    expect(askErrorWhenActionThrows(false)).toBe("network");
+  });
+
+  it("takes the blame when the browser is online", () => {
+    expect(askErrorWhenActionThrows(true)).toBe("failed");
   });
 });

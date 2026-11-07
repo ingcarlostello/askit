@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useReducer, useTransition } from "react";
 import { askTestQuestionAction } from "../actions/ask-test-question.action";
-import { chatReducer, EMPTY_CHAT, sourcesView } from "../test-bot.helpers";
+import { askErrorWhenActionThrows, chatReducer, EMPTY_CHAT, sourcesView } from "../test-bot.helpers";
 
 // Test my bot's chat and its sources panel. A question waits for its answer
 // before the next one can be sent; "New chat" forgets the conversation, which
@@ -23,8 +23,8 @@ export function useTestChat() {
             : { type: "failed", id, error: result.error },
         );
       } catch {
-        // The action itself couldn't run: the network, or a new deploy.
-        dispatch({ type: "failed", id, error: "failed" });
+        // The action itself couldn't run: no connection, or a new deploy.
+        dispatch({ type: "failed", id, error: askErrorWhenActionThrows(navigator.onLine) });
       }
     });
   }

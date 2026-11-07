@@ -47,10 +47,12 @@ export type UploadErrorKey =
   | "invalidName"
   | "noRoom"
   | "signedOut"
+  | "network"
   | "failed";
 
 // The message (documents.upload.errors.*) for a problem found here or an
-// error code from the API; any other code shows "failed".
+// error code from the API. Only a request with no answer at all blames the
+// connection; any other code is on Askit's side and shows "failed".
 export const UPLOAD_ERROR_KEYS: Partial<Record<string, UploadErrorKey>> = {
   LEGACY_FORMAT: "legacyFormat",
   UNSUPPORTED_FORMAT: "unsupportedFormat",
@@ -62,6 +64,7 @@ export const UPLOAD_ERROR_KEYS: Partial<Record<string, UploadErrorKey>> = {
   STORAGE_LIMIT_REACHED: "noRoom",
   REQUEST_TOO_LARGE: "noRoom",
   UNAUTHORIZED: "signedOut",
+  NETWORK_ERROR: "network",
 };
 
 // The message (documents.errors.*) for each reason the API stores on a

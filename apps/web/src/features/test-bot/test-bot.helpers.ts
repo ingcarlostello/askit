@@ -7,11 +7,20 @@ import type {
   TestAnswer,
 } from "./test-bot.types";
 
-// The API's error code as a key under testBot.errors.
+// The API's error code as a key under testBot.errors. The web's server calls
+// the API, so even a network error there is on Askit's side: "failed".
 export function askErrorKey(code: string): AskError {
   if (code === "UNAUTHORIZED") return "signedOut";
   if (code === "CONVERSATION_NOT_FOUND") return "conversationLost";
   return "failed";
+}
+
+// When the question's server action couldn't run at all. The browser being
+// offline is the one sure sign that the owner's connection is the cause; an
+// online browser may still lack internet, but then it's more likely Askit's
+// side (a new deploy, say).
+export function askErrorWhenActionThrows(isOnline: boolean): AskError {
+  return isOnline ? "failed" : "network";
 }
 
 export const EMPTY_CHAT: ChatState = { conversationId: null, turns: [], sources: null };

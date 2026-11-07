@@ -6,7 +6,7 @@ export type Passage = components["schemas"]["PassageOut"];
 export type PassageLocation = Passage["location"];
 
 // Why a question got no answer: a key under testBot.errors.
-export type AskError = "signedOut" | "conversationLost" | "failed";
+export type AskError = "signedOut" | "conversationLost" | "network" | "failed";
 
 // One question of the test chat and what became of it.
 export type ChatTurn =
