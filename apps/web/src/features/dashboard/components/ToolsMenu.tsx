@@ -1,17 +1,22 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { appIcons, SideMenu } from "@/components/ui";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
 import { DASHBOARD_TOOLS } from "../dashboard.constants";
+import { isCurrentPath } from "../dashboard.helpers";
 
 // Tablet and mobile: the hamburger button and the side menu with the tools
-// (6–10) and Support at the bottom.
+// (6–10) and Support at the bottom. The menu's links are plain anchors, so
+// each one carries the locale itself.
 export function ToolsMenu({ className }: { className?: string }) {
   const t = useTranslations("dashboard");
+  const locale = useLocale();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -35,9 +40,10 @@ export function ToolsMenu({ className }: { className?: string }) {
         closeLabel={t("nav.closeMenu")}
         header={<AskitLogo title="Askit" className="h-7" />}
         items={DASHBOARD_TOOLS.map(({ key, icon, href }) => ({
-          href,
+          href: href === null ? null : getPathname({ href, locale }),
           label: t(`tools.${key}`),
           icon: appIcons[icon],
+          active: href !== null && isCurrentPath(pathname, href),
           hint: href === null ? t("nav.soon") : undefined,
         }))}
         footerItem={{

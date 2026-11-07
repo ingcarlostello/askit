@@ -1,0 +1,50 @@
+import { getTranslations } from "next-intl/server";
+import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
+import { countReadyDocuments } from "../test-bot.service";
+import { TestBotLoadError } from "./TestBotLoadError";
+import { TestBotTitle } from "./TestBotTitle";
+import { TestChat } from "./TestChat";
+
+// The page, read with the owner's session (design 2b): the test chat, or why
+// it can't be used yet. Without a ready document every question would be
+// refused, so the page sends the owner to Documents instead.
+export async function TestBotOverview() {
+  const result = await countReadyDocuments();
+  const t = await getTranslations("testBot");
+
+  let content;
+  if (!result.ok) {
+    content = <TestBotLoadError />;
+  } else if (result.value === 0) {
+    content = (
+      <Card aria-labelledby="test-chat-title" className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <h2 id="test-chat-title" className="text-card-title">
+            {t("chat.title")}
+          </h2>
+          <p className="text-caption text-fg-muted">{t("chat.subtitle")}</p>
+        </div>
+        <EmptyState
+          message={t("noDocuments.title")}
+          detail={t("noDocuments.detail")}
+          action={
+            <Link href="/documents" className={buttonStyles()}>
+              <appIcons.documents size={16} aria-hidden />
+              {t("noDocuments.action")}
+            </Link>
+          }
+        />
+      </Card>
+    );
+  } else {
+    content = <TestChat readyDocuments={result.value} />;
+  }
+
+  return (
+    <div className="flex flex-col gap-3 sm:gap-7">
+      <TestBotTitle />
+      {content}
+    </div>
+  );
+}

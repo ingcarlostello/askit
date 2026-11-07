@@ -10,6 +10,12 @@ export type { ApiError };
 type JsonPost<Body> = { post: { requestBody: { content: { "application/json": Body } } } };
 type PostPath = { [P in keyof paths]: paths[P] extends JsonPost<unknown> ? P : never }[keyof paths];
 type PostBody<P extends PostPath> = paths[P] extends JsonPost<infer Body> ? Body : never;
+type JsonContent<Data> = { content: { "application/json": Data } };
+type PostData<P extends PostPath> = paths[P] extends { post: { responses: { 200: JsonContent<infer Data> } } }
+  ? Data
+  : paths[P] extends { post: { responses: { 201: JsonContent<infer Data> } } }
+    ? Data
+    : never;
 
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
@@ -20,17 +26,26 @@ type RequestOptions = {
   clientIp?: string;
 };
 
+type OwnerPostOptions = {
+  // For calls that take longer than most, like an answer written by the LLM.
+  timeoutMs?: number;
+};
+
 const TIMEOUT_MS = 10_000;
 
 // The single HTTP client to apps/api. Never throws for HTTP or network
 // failures: callers get a Result with a stable error code (rules, 15).
-async function send(path: string, init: RequestInit): Promise<Result<unknown, ApiError>> {
+async function send(
+  path: string,
+  init: RequestInit,
+  timeoutMs: number = TIMEOUT_MS,
+): Promise<Result<unknown, ApiError>> {
   let response: Response;
   try {
     response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
       ...init,
       cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     return { ok: false, error: NETWORK_ERROR };
@@ -72,12 +87,20 @@ export async function apiPostAsOwner<P extends PostPath>(
   path: P,
   body: PostBody<P>,
   token: string,
-): Promise<Result<unknown, ApiError>> {
-  return send(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(body),
-  });
+  options: OwnerPostOptions = {},
+): Promise<Result<PostData<P>, ApiError>> {
+  const result = await send(
+    path,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    },
+    options.timeoutMs,
+  );
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<PostData<P>, ApiError>;
 }
 
 // `path` carries its ids already, each one URL-encoded.

@@ -1,0 +1,50 @@
+"use client";
+
+import { useLocale } from "next-intl";
+import { useReducer, useTransition } from "react";
+import { askTestQuestionAction } from "../actions/ask-test-question.action";
+import { chatReducer, EMPTY_CHAT } from "../test-bot.helpers";
+
+// Test my bot's chat. A question waits for its answer before the next one
+// can be sent; "New chat" forgets the conversation, which stays in
+// Conversations.
+export function useTestChat() {
+  const locale = useLocale();
+  const [state, dispatch] = useReducer(chatReducer, EMPTY_CHAT);
+  const [isPending, startTransition] = useTransition();
+
+  function send(id: string, question: string, conversationId: string | null) {
+    startTransition(async () => {
+      try {
+        const result = await askTestQuestionAction({ question, locale, conversationId });
+        dispatch(
+          result.ok
+            ? { type: "answered", id, answer: result.value }
+            : { type: "failed", id, error: result.error },
+        );
+      } catch {
+        // The action itself couldn't run: the network, or a new deploy.
+        dispatch({ type: "failed", id, error: "failed" });
+      }
+    });
+  }
+
+  function ask(question: string) {
+    const id = crypto.randomUUID();
+    dispatch({ type: "asked", id, question });
+    send(id, question, state.conversationId);
+  }
+
+  function retry(id: string) {
+    const turn = state.turns.find((candidate) => candidate.id === id);
+    if (turn?.status !== "failed") return;
+    dispatch({ type: "retried", id });
+    send(id, turn.question, state.conversationId);
+  }
+
+  function newChat() {
+    if (!isPending) dispatch({ type: "reset" });
+  }
+
+  return { turns: state.turns, isPending, ask, retry, newChat };
+}

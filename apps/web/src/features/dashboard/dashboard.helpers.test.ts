@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DASHBOARD_PATHS } from "./dashboard.constants";
-import { dashboardPathLocale } from "./dashboard.helpers";
+import { dashboardPathLocale, isCurrentPath } from "./dashboard.helpers";
 
 const LOCALES = ["en", "es"];
 const PATHS = ["/documents", "/conversations"];
@@ -31,6 +31,17 @@ describe("dashboardPathLocale", () => {
 
 describe("DASHBOARD_PATHS", () => {
   it("lists only the sections and tools that already have a page", () => {
-    expect(DASHBOARD_PATHS).toEqual(["/documents"]);
+    expect(DASHBOARD_PATHS).toEqual(["/documents", "/test"]);
+  });
+});
+
+describe("isCurrentPath", () => {
+  it.each([
+    ["/test", "/test", true],
+    ["/conversations/0b6c", "/conversations", true],
+    ["/testing", "/test", false],
+    ["/documents", "/test", false],
+  ])("%s is the page of %s: %s", (pathname, href, expected) => {
+    expect(isCurrentPath(pathname, href)).toBe(expected);
   });
 });

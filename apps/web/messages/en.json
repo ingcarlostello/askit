@@ -1053,5 +1053,47 @@
         "failed": "It couldn’t be deleted. Try again in a moment."
       }
     }
+  },
+  "testBot": {
+    "metaTitle": "Test my bot · Askit",
+    "title": "Test my bot",
+    "loading": "Loading the test chat",
+    "loadError": "Your documents couldn’t be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "noDocuments": {
+      "title": "You don’t have any ready documents yet.",
+      "detail": "Your assistant answers only with what your documents say. Upload your menu, opening hours or FAQs, then come back to test it.",
+      "action": "Go to Documents"
+    },
+    "chat": {
+      "title": "Test chat",
+      "subtitle": "Private · doesn’t count toward your monthly questions",
+      "newChat": "New chat",
+      "log": "Test chat messages",
+      "introTitle": "Try it before your customers do",
+      "introDetail": "Your assistant answers only with your {count, plural, one {# ready document} other {# ready documents}} and shows where each answer comes from.",
+      "searching": "Searching your documents…",
+      "sources": "Sources",
+      "refusalHint": "Not in your documents. If your customers ask it, add it to one."
+    },
+    "composer": {
+      "label": "Your question",
+      "placeholder": "Ask like a customer would…",
+      "send": "Send"
+    },
+    "errors": {
+      "title": "Your assistant couldn’t answer",
+      "failed": "Something went wrong on our side. Try again in a moment.",
+      "conversationLost": "This chat is no longer available. Try again to start a new one.",
+      "signedOut": "Your session has ended. Reload the page and sign in again.",
+      "retry": "Try again"
+    },
+    "location": {
+      "page": "p. {page}",
+      "slide": "slide {slide}",
+      "row": "row {row}",
+      "sheetRow": "{sheet}, row {row}",
+      "section": "{section}"
+    }
   }
 }

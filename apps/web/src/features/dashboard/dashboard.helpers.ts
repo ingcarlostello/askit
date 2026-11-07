@@ -1,3 +1,9 @@
+// Whether a dashboard link points at the open page or one under it
+// ("/conversations" for "/conversations/0b6c"). Paths without the locale.
+export function isCurrentPath(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 // The locale of a dashboard page's path ("/es/documents" → "es"), including the
 // pages under a section ("/en/conversations/0b6c"), or null for any other path.
 export function dashboardPathLocale(

@@ -1053,5 +1053,47 @@
         "failed": "No se pudo eliminar. Inténtalo de nuevo en un momento."
       }
     }
+  },
+  "testBot": {
+    "metaTitle": "Probar mi bot · Askit",
+    "title": "Probar mi bot",
+    "loading": "Cargando el chat de prueba",
+    "loadError": "No se pudieron cargar tus documentos. Revisa tu conexión y vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "noDocuments": {
+      "title": "Todavía no tienes documentos listos.",
+      "detail": "Tu asistente responde solo con lo que dicen tus documentos. Sube tu carta, tus horarios o tus preguntas frecuentes y vuelve a probarlo.",
+      "action": "Ir a Documentos"
+    },
+    "chat": {
+      "title": "Chat de prueba",
+      "subtitle": "Privado · no cuenta para tus preguntas del mes",
+      "newChat": "Nuevo chat",
+      "log": "Mensajes del chat de prueba",
+      "introTitle": "Pruébalo antes que tus clientes",
+      "introDetail": "Tu asistente responde solo con {count, plural, one {tu # documento listo} other {tus # documentos listos}} y muestra de dónde sale cada respuesta.",
+      "searching": "Buscando en tus documentos…",
+      "sources": "Fuentes",
+      "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno."
+    },
+    "composer": {
+      "label": "Tu pregunta",
+      "placeholder": "Pregunta como un cliente…",
+      "send": "Enviar"
+    },
+    "errors": {
+      "title": "Tu asistente no pudo responder",
+      "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
+      "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+      "retry": "Reintentar"
+    },
+    "location": {
+      "page": "pág. {page}",
+      "slide": "diapositiva {slide}",
+      "row": "fila {row}",
+      "sheetRow": "{sheet}, fila {row}",
+      "section": "{section}"
+    }
   }
 }
