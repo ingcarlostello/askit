@@ -7,6 +7,7 @@ from askit_api.businesses.dependencies import get_current_business
 from askit_api.businesses.models import Business
 from askit_api.chat.schemas import TestAnswerOut, TestQuestionRequest
 from askit_api.chat.service import TestChatService
+from askit_api.conversations.service import ConversationsService
 from askit_api.core.config import Settings, get_settings
 from askit_api.core.db import get_session
 from askit_api.core.errors import ErrorResponse
@@ -20,6 +21,7 @@ router = APIRouter(prefix="/chat", tags=["chat"])
 # Any: FastAPI's `responses` mapping is untyped.
 _RESPONSES: dict[int | str, dict[str, Any]] = {
     401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
+    404: {"model": ErrorResponse, "description": "CONVERSATION_NOT_FOUND"},
     422: {"model": ErrorResponse, "description": "VALIDATION_ERROR"},
 }
 
@@ -35,7 +37,13 @@ def get_test_chat_service(
     llm: Annotated[LlmProvider, Depends(get_llm_provider)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TestChatService:
-    return TestChatService(session, embeddings, llm, prices=PEAK_PRICES[settings.deepseek_model])
+    return TestChatService(
+        session,
+        embeddings,
+        llm,
+        prices=PEAK_PRICES[settings.deepseek_model],
+        conversations=ConversationsService(session),
+    )
 
 
 CurrentBusiness = Annotated[Business, Depends(get_current_business)]
@@ -48,5 +56,7 @@ async def ask_test_question(
 ) -> TestAnswerOut:
     """Test my bot: the owner asks the way a customer would. The answer cites
     the business's passages, or is the fixed refusal; every passage the search
-    found comes with its relevance. A test question counts toward no limit."""
+    found comes with its relevance. The question is stored in its test
+    conversation, a new one without `conversation_id`. A test question counts
+    toward no limit."""
     return await service.answer(business.id, body)

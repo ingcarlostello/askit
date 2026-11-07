@@ -21,6 +21,7 @@ src/askit_api/
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
 ├── chat/          Test my bot (POST /chat/test): the answer with its sources, or the fixed refusal
+├── conversations/ the questions and answers kept per conversation, also the usage record (GET /conversations)
 ├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
 ├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
@@ -92,7 +93,18 @@ The task takes only ids, so running it twice changes nothing. A document replace
 3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown). A sentence that isn't in its passage only loses its highlight.
 4. **Side by side** (`"mode": "side_by_side"`): the same question also goes to DeepSeek without documents (prompt `answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
 
+5. **Stored:** the question and its answer go into a test conversation, a new one unless the request sends `conversation_id`. The search's read transaction ends before DeepSeek is called, and the message is written in a transaction of its own, so no database connection waits on the model.
+
 Each answer carries its tokens, latency and cost in micro-USD, at the peak or off-peak price of its moment (`llm/pricing.py`). Test questions count toward no limit.
+
+## Conversations
+
+`GET /conversations` lists the business's 50 most recent conversations, newest first, with their first question and counts; `?channel=test` and `?answer=answered|refused` filter them. `GET /conversations/{id}` returns its questions in order, each with its answer and citations.
+
+- **Tables:** `conversations` and `messages`, with Row-Level Security and composite keys like `documents` and `chunks`. `askit_app` can't change or delete a message.
+- **Usage record (rules, 17):** each message keeps its answer's model, prompt version, number of LLM calls, tokens, cost and latency. The answer without documents of a side-by-side question keeps its own, in `without_documents`.
+- **Citations are copies:** each cited passage is stored as it was shown, so a conversation keeps its sources when a document is replaced or deleted.
+- **No visitor data** (plan, 6.1).
 
 ## Waitlist
 

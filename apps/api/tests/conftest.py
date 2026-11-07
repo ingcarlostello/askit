@@ -231,7 +231,11 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
     """
     engine = create_engine(migrated_database_url)
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE waitlist_entries, businesses, documents, chunks"))
+        await connection.execute(
+            text(
+                "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages"
+            )
+        )
     yield engine
     await engine.dispose()
 

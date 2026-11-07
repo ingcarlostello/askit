@@ -20,12 +20,15 @@ class TestQuestionRequest(BaseModel):
     mode: AnswerMode = "documents"
     # The dashboard's language: the refusal's when the question's is unknown.
     locale: Locale
+    # The test chat to continue; none starts a new one ("New chat").
+    conversation_id: UUID | None = None
 
 
 class CallUsageOut(BaseModel):
     """What an answer took, retries included (rules, 17)."""
 
-    model: str
+    # None when the model wasn't called (no passage found).
+    model: str | None
     input_tokens: int
     cached_input_tokens: int
     output_tokens: int
@@ -57,6 +60,9 @@ class WithoutDocumentsOut(BaseModel):
 
 
 class TestAnswerOut(BaseModel):
+    # Where the question was stored: send `conversation_id` with the next one.
+    conversation_id: UUID
+    message_id: UUID
     # False: `answer` is the fixed refusal.
     answerable: bool
     answer: str

@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done) and v48 (5b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done) and v49 (5c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v48
-> **Last updated:** 2026-11-05
+> **Version:** v49
+> **Last updated:** 2026-11-07
 
 ---
 
@@ -619,7 +619,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2b** ✅ | Design: the chat with the sources panel, its refusal states, Test my bot with the comparison, and Conversations (see Phase 2). Approved on 2026-11-05: canvas "Askit · Fase 2b · Chat" |
 | **5a** ✅ | API: the question's embedding (Voyage, `query` mode) and top-k retrieval with pgvector, filtered by `business_id` inside the query and by Row-Level Security, each tested on its own. The LLM provider: DeepSeek over its HTTP API, with JSON output, behind `LlmProvider` |
 | **5b** ✅ | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages, each with the exact sentence it relies on) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; a sentence that isn't in its passage only loses its highlight; the refusal in EN / ES when the model can't answer; cost in micro-USD. Test my bot also gets the retrieved passages with their relevance, refusals included. Modes: with documents, or with and without documents side by side (2b). Checked against DeepSeek |
-| **5c** | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
+| **5c** ✅ | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
 | **5d** | Web: Test my bot's chat as designed in 2b: ask, the answer with clickable sources, the sources panel with the sentence highlighted (beside the chat on desktop, a bottom sheet on tablet and mobile), the passages found for a refusal, and its states. The source chip grows to 40 px, the touch minimum |
 | **5e** | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
 | **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
@@ -959,6 +959,31 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Follow-up:** the connections Neon closes from this machine make the suite flaky. If it keeps happening, a local Postgres with pgvector would make it faster and steadier (already noted in v38).
 
   Next: 5c (conversations and their messages). Follow-up: copy v48 to the Spanish plan.
+
+- **2026-11-07 (v49)** — Sub-phase 5c done, on the branch `feat/5-rag-chat`. Test my bot's questions are stored, and the API lists and opens conversations; the web shows them in 5f.
+  - **Tables (migration 0005):**
+    - `conversations`: its channel (only `test` until Phases 7–8) and the time of its last message.
+    - `messages`: one row per question.
+
+    Both have Row-Level Security and composite keys, like `documents` and `chunks`. `askit_app` can add messages but never change or delete them. The migration ran on Neon `dev`, and its downgrade was checked there.
+  - **Each message keeps:**
+    - the question;
+    - the answer or the refusal, with its language and the refusal's reason (never shown);
+    - a copy of each cited passage, so the conversation keeps its sources when a document is replaced or deleted;
+    - its usage: model, prompt version, number of LLM calls, tokens, cost and latency.
+
+    Messages are the usage record of the architecture rules (17). A question asked side by side also keeps its answer without documents, with its own usage. No visitor data is stored (plan, 6.1).
+  - **API:**
+    - **`POST /chat/test`** takes an optional `conversation_id` and returns the ids; without one, it starts a new chat (the "New chat" button). A conversation that isn't one of the business's test chats returns `CONVERSATION_NOT_FOUND` (404) before DeepSeek is called.
+    - **Transactions:** the search's read transaction ends before DeepSeek is called. The message is written in a transaction of its own, with the conversation locked, so two questions can't take the same place.
+    - **`GET /conversations`** lists the 50 most recent, with their first question, counts and languages. It filters by channel, and by answered or refused.
+    - **`GET /conversations/{id}`** returns the questions in order, with their citations.
+  - **A bug the real check found:** a question not asked side by side stored a JSON `null` instead of SQL `NULL`, so a usage query would have counted it as compared. A test now checks it in SQL, and the column stores SQL `NULL`.
+  - **Checked against DeepSeek** on Neon `dev`, with the synthetic document (deleted afterwards): two questions in one conversation, the second side by side. The list and the detail read them back correctly. On a Saturday the off-peak price applied, and the cached input brought the first answer down to 110 micro-USD.
+  - **Tests:** 217 passing. The isolation of conversations and messages is tested through the query filter and through Row-Level Security, each on its own. The full run took 18 minutes against Neon from this machine; it took about 6 in Phase 4.
+  - **Web:** the API types are regenerated; lint, type check, i18n and Vitest pass.
+
+  Next: 5d (Test my bot's chat on the web). Follow-up: copy v49 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

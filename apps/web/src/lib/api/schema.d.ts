@@ -162,9 +162,52 @@ export interface paths {
          * Ask Test Question
          * @description Test my bot: the owner asks the way a customer would. The answer cites
          *     the business's passages, or is the fixed refusal; every passage the search
-         *     found comes with its relevance. A test question counts toward no limit.
+         *     found comes with its relevance. The question is stored in its test
+         *     conversation, a new one without `conversation_id`. A test question counts
+         *     toward no limit.
          */
         post: operations["ask_test_question_chat_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Conversations
+         * @description The business's most recent conversations, optionally only one channel's,
+         *     or only those with an answered (or refused) question.
+         */
+        get: operations["list_conversations_conversations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Conversation
+         * @description A conversation's questions in order, each with its answer and citations.
+         */
+        get: operations["get_conversation_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -175,6 +218,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @enum {string} */
+        AnswerFilter: "answered" | "refused";
         /** @enum {string} */
         AnswerMode: "documents" | "side_by_side";
         BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
@@ -209,7 +254,7 @@ export interface components {
          */
         CallUsageOut: {
             /** Model */
-            model: string;
+            model: string | null;
             /** Input Tokens */
             input_tokens: number;
             /** Cached Input Tokens */
@@ -220,6 +265,89 @@ export interface components {
             cost_micro_usd: number;
             /** Latency Ms */
             latency_ms: number;
+        };
+        /**
+         * CitationOut
+         * @description A cited passage, as it was when the answer was written.
+         */
+        CitationOut: {
+            /**
+             * Chunk Id
+             * Format: uuid
+             */
+            chunk_id: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Source Name */
+            source_name: string;
+            location: components["schemas"]["BlockLocation"];
+            /** Content */
+            content: string;
+            /** Quote */
+            quote: string | null;
+        };
+        /** @constant */
+        ConversationChannel: "test";
+        /**
+         * ConversationListOut
+         * @description The most recent conversations first.
+         */
+        ConversationListOut: {
+            /** Conversations */
+            conversations: components["schemas"]["ConversationSummaryOut"][];
+        };
+        /** ConversationOut */
+        ConversationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            channel: components["schemas"]["ConversationChannel"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Messages */
+            messages: components["schemas"]["MessageOut"][];
+        };
+        /** ConversationSummaryOut */
+        ConversationSummaryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            channel: components["schemas"]["ConversationChannel"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** First Question */
+            first_question: string;
+            /** Message Count */
+            message_count: number;
+            /** Answered Count */
+            answered_count: number;
+            /** Refused Count */
+            refused_count: number;
+            /** Languages */
+            languages: components["schemas"]["Locale"][];
         };
         /** @enum {string} */
         DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
@@ -318,6 +446,30 @@ export interface components {
         };
         /** @enum {string} */
         Locale: "en" | "es";
+        /** MessageOut */
+        MessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            /** Answerable */
+            answerable: boolean;
+            /** Answer */
+            answer: string;
+            language: components["schemas"]["Locale"];
+            /** Citations */
+            citations: components["schemas"]["CitationOut"][];
+            /** Without Documents Answer */
+            without_documents_answer: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** PageLocation */
         PageLocation: {
             /**
@@ -397,6 +549,16 @@ export interface components {
         };
         /** TestAnswerOut */
         TestAnswerOut: {
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
             /** Answerable */
             answerable: boolean;
             /** Answer */
@@ -414,6 +576,8 @@ export interface components {
             /** @default documents */
             mode: components["schemas"]["AnswerMode"];
             locale: components["schemas"]["Locale"];
+            /** Conversation Id */
+            conversation_id?: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -847,6 +1011,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -854,6 +1027,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_conversations_conversations_get: {
+        parameters: {
+            query?: {
+                channel?: components["schemas"]["ConversationChannel"] | null;
+                answer?: components["schemas"]["AnswerFilter"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationListOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_conversation_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

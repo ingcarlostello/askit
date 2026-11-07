@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from askit_api.businesses.router import router as businesses_router
 from askit_api.chat.router import router as chat_router
+from askit_api.conversations.router import router as conversations_router
 from askit_api.core.auth import JwksSigningKeySource
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
@@ -89,4 +90,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(businesses_router)
     app.include_router(documents_router)
     app.include_router(chat_router)
+    app.include_router(conversations_router)
     return app

@@ -1,0 +1,50 @@
+"""A business with one test conversation of one refused question, written
+directly as the owner role (no RLS): the starting point of the isolation tests."""
+
+from dataclasses import dataclass
+from uuid import UUID
+
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection
+
+
+@dataclass(frozen=True)
+class SeededConversation:
+    business_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+
+
+async def seed_conversation(connection: AsyncConnection, owner_user_id: str) -> SeededConversation:
+    business_id = (
+        await connection.execute(
+            text("INSERT INTO businesses (owner_user_id) VALUES (:owner) RETURNING id"),
+            {"owner": owner_user_id},
+        )
+    ).scalar_one()
+    conversation_id = (
+        await connection.execute(
+            text(
+                "INSERT INTO conversations (business_id, channel) VALUES (:business_id, 'test')"
+                " RETURNING id"
+            ),
+            {"business_id": business_id},
+        )
+    ).scalar_one()
+    message_id = (
+        await connection.execute(
+            text(
+                "INSERT INTO messages (business_id, conversation_id, position, question,"
+                " answerable, answer, language, refusal_reason, citations, model, prompt_version,"
+                " llm_calls, input_tokens, cached_input_tokens, output_tokens, cost_micro_usd,"
+                " latency_ms) VALUES (:business_id, :conversation_id, 0, 'Do you have parking?',"
+                " false, 'That''s not in my database.', 'en', 'NOT_ANSWERABLE',"
+                " CAST('[]' AS jsonb), 'deepseek-flash', 'answer.v1', 1, 600, 0, 20, 200, 1500)"
+                " RETURNING id"
+            ),
+            {"business_id": business_id, "conversation_id": conversation_id},
+        )
+    ).scalar_one()
+    return SeededConversation(
+        business_id=business_id, conversation_id=conversation_id, message_id=message_id
+    )
