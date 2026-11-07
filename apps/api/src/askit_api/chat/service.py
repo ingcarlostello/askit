@@ -36,6 +36,7 @@ from askit_api.conversations.repository import AnswerUsage, NewMessage
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.i18n import Locale
 from askit_api.embeddings.base import EmbeddingProvider
+from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
 from askit_api.llm.base import LlmCompletion, LlmError, LlmProvider
 from askit_api.llm.pricing import TokenPrices, call_cost_micro_usd
@@ -45,6 +46,7 @@ from askit_api.retrieval.service import RetrievalService
 logger = logging.getLogger(__name__)
 
 LOCATION: TypeAdapter[BlockLocation] = TypeAdapter(BlockLocation)
+FORMAT: TypeAdapter[DocumentFormat] = TypeAdapter(DocumentFormat)
 # What a conversation keeps of each cited passage (conversations.schemas.CitationOut).
 CITATION_FIELDS: Final = {"chunk_id", "document_id", "source_name", "location", "content", "quote"}
 
@@ -192,6 +194,7 @@ class TestChatService:
                     chunk_id=passage.id,
                     document_id=passage.document_id,
                     source_name=passage.source_name,
+                    format=FORMAT.validate_python(passage.format),
                     location=LOCATION.validate_python(passage.location),
                     content=passage.content,
                     relevance=passage.score,

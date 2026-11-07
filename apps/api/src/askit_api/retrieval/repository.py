@@ -7,10 +7,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.documents.models import Chunk
+from askit_api.documents.models import Chunk, Document
 
 
 @dataclass(frozen=True)
@@ -20,6 +20,8 @@ class RetrievedChunk:
     id: UUID
     document_id: UUID
     source_name: str
+    # The document's format ("pdf", "md"…), as the database stores it.
+    format: str
     location: dict[str, str | int]
     content: str
     # Cosine similarity with the question: close to 1 when they mean the
@@ -43,9 +45,14 @@ async def search_chunks(
             Chunk.id,
             Chunk.document_id,
             Chunk.source_name,
+            Document.format,
             Chunk.location,
             Chunk.content,
             distance.label("distance"),
+        )
+        .join(
+            Document,
+            and_(Document.business_id == Chunk.business_id, Document.id == Chunk.document_id),
         )
         .where(Chunk.business_id == business_id, Chunk.embedding_model == embedding_model)
         # The id breaks ties, so the same question always gets the same passages.
@@ -58,6 +65,7 @@ async def search_chunks(
             id=row.id,
             document_id=row.document_id,
             source_name=row.source_name,
+            format=row.format,
             location=row.location,
             content=row.content,
             score=1.0 - row.distance,

@@ -67,6 +67,7 @@ async def test_answers_citing_the_passages_found(client: AsyncClient, llm: FakeL
     assert [passage["quote"] for passage in passages] == ["Risotto de hongos", None, None]
     assert passages[0]["relevance"] == pytest.approx(0.894, abs=1e-3)
     assert passages[0]["location"] == {"kind": "section", "section": "Risotto de hongos"}
+    assert passages[0]["format"] == "md"
     assert body["usage"]["model"] == "deepseek-flash"
     assert body["usage"]["input_tokens"] == 1000
     assert body["usage"]["cost_micro_usd"] > 0

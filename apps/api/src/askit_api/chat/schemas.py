@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from askit_api.chat.constants import QUESTION_MAX_CHARS
 from askit_api.core.i18n import Locale
+from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
 
 # "side_by_side" also answers without documents, to compare (design 2b).
@@ -42,6 +43,8 @@ class PassageOut(BaseModel):
     chunk_id: UUID
     document_id: UUID
     source_name: str
+    # Its document's format, labeled next to the passage (design 2b).
+    format: DocumentFormat
     location: BlockLocation
     content: str
     # Cosine similarity with the question, from 0 to 1.

@@ -40,6 +40,7 @@ async def test_returns_what_the_citation_needs(db_engine: AsyncEngine, catalog: 
     assert closest.id == catalog.a.chunk_ids["Risotto de hongos"]
     assert closest.document_id == catalog.a.document_id
     assert closest.source_name == "carta.md"
+    assert closest.format == "md"
     assert closest.location == {"kind": "section", "section": "Risotto de hongos"}
 
 

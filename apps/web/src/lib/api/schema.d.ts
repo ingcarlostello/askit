@@ -497,6 +497,7 @@ export interface components {
             document_id: string;
             /** Source Name */
             source_name: string;
+            format: components["schemas"]["DocumentFormat"];
             location: components["schemas"]["BlockLocation"];
             /** Content */
             content: string;
