@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useId } from "react";
 import { appIcons, CitedPassage } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { locationLabel, splitAroundQuote } from "../test-bot.helpers";
+import { locationLabel, splitAroundQuote } from "@/utils/citations.helpers";
 import type { Passage } from "../test-bot.types";
 
 type PassageItemProps = { passage: Passage; isOpen: boolean; onToggle: () => void };
@@ -14,6 +14,7 @@ type PassageItemProps = { passage: Passage; isOpen: boolean; onToggle: () => voi
 // it. Open, its text, with the sentence the answer relies on highlighted.
 export function PassageItem({ passage, isOpen, onToggle }: PassageItemProps) {
   const t = useTranslations("testBot.sources");
+  const tc = useTranslations("citations");
   const format = useFormatter();
   const contentId = useId();
   const label = locationLabel(passage.location);
@@ -39,7 +40,7 @@ export function PassageItem({ passage, isOpen, onToggle }: PassageItemProps) {
           <span className="text-body-sm wrap-anywhere">{passage.source_name}</span>
           {label && (
             <span className="text-caption text-fg-muted wrap-anywhere">
-              {t(`location.${label.key}`, label.values)}
+              {tc(`long.${label.key}`, label.values)}
             </span>
           )}
           <span aria-hidden className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-raised">

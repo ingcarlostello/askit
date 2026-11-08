@@ -1100,13 +1100,6 @@
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
       "retry": "Reintentar"
     },
-    "location": {
-      "page": "pág. {page}",
-      "slide": "diapositiva {slide}",
-      "row": "fila {row}",
-      "sheetRow": "{sheet}, fila {row}",
-      "section": "{section}"
-    },
     "sources": {
       "title": "Fuentes",
       "subtitle": "De dónde sale cada respuesta",
@@ -1118,14 +1111,23 @@
       "close": "Cerrar fuentes",
       "relevance": "Relevancia",
       "relevanceNote": "La relevancia va de 0 a 1: qué tan cerca está un pasaje de la pregunta. Tu asistente solo puede citar estos pasajes.",
-      "compareNote": "La respuesta sin documentos no usó ninguno de estos pasajes.",
-      "location": {
-        "page": "Página {page}",
-        "slide": "Diapositiva {slide}",
-        "row": "Fila {row}",
-        "sheetRow": "Hoja «{sheet}» · fila {row}",
-        "section": "Sección «{section}»"
-      }
+      "compareNote": "La respuesta sin documentos no usó ninguno de estos pasajes."
+    }
+  },
+  "citations": {
+    "short": {
+      "page": "pág. {page}",
+      "slide": "diapositiva {slide}",
+      "row": "fila {row}",
+      "sheetRow": "{sheet}, fila {row}",
+      "section": "{section}"
+    },
+    "long": {
+      "page": "Página {page}",
+      "slide": "Diapositiva {slide}",
+      "row": "Fila {row}",
+      "sheetRow": "Hoja «{sheet}» · fila {row}",
+      "section": "Sección «{section}»"
     }
   },
   "conversations": {
@@ -1172,6 +1174,26 @@
       "detail": "Prueba tu asistente y tus chats aparecerán aquí. Los chats de tus clientes se suman cuando compartas tu asistente.",
       "action": "Abrir Probar mi bot"
     },
-    "noMatch": "Ninguna conversación coincide con estos filtros."
+    "noMatch": "Ninguna conversación coincide con estos filtros.",
+    "detail": {
+      "back": "Volver a conversaciones",
+      "loading": "Cargando la conversación",
+      "loadError": "No pudimos cargar esta conversación. Inténtalo de nuevo en un momento.",
+      "notFound": "Esta conversación ya no está disponible.",
+      "title": {
+        "test": "Chat de prueba"
+      },
+      "who": {
+        "test": "Tú"
+      },
+      "when": "{day}, {time}",
+      "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",
+      "sources": "Fuentes",
+      "refused": "No está en tus documentos",
+      "passageFrom": "{file} · {location}",
+      "alsoWithout": "También respondida sin documentos",
+      "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
+      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes ni llegan a Preguntas sin responder."
+    }
   }
 }

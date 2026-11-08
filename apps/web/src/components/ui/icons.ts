@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeft,
   ArrowRight,
   Bell,
   Bot,
@@ -44,6 +45,7 @@ export const appIcons = {
   notifications: Bell,
   menu: Menu,
   close: X,
+  back: ArrowLeft,
   send: ArrowRight,
   newChat: SquarePen,
   upload: Upload,

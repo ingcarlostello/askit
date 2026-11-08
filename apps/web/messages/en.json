@@ -1100,13 +1100,6 @@
       "signedOut": "Your session has ended. Reload the page and sign in again.",
       "retry": "Try again"
     },
-    "location": {
-      "page": "p. {page}",
-      "slide": "slide {slide}",
-      "row": "row {row}",
-      "sheetRow": "{sheet}, row {row}",
-      "section": "{section}"
-    },
     "sources": {
       "title": "Sources",
       "subtitle": "Where each answer comes from",
@@ -1118,14 +1111,23 @@
       "close": "Close sources",
       "relevance": "Relevance",
       "relevanceNote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
-      "compareNote": "The answer without documents didn’t use any of these passages.",
-      "location": {
-        "page": "Page {page}",
-        "slide": "Slide {slide}",
-        "row": "Row {row}",
-        "sheetRow": "Sheet “{sheet}” · row {row}",
-        "section": "Section “{section}”"
-      }
+      "compareNote": "The answer without documents didn’t use any of these passages."
+    }
+  },
+  "citations": {
+    "short": {
+      "page": "p. {page}",
+      "slide": "slide {slide}",
+      "row": "row {row}",
+      "sheetRow": "{sheet}, row {row}",
+      "section": "{section}"
+    },
+    "long": {
+      "page": "Page {page}",
+      "slide": "Slide {slide}",
+      "row": "Row {row}",
+      "sheetRow": "Sheet “{sheet}” · row {row}",
+      "section": "Section “{section}”"
     }
   },
   "conversations": {
@@ -1172,6 +1174,26 @@
       "detail": "Test your assistant and your chats show up here. Your customers’ chats join them when you share your assistant.",
       "action": "Open Test my bot"
     },
-    "noMatch": "No conversations match these filters."
+    "noMatch": "No conversations match these filters.",
+    "detail": {
+      "back": "Back to conversations",
+      "loading": "Loading the conversation",
+      "loadError": "We couldn’t load this conversation. Try again in a moment.",
+      "notFound": "This conversation isn’t available anymore.",
+      "title": {
+        "test": "Test chat"
+      },
+      "who": {
+        "test": "You"
+      },
+      "when": "{day}, {time}",
+      "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",
+      "sources": "Sources",
+      "refused": "Not in your documents",
+      "passageFrom": "{file} · {location}",
+      "alsoWithout": "Also answered without documents",
+      "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
+      "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
+    }
   }
 }

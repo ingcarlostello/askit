@@ -13,17 +13,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-// Design 2b. A conversation's detail arrives in sub-phase 5f2.
+// Design 2b: the list and a conversation's detail, both in the URL.
 export default async function ConversationsPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-7">
-      <ConversationsTitle />
-      <Suspense fallback={<ConversationsSkeleton />}>
-        <ConversationsOverview searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex flex-col gap-3 sm:gap-7">
+          <ConversationsTitle />
+          <ConversationsSkeleton />
+        </div>
+      }
+    >
+      <ConversationsOverview searchParams={searchParams} />
+    </Suspense>
   );
 }

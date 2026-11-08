@@ -26,6 +26,13 @@ type GetQuery<P extends GetPath> = paths[P] extends {
 }
   ? Query
   : never;
+// The values of a path's {placeholders}, `never` for one without them.
+type GetParams<P extends GetPath> = paths[P] extends {
+  get: { parameters: { path: infer Params extends object } };
+}
+  ? Params
+  : never;
+type GetRequest<P extends GetPath> = { params?: GetParams<P>; query?: GetQuery<P> };
 
 type RequestOptions = {
   // The visitor's IP, for the API's rate limits. Only sent server-to-server.
@@ -77,14 +84,18 @@ export async function apiPost<P extends PostPath>(
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
-// The query's values that are set, after the path: "/conversations?answer=refused".
-function withQuery(path: string, query: object | undefined): string {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query ?? {})) {
-    if (value !== undefined && value !== null) params.set(key, String(value));
+// The path with its {placeholders} filled, each value URL-encoded, and the
+// query's values that are set: "/conversations/0b6f…?answer=refused".
+function withParams(path: string, { params, query }: { params?: object; query?: object }): string {
+  let filled = path;
+  for (const [name, value] of Object.entries(params ?? {})) {
+    filled = filled.replace(`{${name}}`, encodeURIComponent(String(value)));
   }
-  const search = params.toString();
-  return search ? `${path}?${search}` : path;
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== null) search.set(key, String(value));
+  }
+  return search.size > 0 ? `${filled}?${search}` : filled;
 }
 
 // Dashboard calls, on behalf of the signed-in owner: `token` is their Clerk
@@ -92,9 +103,9 @@ function withQuery(path: string, query: object | undefined): string {
 export async function apiGet<P extends GetPath>(
   path: P,
   token: string,
-  query?: GetQuery<P>,
+  request: GetRequest<P> = {},
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(withQuery(path, query), {
+  const result = await send(withParams(path, request), {
     method: "GET",
     headers: { Authorization: `Bearer ${token}` },
   });

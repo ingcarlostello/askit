@@ -10,7 +10,7 @@ import {
   SourceChip,
 } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { locationLabel } from "../test-bot.helpers";
+import { locationLabel } from "@/utils/citations.helpers";
 import type {
   AnswerMode,
   AskError,
@@ -105,6 +105,7 @@ function Answer({ answer, mode, ...sources }: AnswerProps) {
 // where to add what's missing.
 function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & { answer: TestAnswer }) {
   const t = useTranslations("testBot");
+  const tc = useTranslations("citations");
   // Each chip keeps its passage's place among all those found: the panel lists them all.
   const cited = answer.passages.flatMap((passage, index) => (passage.cited ? [{ passage, index }] : []));
   const isEveryPassageShown = isShown && open === null;
@@ -121,7 +122,7 @@ function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & 
                 <li key={passage.chunk_id} className="max-w-full">
                   <SourceChip
                     file={passage.source_name}
-                    location={label ? t(`location.${label.key}`, label.values) : undefined}
+                    location={label ? tc(`short.${label.key}`, label.values) : undefined}
                     active={isShown && open === index}
                     onClick={() => onShowSources(index)}
                   />

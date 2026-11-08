@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { filtersQuery, groupByDay } from "./conversations.helpers";
+import {
+  conversationHref,
+  dayOf,
+  filtersQuery,
+  groupByDay,
+  messageLanguages,
+} from "./conversations.helpers";
 import type { ConversationSummary } from "./conversations.types";
 
 function conversation(id: string, updatedAt: string): ConversationSummary {
@@ -57,6 +63,36 @@ describe("groupByDay", () => {
 
   it("gives no groups for no conversations", () => {
     expect(groupByDay([], { timeZone: BOGOTA, now })).toEqual([]);
+  });
+});
+
+describe("dayOf", () => {
+  const clock = { timeZone: BOGOTA, now: new Date("2026-11-08T03:30:00Z") };
+
+  it.each([
+    ["today", "2026-11-08T01:00:00Z"],
+    ["yesterday", "2026-11-07T04:00:00Z"],
+    ["earlier", "2026-11-03T15:00:00Z"],
+  ])("names a moment of %s", (day, moment) => {
+    expect(dayOf(new Date(moment), clock)).toEqual({ day, isPastYear: false });
+  });
+});
+
+describe("conversationHref", () => {
+  it("opens a conversation and keeps the list's filters", () => {
+    expect(conversationHref({ answer: "refused" }, "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a")).toEqual({
+      pathname: "/conversations",
+      query: { answer: "refused", conversation: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a" },
+    });
+  });
+});
+
+describe("messageLanguages", () => {
+  it("lists each language once, in the order the questions came", () => {
+    expect(messageLanguages([{ language: "es" }, { language: "en" }, { language: "es" }])).toEqual([
+      "es",
+      "en",
+    ]);
   });
 });
 

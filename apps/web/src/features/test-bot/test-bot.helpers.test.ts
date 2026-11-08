@@ -5,9 +5,7 @@ import {
   chatReducer,
   EMPTY_CHAT,
   formatUsdCost,
-  locationLabel,
   sourcesView,
-  splitAroundQuote,
 } from "./test-bot.helpers";
 import type { AnswerMode, ChatState, Passage, TestAnswer } from "./test-bot.types";
 
@@ -213,48 +211,6 @@ describe("formatUsdCost", () => {
     ["en", 0, "USD 0"],
   ])("writes a cost in %s: %d micro-USD is %s", (locale, microUsd, expected) => {
     expect(format(microUsd, locale)).toBe(expected);
-  });
-});
-
-describe("splitAroundQuote", () => {
-  it("splits the passage around the sentence the answer relies on", () => {
-    expect(splitAroundQuote(GARDEN.content, GARDEN.quote)).toEqual({
-      before: "Del huerto. ",
-      quote: "Risotto de hongos y lasaña de berenjena.",
-      after: "",
-    });
-  });
-
-  it("highlights the first place the sentence appears", () => {
-    expect(splitAroundQuote("Abrimos. Abrimos.", "Abrimos.")).toEqual({
-      before: "",
-      quote: "Abrimos.",
-      after: " Abrimos.",
-    });
-  });
-
-  it.each([
-    ["no sentence", null],
-    ["an empty sentence", ""],
-    ["a sentence that isn't in the passage", "Paella valenciana."],
-  ])("has nothing to highlight with %s", (_case, quote) => {
-    expect(splitAroundQuote(GARDEN.content, quote)).toBeNull();
-  });
-});
-
-describe("locationLabel", () => {
-  it.each([
-    [{ kind: "page", page: 2 } as const, { key: "page", values: { page: 2 } }],
-    [{ kind: "slide", slide: 3 } as const, { key: "slide", values: { slide: 3 } }],
-    [{ kind: "row", sheet: "Platos", row: 14 } as const, { key: "sheetRow", values: { sheet: "Platos", row: 14 } }],
-    [{ kind: "row", sheet: null, row: 7 } as const, { key: "row", values: { row: 7 } }],
-    [{ kind: "section", section: "Del huerto" } as const, { key: "section", values: { section: "Del huerto" } }],
-  ])("names where %j is", (location, expected) => {
-    expect(locationLabel(location)).toEqual(expected);
-  });
-
-  it("has nothing to add for a whole document", () => {
-    expect(locationLabel({ kind: "document" })).toBeNull();
   });
 });
 

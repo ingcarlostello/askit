@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { conversationFiltersSchema } from "./conversations.schemas";
+import { chosenConversationSchema, conversationFiltersSchema } from "./conversations.schemas";
+
+describe("chosenConversationSchema", () => {
+  it("reads the open conversation's id from the URL", () => {
+    const id = "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a";
+
+    expect(chosenConversationSchema.parse(id)).toBe(id);
+  });
+
+  it.each([
+    ["no conversation", undefined],
+    ["something that isn't an id", "../documents"],
+    ["an id given twice", ["0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a", "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a"]],
+  ])("ignores %s", (_case, value) => {
+    expect(chosenConversationSchema.parse(value)).toBeUndefined();
+  });
+});
 
 describe("conversationFiltersSchema", () => {
   it("reads the channel and answer filters from the URL", () => {

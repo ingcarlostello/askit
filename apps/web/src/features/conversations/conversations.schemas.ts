@@ -7,3 +7,7 @@ export const conversationFiltersSchema = z.object({
   channel: z.enum(CONVERSATION_CHANNELS).optional().catch(undefined),
   answer: z.enum(ANSWER_FILTERS).optional().catch(undefined),
 });
+
+// The conversation open in the detail (?conversation=), apart from the
+// filters: changing a filter closes it. Anything but an id is ignored.
+export const chosenConversationSchema = z.uuid().optional().catch(undefined);

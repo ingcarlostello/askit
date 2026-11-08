@@ -1,4 +1,13 @@
-import type { ConversationFilters, ConversationSummary, DayGroup } from "./conversations.types";
+import type {
+  ConversationFilters,
+  ConversationSummary,
+  DayGroup,
+  Language,
+} from "./conversations.types";
+
+// The owner's time zone and the current moment. "now" comes in, so the
+// helpers stay testable (rules, 9).
+type Clock = { timeZone: string; now: Date };
 
 // A moment's calendar day in a time zone, as "2026-11-07".
 function dayKey(date: Date, timeZone: string): string {
@@ -19,32 +28,32 @@ function dayBefore(key: string): string {
   return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
 }
 
-// The conversations, newest first, by the day of their last message in the
-// owner's time zone (rules, 14). "now" comes in, so this stays testable.
-export function groupByDay(
-  conversations: ConversationSummary[],
-  { timeZone, now }: { timeZone: string; now: Date },
-): DayGroup[] {
+// How to name a moment's day in the owner's time zone (rules, 14): today,
+// yesterday, or by its date, with the year when it's another one.
+export function dayOf(date: Date, { timeZone, now }: Clock): Pick<DayGroup, "day" | "isPastYear"> {
   const today = dayKey(now, timeZone);
-  const yesterday = dayBefore(today);
+  const key = dayKey(date, timeZone);
+  return {
+    day: key === today ? "today" : key === dayBefore(today) ? "yesterday" : "earlier",
+    isPastYear: key.slice(0, 4) !== today.slice(0, 4),
+  };
+}
+
+// The conversations, newest first, by the day of their last message.
+export function groupByDay(conversations: ConversationSummary[], clock: Clock): DayGroup[] {
   const groups: DayGroup[] = [];
   let lastKey: string | null = null;
 
   for (const conversation of conversations) {
     const date = new Date(conversation.updated_at);
-    const key = dayKey(date, timeZone);
+    const key = dayKey(date, clock.timeZone);
     const last = groups.at(-1);
     if (last && key === lastKey) {
       last.conversations.push(conversation);
       continue;
     }
     lastKey = key;
-    groups.push({
-      day: key === today ? "today" : key === yesterday ? "yesterday" : "earlier",
-      date,
-      isPastYear: key.slice(0, 4) !== today.slice(0, 4),
-      conversations: [conversation],
-    });
+    groups.push({ ...dayOf(date, clock), date, conversations: [conversation] });
   }
   return groups;
 }
@@ -52,4 +61,14 @@ export function groupByDay(
 // The filters that are set, for the URL's query.
 export function filtersQuery(filters: ConversationFilters): ConversationFilters {
   return Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== undefined));
+}
+
+// A conversation opened in the detail, keeping the list's filters.
+export function conversationHref(filters: ConversationFilters, id: string) {
+  return { pathname: "/conversations", query: { ...filtersQuery(filters), conversation: id } };
+}
+
+// The languages a conversation's questions were answered in, each once.
+export function messageLanguages(messages: { language: Language }[]): Language[] {
+  return [...new Set(messages.map(({ language }) => language))];
 }
