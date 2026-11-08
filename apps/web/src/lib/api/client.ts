@@ -20,6 +20,12 @@ type PostData<P extends PostPath> = paths[P] extends { post: { responses: { 200:
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
 type GetData<P extends GetPath> = paths[P] extends JsonGet<infer Data> ? Data : never;
+// The query a path takes, `never` for one that takes none.
+type GetQuery<P extends GetPath> = paths[P] extends {
+  get: { parameters: { query?: infer Query extends object } };
+}
+  ? Query
+  : never;
 
 type RequestOptions = {
   // The visitor's IP, for the API's rate limits. Only sent server-to-server.
@@ -71,13 +77,27 @@ export async function apiPost<P extends PostPath>(
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
+// The query's values that are set, after the path: "/conversations?answer=refused".
+function withQuery(path: string, query: object | undefined): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== null) params.set(key, String(value));
+  }
+  const search = params.toString();
+  return search ? `${path}?${search}` : path;
+}
+
 // Dashboard calls, on behalf of the signed-in owner: `token` is their Clerk
 // session token, which the API verifies (src/lib/auth/session.ts).
 export async function apiGet<P extends GetPath>(
   path: P,
   token: string,
+  query?: GetQuery<P>,
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(path, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  const result = await send(withQuery(path, query), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;

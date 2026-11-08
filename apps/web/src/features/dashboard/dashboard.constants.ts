@@ -12,7 +12,7 @@ type DashboardLink = {
 export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
   { key: "overview", icon: "overview", href: null },
   { key: "documents", icon: "documents", href: "/documents" },
-  { key: "conversations", icon: "conversations", href: null },
+  { key: "conversations", icon: "conversations", href: "/conversations" },
   { key: "assistant", icon: "assistant", href: null },
   { key: "widget", icon: "widget", href: null },
 ];

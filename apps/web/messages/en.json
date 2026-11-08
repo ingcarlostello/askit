@@ -1127,5 +1127,51 @@
         "section": "Section “{section}”"
       }
     }
+  },
+  "conversations": {
+    "metaTitle": "Conversations · Askit",
+    "title": "Conversations",
+    "loading": "Loading conversations",
+    "loadError": "We couldn’t load your conversations. Try again in a moment.",
+    "retry": "Try again",
+    "list": {
+      "title": "All conversations",
+      "subtitle": "Newest first"
+    },
+    "filters": {
+      "channel": "Channel",
+      "channels": {
+        "all": "All channels",
+        "test": "Test chats"
+      },
+      "answer": "Answer",
+      "answers": {
+        "all": "All",
+        "answered": "With source",
+        "refused": "Not in documents"
+      }
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "channel": {
+      "test": "Test"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "row": {
+      "info": "{languages} · {count, plural, one {# question} other {# questions}}",
+      "answered": "{count, plural, one {# with source} other {# with source}}",
+      "refused": "{count, plural, one {# not in documents} other {# not in documents}}"
+    },
+    "empty": {
+      "title": "No conversations yet.",
+      "detail": "Test your assistant and your chats show up here. Your customers’ chats join them when you share your assistant.",
+      "action": "Open Test my bot"
+    },
+    "noMatch": "No conversations match these filters."
   }
 }

@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done) and v54 (5e done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done) and v55 (5f split, 5f1 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v54
+> **Version:** v55
 > **Last updated:** 2026-11-07
 
 ---
@@ -624,7 +624,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5d2** ✅ | API + web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents". The API adds each passage's document format, for its label (decided 2026-11-07) |
 | **5h** ✅ | Web, plus an API test: two fixes found while recording an episode (added 2026-11-07), done before 5e so its new error messages follow them. **A rejected file's notice in view:** wherever the file came from (the upload zone at the bottom of the page on mobile, "Replace" on a row), the page jumps to the notice when it's out of view. **A server error doesn't blame the connection:** uploading a file, pasting a text and loading Test my bot say the problem is on Askit's side; only a browser upload that got no answer says "Check your connection", and the test chat says it only when the browser is offline. A test pins the API's readable 500 (`INTERNAL_ERROR` with its CORS header) |
 | **5e** ✅ | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
-| **5f** | Web: Conversations as designed in 2b: the list grouped by day, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart), and the detail with each answer's citations and, folded, the answer without documents of a question asked side by side |
+| **5f1** ✅ | Web: Conversations as designed in 2b, after splitting the old 5f in two (approved 2026-11-07). The section and its page; the list grouped by day in the owner's time zone, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart); empty, no matches, error and loading. The browser's time zone, kept in a cookie, until Account has one (Phase 8) |
+| **5f2** | Web: a conversation's detail, its id in the URL: beside the list from tablet up, its own screen on mobile; each answer's citations, which open their passage; the refusal's tag; folded, the answer without documents of a question asked side by side; the test chats' note |
 | **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
 | **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
 
@@ -1075,6 +1076,22 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (709 keys) and Vitest (142 tests) pass. New tests: each question's mode through failure and retry, the panel's comparison flag, the cost in both languages, and the question's mode validation. The API didn't change.
 
   Next: 5f (Conversations). Follow-up: copy v54 to the Spanish plan.
+
+- **2026-11-07 (v55)** — Sub-phase 5f1 done, on the branch `feat/5-rag-chat`, after splitting the old 5f in two (approved): 5f1 is the list of conversations, 5f2 a conversation's detail. The Conversations section now opens.
+  - **The list (design 2b):** grouped by day ("Today", "Yesterday", then the date), newest first. Each conversation shows its first question, the time of its last message, its channel and languages, how many questions it has, and how many got a source or not, each as a dot with its words.
+  - **Filters in the URL:** a channel select (all, or test chats, the only channel until Phases 7–8) and an answer filter: All, With source, Not in documents (one kind of refusal until Phase 6). A value the list doesn't know is ignored. The API filters, so changing one loads the list again.
+  - **States:** no conversations yet (with "Open Test my bot"), no matches, loading, and an error that says the problem is on Askit's side, as decided in 5h.
+  - **The owner's time zone** (decided 2026-11-07, Carlos's choice among three options): the dashboard keeps the browser's zone in a cookie (`askit_tz`), and the server writes dates and times in it. Before the browser has told it, UTC, and the page is drawn again once. Account's zone replaces it in Phase 8. The other options were Bogotá for everyone, or UTC.
+  - **Also:**
+    - `apiGet` takes a path's query, typed from the API's OpenAPI.
+    - The load errors of Documents, Test my bot and now Conversations are one shared component, `LoadError`, extracted on its third copy (architecture rules, 2).
+    - `Select` (Phase 1) is now exported with the other base components.
+    - The answer filter wraps on a phone, as in the design: "No está en los documentos" didn't fit at 390 px.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with the test conversations from 5d1–5e (no DeepSeek call): both filters in the URL, alone and together; values the list doesn't know, ignored; times in Bogotá's zone from the cookie; Spanish and English; mobile (390 px) and tablet (834 px) in a frame of the same page; dark mode. Not seen: the empty list (the account has conversations), the error and the loading skeleton.
+    - **Seen, in development only:** a dev server started before the section's link was turned on kept drawing "Conversations" as a coming-soon tab on the server while the browser drew a link, so React reported a hydration error and drew that part again. The compiled code on disk was already right; restarting the dev server should clear it (to confirm).
+  - **Checks:** web: lint, type check, i18n (735 keys) and Vitest (160 tests) pass. New tests cover the grouping by day in the owner's zone (late at night, across a new year), the URL's filters and reading the time zone cookie. The API didn't change.
+
+  Next: 5f2 (a conversation's detail). Follow-up: copy v55 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

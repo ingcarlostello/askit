@@ -1127,5 +1127,51 @@
         "section": "Sección «{section}»"
       }
     }
+  },
+  "conversations": {
+    "metaTitle": "Conversaciones · Askit",
+    "title": "Conversaciones",
+    "loading": "Cargando conversaciones",
+    "loadError": "No pudimos cargar tus conversaciones. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "list": {
+      "title": "Todas las conversaciones",
+      "subtitle": "Las más recientes primero"
+    },
+    "filters": {
+      "channel": "Canal",
+      "channels": {
+        "all": "Todos los canales",
+        "test": "Chats de prueba"
+      },
+      "answer": "Respuesta",
+      "answers": {
+        "all": "Todas",
+        "answered": "Con fuente",
+        "refused": "No está en los documentos"
+      }
+    },
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "channel": {
+      "test": "Prueba"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "row": {
+      "info": "{languages} · {count, plural, one {# pregunta} other {# preguntas}}",
+      "answered": "{count, plural, one {# con fuente} other {# con fuente}}",
+      "refused": "{count, plural, one {# no está en los documentos} other {# no están en los documentos}}"
+    },
+    "empty": {
+      "title": "Todavía no hay conversaciones.",
+      "detail": "Prueba tu asistente y tus chats aparecerán aquí. Los chats de tus clientes se suman cuando compartas tu asistente.",
+      "action": "Abrir Probar mi bot"
+    },
+    "noMatch": "Ninguna conversación coincide con estos filtros."
   }
 }
