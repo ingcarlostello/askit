@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
 import { BottomBar } from "./BottomBar";
 import { SectionTabs } from "./SectionTabs";
+import { TimeZoneSync } from "./TimeZoneSync";
 import { ToolsMenu } from "./ToolsMenu";
 import { ToolsRail } from "./ToolsRail";
 
@@ -32,6 +33,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <main className="min-w-0 flex-1">{children}</main>
       </div>
       <BottomBar className="sm:hidden" />
+      <TimeZoneSync />
     </div>
   );
 }
