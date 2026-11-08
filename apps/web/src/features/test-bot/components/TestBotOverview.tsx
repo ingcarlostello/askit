@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
+import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { countReadyDocuments } from "../test-bot.service";
 import { SourcesAside } from "./SourcesAside";
 import { TestBotColumns } from "./TestBotColumns";
-import { TestBotLoadError } from "./TestBotLoadError";
 import { TestBotTitle } from "./TestBotTitle";
 import { TestChat } from "./TestChat";
 
@@ -17,7 +17,7 @@ export async function TestBotOverview() {
 
   let content;
   if (!result.ok) {
-    content = <TestBotLoadError />;
+    content = <LoadError message={t("loadError")} retryLabel={t("retry")} />;
   } else if (result.value === 0) {
     content = (
       <TestBotColumns

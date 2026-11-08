@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
+import { LoadError } from "@/components/LoadError";
 import { Card } from "@/components/ui";
 import { isAnyInProgress } from "../documents.helpers";
 import { listDocuments } from "../documents.service";
 import { AddDocumentsCard } from "./AddDocumentsCard";
 import { DocumentsHeader } from "./DocumentsHeader";
 import { DocumentsList } from "./DocumentsList";
-import { DocumentsLoadError } from "./DocumentsLoadError";
 import { DocumentsRefresher } from "./DocumentsRefresher";
 import { DocumentsSummary } from "./DocumentsSummary";
 import { DocumentsTitle } from "./DocumentsTitle";
@@ -19,17 +19,17 @@ import { PreparationGuide } from "./PreparationGuide";
 // "Add documents" takes the first column and the list the other two.
 export async function DocumentsOverview() {
   const result = await listDocuments();
+  const t = await getTranslations("documents.list");
   if (!result.ok) {
     return (
       <div className="flex flex-col gap-3 sm:gap-7">
         <DocumentsTitle />
-        <DocumentsLoadError />
+        <LoadError message={t("loadError")} retryLabel={t("retry")} />
       </div>
     );
   }
 
   const list = result.value;
-  const t = await getTranslations("documents.list");
 
   return (
     <DocumentsWorkspace usedBytes={list.storage_used_bytes} limitBytes={list.storage_limit_bytes}>

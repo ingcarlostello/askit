@@ -1,12 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { Button, Card } from "@/components/ui";
 
-// The API couldn't be reached or failed: say so plainly and offer a retry.
-export function TestBotLoadError() {
-  const t = useTranslations("testBot");
+// A page whose data the API couldn't send: say so plainly and offer to load it
+// again. Each feature brings its own words.
+export function LoadError({ message, retryLabel }: { message: string; retryLabel: string }) {
   const router = useRouter();
 
   return (
@@ -15,9 +14,9 @@ export function TestBotLoadError() {
         role="alert"
         className="flex flex-col items-start gap-3 rounded-md border-l-3 border-danger bg-control px-4 py-3"
       >
-        <p className="text-body-sm">{t("loadError")}</p>
+        <p className="text-body-sm">{message}</p>
         <Button variant="secondary" on="inset" onClick={() => router.refresh()}>
-          {t("retry")}
+          {retryLabel}
         </Button>
       </div>
     </Card>
