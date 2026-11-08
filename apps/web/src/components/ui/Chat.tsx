@@ -135,31 +135,51 @@ export function CitedPassage({
   );
 }
 
-// 40px pills in one row that scrolls sideways.
+// Questions a click asks (design 2b). In a row of 40px pills that scrolls
+// sideways; or, on a grey block (a chat's first use), wrapped and centered in
+// white pills of at least 44px, where a long question takes two lines.
 export function SuggestedQuestions({
   label,
   questions,
+  layout = "row",
+  disabled = false,
+  onAsk,
   className,
 }: {
   label: string;
   questions: string[];
+  layout?: "row" | "wrap";
+  /** While an answer is on its way: one question at a time. */
+  disabled?: boolean;
+  onAsk?: (question: string) => void;
   className?: string;
 }) {
+  const isWrapped = layout === "wrap";
   return (
     <ul
       aria-label={label}
       className={cx(
-        "-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]",
+        "flex gap-2",
+        isWrapped
+          ? "flex-wrap justify-center"
+          : "-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]",
         className,
       )}
     >
-      {questions.map((q) => (
-        <li key={q} className="shrink-0">
+      {questions.map((question) => (
+        <li key={question} className={cx(!isWrapped && "shrink-0")}>
           <button
             type="button"
-            className="h-10 cursor-pointer whitespace-nowrap rounded-full bg-inset px-4 text-body-sm text-fg transition-colors duration-120 hover:bg-control"
+            disabled={disabled}
+            onClick={() => onAsk?.(question)}
+            className={cx(
+              "cursor-pointer rounded-full text-body-sm text-fg transition-[background-color,opacity] duration-120 disabled:pointer-events-none disabled:opacity-40",
+              isWrapped
+                ? "min-h-11 bg-raised px-4.5 py-2.5 hover:bg-inset"
+                : "h-10 whitespace-nowrap bg-inset px-4 hover:bg-control",
+            )}
           >
-            {q}
+            {question}
           </button>
         </li>
       ))}

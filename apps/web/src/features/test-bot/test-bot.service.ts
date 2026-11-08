@@ -1,8 +1,10 @@
 import "server-only";
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
 import { apiGet, apiPostAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
-import { ANSWER_TIMEOUT_MS } from "./test-bot.constants";
+import { ANSWER_TIMEOUT_MS, SUGGESTIONS_TIMEOUT_MS } from "./test-bot.constants";
 import { askErrorKey } from "./test-bot.helpers";
 import type { AskQuestionInput } from "./test-bot.schemas";
 import type { AskError, TestAnswer } from "./test-bot.types";
@@ -17,6 +19,22 @@ export async function countReadyDocuments(): Promise<Result<number, ApiError>> {
   const result = await apiGet("/documents", token);
   if (!result.ok) return result;
   return { ok: true, value: result.value.documents.filter(({ status }) => status === "ready").length };
+}
+
+// Up to four questions the owner's documents answer, in the dashboard's
+// language, written by Askit (design 2b). Empty when there are none yet.
+export async function listSuggestedQuestions(locale: string): Promise<Result<string[], ApiError>> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: SIGNED_OUT };
+  // The layout turns away any other locale: this only narrows its type.
+  const language = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const result = await apiGet(
+    "/suggested-questions",
+    token,
+    { query: { locale: language } },
+    { timeoutMs: SUGGESTIONS_TIMEOUT_MS },
+  );
+  return result.ok ? { ok: true, value: result.value.questions } : result;
 }
 
 // The owner's question, asked the way a customer would. The API answers from

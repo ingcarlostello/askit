@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done) and v56 (5f2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done) and v57 (5g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v56
+> **Version:** v57
 > **Last updated:** 2026-11-07
 
 ---
@@ -626,7 +626,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5e** ✅ | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
 | **5f1** ✅ | Web: Conversations as designed in 2b, after splitting the old 5f in two (approved 2026-11-07). The section and its page; the list grouped by day in the owner's time zone, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart); empty, no matches, error and loading. The browser's time zone, kept in a cookie, until Account has one (Phase 8) |
 | **5f2** ✅ | Web: a conversation's detail, its id in the URL: beside the list from tablet up, its own screen on mobile; each answer's citations, which open their passage; the refusal's tag; folded, the answer without documents of a question asked side by side; the test chats' note |
-| **5g** | API + web: suggested questions. Askit proposes 3–4 questions that the business's documents answer, in the dashboard's language; they're written again when the documents change, and a click asks one |
+| **5g** ✅ | API + web: suggested questions. Askit proposes up to 4 questions that the business's documents answer, in English and Spanish in one model call, written again the first time Test my bot opens after the documents change; Test my bot shows them in the dashboard's language, under its welcome and then above the question box, and a click asks one |
 | **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
 
 - [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
@@ -634,7 +634,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Citation validation, moved from Phase 6 (5b). *(2026-11-05)*
 - [x] Side-by-side **with / without RAG** comparison mode (5b, 5e). *(2026-11-07)*
 - [x] Dashboard sections Test my bot and Conversations (5d–5f). *(2026-11-07)*
-- [ ] Suggested questions (5g).
+- [x] Suggested questions (5g). *(2026-11-07)*
 - Answer streaming moves to Phase 7 (decided 2026-11-05): an answer is checked (its format and its citations) before it's shown, which can't be done while it streams. It comes back only if the measured latency calls for it.
 
 **Decisions (2026-11-05):**
@@ -1108,6 +1108,34 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (749 keys) and Vitest (169 tests) pass. New tests cover the day of a single moment, the conversation's link with the filters, each language once, and the open conversation's id. The API didn't change.
 
   Next: 5g (suggested questions). Follow-up: copy v56 to the Spanish plan.
+
+- **2026-11-07 (v57)** — Sub-phase 5g done, on the branch `feat/5-rag-chat`. Askit now suggests questions from the owner's documents, and in Test my bot a click asks one. It stayed one sub-phase, about 600 lines of code, at the limit (Carlos's choice at the kick-off; the recommendation was to split API and web).
+  - **API (`GET /suggested-questions?locale=…`):**
+    - DeepSeek writes up to four questions with the versioned prompt `suggested_questions.v1`, which treats the passages as data. It reads a sample, since all the documents don't fit in one call: the first passage of each document, then the second of each, newest documents first, up to 12 passages and 8,000 characters.
+    - **English and Spanish in one call** (decided 2026-11-07, Carlos's choice): switching the dashboard's language needs no other call, and both versions are there for Assistant to edit in Phase 8 (architecture rules, 12). The other option was a call per language.
+    - **What Askit keeps:** a question that names a passage the model was given, comes in both languages, fits a pill (80 characters) and repeats no other. A reply that isn't the expected JSON gets one more try; if it's still invalid, an empty set is stored, since the same passages would get the same reply. If DeepSeek can't be reached, nothing is stored, and the next visit tries again.
+  - **When they're written** (decided 2026-11-07, Carlos's choice): the first time Test my bot opens after the passages change. Several uploads in a row cost one call, and an account that doesn't open the page costs nothing. The other option was a call each time a document is ready or deleted.
+    - Each set is stored with a fingerprint of the passages (an md5 of their ids) and its prompt version. The page shows the newest set for the passages as they are now: going back to earlier passages (a document added, then deleted) reuses theirs, and a new prompt version writes them again.
+  - **Table `suggested_questions` (migration 0006):** Row-Level Security, tested through the query filter and through the policy, each on its own. One row per set, which is also that call's usage record (architecture rules, 17); `askit_app` can't change or delete one. The migration ran on Neon `dev`, and its downgrade was checked there.
+  - **Web (design 2b):**
+    - **First use:** under the welcome, "Suggested from your documents" and the questions in white pills that wrap.
+    - **After the first question:** a row of grey pills that scrolls sideways, above the question box.
+    - **A click** asks the question in the chosen mode and moves the focus to the question box. While an answer is on its way, the pills can't be pressed.
+    - **The chat never waits for them:** the page starts the request without waiting, and three pill-shaped blocks hold the place meanwhile. With no suggestions, or if the request fails, nothing shows.
+    - **Asked questions leave the list** until "New chat" (my call).
+    - `SuggestedQuestions` (Phase 1) now asks on click, can be disabled, and has the first use's wrapped layout. `apiGet` takes a longer timeout, like the owner's POST.
+  - **Changed during the browser check:** the API compared only with the newest set. Adding a document and deleting it would have cost a second call for passages that already had their questions, and a new prompt version wouldn't have written them again. It now looks for the set of these passages with this prompt.
+  - **Checked in the browser** against the local API and web, Neon `dev` and DeepSeek. It used the account's four ready La Terraza documents, plus a synthetic text, "Clases de cocina (prueba)", pasted and then deleted (the test conversations stay in `dev`):
+    - **First visit:** four questions in 2.0 s (1,513 input tokens, 134 output, 308 micro-USD at the weekend price). Reloading and switching to English showed them at once, with no call.
+    - **A change and back:** pasting the text wrote a new set (2.2 s, 277 micro-USD). Deleting it brought back the first set, with no call.
+    - **Clicked:** three suggestions, "¿Puedo ir con mi perro?", "¿Cuál es su horario de atención?" and "¿Hacen domicilios?", were each answered from the documents with their sources: 100–190 micro-USD each, in 2.4–7.1 s.
+    - **Also:** mobile (390 px) and tablet (834 px) in a frame of the same page, dark mode, "New chat", and no console errors.
+  - **Checks:** API: ruff, format, mypy and pytest (252 tests) pass. Web: lint, type check, i18n (751 keys) and Vitest (172 tests) pass, and the web's API types are regenerated.
+    - **API tests:** the sample and what Askit accepts from the model; the fingerprint, the sample's order and the set lookup through the query filter alone, and the policy alone; the endpoint with a fake DeepSeek: the first visit, reuse in both languages, a change, going back, a new prompt, invalid replies, DeepSeek down, and another business's set.
+    - **Web test:** the questions already asked.
+    - **Seen:** the first full API run hit Neon dropping a connection while a test set up its tables (v38, v47). It passed when run again.
+
+  Next: the close of Phase 5 (production), which needs a DeepSeek production key. Before it, two pending items from v54: the "Made up · no source" label, and Documents' 10-second load. Follow-up: copy v57 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

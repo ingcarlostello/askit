@@ -106,6 +106,13 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
   }
 }
 
+// The suggested questions this chat hasn't asked yet, in their order: one
+// asked, by a click or typed, leaves the list until "New chat".
+export function unaskedSuggestions(suggestions: readonly string[], turns: readonly ChatTurn[]): string[] {
+  const asked = new Set(turns.map(({ question }) => question));
+  return suggestions.filter((question) => !asked.has(question));
+}
+
 // What the sources panel shows; null until a source is clicked.
 export function sourcesView({ turns, sources }: ChatState): SourcesView | null {
   if (!sources) return null;

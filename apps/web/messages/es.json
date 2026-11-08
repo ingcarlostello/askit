@@ -1092,6 +1092,10 @@
       "placeholder": "Pregunta como un cliente…",
       "send": "Enviar"
     },
+    "suggestions": {
+      "from": "Sugeridas a partir de tus documentos",
+      "label": "Preguntas sugeridas"
+    },
     "errors": {
       "title": "Tu asistente no pudo responder",
       "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",

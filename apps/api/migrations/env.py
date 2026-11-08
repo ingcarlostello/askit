@@ -11,6 +11,7 @@ from askit_api.conversations import models as conversation_models  # noqa: F401 
 from askit_api.core.config import MigrationSettings
 from askit_api.core.db import Base, to_asyncpg_url
 from askit_api.documents import models as document_models  # noqa: F401  (registers the tables)
+from askit_api.suggestions import models as suggestion_models  # noqa: F401  (registers the tables)
 from askit_api.waitlist import models as waitlist_models  # noqa: F401  (registers the tables)
 
 config = context.config

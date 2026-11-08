@@ -23,7 +23,7 @@ from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.documents.constants import EMBEDDING_DIMENSIONS
 from askit_api.documents.router import get_embedding_provider, get_file_storage
-from askit_api.llm.base import LlmCompletion
+from askit_api.llm.base import LlmCompletion, LlmError
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
@@ -138,9 +138,13 @@ class FakeLlm:
         self.calls: list[tuple[str, str]] = []
         self.with_documents_replies: list[str] = []
         self.without_documents_replies: list[str] = []
+        # Set by a test: raised by every call, as if DeepSeek couldn't be reached.
+        self.error: LlmError | None = None
 
     async def complete_json(self, *, system: str, user: str, max_tokens: int) -> LlmCompletion:
         self.calls.append((system, user))
+        if self.error is not None:
+            raise self.error
         replies = (
             self.with_documents_replies if "<passage" in user else self.without_documents_replies
         )
@@ -233,7 +237,8 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
     async with engine.begin() as connection:
         await connection.execute(
             text(
-                "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages"
+                "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
+                " suggested_questions"
             )
         )
     yield engine

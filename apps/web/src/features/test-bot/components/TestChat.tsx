@@ -1,22 +1,31 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { appIcons, Card, IconButton, SegmentedControl } from "@/components/ui";
 import { useTestChat } from "../hooks/use-test-chat";
 import { DESKTOP_MEDIA_QUERY } from "../test-bot.constants";
 import type { AnswerMode } from "../test-bot.types";
 import { ChatComposer } from "./ChatComposer";
+import { ChatSuggestions, ChatSuggestionsSkeleton } from "./ChatSuggestions";
 import { ChatTurnView } from "./ChatTurnView";
 import { SourcesAside } from "./SourcesAside";
 import { SourcesSheet } from "./SourcesSheet";
 import { TestBotColumns } from "./TestBotColumns";
 
-// Test my bot (design 2b): the owner asks the way a customer would, and each
-// source opens its passage beside the chat, or in a sheet below desktop.
-// Each visit starts a new chat; earlier ones are in Conversations.
-export function TestChat({ readyDocuments }: { readyDocuments: number }) {
+// Test my bot (design 2b): the owner asks the way a customer would, typing or
+// with a suggested question, and each source opens its passage beside the
+// chat, or in a sheet below desktop. Each visit starts a new chat; earlier
+// ones are in Conversations.
+export function TestChat({
+  readyDocuments,
+  suggestions,
+}: {
+  readyDocuments: number;
+  // Started by the page and not awaited, so the chat doesn't wait for them.
+  suggestions: Promise<string[]>;
+}) {
   const t = useTranslations("testBot.chat");
   const chat = useTestChat();
   const { turns, isPending } = chat;
@@ -51,6 +60,8 @@ export function TestChat({ readyDocuments }: { readyDocuments: number }) {
     setSheetOpen(false);
     chat.closeSources();
   }
+
+  const ask = thenFocusComposer((question: string) => chat.ask(question, mode));
 
   return (
     <>
@@ -92,6 +103,15 @@ export function TestChat({ readyDocuments }: { readyDocuments: number }) {
                 <p className="max-w-110 text-body-sm text-fg-muted">
                   {t("introDetail", { count: readyDocuments })}
                 </p>
+                <Suspense fallback={<ChatSuggestionsSkeleton />}>
+                  <ChatSuggestions
+                    suggestions={suggestions}
+                    turns={turns}
+                    layout="wrap"
+                    isPending={isPending}
+                    onAsk={ask}
+                  />
+                </Suspense>
               </div>
             ) : (
               <div role="log" aria-label={t("log")} className="flex flex-col gap-6">
@@ -106,11 +126,20 @@ export function TestChat({ readyDocuments }: { readyDocuments: number }) {
                 ))}
               </div>
             )}
-            <ChatComposer
-              inputRef={composer}
-              isPending={isPending}
-              onAsk={thenFocusComposer((question: string) => chat.ask(question, mode))}
-            />
+            <div className="flex flex-col gap-2.5 border-t border-separator pt-4">
+              {turns.length > 0 && (
+                <Suspense fallback={null}>
+                  <ChatSuggestions
+                    suggestions={suggestions}
+                    turns={turns}
+                    layout="row"
+                    isPending={isPending}
+                    onAsk={ask}
+                  />
+                </Suspense>
+              )}
+              <ChatComposer inputRef={composer} isPending={isPending} onAsk={ask} />
+            </div>
           </Card>
         }
         sources={

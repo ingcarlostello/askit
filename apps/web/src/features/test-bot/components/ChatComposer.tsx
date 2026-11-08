@@ -29,7 +29,7 @@ export function ChatComposer({
   }
 
   return (
-    <form onSubmit={submit} className="relative border-t border-separator pt-4">
+    <form onSubmit={submit} className="relative">
       <label htmlFor={inputId} className="sr-only">
         {t("label")}
       </label>

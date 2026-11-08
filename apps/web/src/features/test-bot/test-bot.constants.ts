@@ -11,6 +11,11 @@ export const ANSWER_MODES = ["documents", "side_by_side"] as const satisfies rea
 // client's usual 10 seconds.
 export const ANSWER_TIMEOUT_MS = 60_000;
 
+// After the documents change, the API writes the suggested questions again
+// with a model call (and one retry) before answering. They arrive after the
+// chat, so waiting longer holds nothing up.
+export const SUGGESTIONS_TIMEOUT_MS = 30_000;
+
 // Tailwind's lg breakpoint (globals.css): from here up the sources sit beside
 // the chat; below it they open in a sheet.
 export const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";

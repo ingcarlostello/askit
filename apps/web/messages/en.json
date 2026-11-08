@@ -1092,6 +1092,10 @@
       "placeholder": "Ask like a customer would…",
       "send": "Send"
     },
+    "suggestions": {
+      "from": "Suggested from your documents",
+      "label": "Suggested questions"
+    },
     "errors": {
       "title": "Your assistant couldn’t answer",
       "failed": "Something went wrong on our side. Try again in a moment.",

@@ -39,7 +39,7 @@ type RequestOptions = {
   clientIp?: string;
 };
 
-type OwnerPostOptions = {
+type OwnerOptions = {
   // For calls that take longer than most, like an answer written by the LLM.
   timeoutMs?: number;
 };
@@ -104,11 +104,13 @@ export async function apiGet<P extends GetPath>(
   path: P,
   token: string,
   request: GetRequest<P> = {},
+  options: OwnerOptions = {},
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(withParams(path, request), {
-    method: "GET",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const result = await send(
+    withParams(path, request),
+    { method: "GET", headers: { Authorization: `Bearer ${token}` } },
+    options.timeoutMs,
+  );
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;
@@ -118,7 +120,7 @@ export async function apiPostAsOwner<P extends PostPath>(
   path: P,
   body: PostBody<P>,
   token: string,
-  options: OwnerPostOptions = {},
+  options: OwnerOptions = {},
 ): Promise<Result<PostData<P>, ApiError>> {
   const result = await send(
     path,

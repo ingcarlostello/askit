@@ -29,6 +29,7 @@ src/askit_api/
 ├── prompts/       versioned prompts (answer.v1.md, …)
 ├── retrieval/     the similarity search per business (ADR 0006)
 ├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
+├── suggestions/   the suggested questions, written by DeepSeek from the passages (GET /suggested-questions)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -105,6 +106,15 @@ Each answer carries its tokens, latency and cost in micro-USD, at the peak or of
 - **Usage record (rules, 17):** each message keeps its answer's model, prompt version, number of LLM calls, tokens, cost and latency. The answer without documents of a side-by-side question keeps its own, in `without_documents`.
 - **Citations are copies:** each cited passage is stored as it was shown, so a conversation keeps its sources when a document is replaced or deleted.
 - **No visitor data** (plan, 6.1).
+
+## Suggested questions
+
+`GET /suggested-questions?locale=es` returns up to four questions the business's documents answer, in that language, for Test my bot (design 2b).
+
+- **Written once for each state of the passages:** each set is stored with a fingerprint of the business's passages (an md5 of their ids) and its prompt version. When no set matches the passages as they are now, DeepSeek writes one with prompt `suggested_questions.v1`, in English and Spanish at once. So the first request after a document changes waits for that call, a few seconds, and going back to earlier passages (a document added, then deleted) reuses their set.
+- **What the model reads:** a sample, since all the documents don't fit in one call. The first passage of each document, then the second of each, newest documents first, up to 12 passages and 8,000 characters.
+- **Checks:** a reply that isn't the expected JSON gets one more try. A question stays only if it names a passage the model was given, comes in both languages, fits a pill (80 characters) and repeats no other. A reply still invalid after the retry is stored as an empty set, since the same passages would get the same reply. If DeepSeek can't be reached, nothing is stored, and the next request tries again.
+- **Table:** `suggested_questions`, with Row-Level Security. One row per set, which is also that call's usage record (model, prompt version, calls, tokens, cost and latency); `askit_app` can't change or delete one.
 
 ## Waitlist
 

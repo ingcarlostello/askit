@@ -21,6 +21,7 @@ from askit_api.documents.router import router as documents_router
 from askit_api.embeddings.voyage import VoyageEmbeddings
 from askit_api.llm.deepseek import DeepSeekLlm
 from askit_api.storage.r2 import R2Storage
+from askit_api.suggestions.router import router as suggestions_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
 
@@ -91,4 +92,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(documents_router)
     app.include_router(chat_router)
     app.include_router(conversations_router)
+    app.include_router(suggestions_router)
     return app

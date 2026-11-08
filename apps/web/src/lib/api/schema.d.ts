@@ -214,6 +214,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/suggested-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Suggested Questions
+         * @description Up to four questions the business's documents answer, in `locale`, for
+         *     Test my bot (design 2b). The model writes them again the first time
+         *     they're asked for after the documents change, so that call takes a few
+         *     seconds. Empty without ready documents, or when the model couldn't be
+         *     reached.
+         */
+        get: operations["get_suggested_questions_suggested_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -547,6 +571,16 @@ export interface components {
             kind: "slide";
             /** Slide */
             slide: number;
+        };
+        /**
+         * SuggestedQuestionsOut
+         * @description Questions the business's documents answer, for a customer to ask with a
+         *     click (design 2b), in the language asked for. Empty without ready
+         *     documents, or when none could be written.
+         */
+        SuggestedQuestionsOut: {
+            /** Questions */
+            questions: string[];
         };
         /** TestAnswerOut */
         TestAnswerOut: {
@@ -1118,6 +1152,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_suggested_questions_suggested_questions_get: {
+        parameters: {
+            query: {
+                locale: components["schemas"]["Locale"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuggestedQuestionsOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

@@ -1,8 +1,8 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { countReadyDocuments } from "../test-bot.service";
+import { countReadyDocuments, listSuggestedQuestions } from "../test-bot.service";
 import { SourcesAside } from "./SourcesAside";
 import { TestBotColumns } from "./TestBotColumns";
 import { TestBotTitle } from "./TestBotTitle";
@@ -45,7 +45,12 @@ export async function TestBotOverview() {
       />
     );
   } else {
-    content = <TestChat readyDocuments={result.value} />;
+    // Not awaited: the chat shows at once, and the suggestions follow it. They
+    // are an extra, so an error just leaves them out.
+    const suggestions = listSuggestedQuestions(await getLocale()).then((found) =>
+      found.ok ? found.value : [],
+    );
+    content = <TestChat readyDocuments={result.value} suggestions={suggestions} />;
   }
 
   return (

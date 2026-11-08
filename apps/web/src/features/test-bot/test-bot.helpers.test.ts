@@ -6,6 +6,7 @@ import {
   EMPTY_CHAT,
   formatUsdCost,
   sourcesView,
+  unaskedSuggestions,
 } from "./test-bot.helpers";
 import type { AnswerMode, ChatState, Passage, TestAnswer } from "./test-bot.types";
 
@@ -222,6 +223,29 @@ describe("askErrorKey", () => {
     ["INTERNAL_ERROR", "failed"],
   ])("turns %s into %s", (code, key) => {
     expect(askErrorKey(code)).toBe(key);
+  });
+});
+
+describe("unaskedSuggestions", () => {
+  const SUGGESTIONS = ["¿Abren los domingos?", "¿Tienen opciones vegetarianas?", "¿Puedo ir con mi perro?"];
+
+  it("keeps them all, in their order, before the first question", () => {
+    expect(unaskedSuggestions(SUGGESTIONS, [])).toEqual(SUGGESTIONS);
+  });
+
+  it("drops one this chat already asked, from when it's sent, even if it fails", () => {
+    const pending = asked();
+    const failed = chatReducer(pending, { type: "failed", id: "q1", error: "failed" });
+    const rest = ["¿Abren los domingos?", "¿Puedo ir con mi perro?"];
+
+    expect(unaskedSuggestions(SUGGESTIONS, pending.turns)).toEqual(rest);
+    expect(unaskedSuggestions(SUGGESTIONS, failed.turns)).toEqual(rest);
+  });
+
+  it("gives them all back after New chat", () => {
+    const reset = chatReducer(asked(), { type: "reset" });
+
+    expect(unaskedSuggestions(SUGGESTIONS, reset.turns)).toEqual(SUGGESTIONS);
   });
 });
 
