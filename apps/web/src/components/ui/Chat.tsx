@@ -86,7 +86,11 @@ export function SourceChip({
   const content = (
     <>
       <File size={14} aria-hidden className="shrink-0" />
-      <span className="truncate">{file}</span>
+      {/* Short of room, the file name goes first: the location is what tells
+          two chips of the same document apart. The factor is that large so the
+          location's share of the shrinking stays under a pixel, or it would get
+          its "…" while the file name still has room to give. */}
+      <span className="min-w-12 shrink-99999 truncate">{file}</span>
       {location && (
         <>
           <span aria-hidden>·</span>
