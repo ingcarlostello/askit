@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { buttonStyles } from "@/components/ui/Button";
+import { cx } from "@/lib/cx";
 import type { LandingMode } from "@/lib/env";
 import { CTA_HREF, SECTION_IDS } from "../landing.constants";
 
@@ -23,18 +24,26 @@ export function LandingHeader({ mode }: { mode: LandingMode }) {
       </a>
       <nav
         aria-label={t("navLabel")}
-        className="order-3 flex w-full gap-0.5 overflow-x-auto rounded-full bg-inset p-1 [scrollbar-width:none] lg:order-none lg:w-auto"
+        className="order-3 w-full rounded-full bg-inset lg:order-none lg:w-auto"
       >
-        {NAV_ITEMS.map((item, i) => (
-          <a
-            key={item.key}
-            href={item.href}
-            aria-current={i === 0 ? "page" : undefined}
-            className="inline-flex h-10 shrink-0 items-center rounded-full px-4.5 text-body-sm whitespace-nowrap transition-colors duration-120 hover:bg-card/60 aria-[current=page]:bg-card aria-[current=page]:shadow-segment"
-          >
-            {t(`nav.${item.key}`)}
-          </a>
-        ))}
+        {/* On a phone the links don't all fit, Spanish above all. The logo already
+            goes home, and the fading edge tells there's more to the side; the end
+            padding keeps the last link clear of it. Only the links fade, not the bar. */}
+        <div className="flex gap-0.5 rounded-full p-1 [scrollbar-width:none] max-sm:overflow-x-auto max-sm:pr-7 max-sm:[mask-image:linear-gradient(to_right,black_92%,transparent)]">
+          {NAV_ITEMS.map((item, i) => (
+            <a
+              key={item.key}
+              href={item.href}
+              aria-current={i === 0 ? "page" : undefined}
+              className={cx(
+                "inline-flex h-10 shrink-0 items-center rounded-full px-3 text-body-sm whitespace-nowrap transition-colors duration-120 hover:bg-card/60 aria-[current=page]:bg-card aria-[current=page]:shadow-segment sm:px-4.5",
+                item.key === "home" && "max-sm:hidden",
+              )}
+            >
+              {t(`nav.${item.key}`)}
+            </a>
+          ))}
+        </div>
       </nav>
       <div className="flex items-center gap-2">
         <LocaleSwitcher />
