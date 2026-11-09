@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done) and v57 (5g done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done) and v58 (Phase 5 finished) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v57
-> **Last updated:** 2026-11-07
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
+> **Version:** v58
+> **Last updated:** 2026-11-08
 
 ---
 
@@ -627,7 +627,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **5f1** ✅ | Web: Conversations as designed in 2b, after splitting the old 5f in two (approved 2026-11-07). The section and its page; the list grouped by day in the owner's time zone, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart); empty, no matches, error and loading. The browser's time zone, kept in a cookie, until Account has one (Phase 8) |
 | **5f2** ✅ | Web: a conversation's detail, its id in the URL: beside the list from tablet up, its own screen on mobile; each answer's citations, which open their passage; the refusal's tag; folded, the answer without documents of a question asked side by side; the test chats' note |
 | **5g** ✅ | API + web: suggested questions. Askit proposes up to 4 questions that the business's documents answer, in English and Spanish in one model call, written again the first time Test my bot opens after the documents change; Test my bot shows them in the dashboard's language, under its welcome and then above the question box, and a click asks one |
-| **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
+| **Close** ✅ | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
 
 - [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
 - [x] Answer with clickable citations (document + chunk) (5b, 5d1, 5d2). *(2026-11-07)*
@@ -652,9 +652,11 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 ### Phase 6 — Guardrails
 - [ ] **Passages for documents without titles, first** (added 2026-11-07, found while recording an episode). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
+  - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. Once passages change, check whether a chip's section is still cut when it's the document's title.
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
+- [ ] The bot's voice, in the same new prompt version as the two replies above (found in recordings, 2026-11-07): it says "abren" in Spanish and "we are open" in English. Proposal: first person plural, speaking as the business.
 - Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
 - [ ] Isolation test between businesses, end to end through the chat (retrieval's own isolation tests arrive in 5a).
 - [ ] Tenant cleanup on a reused connection (added 2026-11-05, from feedback on X). Today one test checks business A → commit → no business on the same backend. Two more, as regression guards, since `set_config(..., true)` should already make both safe: A → commit → B on the same connection sees only B's rows; A → rollback (or an exception mid-request) → no business sees nothing.
@@ -669,6 +671,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 ### Phase 7 — Evaluation + public demo
 - [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses, and follow-ups that depend on the previous question (Phase 5 answers each question on its own).
 - [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
+  - Decide what latency means (found in recordings, 2026-11-07): the usage line shows the search and the model, not the whole wait the person sees. An answer also took 7 s now and then, with a single call: to measure.
 - [ ] Repeatable script to compare configurations (chunking, top-k, model).
 - [ ] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05).
 - [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate (an owner allowlist or the subscription): otherwise every signed-up user gets a business.
@@ -1136,6 +1139,17 @@ Prices are set after validating the scope with potential clients (they depend on
     - **Seen:** the first full API run hit Neon dropping a connection while a test set up its tables (v38, v47). It passed when run again.
 
   Next: the close of Phase 5 (production), which needs a DeepSeek production key. Before it, two pending items from v54: the "Made up · no source" label, and Documents' 10-second load. Follow-up: copy v57 to the Spanish plan.
+
+- **2026-11-08 (v58)** — Phase 5 finished: the close put it in production, merged into `main` through a pull request. Migrations 0005 and 0006 ran on Neon `main` in Railway's pre-deploy step, and `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are in Railway.
+  - **Found at the close:**
+    - **The production build was broken by 5g:** the pills' click handler reached a server page (the design system). The regular checks don't build. Fixed before the merge, with two icon labels that page lacked. Follow-up: add `npm run build` to the web's checks (architecture rules, 20).
+    - **A first DeepSeek key was rejected (401):** replaced with a new one. Nothing in the API log named the status for an answer; only the suggestions' warning did.
+  - **Checked on askit.site** with a synthetic La Terraza text, deleted afterwards (0 documents and 0 chunks left; the test conversation stays): the text reached "Ready · 6 passages"; four suggested questions, the same set in English with no other call; a suggestion and an English question answered with their source, the passage opened with its sentence highlighted; side by side, the made-up answer marked; a refusal; the conversation and its citation in Conversations; the page with no documents. Answers took 1.0–1.4 s on the API; all the calls cost about 780 micro-USD.
+  - **Fixes from the recordings left out of the close** (Carlos's decision), to schedule: the page shifts when its scrollbar appears; the sources panel doesn't follow a new answer (a v51 decision); an uncited passage can sit above the cited one; the English hint "If your customers ask it". "A tab stays active on /test" didn't reproduce.
+  - **Seen, minor, new:** the same conversation reads "Inglés y Español" in the list and "Español e Inglés" in its detail.
+  - **Still to decide:** the "Made up · no source" label, seen again on an answer that says it doesn't know. Documents' 10-second load after idling wasn't seen at the close.
+
+  Next: Phase 6 (guardrails). Follow-up: copy v58 to the Spanish plan. Reminder: move Railway to a paid plan by 2026-12-01.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

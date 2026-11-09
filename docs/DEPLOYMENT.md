@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist) and Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI). Polar, DeepSeek, Resend and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI) and Phase 5 (DeepSeek). Polar, Resend and Sentry are added in the phases that use them.
 
 ## Overview
 
