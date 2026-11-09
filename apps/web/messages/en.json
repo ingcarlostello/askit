@@ -1077,7 +1077,7 @@
       "introDetail": "Your assistant answers only with your {count, plural, one {# ready document} other {# ready documents}} and shows where each answer comes from.",
       "searching": "Searching your documents…",
       "sources": "Sources",
-      "refusalHint": "Not in your documents. If your customers ask it, add it to one.",
+      "refusalHint": "Not in your documents. If your customers ask about it, add it to one.",
       "seePassages": "See passages found",
       "goToDocuments": "Go to Documents",
       "mode": "Answer mode",

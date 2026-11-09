@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { EmptyState } from "@/components/ui";
+import { citedFirst } from "../test-bot.helpers";
 import type { SourcesView } from "../test-bot.types";
 import { PassageItem } from "./PassageItem";
 
@@ -15,9 +16,9 @@ type SourcesPanelProps = {
 };
 
 // Where an answer comes from (design 2b): every passage the search found for
-// one question, in order of relevance, the cited ones marked. Empty until a
-// source is clicked. The demo and the widget will reuse it without the
-// relevance (Phases 7 and 8).
+// one question, the cited ones first. Empty until a source is clicked; from
+// then on it follows each new answer. The demo and the widget will reuse it
+// without the relevance (Phases 7 and 8).
 export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelProps) {
   const t = useTranslations("testBot.sources");
   const cited = view?.passages.filter((passage) => passage.cited).length ?? 0;
@@ -48,7 +49,7 @@ export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelPr
             </p>
           )}
           <ul className="flex flex-col gap-2">
-            {view.passages.map((passage, index) => (
+            {citedFirst(view.passages).map(({ passage, index }) => (
               <PassageItem
                 key={passage.chunk_id}
                 passage={passage}

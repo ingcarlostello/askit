@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done) and v58 (Phase 5 finished) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished) and v59 (fixes from the recordings) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v58
+> **Version:** v59
 > **Last updated:** 2026-11-08
 
 ---
@@ -1150,6 +1150,17 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Still to decide:** the "Made up · no source" label, seen again on an answer that says it doesn't know. Documents' 10-second load after idling wasn't seen at the close.
 
   Next: Phase 6 (guardrails). Follow-up: copy v58 to the Spanish plan. Reminder: move Railway to a paid plan by 2026-12-01.
+
+- **2026-11-08 (v59)** — Four fixes from the recordings, on the branch `fix/test-bot-polish`, before Phase 6 (Carlos's decision).
+  - **The sources panel follows the answers:** if it's showing a passage, a new answer replaces it, with nothing open. An empty panel stays empty until a source is clicked, and nothing changes on mobile, where the sheet empties it on closing. This reverses the v51 decision.
+  - **The cited passages come first** in the panel, each group by relevance. Design 2b listed them all by relevance.
+  - **The page no longer shifts** when its content grows past the screen: `scrollbar-gutter: stable`.
+  - **English copy:** "If your customers ask about it, add it to one."
+  - **Checked in the browser** against the local API and web, Neon `dev` and DeepSeek: a source opened, then a new question moved the panel to it; the panel kept its position when it opened. No answer in this check had an uncited passage above the cited one, so that order is covered by its unit test.
+  - **Seen again:** the first load after Neon had slept showed "We couldn't load your documents"; reloading worked (v54). Not fixed here, and Neon `main` sleeps too: to look at early in Phase 6.
+  - **Checks:** web: lint, type check, i18n (753 keys), Vitest (175 tests) and the production build pass. The API didn't change.
+
+  Next: Phase 6 (guardrails). Follow-up: copy v59 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
