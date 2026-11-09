@@ -7,7 +7,8 @@ import { cx } from "@/lib/cx";
 import { SAMPLE_QUESTIONS_PER_DAY, SAMPLE_STATS } from "../landing.constants";
 
 // The Pro panel drawn at 1280 × 800 for the laptop mockup, with sample data
-// from La Terraza. Customer messages stay in the language they were asked in.
+// from La Terraza. The open conversation follows the page's language; the
+// other customer messages stay in the language they were asked in.
 
 const TABS = ["overview", "conversations", "widget", "documents", "assistant"] as const;
 type Tab = (typeof TABS)[number];
@@ -52,7 +53,7 @@ function Panel({ className, children }: { className?: string; children: ReactNod
 export function ConversationsScreen() {
   const t = useTranslations("landing.features.app.conversations");
   const items = [
-    { text: "¿Tienen opciones vegetarianas?", meta: t("meta1"), selected: true },
+    { text: t("question"), meta: t("meta1"), selected: true },
     { text: "Do you deliver to the airport?", meta: t("meta2"), warning: true },
     { text: "Can I cancel the same day?", meta: t("meta3") },
     { text: "¿En qué año se extinguieron los dinosaurios?", meta: t("meta4") },
@@ -81,11 +82,10 @@ export function ConversationsScreen() {
             {t("visitor")} <span className="text-caption text-fg-muted">{t("visitorMeta")}</span>
           </span>
           <div className="self-end rounded-[16px_16px_4px_16px] bg-inset px-4 py-3 text-[15px]">
-            ¿Tienen opciones vegetarianas?
+            {t("question")}
           </div>
           <div className="max-w-[85%] self-start rounded-[4px_16px_16px_16px] bg-control px-4 py-3 text-[15px] leading-[22px]">
-            Sí, tenemos 4 platos vegetarianos: risotto de hongos, lasaña de berenjena, bowl de vegetales asados y
-            ensalada de la huerta.
+            {t("answer")}
           </div>
           <span className="inline-flex h-8 items-center gap-1.5 self-start rounded-md bg-inset px-3 text-label">
             <File size={13} aria-hidden />
@@ -94,11 +94,9 @@ export function ConversationsScreen() {
           <div className="flex flex-col gap-2 rounded-lg bg-inset p-4 text-body-sm text-fg-muted">
             <span className="text-label text-fg">{t("passage")}</span>
             <span>
-              …Del huerto:{" "}
-              <mark className="rounded-[4px] bg-lime-pale px-0.75 text-black">
-                risotto de hongos, lasaña de berenjena, bowl de vegetales asados
-              </mark>{" "}
-              y ensalada de la huerta…
+              {t.rich("excerpt", {
+                mark: (chunks) => <mark className="rounded-[4px] bg-lime-pale px-0.75 text-black">{chunks}</mark>,
+              })}
             </span>
           </div>
         </Panel>

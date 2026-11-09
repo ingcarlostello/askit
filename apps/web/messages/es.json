@@ -461,6 +461,9 @@
         "conversations": {
           "title": "Conversaciones",
           "all": "Todas las conversaciones",
+          "question": "¿Tienen opciones vegetarianas?",
+          "answer": "Sí, tenemos 4 platos vegetarianos: risotto de hongos, lasaña de berenjena, bowl de vegetales asados y ensalada de la huerta.",
+          "excerpt": "…Del huerto: <mark>risotto de hongos, lasaña de berenjena, bowl de vegetales asados</mark> y ensalada de la huerta…",
           "meta1": "Widget · Español · 20:41",
           "meta2": "No está en los documentos",
           "meta3": "Widget · Inglés · 19:20",
@@ -532,8 +535,14 @@
     },
     "pricing": {
       "eyebrow": "Precio",
-      "title": "Un solo plan. Prueba la demo primero.",
-      "text": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio.",
+      "title": {
+        "waitlist": "Un solo plan, sin letra pequeña.",
+        "live": "Un solo plan. Prueba la demo primero."
+      },
+      "text": {
+        "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
+        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio."
+      },
       "single": "Plan único",
       "perMonth": "/ mes",
       "includes": {

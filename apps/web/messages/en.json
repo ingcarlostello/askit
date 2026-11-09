@@ -461,13 +461,16 @@
         "conversations": {
           "title": "Conversations",
           "all": "All conversations",
-          "meta1": "Widget · Spanish · 20:41",
+          "question": "Do you have vegetarian options?",
+          "answer": "Yes, we have 4 vegetarian dishes: mushroom risotto, eggplant lasagna, roasted vegetable bowl and garden salad.",
+          "excerpt": "…From the garden: <mark>mushroom risotto, eggplant lasagna, roasted vegetable bowl</mark> and garden salad…",
+          "meta1": "Widget · English · 20:41",
           "meta2": "Not in documents",
           "meta3": "Widget · English · 19:20",
           "meta4": "Off-topic",
           "visitor": "Visitor #1042",
-          "visitorMeta": "· Website widget · Spanish",
-          "source": "menu-primavera.pdf · page 2",
+          "visitorMeta": "· Website widget · English",
+          "source": "spring-menu.pdf · page 2",
           "passage": "Source passage"
         },
         "overview": {
@@ -532,8 +535,14 @@
     },
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "One plan. Try the demo first.",
-      "text": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, upgrade to Pro and build the assistant for your own business.",
+      "title": {
+        "waitlist": "One plan, no fine print.",
+        "live": "One plan. Try the demo first."
+      },
+      "text": {
+        "waitlist": "Once we open, you can chat for free with La Terraza, our fictional restaurant, for up to {perDay} questions a day. If you like it, turn on the Pro plan and create your business’s assistant.",
+        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, upgrade to Pro and build the assistant for your own business."
+      },
       "single": "Single plan",
       "perMonth": "/ month",
       "includes": {

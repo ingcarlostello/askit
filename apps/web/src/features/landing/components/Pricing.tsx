@@ -51,8 +51,8 @@ export function Pricing({ mode }: { mode: LandingMode }) {
           <SectionHeading
             id="pricing-title"
             eyebrow={t("eyebrow")}
-            title={t("title")}
-            text={t("text", { perDay: PRO_PLAN.demoQuestionsPerDay })}
+            title={t(`title.${mode}`)}
+            text={t(`text.${mode}`, { perDay: PRO_PLAN.demoQuestionsPerDay })}
             align="start"
           />
         </div>
