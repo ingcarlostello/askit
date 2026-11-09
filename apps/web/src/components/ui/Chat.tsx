@@ -171,7 +171,8 @@ export function SuggestedQuestions({
           <button
             type="button"
             disabled={disabled}
-            onClick={() => onAsk?.(question)}
+            // Only with onAsk: a server page can show them, without a handler.
+            onClick={onAsk && (() => onAsk(question))}
             className={cx(
               "cursor-pointer rounded-full text-body-sm text-fg transition-[background-color,opacity] duration-120 disabled:pointer-events-none disabled:opacity-40",
               isWrapped

@@ -207,6 +207,8 @@
       }
     },
     "icons": {
+      "back": "Volver",
+      "newChat": "Nuevo chat",
       "overview": "Resumen",
       "documents": "Documentos",
       "conversations": "Conversaciones",
