@@ -7,10 +7,11 @@ from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.exceptions import FileUnreadableError, NoExtractableTextError
 from askit_api.ingestion.extractors.base import ExtractedBlock, PageLocation
 from askit_api.ingestion.helpers import normalize_text
+from askit_api.ingestion.sections import join_wrapped_lines, split_sections
 
 
 class PdfExtractor:
-    """One block per page with text; the page number goes in the citation."""
+    """One block per section of each page with text; the page goes in the citation."""
 
     format_id: DocumentFormat = "pdf"
 
@@ -25,9 +26,9 @@ class PdfExtractor:
             raise FileUnreadableError() from error
 
         blocks = [
-            ExtractedBlock(text=text, location=PageLocation(page=number))
+            ExtractedBlock(text=section.text, location=PageLocation(page=number))
             for number, text in enumerate(pages, start=1)
-            if text
+            for section in split_sections(join_wrapped_lines(text))
         ]
         if not blocks:
             # A scanned PDF: only images, and there is no OCR in the MVP.

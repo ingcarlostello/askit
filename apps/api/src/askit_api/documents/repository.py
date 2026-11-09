@@ -124,6 +124,18 @@ async def claim_document(
     )
 
 
+async def queue_ready_documents(session: AsyncSession, business_id: UUID) -> list[UUID]:
+    """Queues every ready document to be built again. Its chunks stay, and keep
+    answering, until the new ones replace them."""
+    statement = (
+        update(Document)
+        .where(Document.business_id == business_id, Document.status == "ready")
+        .values(status="pending", processing_attempts=0, updated_at=func.now())
+        .returning(Document.id)
+    )
+    return list((await session.scalars(statement)).all())
+
+
 async def end_claim(
     session: AsyncSession,
     claim: ClaimedDocument,

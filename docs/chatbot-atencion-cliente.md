@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings) and v60 (fixes before Phase 6) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6) and v61 (6a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v60
+> **Version:** v61
 > **Last updated:** 2026-11-09
 
 ---
@@ -122,9 +122,9 @@ A chat page hosted at `askit.site/embed/<business>`:
 
 | Format | Suggested Python library | How it is chunked |
 |---|---|---|
-| PDF (.pdf) | `pypdf` (BSD; `pymupdf` is AGPL-3.0, see ADR 0002) | By paragraphs/sections; store the page number for the citation |
-| Text (.txt) | native | By paragraphs |
-| Markdown (.md) | native | By headings (`#`, `##`); the heading serves as the citation title |
+| PDF (.pdf) | `pypdf` (BSD; `pymupdf` is AGPL-3.0, see ADR 0002) | By lines that read as titles, or by paragraphs; store the page number for the citation |
+| Text (.txt) | native | By lines that read as titles, or by paragraphs |
+| Markdown (.md) | native | By headings (`#`, `##`), whole lines in bold and questions above their answer; the title serves as the citation title |
 | Word (.docx) | `python-docx` | By headings and paragraphs; tables converted to text |
 | PowerPoint (.pptx) | `python-pptx` | One slide = one chunk (title + text + notes) |
 | Excel (.xlsx) | `openpyxl` | By rows or groups of rows, repeating the column headers in each chunk; store sheet and row for the citation |
@@ -651,7 +651,18 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** on askit.site, with a synthetic La Terraza document, a question it answers gets the right answer with its source visible, in Spanish and in English; clicking the source shows the passage; the same question without documents shows next to it, marked as made up; and the exchange is listed in Conversations. Tests show that retrieval never crosses businesses, through the query filter or through Row-Level Security on its own.
 
 ### Phase 6 — Guardrails
-- [ ] **Passages for documents without titles, first** (added 2026-11-07, found while recording an episode). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
+
+**Split into sub-phases (decided 2026-11-09).** They all live on the branch `feat/6-guardrails` and reach `main` at the close of the phase.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **6a** ✅ | API: passages for documents without titles, a title with nothing under it no longer a passage, and a script that rebuilds the passages of ready documents |
+| **6b** | API: the similarity threshold, set from the scores of the new passages |
+| **6c** | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Where the contact channel comes from is decided when it starts |
+| **6d** | API: the isolation test through the chat and the tenant cleanup tests |
+| **6e** | CI on GitHub, approved 2026-11-09, and rule 18 updated |
+
+- [x] **Passages for documents without titles, first** (6a; added 2026-11-07, found while recording an episode; done 2026-11-09). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
   - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. A chip no longer cuts its section when there's room (v60); once passages change, check whether a section that only repeats the document's title is worth showing. A Word document's title with nothing under it becomes a passage of its own and takes a place among those retrieved (found 2026-11-09); the Markdown extractor already skips it.
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
@@ -1174,6 +1185,19 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (758 keys), Vitest (175 tests) and the production build pass. The API didn't change.
 
   Next: Phase 6 (guardrails). Follow-up: copy v60 to the Spanish plan.
+
+- **2026-11-09 (v61)** — Phase 6 split into five sub-phases (approved) and sub-phase 6a done, on the branch `feat/6-guardrails`. Passages are now one idea each, also in documents without headings.
+  - **Where a text splits:** a line that reads as a title starts a passage, even if the text is short: a short line with no final punctuation above a sentence, a bullet or a "label: value" line, or a question above its answer. What has no title is split by paragraphs. It stays on the safe side: a list of short lines, like a menu with prices, isn't cut line by line. Both are needed: a PDF arrives with no blank lines.
+  - **PDF:** each page splits by its titles and the citation still says the page, with no change to the API's contract (Carlos's decision). A line starting in lowercase after one that didn't end a sentence is joined to it, so the highlight no longer breaks in the middle.
+  - **Markdown and pasted FAQs:** a whole line in bold and a question above its answer are titles, as the guide promises, and the `**` no longer shows. A bold line or question with nothing of its own below stays as text.
+  - **Text files:** the citation names the title when there is one.
+  - **Word:** a title with nothing under it is no longer a passage, like in Markdown.
+  - **Reindexing:** `scripts/reindex_documents.py` rebuilds the ready documents from their originals, one at a time, and each keeps answering with its old passages until the new ones replace it. Run by hand; not an endpoint (Carlos's decision). Run on Neon `dev`: the PDF went from 1 passage to 7 and the Word file from 6 to 5. To run at the close of the phase wherever there are documents.
+  - **Checked in the browser** against the local web and API, Neon `dev`, DeepSeek and Voyage: "¿Puedo ir con mi perro?" cites the PDF's "Mascotas" passage alone, its relevance goes from 0.51 to 0.64, and the highlight is whole. Bold and plain-line FAQs and text files are covered by tests, with no upload in the browser.
+  - **Limit, for Phase 7's question set:** titles are guessed from how a line reads, so unusual documents can split worse. A PDF page with no titles or blank lines stays one passage.
+  - **Checks:** API: ruff, format, mypy and pytest (283 tests) pass. The run took 30 minutes against Neon, one more reason for 6e. The web didn't change.
+
+  Next: 6b (the similarity threshold). Follow-up: copy v61 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

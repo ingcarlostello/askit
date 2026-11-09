@@ -1,13 +1,12 @@
 """Splits extracted blocks into chunks (plan, 5.4). Pure functions: no I/O."""
 
-import re
 from dataclasses import dataclass
 from typing import Final
 
 from askit_api.ingestion.constants import CHUNK_MAX_CHARS, CHUNK_OVERLAP_CHARS
 from askit_api.ingestion.extractors.base import BlockLocation, ExtractedBlock
+from askit_api.ingestion.sections import PARAGRAPH_BREAK
 
-PARAGRAPH_BREAK: Final = re.compile(r"\n\s*\n")
 SEPARATOR: Final = "\n\n"
 
 
