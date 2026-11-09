@@ -90,7 +90,7 @@ export function SourceChip({
       {location && (
         <>
           <span aria-hidden>·</span>
-          <span className="max-w-1/2 shrink-0 truncate">{location}</span>
+          <span className="truncate">{location}</span>
         </>
       )}
     </>
