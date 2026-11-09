@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished) and v59 (fixes from the recordings) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings) and v60 (fixes before Phase 6) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v59
-> **Last updated:** 2026-11-08
+> **Version:** v60
+> **Last updated:** 2026-11-09
 
 ---
 
@@ -652,7 +652,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 ### Phase 6 — Guardrails
 - [ ] **Passages for documents without titles, first** (added 2026-11-07, found while recording an episode). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
-  - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. Once passages change, check whether a chip's section is still cut when it's the document's title.
+  - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. A chip no longer cuts its section when there's room (v60); once passages change, check whether a section that only repeats the document's title is worth showing. A Word document's title with nothing under it becomes a passage of its own and takes a place among those retrieved (found 2026-11-09); the Markdown extractor already skips it.
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
@@ -1161,6 +1161,19 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (753 keys), Vitest (175 tests) and the production build pass. The API didn't change.
 
   Next: Phase 6 (guardrails). Follow-up: copy v59 to the Spanish plan.
+
+- **2026-11-09 (v60)** — Fixes from the review of the 18 failures seen in recordings and captures, on the branch `fix/pre-phase-6-polish`, before Phase 6 (Carlos's decision).
+  - **The price section no longer promises a demo that isn't open:** its title and text depend on the landing's mode. "One plan, no fine print." with the waitlist; the text of the open demo doesn't change.
+  - **The landing's links on a phone:** "Home" is hidden below 640 px, since the logo already goes there, the links take less padding, and a fading edge shows there's more to the side. English fits at 390 px; Spanish still scrolls, with "Preguntas" partly in view.
+  - **The laptop mockup follows the page's language:** the open conversation is in English on `/en`, and one question stays in Spanish in the list. Its text moved to the translation files (architecture rules, 12).
+  - **A source chip no longer cuts its section when there's room:** it had a limit of half the chip. When there isn't room, the file name and the section both shorten.
+  - **Left as they are:** the hero's buttons stack in Spanish because its text is longer (Carlos's decision).
+  - **Reviewed against `main`, already fixed:** a rejected file's notice on mobile, a server error not blaming the connection (with real 500s, for the first time in the browser), the page shift, the sources panel following answers and the English hint; cited passages first is covered by its unit test. "A tab stays active on /test" didn't reproduce.
+  - **Still open, already in the plan:** passages, the highlight and the bot's voice (Phase 6); what latency means and the occasional 7-second answer, 1 of 43 stored in `dev` (Phase 7). To propose when Phase 6 starts: split it into passages, threshold and replies, and tests and CI. A PDF arrives with no blank lines, so splitting by paragraphs alone wouldn't fix it.
+  - **Checked in the browser** against the local web and API, Neon `dev`: links from 320 to 1440 px in both languages, and dark mode at 390 px; the price section in both modes; the mockup in both languages; a chip with a long section. Phone widths through an iframe in desktop Chrome.
+  - **Checks:** web: lint, type check, i18n (758 keys), Vitest (175 tests) and the production build pass. The API didn't change.
+
+  Next: Phase 6 (guardrails). Follow-up: copy v60 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
