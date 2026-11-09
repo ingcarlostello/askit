@@ -11,11 +11,13 @@ from typing import Final, Literal
 from askit_api.chat.constants import (
     ACCENTED_VOWELS,
     ENGLISH_WORDS,
+    OFF_TOPIC_REFUSALS,
     REFUSALS,
     SPANISH_MARKS,
     SPANISH_WORDS,
 )
 from askit_api.chat.schemas import ModelAnswer
+from askit_api.conversations.constants import OFF_TOPIC_REASONS
 from askit_api.core.i18n import Locale
 from askit_api.retrieval.repository import RetrievedChunk
 
@@ -25,6 +27,7 @@ type RefusalReason = Literal[
     "BELOW_THRESHOLD",
     "INVALID_OUTPUT",
     "NOT_ANSWERABLE",
+    "OFF_TOPIC",
     "NO_CITATION",
     "INVENTED_CITATION",
 ]
@@ -84,7 +87,9 @@ def find_quote(content: str, quote: str) -> str | None:
 def check_answer(answer: ModelAnswer, passages: Sequence[str]) -> CheckedAnswer | RefusalReason:
     """Accepts an answer only if it cites the passages it was given (rules,
     17). A citation of anything else, or none, turns it into the refusal."""
-    if not answer.answerable or not answer.answer.strip():
+    if not answer.answerable:
+        return "OFF_TOPIC" if answer.off_topic else "NOT_ANSWERABLE"
+    if not answer.answer.strip():
         return "NOT_ANSWERABLE"
     if not answer.citations:
         return "NO_CITATION"
@@ -126,8 +131,8 @@ def detect_language(question: str, fallback: Locale) -> Locale:
     return "es" if spanish > english else "en"
 
 
-def refusal_text(locale: Locale, question: str) -> str:
-    """One of the refusal's variants, so it doesn't always sound the same; the
-    same question always gets the same one."""
-    variants = REFUSALS[locale]
+def refusal_text(locale: Locale, question: str, reason: RefusalReason) -> str:
+    """One of the variants for this kind of refusal, so it doesn't always sound
+    the same; the same question always gets the same one."""
+    variants = (OFF_TOPIC_REFUSALS if reason in OFF_TOPIC_REASONS else REFUSALS)[locale]
     return variants[zlib.crc32(question.encode()) % len(variants)]

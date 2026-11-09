@@ -11,6 +11,7 @@ from askit_api.conversations.constants import (
     ConversationChannel,
 )
 from askit_api.conversations.exceptions import ConversationNotFoundError
+from askit_api.conversations.helpers import refusal_kind
 from askit_api.conversations.repository import NewMessage
 from askit_api.conversations.schemas import (
     AnswerFilter,
@@ -97,6 +98,7 @@ class ConversationsService:
                     id=message.id,
                     question=message.question,
                     answerable=message.answerable,
+                    refusal_kind=refusal_kind(message.refusal_reason),
                     answer=message.answer,
                     language=LANGUAGE.validate_python(message.language),
                     citations=CITATIONS.validate_python(message.citations),

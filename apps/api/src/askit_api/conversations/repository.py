@@ -10,6 +10,7 @@ from sqlalchemy import and_, distinct, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from askit_api.conversations.constants import OFF_TOPIC_REASONS
 from askit_api.conversations.models import Conversation, Message
 from askit_api.conversations.schemas import AnswerFilter
 
@@ -50,7 +51,8 @@ class ConversationSummary:
     first_question: str
     message_count: int
     answered_count: int
-    refused_count: int
+    not_documented_count: int
+    off_topic_count: int
     languages: list[str]
 
 
@@ -137,8 +139,12 @@ async def list_conversations(
         .correlate(Conversation)
         .scalar_subquery()
     )
-    answered = func.count().filter(Message.answerable)
-    refused = func.count().filter(~Message.answerable)
+    is_off_topic = Message.refusal_reason.in_(OFF_TOPIC_REASONS)
+    counts = {
+        "answered": func.count().filter(Message.answerable),
+        "not_documented": func.count().filter(~Message.answerable, ~is_off_topic),
+        "off_topic": func.count().filter(is_off_topic),
+    }
     statement = (
         select(
             Conversation.id,
@@ -147,8 +153,9 @@ async def list_conversations(
             Conversation.updated_at,
             first_question.label("first_question"),
             func.count().label("message_count"),
-            answered.label("answered_count"),
-            refused.label("refused_count"),
+            counts["answered"].label("answered_count"),
+            counts["not_documented"].label("not_documented_count"),
+            counts["off_topic"].label("off_topic_count"),
             func.array_agg(distinct(Message.language)).label("languages"),
         )
         .join(
@@ -165,10 +172,8 @@ async def list_conversations(
     )
     if channel is not None:
         statement = statement.where(Conversation.channel == channel)
-    if answer == "answered":
-        statement = statement.having(answered > 0)
-    elif answer == "refused":
-        statement = statement.having(refused > 0)
+    if answer is not None:
+        statement = statement.having(counts[answer] > 0)
     rows = (await session.execute(statement)).all()
     return [
         ConversationSummary(
@@ -179,7 +184,8 @@ async def list_conversations(
             first_question=row.first_question,
             message_count=row.message_count,
             answered_count=row.answered_count,
-            refused_count=row.refused_count,
+            not_documented_count=row.not_documented_count,
+            off_topic_count=row.off_topic_count,
             languages=list(row.languages),
         )
         for row in rows

@@ -35,6 +35,7 @@ from askit_api.chat.schemas import (
     TestQuestionRequest,
     WithoutDocumentsOut,
 )
+from askit_api.conversations.helpers import refusal_kind
 from askit_api.conversations.repository import AnswerUsage, NewMessage
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.i18n import Locale
@@ -149,6 +150,7 @@ class TestChatService:
             conversation_id=recorded.conversation_id,
             message_id=recorded.message_id,
             answerable=answer.answerable,
+            refusal_kind=refusal_kind(answer.refusal_reason),
             answer=answer.answer,
             language=answer.language,
             passages=answer.passages,
@@ -191,7 +193,8 @@ class TestChatService:
         )
         if isinstance(checked, str):
             logger.info("answer_refused reason=%s passages=%s", checked, len(passages))
-            answer, quotes, refusal_reason = refusal_text(language, request.question), {}, checked
+            answer = refusal_text(language, request.question, checked)
+            quotes, refusal_reason = {}, checked
         else:
             answer, quotes, refusal_reason = checked.answer, checked.quotes, None
         return _DocumentsAnswer(

@@ -5,7 +5,7 @@ from askit_api.core.i18n import Locale
 QUESTION_MAX_CHARS: Final = 1000
 
 # Versioned prompts (rules, 17), in askit_api/prompts.
-ANSWER_PROMPT: Final = "answer.v1"
+ANSWER_PROMPT: Final = "answer.v2"
 ANSWER_WITHOUT_DOCUMENTS_PROMPT: Final = "answer_without_documents.v1"
 
 # Room for a few sentences and their citations; more is a runaway answer.
@@ -122,4 +122,9 @@ REFUSALS: Final[dict[Locale, tuple[str, ...]]] = {
         "Eso no está en mi base de datos.",
         "No tengo información sobre eso en mis documentos.",
     ),
+}
+# For a question that has nothing to do with the business (design 2b).
+OFF_TOPIC_REFUSALS: Final[dict[Locale, tuple[str, ...]]] = {
+    "en": ("I can only answer with this business's information, and that isn't in it.",),
+    "es": ("Solo puedo responder con la información de este negocio, y eso no aparece en ella.",),
 }

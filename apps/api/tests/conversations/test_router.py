@@ -17,11 +17,12 @@ pytestmark = pytest.mark.db
 ASK = {"question": "¿Tienen opciones vegetarianas?", "locale": "es"}
 
 
-def reply(*, answerable: bool = True) -> str:
+def reply(*, answerable: bool = True, off_topic: bool = False) -> str:
     return json.dumps(
         {
             "language": "es",
             "answerable": answerable,
+            "off_topic": off_topic,
             "answer": "Sí, risotto de hongos." if answerable else "",
             "citations": [{"passage": 1, "quote": "Risotto de hongos"}] if answerable else [],
         }
@@ -77,7 +78,7 @@ async def test_a_test_question_is_stored_with_its_answer_and_usage(
     )
     assert (message["model"], message["prompt_version"], message["llm_calls"]) == (
         "deepseek-flash",
-        "answer.v1",
+        "answer.v2",
         1,
     )
     assert (message["input_tokens"], message["output_tokens"]) == (1000, 100)
@@ -177,31 +178,70 @@ async def test_another_business_conversation_is_not_found(
 async def test_lists_the_latest_conversation_first_with_its_counts(
     client: AsyncClient, llm: FakeLlm
 ) -> None:
-    llm.with_documents_replies = [reply(), reply(answerable=False)]
+    llm.with_documents_replies = [
+        reply(),
+        reply(answerable=False),
+        reply(answerable=False, off_topic=True),
+    ]
     answered = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
-    refused = (
+    undocumented = (
         await client.post(
             "/chat/test", json=ASK | {"question": "¿Tienen parqueadero?"}, headers=bearer()
         )
     ).json()
+    off_topic = (
+        await client.post(
+            "/chat/test", json=ASK | {"question": "¿Y los dinosaurios?"}, headers=bearer()
+        )
+    ).json()
+
+    async def filtered(answer: str) -> list[str]:
+        response = await client.get(f"/conversations?answer={answer}", headers=bearer())
+        return [conversation["id"] for conversation in response.json()["conversations"]]
 
     listed = (await client.get("/conversations", headers=bearer())).json()["conversations"]
-    only_answered = (await client.get("/conversations?answer=answered", headers=bearer())).json()
-    only_refused = (await client.get("/conversations?answer=refused", headers=bearer())).json()
 
     assert [conversation["id"] for conversation in listed] == [
-        refused["conversation_id"],
+        off_topic["conversation_id"],
+        undocumented["conversation_id"],
         answered["conversation_id"],
     ]
-    latest = listed[0]
+    latest = listed[1]
     assert (latest["channel"], latest["first_question"], latest["languages"]) == (
         "test",
         "¿Tienen parqueadero?",
         ["es"],
     )
-    assert (latest["message_count"], latest["answered_count"], latest["refused_count"]) == (1, 0, 1)
-    assert [c["id"] for c in only_answered["conversations"]] == [answered["conversation_id"]]
-    assert [c["id"] for c in only_refused["conversations"]] == [refused["conversation_id"]]
+    assert [
+        (c["message_count"], c["answered_count"], c["not_documented_count"], c["off_topic_count"])
+        for c in listed
+    ] == [(1, 0, 0, 1), (1, 0, 1, 0), (1, 1, 0, 0)]
+    assert await filtered("answered") == [answered["conversation_id"]]
+    assert await filtered("not_documented") == [undocumented["conversation_id"]]
+    assert await filtered("off_topic") == [off_topic["conversation_id"]]
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_a_conversation_tells_each_kind_of_refusal(client: AsyncClient, llm: FakeLlm) -> None:
+    llm.with_documents_replies = [
+        reply(),
+        reply(answerable=False),
+        reply(answerable=False, off_topic=True),
+    ]
+    first = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+    conversation_id = first["conversation_id"]
+    for _ in range(2):
+        await client.post(
+            "/chat/test", json=ASK | {"conversation_id": conversation_id}, headers=bearer()
+        )
+
+    opened = (await client.get(f"/conversations/{conversation_id}", headers=bearer())).json()
+
+    assert [message["refusal_kind"] for message in opened["messages"]] == [
+        None,
+        "not_documented",
+        "off_topic",
+    ]
 
 
 @pytest.mark.usefixtures("terraza")
