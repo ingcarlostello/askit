@@ -101,8 +101,11 @@ function ConversationRow({ conversation, timeZone, isSelected }: ConversationRow
             {t("row.answered", { count: conversation.answered_count })}
           </Outcome>
         )}
-        {conversation.refused_count > 0 && (
-          <Outcome dot="bg-warning">{t("row.refused", { count: conversation.refused_count })}</Outcome>
+        {conversation.not_documented_count > 0 && (
+          <Outcome dot="bg-warning">{t("row.notDocumented", { count: conversation.not_documented_count })}</Outcome>
+        )}
+        {conversation.off_topic_count > 0 && (
+          <Outcome dot="bg-neutral">{t("row.offTopic", { count: conversation.off_topic_count })}</Outcome>
         )}
       </span>
     </>

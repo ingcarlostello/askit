@@ -1087,6 +1087,7 @@
       "searching": "Buscando en tus documentos…",
       "sources": "Fuentes",
       "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
+      "offTopicHint": "Fuera de tema. Tu asistente solo responde sobre tu negocio.",
       "seePassages": "Ver pasajes encontrados",
       "goToDocuments": "Ir a Documentos",
       "mode": "Modo de respuesta",
@@ -1165,7 +1166,8 @@
       "answers": {
         "all": "Todas",
         "answered": "Con fuente",
-        "refused": "No está en los documentos"
+        "notDocumented": "No está en los documentos",
+        "offTopic": "Fuera de tema"
       }
     },
     "days": {
@@ -1182,7 +1184,8 @@
     "row": {
       "info": "{languages} · {count, plural, one {# pregunta} other {# preguntas}}",
       "answered": "{count, plural, one {# con fuente} other {# con fuente}}",
-      "refused": "{count, plural, one {# no está en los documentos} other {# no están en los documentos}}"
+      "notDocumented": "{count, plural, one {# no está en los documentos} other {# no están en los documentos}}",
+      "offTopic": "{count, plural, one {# fuera de tema} other {# fuera de tema}}"
     },
     "empty": {
       "title": "Todavía no hay conversaciones.",
@@ -1204,7 +1207,8 @@
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",
       "sources": "Fuentes",
-      "refused": "No está en tus documentos",
+      "notDocumented": "No está en tus documentos",
+      "offTopic": "Fuera de tema",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",

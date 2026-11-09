@@ -30,6 +30,7 @@ function answer(conversationId = CONVERSATION): TestAnswer {
     conversation_id: conversationId,
     message_id: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a",
     answerable: true,
+    refusal_kind: null,
     answer: "Sí, risotto de hongos.",
     language: "es",
     passages: [GARDEN, { ...GARDEN, chunk_id: "6d2f1a3b-9c4e-4f7a-8b8c-2d3e4f5a6b7c", cited: false }],

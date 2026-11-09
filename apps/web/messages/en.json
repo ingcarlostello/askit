@@ -1087,6 +1087,7 @@
       "searching": "Searching your documents…",
       "sources": "Sources",
       "refusalHint": "Not in your documents. If your customers ask about it, add it to one.",
+      "offTopicHint": "Off topic. Your assistant only answers about your business.",
       "seePassages": "See passages found",
       "goToDocuments": "Go to Documents",
       "mode": "Answer mode",
@@ -1165,7 +1166,8 @@
       "answers": {
         "all": "All",
         "answered": "With source",
-        "refused": "Not in documents"
+        "notDocumented": "Not in documents",
+        "offTopic": "Off topic"
       }
     },
     "days": {
@@ -1182,7 +1184,8 @@
     "row": {
       "info": "{languages} · {count, plural, one {# question} other {# questions}}",
       "answered": "{count, plural, one {# with source} other {# with source}}",
-      "refused": "{count, plural, one {# not in documents} other {# not in documents}}"
+      "notDocumented": "{count, plural, one {# not in documents} other {# not in documents}}",
+      "offTopic": "{count, plural, one {# off topic} other {# off topic}}"
     },
     "empty": {
       "title": "No conversations yet.",
@@ -1204,7 +1207,8 @@
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",
       "sources": "Sources",
-      "refused": "Not in your documents",
+      "notDocumented": "Not in your documents",
+      "offTopic": "Off topic",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",

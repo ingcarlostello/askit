@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { SegmentedControl, Select } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
-import { ANSWER_FILTERS, CONVERSATION_CHANNELS } from "../conversations.constants";
+import { ANSWER_FILTER_LABELS, ANSWER_FILTERS, CONVERSATION_CHANNELS } from "../conversations.constants";
 import { filtersQuery } from "../conversations.helpers";
 import { conversationFiltersSchema } from "../conversations.schemas";
 import type { ConversationFilters as Filters } from "../conversations.types";
@@ -42,7 +42,10 @@ export function ConversationFilters({ filters }: { filters: Filters }) {
         label={t("answer")}
         options={[
           { value: ALL, label: t("answers.all") },
-          ...ANSWER_FILTERS.map((answer) => ({ value: answer, label: t(`answers.${answer}`) })),
+          ...ANSWER_FILTERS.map((answer) => ({
+            value: answer,
+            label: t(`answers.${ANSWER_FILTER_LABELS[answer]}`),
+          })),
         ]}
         value={filters.answer ?? ALL}
         onValueChange={(answer) => apply({ answer })}
