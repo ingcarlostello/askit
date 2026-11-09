@@ -5,17 +5,31 @@ import re
 import zlib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Literal
+from itertools import takewhile
+from typing import Final, Literal
 
-from askit_api.chat.constants import REFUSALS
+from askit_api.chat.constants import (
+    ACCENTED_VOWELS,
+    ENGLISH_WORDS,
+    REFUSALS,
+    SPANISH_MARKS,
+    SPANISH_WORDS,
+)
 from askit_api.chat.schemas import ModelAnswer
 from askit_api.core.i18n import Locale
 from askit_api.retrieval.repository import RetrievedChunk
 
 # Why an answer became the fixed refusal; logged, never shown.
 type RefusalReason = Literal[
-    "NO_PASSAGES", "INVALID_OUTPUT", "NOT_ANSWERABLE", "NO_CITATION", "INVENTED_CITATION"
+    "NO_PASSAGES",
+    "BELOW_THRESHOLD",
+    "INVALID_OUTPUT",
+    "NOT_ANSWERABLE",
+    "NO_CITATION",
+    "INVENTED_CITATION",
 ]
+
+WORD: Final = re.compile(r"[^\W\d_]+")
 
 
 @dataclass(frozen=True)
@@ -81,6 +95,35 @@ def check_answer(answer: ModelAnswer, passages: Sequence[str]) -> CheckedAnswer 
             return "INVENTED_CITATION"
         quotes[index] = quotes.get(index) or find_quote(passages[index], citation.quote)
     return CheckedAnswer(answer=answer.answer.strip(), quotes=quotes)
+
+
+def passages_reaching(passages: Sequence[RetrievedChunk], threshold: float) -> list[RetrievedChunk]:
+    """The passages close enough to the question to count as found. They come
+    closest first, so these are the first ones of the list: a passage has the
+    same place in what the model sees and in what the owner sees."""
+    return list(takewhile(lambda passage: passage.score >= threshold, passages))
+
+
+def reason_without_answer(found: int, reaching: int) -> RefusalReason:
+    """Why there's no answer of the model to check, by how many passages the
+    search found and how many reached the threshold."""
+    if reaching:
+        return "INVALID_OUTPUT"
+    return "BELOW_THRESHOLD" if found else "NO_PASSAGES"
+
+
+def detect_language(question: str, fallback: Locale) -> Locale:
+    """The language of a question the model didn't answer; `fallback` when
+    nothing in it says."""
+    text = question.lower()
+    if any(mark in text for mark in SPANISH_MARKS):
+        return "es"
+    words = WORD.findall(text)
+    spanish = sum(word in SPANISH_WORDS or not ACCENTED_VOWELS.isdisjoint(word) for word in words)
+    english = sum(word in ENGLISH_WORDS for word in words)
+    if spanish == english:
+        return fallback
+    return "es" if spanish > english else "en"
 
 
 def refusal_text(locale: Locale, question: str) -> str:

@@ -8,7 +8,9 @@ from askit_api.chat.helpers import (
     build_user_message,
     check_answer,
     describe_location,
+    detect_language,
     find_quote,
+    passages_reaching,
     refusal_text,
 )
 from askit_api.chat.schemas import ModelAnswer, ModelCitation
@@ -60,6 +62,53 @@ def test_turns_into_the_refusal_an_answer_without_valid_citations(
     model_answer: ModelAnswer, reason: str
 ) -> None:
     assert check_answer(model_answer, [GARDEN, HOURS]) == reason
+
+
+def passage_scored(score: float) -> RetrievedChunk:
+    return RetrievedChunk(
+        id=uuid4(),
+        document_id=uuid4(),
+        source_name="carta.pdf",
+        format="pdf",
+        location={"kind": "page", "page": 2},
+        content=GARDEN,
+        score=score,
+    )
+
+
+def test_keeps_the_passages_that_reach_the_threshold_including_one_exactly_on_it() -> None:
+    found = [passage_scored(0.7), passage_scored(0.3), passage_scored(0.29)]
+
+    assert passages_reaching(found, 0.3) == found[:2]
+
+
+def test_no_passage_reaches_the_threshold() -> None:
+    assert passages_reaching([passage_scored(0.29), passage_scored(0.1)], 0.3) == []
+
+
+@pytest.mark.parametrize(
+    ("question", "language"),
+    [
+        pytest.param("¿En qué año se extinguieron los dinosaurios?", "es", id="es-opening-mark"),
+        pytest.param("tienen wifi", "es", id="es-common-word"),
+        pytest.param("Escribe un poema sobre el mar", "es", id="es-no-marks"),
+        pytest.param("hola", "es", id="es-greeting"),
+        pytest.param("What year did the dinosaurs go extinct?", "en", id="en"),
+        pytest.param("How do I fix a flat tire?", "en", id="en-how"),
+        pytest.param("Is the café open?", "en", id="en-with-an-accent"),
+    ],
+)
+@pytest.mark.parametrize("fallback", ["en", "es"])
+def test_detects_the_language_of_a_question(
+    question: str, language: Locale, fallback: Locale
+) -> None:
+    assert detect_language(question, fallback) == language
+
+
+@pytest.mark.parametrize("fallback", ["en", "es"])
+@pytest.mark.parametrize("question", ["wifi?", "Explain quantum physics", "12345"])
+def test_an_inconclusive_question_uses_the_fallback(question: str, fallback: Locale) -> None:
+    assert detect_language(question, fallback) == fallback
 
 
 @pytest.mark.parametrize("locale", ["en", "es"])

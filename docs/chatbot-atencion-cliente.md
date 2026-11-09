@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6) and v61 (6a done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done) and v62 (6b done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v61
+> **Version:** v62
 > **Last updated:** 2026-11-09
 
 ---
@@ -657,14 +657,14 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What it delivers |
 |---|---|
 | **6a** ✅ | API: passages for documents without titles, a title with nothing under it no longer a passage, and a script that rebuilds the passages of ready documents |
-| **6b** | API: the similarity threshold, set from the scores of the new passages |
+| **6b** ✅ | API: the similarity threshold, set from the scores of the new passages, and the refusal without the model in the language of the question |
 | **6c** | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Where the contact channel comes from is decided when it starts |
 | **6d** | API: the isolation test through the chat and the tenant cleanup tests |
 | **6e** | CI on GitHub, approved 2026-11-09, and rule 18 updated |
 
 - [x] **Passages for documents without titles, first** (6a; added 2026-11-07, found while recording an episode; done 2026-11-09). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
   - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. A chip no longer cuts its section when there's room (v60); once passages change, check whether a section that only repeats the document's title is worth showing. A Word document's title with nothing under it becomes a passage of its own and takes a place among those retrieved (found 2026-11-09); the Markdown extractor already skips it.
-- [ ] Similarity threshold.
+- [x] Similarity threshold (6b; `SIMILARITY_THRESHOLD`, 0.30 to start; Phase 7 calibrates it). *(2026-11-09)*
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
 - [ ] The bot's voice, in the same new prompt version as the two replies above (found in recordings, 2026-11-07): it says "abren" in Spanish and "we are open" in English. Proposal: first person plural, speaking as the business.
@@ -1198,6 +1198,18 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest (283 tests) pass. The run took 30 minutes against Neon, one more reason for 6e. The web didn't change.
 
   Next: 6b (the similarity threshold). Follow-up: copy v61 to the Spanish plan.
+
+- **2026-11-09 (v62)** — Sub-phase 6b done, on the branch `feat/6-guardrails`. A question that nothing in the documents is close to gets the fixed refusal without calling the model.
+  - **The threshold:** `SIMILARITY_THRESHOLD`, 0.30 to start (Carlos's decision), a required variable. Measured with 55 questions on Neon `dev` after 6a (best score of each): answerable 0.393 to 0.712, on topic but undocumented 0.310 to 0.479, off topic 0.154 to 0.389. At 0.30 no answerable question is refused, 11 of the 12 off-topic ones stop before the model, and no undocumented one does. A higher value would save little (a call costs about USD 0.0001) and risk refusing valid questions. They were few questions, from one business and written by the agent: Phase 7 calibrates it with the question set (section 6).
+  - **What the threshold can't do:** answerable and undocumented questions overlap between 0.39 and 0.48, so a nonexistent policy is still refused by the model and the citation check.
+  - **What the model gets:** only the passages that reach the threshold, and only those can be cited. Test my bot still lists the five found with their relevance, refusals included. A refusal below the threshold is logged as `BELOW_THRESHOLD`, with no tokens and no cost.
+  - **The refusal's language without the model:** detected from the question, with no call: Spanish marks, accents and common words of each language; the dashboard's language when nothing says. This also changes the refusal after two invalid replies, which used the dashboard's language. Section 6 asks for the language of the question.
+  - **Checked in the browser** against the local web and API, Neon `dev`, DeepSeek and Voyage: the dinosaur question in English and in Spanish, from the Spanish dashboard, refused in its own language with 0 tokens and USD 0, its passages still listed; "¿Dónde quedan?", the weakest valid one, answered with its source; "¿Aceptan bitcoin?" refused by the model.
+  - **Seen, for 6c:** the hint "If your customers ask about it, add it to one" also shows on an off-topic question.
+  - **Before Phase 6 reaches `main`:** `SIMILARITY_THRESHOLD` must exist in Railway, or the API won't start (`docs/DEPLOYMENT.md`).
+  - **Checks:** API: ruff, format, mypy and pytest (310 tests) pass. The web didn't change.
+
+  Next: 6c (the two replies and the bot's voice). Where the contact channel comes from is decided when it starts. Follow-up: copy v62 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

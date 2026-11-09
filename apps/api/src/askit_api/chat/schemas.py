@@ -28,7 +28,7 @@ class TestQuestionRequest(BaseModel):
 class CallUsageOut(BaseModel):
     """What an answer took, retries included (rules, 17)."""
 
-    # None when the model wasn't called (no passage found).
+    # None when the model wasn't called (no passage reached the threshold).
     model: str | None
     input_tokens: int
     cached_input_tokens: int

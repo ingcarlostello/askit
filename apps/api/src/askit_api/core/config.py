@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     deepseek_api_key: SecretStr = Field(min_length=1)
     # Only models whose price Askit knows (llm.pricing), so every answer's cost is.
     deepseek_model: DeepSeekModel
+    # How close a passage must be to the question (cosine similarity) to count
+    # as found (plan, section 6). An environment variable so production can tune
+    # it (rules, 10). Below it for every passage, the model isn't called.
+    similarity_threshold: float = Field(gt=0, lt=1)
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

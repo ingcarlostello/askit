@@ -76,8 +76,9 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `VOYAGE_API_KEY` | `pa-xxxxxxxx…` | Production key of the Voyage AI account, for embeddings (see Voyage AI below) | Yes |
 | `DEEPSEEK_API_KEY` | `sk-xxxxxxxx…` | Production key of the DeepSeek account, the LLM that writes the answers (see DeepSeek below) | Yes |
 | `DEEPSEEK_MODEL` | `deepseek-flash` | `deepseek-flash` or `deepseek-v4-pro`, the models whose price the API knows (plan, 10.3) | No |
+| `SIMILARITY_THRESHOLD` | `0.30` | How close a passage must be to the question (cosine similarity, between 0 and 1). If none reaches it, the fixed refusal goes out without calling the model (plan, section 6) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`.
 
 **Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 

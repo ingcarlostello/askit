@@ -20,7 +20,10 @@ from askit_api.chat.helpers import (
     RefusalReason,
     build_user_message,
     check_answer,
+    detect_language,
+    passages_reaching,
     question_block,
+    reason_without_answer,
     refusal_text,
 )
 from askit_api.chat.schemas import (
@@ -113,7 +116,9 @@ class TestChatService:
         *,
         prices: TokenPrices,
         conversations: ConversationsService,
+        similarity_threshold: float,
     ) -> None:
+        self._similarity_threshold = similarity_threshold
         self._session = session
         self._retrieval = RetrievalService(session, embeddings)
         self._llm = llm
@@ -164,21 +169,26 @@ class TestChatService:
         # Ends the read transaction, so no database connection waits while the
         # model writes; the answer is stored in a transaction of its own.
         await self._session.commit()
+        reaching = passages_reaching(passages, self._similarity_threshold)
         parsed: ModelAnswer | None = None
-        if passages:
+        if reaching:
             parsed = await self._ask(
                 prompt=ANSWER_PROMPT,
-                user=build_user_message(passages, request.question),
+                user=build_user_message(reaching, request.question),
                 max_tokens=ANSWER_MAX_TOKENS,
                 output=ModelAnswer,
                 totals=totals,
             )
         checked = (
-            check_answer(parsed, [passage.content for passage in passages])
+            check_answer(parsed, [passage.content for passage in reaching])
             if parsed is not None
-            else ("INVALID_OUTPUT" if passages else "NO_PASSAGES")
+            else reason_without_answer(len(passages), len(reaching))
         )
-        language = parsed.language if parsed is not None else request.locale
+        language = (
+            parsed.language
+            if parsed is not None
+            else detect_language(request.question, request.locale)
+        )
         if isinstance(checked, str):
             logger.info("answer_refused reason=%s passages=%s", checked, len(passages))
             answer, quotes, refusal_reason = refusal_text(language, request.question), {}, checked

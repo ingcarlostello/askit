@@ -43,6 +43,7 @@ def get_test_chat_service(
         llm,
         prices=PEAK_PRICES[settings.deepseek_model],
         conversations=ConversationsService(session),
+        similarity_threshold=settings.similarity_threshold,
     )
 
 
