@@ -3,6 +3,7 @@ import type {
   AskError,
   ChatState,
   ChatTurn,
+  Passage,
   SourcesView,
   TestAnswer,
 } from "./test-bot.types";
@@ -55,6 +56,8 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         ...state,
         // Every answer names its conversation: the next question continues it.
         conversationId: action.answer.conversation_id,
+        // A panel showing an earlier answer moves on to this one; an empty one stays empty.
+        sources: state.sources && { turnId: action.id, open: null },
         turns: update(state.turns, action.id, ({ id, question, mode }) => ({
           id,
           question,
@@ -111,6 +114,15 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
 export function unaskedSuggestions(suggestions: readonly string[], turns: readonly ChatTurn[]): string[] {
   const asked = new Set(turns.map(({ question }) => question));
   return suggestions.filter((question) => !asked.has(question));
+}
+
+// The passages as the panel lists them: the cited ones first, each group by
+// relevance, as the search returned them. Each keeps its place among those
+// found, which is how a chip opens it.
+export function citedFirst(passages: readonly Passage[]): { passage: Passage; index: number }[] {
+  return passages
+    .map((passage, index) => ({ passage, index }))
+    .sort((a, b) => Number(b.passage.cited) - Number(a.passage.cited));
 }
 
 // What the sources panel shows; null until a source is clicked.

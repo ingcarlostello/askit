@@ -3,6 +3,7 @@ import {
   askErrorKey,
   askErrorWhenActionThrows,
   chatReducer,
+  citedFirst,
   EMPTY_CHAT,
   formatUsdCost,
   sourcesView,
@@ -132,12 +133,24 @@ describe("the sources in chatReducer", () => {
     expect(state.sources).toEqual({ turnId: "q1", open: 0 });
   });
 
-  it("keeps showing them while another question gets its answer", () => {
+  it("keeps showing them while another question waits for its answer", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    expect(asked(showing, "q2").sources).toEqual({ turnId: "q1", open: 0 });
+  });
+
+  it("moves on to a new answer, with nothing open", () => {
     const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
 
     const state = chatReducer(asked(showing, "q2"), { type: "answered", id: "q2", answer: answer() });
 
-    expect(state.sources).toEqual({ turnId: "q1", open: 0 });
+    expect(state.sources).toEqual({ turnId: "q2", open: null });
+  });
+
+  it("stays empty after a new answer if nothing was shown", () => {
+    const state = chatReducer(asked(answered, "q2"), { type: "answered", id: "q2", answer: answer() });
+
+    expect(state.sources).toBeNull();
   });
 
   it("opens one passage at a time, and closes the open one when it's clicked again", () => {
@@ -223,6 +236,24 @@ describe("askErrorKey", () => {
     ["INTERNAL_ERROR", "failed"],
   ])("turns %s into %s", (code, key) => {
     expect(askErrorKey(code)).toBe(key);
+  });
+});
+
+describe("citedFirst", () => {
+  it("puts the cited passages first, keeping relevance order and each one's place", () => {
+    const found = [
+      { ...GARDEN, chunk_id: "a", relevance: 0.61, cited: false },
+      { ...GARDEN, chunk_id: "b", relevance: 0.58, cited: true },
+      { ...GARDEN, chunk_id: "c", relevance: 0.5, cited: false },
+      { ...GARDEN, chunk_id: "d", relevance: 0.4, cited: true },
+    ];
+
+    expect(citedFirst(found).map(({ passage, index }) => [passage.chunk_id, index])).toEqual([
+      ["b", 1],
+      ["d", 3],
+      ["a", 0],
+      ["c", 2],
+    ]);
   });
 });
 
