@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done) and v62 (6b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done) and v63 (6c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v62
+> **Version:** v63
 > **Last updated:** 2026-11-09
 
 ---
@@ -658,16 +658,16 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|
 | **6a** ✅ | API: passages for documents without titles, a title with nothing under it no longer a passage, and a script that rebuilds the passages of ready documents |
 | **6b** ✅ | API: the similarity threshold, set from the scores of the new passages, and the refusal without the model in the language of the question |
-| **6c** | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Where the contact channel comes from is decided when it starts |
+| **6c** ✅ | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Test my bot and Conversations tell the two refusals apart. The contact channel moves to Phase 8, with the screen that configures it |
 | **6d** | API: the isolation test through the chat and the tenant cleanup tests |
 | **6e** | CI on GitHub, approved 2026-11-09, and rule 18 updated |
 
 - [x] **Passages for documents without titles, first** (6a; added 2026-11-07, found while recording an episode; done 2026-11-09). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
   - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. A chip no longer cuts its section when there's room (v60); once passages change, check whether a section that only repeats the document's title is worth showing. A Word document's title with nothing under it becomes a passage of its own and takes a place among those retrieved (found 2026-11-09); the Markdown extractor already skips it.
 - [x] Similarity threshold (6b; `SIMILARITY_THRESHOLD`, 0.30 to start; Phase 7 calibrates it). *(2026-11-09)*
-- [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
-- [ ] Reply for "off topic".
-- [ ] The bot's voice, in the same new prompt version as the two replies above (found in recordings, 2026-11-07): it says "abren" in Spanish and "we are open" in English. Proposal: first person plural, speaking as the business.
+- [x] Reply for "on topic, but not documented" (6c). The contact channel moves to Phase 8 (decided 2026-11-09): no business can configure one until the Assistant screen. *(2026-11-09)*
+- [x] Reply for "off topic" (6c). *(2026-11-09)*
+- [x] The bot's voice, in the same new prompt version as the two replies above (6c; found in recordings, 2026-11-07): first person plural, speaking as the business, in both languages. *(2026-11-09)*
 - Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
 - [ ] Isolation test between businesses, end to end through the chat (retrieval's own isolation tests arrive in 5a).
 - [ ] Tenant cleanup on a reused connection (added 2026-11-05, from feedback on X). Today one test checks business A → commit → no business on the same backend. Two more, as regression guards, since `set_config(..., true)` should already make both safe: A → commit → B on the same connection sees only B's rows; A → rollback (or an exception mid-request) → no business sees nothing.
@@ -696,6 +696,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [ ] **Pro** plan checkout via Polar from the same Clerk account + webhooks that turn access on/off.
 - [ ] CTA in the demo: "Create your assistant" → sign-up → payment.
 - [ ] Customer dashboard: create their business after payment (until then it's created on the first dashboard visit, Phase 4), upload documents, configure name and greeting (in both languages), test their bot.
+- [ ] Contact channel in Assistant, added to the "on topic, but not documented" reply and never to the off-topic one (section 6; moved from Phase 6 on 2026-11-09). The off-topic reply and hint name the business once it has a name (design 2b).
 - [ ] Channel for the business's customers: **public link** (`askit.site/c/<business>`) + **embeddable widget** for websites (`<script>`). See 5.5.
 - [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance.
 - [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized). Saved to the user's account, applied with a CSS variable (`--card-shadow`) and changes instantly, without reloading.
@@ -1210,6 +1211,19 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest (310 tests) pass. The web didn't change.
 
   Next: 6c (the two replies and the bot's voice). Where the contact channel comes from is decided when it starts. Follow-up: copy v62 to the Spanish plan.
+
+- **2026-11-09 (v63)** — Sub-phase 6c done, on the branch `feat/6-guardrails`. Askit now tells "not in the documents" from "off topic", and the bot speaks as the business in both languages.
+  - **Two refusals:** prompt `answer.v2` says whether a question it can't answer is off topic. Below the threshold counts as off topic (6b). Any other failure, such as an invented citation or an invalid reply, counts as "not in the documents", so the owner sees it. No migration: the kind comes from the reason each message already stores.
+  - **Off-topic reply and hint (design 2b):** "Solo puedo responder con la información de este negocio, y eso no aparece en ella." / "I can only answer with this business's information, and that isn't in it." The design names the business; there's no name until Phase 8.
+  - **Test my bot and Conversations follow design 2b:** a grey dot and its hint for off topic, with "See passages found" and no "Go to Documents"; the answer filter now has four options; each conversation counts both kinds, and its detail tags them.
+  - **The contact channel moves to Phase 8** (Carlos's decision): nobody can configure one until the Assistant screen, and code for an always-empty channel would never run.
+  - **The bot's voice:** first person plural for what the business does ("abrimos", "we accept"), and what the customer does stays about the customer ("puedes pedir"). Refusals keep the assistant's voice ("mi base de datos").
+  - **Prompt checked** with the 55 questions of 6b against DeepSeek, nothing stored, since there's no question set until Phase 7: 54 as labelled. The other, "¿Hacen envíos a Leticia?", was answered "No hacemos domicilios", which the documents do say. Reading the answers found two faults, fixed in the prompt before accepting it: "No aceptamos bitcoin" from a list of payment methods that doesn't mention it (a "no" now needs a passage that says no), and "las alitas las pedimos" (the customer orders them).
+  - **Source chip:** when there's no room the file name is cut first, as decided in v50. v60 had made both shorten at once.
+  - **Checked in the browser** against the local web and API, Neon `dev`, DeepSeek and Voyage: an off-topic, an undocumented and a documented question; the Conversations filter and tags; English, a 390 px width and dark mode in Conversations; a chip with a long section at several widths.
+  - **Checks:** web: lint, type check, i18n (762 keys), Vitest (178 tests) and the production build pass. API: ruff, format and mypy pass; pytest: 331 of 332 passed and one failed on a connection timeout to Neon, `tests/documents/test_rls.py`, whose 9 tests pass when run again on their own.
+
+  Next: 6d (the isolation test through the chat and the tenant cleanup tests). Follow-up: copy v63 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
