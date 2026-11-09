@@ -17,11 +17,13 @@ from pydantic import SecretStr
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
+from askit_api.chat.router import get_llm_provider
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.documents.constants import EMBEDDING_DIMENSIONS
 from askit_api.documents.router import get_embedding_provider, get_file_storage
+from askit_api.llm.base import LlmCompletion, LlmError
 from askit_api.main import create_app
 
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
@@ -104,9 +106,12 @@ class FakeEmbeddings:
 
     def __init__(self) -> None:
         self.calls: list[list[str]] = []
+        self.queries: list[str] = []
         # Set by a test: awaited in the middle of a call, or raised by it.
         self.during_call: Callable[[], Awaitable[None]] | None = None
         self.error: Exception | None = None
+        # Set by a test: the vector every question gets.
+        self.query_vector: list[float] | None = None
 
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         self.calls.append(list(texts))
@@ -115,6 +120,43 @@ class FakeEmbeddings:
         if self.error is not None:
             raise self.error
         return [[float(len(text))] * EMBEDDING_DIMENSIONS for text in texts]
+
+    async def embed_query(self, text: str) -> list[float]:
+        self.queries.append(text)
+        if self.error is not None:
+            raise self.error
+        return self.query_vector or [float(len(text))] * EMBEDDING_DIMENSIONS
+
+
+class FakeLlm:
+    """Stands in for DeepSeek (rules, 18). Each call takes the next reply of
+    its kind: with passages in the prompt, or without documents."""
+
+    model = "deepseek-flash"
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str]] = []
+        self.with_documents_replies: list[str] = []
+        self.without_documents_replies: list[str] = []
+        # Set by a test: raised by every call, as if DeepSeek couldn't be reached.
+        self.error: LlmError | None = None
+
+    async def complete_json(self, *, system: str, user: str, max_tokens: int) -> LlmCompletion:
+        self.calls.append((system, user))
+        if self.error is not None:
+            raise self.error
+        replies = (
+            self.with_documents_replies if "<passage" in user else self.without_documents_replies
+        )
+        return LlmCompletion(
+            content=replies.pop(0) if replies else "",
+            model=self.model,
+            finish_reason="stop",
+            input_tokens=1000,
+            cached_input_tokens=0,
+            output_tokens=100,
+            latency_ms=5,
+        )
 
 
 def make_settings(database_url: str | None = None) -> Settings:
@@ -133,6 +175,9 @@ def make_settings(database_url: str | None = None) -> Settings:
         max_storage_mb=TEST_STORAGE_MB,
         # Never used: tests replace the provider with FakeEmbeddings.
         voyage_api_key=SecretStr("test-voyage-key"),
+        # Never used: tests replace the provider with FakeLlm.
+        deepseek_api_key=SecretStr("test-deepseek-key"),
+        deepseek_model="deepseek-flash",
     )
 
 
@@ -147,11 +192,19 @@ def embeddings() -> FakeEmbeddings:
 
 
 @pytest.fixture
-async def app(storage: InMemoryStorage, embeddings: FakeEmbeddings) -> AsyncIterator[FastAPI]:
+def llm() -> FakeLlm:
+    return FakeLlm()
+
+
+@pytest.fixture
+async def app(
+    storage: InMemoryStorage, embeddings: FakeEmbeddings, llm: FakeLlm
+) -> AsyncIterator[FastAPI]:
     app = create_app(make_settings(TEST_APP_DATABASE_URL))
     app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
     app.dependency_overrides[get_file_storage] = lambda: storage
     app.dependency_overrides[get_embedding_provider] = lambda: embeddings
+    app.dependency_overrides[get_llm_provider] = lambda: llm
     # Runs the lifespan, so the app's engine is disposed after each test.
     async with app.router.lifespan_context(app):
         yield app
@@ -182,7 +235,12 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
     """
     engine = create_engine(migrated_database_url)
     async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE waitlist_entries, businesses, documents, chunks"))
+        await connection.execute(
+            text(
+                "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
+                " suggested_questions"
+            )
+        )
     yield engine
     await engine.dispose()
 

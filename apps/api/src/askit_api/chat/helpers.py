@@ -1,0 +1,90 @@
+"""Pure rules of the answer (rules, 9): what the model sees, and what Askit
+accepts from it."""
+
+import re
+import zlib
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from typing import Literal
+
+from askit_api.chat.constants import REFUSALS
+from askit_api.chat.schemas import ModelAnswer
+from askit_api.core.i18n import Locale
+from askit_api.retrieval.repository import RetrievedChunk
+
+# Why an answer became the fixed refusal; logged, never shown.
+type RefusalReason = Literal[
+    "NO_PASSAGES", "INVALID_OUTPUT", "NOT_ANSWERABLE", "NO_CITATION", "INVENTED_CITATION"
+]
+
+
+@dataclass(frozen=True)
+class CheckedAnswer:
+    answer: str
+    # The quote of each cited passage, by its index in the retrieved list;
+    # None when the model's quote isn't in the passage.
+    quotes: dict[int, str | None]
+
+
+def describe_location(location: Mapping[str, object]) -> str:
+    """Where a passage is, for the model: "page 2", "sheet Platos, row 14"…"""
+    match location.get("kind"):
+        case "page":
+            return f"page {location.get('page')}"
+        case "slide":
+            return f"slide {location.get('slide')}"
+        case "row" if location.get("sheet"):
+            return f"sheet {location.get('sheet')}, row {location.get('row')}"
+        case "row":
+            return f"row {location.get('row')}"
+        case "section":
+            return f"section {location.get('section')}"
+        case _:
+            return "whole document"
+
+
+def question_block(question: str) -> str:
+    return f"<question>\n{question}\n</question>"
+
+
+def build_user_message(passages: Sequence[RetrievedChunk], question: str) -> str:
+    """The numbered passages, then the question, each marked as data."""
+    blocks = [
+        f'<passage number="{number}" source="{passage.source_name}, '
+        f'{describe_location(passage.location)}">\n{passage.content}\n</passage>'
+        for number, passage in enumerate(passages, start=1)
+    ]
+    return "\n\n".join([*blocks, question_block(question)])
+
+
+def find_quote(content: str, quote: str) -> str | None:
+    """The quote as it appears in the passage, even if the model changed its
+    spacing or line breaks; None if it isn't there."""
+    words = quote.split()
+    if not words:
+        return None
+    match = re.search(r"\s+".join(re.escape(word) for word in words), content)
+    return match.group(0) if match else None
+
+
+def check_answer(answer: ModelAnswer, passages: Sequence[str]) -> CheckedAnswer | RefusalReason:
+    """Accepts an answer only if it cites the passages it was given (rules,
+    17). A citation of anything else, or none, turns it into the refusal."""
+    if not answer.answerable or not answer.answer.strip():
+        return "NOT_ANSWERABLE"
+    if not answer.citations:
+        return "NO_CITATION"
+    quotes: dict[int, str | None] = {}
+    for citation in answer.citations:
+        index = citation.passage - 1
+        if not 0 <= index < len(passages):
+            return "INVENTED_CITATION"
+        quotes[index] = quotes.get(index) or find_quote(passages[index], citation.quote)
+    return CheckedAnswer(answer=answer.answer.strip(), quotes=quotes)
+
+
+def refusal_text(locale: Locale, question: str) -> str:
+    """One of the refusal's variants, so it doesn't always sound the same; the
+    same question always gets the same one."""
+    variants = REFUSALS[locale]
+    return variants[zlib.crc32(question.encode()) % len(variants)]

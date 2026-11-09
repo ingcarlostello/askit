@@ -1,0 +1,34 @@
+import { getTranslations } from "next-intl/server";
+import { Card, Skeleton } from "@/components/ui";
+import { TestBotColumns } from "./TestBotColumns";
+
+// Shaped like the chat card and, on desktop, the sources beside it while the
+// page loads (design 2b).
+export async function TestBotSkeleton() {
+  const t = await getTranslations("testBot");
+
+  return (
+    <div role="status" aria-label={t("loading")}>
+      <TestBotColumns
+        chat={
+          <Card className="flex flex-col gap-4">
+            <Skeleton className="h-6 w-40" />
+            <Skeleton className="h-3 w-64 max-w-full" />
+            <Skeleton className="ml-auto h-11 w-2/5 rounded-lg" />
+            <Skeleton className="h-24 w-4/5 rounded-lg" />
+            <Skeleton className="mt-4 h-13 w-full" />
+          </Card>
+        }
+        sources={
+          <Card className="flex flex-col gap-4">
+            <Skeleton className="h-6 w-24" />
+            <Skeleton className="h-3 w-48 max-w-full" />
+            {[0, 1, 2, 3].map((row) => (
+              <Skeleton key={row} className="h-16 w-full rounded-lg" />
+            ))}
+          </Card>
+        }
+      />
+    </div>
+  );
+}

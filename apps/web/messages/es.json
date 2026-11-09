@@ -207,6 +207,8 @@
       }
     },
     "icons": {
+      "back": "Volver",
+      "newChat": "Nuevo chat",
       "overview": "Resumen",
       "documents": "Documentos",
       "conversations": "Conversaciones",
@@ -1017,7 +1019,8 @@
         "invalidName": "Su nombre no se puede usar. Cámbialo y vuelve a subirlo.",
         "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites o sube un archivo más pequeño.",
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
-        "failed": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo."
+        "network": "No se pudo subir. Revisa tu conexión e inténtalo de nuevo.",
+        "failed": "Algo falló de nuestro lado. Inténtalo de nuevo en un momento."
       }
     },
     "paste": {
@@ -1038,7 +1041,7 @@
         "textTooLong": "El texto es demasiado largo: hasta {maxChars, number} caracteres.",
         "noRoom": "No cabe en tus {limit, number} MB. Elimina un documento que ya no necesites.",
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
-        "failed": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+        "failed": "No se pudo guardar: algo falló de nuestro lado. Inténtalo de nuevo en un momento."
       }
     },
     "delete": {
@@ -1052,6 +1055,151 @@
         "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
         "failed": "No se pudo eliminar. Inténtalo de nuevo en un momento."
       }
+    }
+  },
+  "testBot": {
+    "metaTitle": "Probar mi bot · Askit",
+    "title": "Probar mi bot",
+    "loading": "Cargando el chat de prueba",
+    "loadError": "No pudimos cargar tus documentos. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "noDocuments": {
+      "title": "Todavía no tienes documentos listos.",
+      "detail": "Tu asistente responde solo con lo que dicen tus documentos. Sube tu carta, tus horarios o tus preguntas frecuentes y vuelve a probarlo.",
+      "action": "Ir a Documentos"
+    },
+    "chat": {
+      "title": "Chat de prueba",
+      "subtitle": "Privado · no cuenta para tus preguntas del mes",
+      "newChat": "Nuevo chat",
+      "log": "Mensajes del chat de prueba",
+      "introTitle": "Pruébalo antes que tus clientes",
+      "introDetail": "Tu asistente responde solo con {count, plural, one {tu # documento listo} other {tus # documentos listos}} y muestra de dónde sale cada respuesta.",
+      "searching": "Buscando en tus documentos…",
+      "sources": "Fuentes",
+      "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
+      "seePassages": "Ver pasajes encontrados",
+      "goToDocuments": "Ir a Documentos",
+      "mode": "Modo de respuesta",
+      "modeDocuments": "Con documentos",
+      "modeSideBySide": "Lado a lado",
+      "withDocuments": "Con tus documentos",
+      "withoutDocuments": "Sin documentos",
+      "inventedHint": "Inventada · sin fuente. Tus clientes nunca reciben esta respuesta.",
+      "withoutDocumentsFailed": "Esta vez no se pudo generar la respuesta sin documentos.",
+      "usage": "{seconds, number, ::.0} s · {tokens, plural, one {# token} other {# tokens}} · {cost}"
+    },
+    "composer": {
+      "label": "Tu pregunta",
+      "placeholder": "Pregunta como un cliente…",
+      "send": "Enviar"
+    },
+    "suggestions": {
+      "from": "Sugeridas a partir de tus documentos",
+      "label": "Preguntas sugeridas"
+    },
+    "errors": {
+      "title": "Tu asistente no pudo responder",
+      "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+      "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
+      "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+      "retry": "Reintentar"
+    },
+    "sources": {
+      "title": "Fuentes",
+      "subtitle": "De dónde sale cada respuesta",
+      "for": "Para «{question}»",
+      "found": "{found, plural, one {# pasaje encontrado} other {# pasajes encontrados}} · {cited, plural, =0 {ninguno citado} one {# citado} other {# citados}}",
+      "empty": "Haz una pregunta y luego haz clic en una fuente para ver el pasaje de donde sale.",
+      "refusalNote": "Ninguno de estos pasajes responde la pregunta, así que tu asistente lo dijo en vez de adivinar.",
+      "cited": "Citado",
+      "close": "Cerrar fuentes",
+      "relevance": "Relevancia",
+      "relevanceNote": "La relevancia va de 0 a 1: qué tan cerca está un pasaje de la pregunta. Tu asistente solo puede citar estos pasajes.",
+      "compareNote": "La respuesta sin documentos no usó ninguno de estos pasajes."
+    }
+  },
+  "citations": {
+    "short": {
+      "page": "pág. {page}",
+      "slide": "diapositiva {slide}",
+      "row": "fila {row}",
+      "sheetRow": "{sheet}, fila {row}",
+      "section": "{section}"
+    },
+    "long": {
+      "page": "Página {page}",
+      "slide": "Diapositiva {slide}",
+      "row": "Fila {row}",
+      "sheetRow": "Hoja «{sheet}» · fila {row}",
+      "section": "Sección «{section}»"
+    }
+  },
+  "conversations": {
+    "metaTitle": "Conversaciones · Askit",
+    "title": "Conversaciones",
+    "loading": "Cargando conversaciones",
+    "loadError": "No pudimos cargar tus conversaciones. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "list": {
+      "title": "Todas las conversaciones",
+      "subtitle": "Las más recientes primero"
+    },
+    "filters": {
+      "channel": "Canal",
+      "channels": {
+        "all": "Todos los canales",
+        "test": "Chats de prueba"
+      },
+      "answer": "Respuesta",
+      "answers": {
+        "all": "Todas",
+        "answered": "Con fuente",
+        "refused": "No está en los documentos"
+      }
+    },
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "channel": {
+      "test": "Prueba"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "row": {
+      "info": "{languages} · {count, plural, one {# pregunta} other {# preguntas}}",
+      "answered": "{count, plural, one {# con fuente} other {# con fuente}}",
+      "refused": "{count, plural, one {# no está en los documentos} other {# no están en los documentos}}"
+    },
+    "empty": {
+      "title": "Todavía no hay conversaciones.",
+      "detail": "Prueba tu asistente y tus chats aparecerán aquí. Los chats de tus clientes se suman cuando compartas tu asistente.",
+      "action": "Abrir Probar mi bot"
+    },
+    "noMatch": "Ninguna conversación coincide con estos filtros.",
+    "detail": {
+      "back": "Volver a conversaciones",
+      "loading": "Cargando la conversación",
+      "loadError": "No pudimos cargar esta conversación. Inténtalo de nuevo en un momento.",
+      "notFound": "Esta conversación ya no está disponible.",
+      "title": {
+        "test": "Chat de prueba"
+      },
+      "who": {
+        "test": "Tú"
+      },
+      "when": "{day}, {time}",
+      "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",
+      "sources": "Fuentes",
+      "refused": "No está en tus documentos",
+      "passageFrom": "{file} · {location}",
+      "alsoWithout": "También respondida sin documentos",
+      "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
+      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes ni llegan a Preguntas sin responder."
     }
   }
 }

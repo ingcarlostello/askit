@@ -188,8 +188,11 @@ describe("uploadErrorKey", () => {
     ["STORAGE_LIMIT_REACHED", ".pdf", "noRoom"],
     ["REQUEST_TOO_LARGE", ".pdf", "noRoom"],
     ["UNAUTHORIZED", ".pdf", "signedOut"],
-    ["NETWORK_ERROR", ".pdf", "failed"],
+    // No answer reached the browser: the only case that blames the connection.
+    ["NETWORK_ERROR", ".pdf", "network"],
+    // The API answered with an error of its own: on Askit's side.
     ["INTERNAL_ERROR", ".pdf", "failed"],
+    ["HTTP_ERROR", ".pdf", "failed"],
   ])("%s for %j shows %s", (code, extension, expected) => {
     expect(uploadErrorKey(code, extension)).toBe(expected);
   });
@@ -200,7 +203,9 @@ describe("pasteErrorKey", () => {
     ["STORAGE_LIMIT_REACHED", "noRoom"],
     ["REQUEST_TOO_LARGE", "noRoom"],
     ["UNAUTHORIZED", "signedOut"],
+    // The web's server calls the API, so the owner's connection isn't the cause.
     ["NETWORK_ERROR", "failed"],
+    ["INTERNAL_ERROR", "failed"],
     ["VALIDATION_ERROR", "failed"],
   ])("%s shows %s", (code, expected) => {
     expect(pasteErrorKey(code)).toBe(expected);

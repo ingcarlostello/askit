@@ -14,6 +14,7 @@ export { EmptyState } from "./EmptyState";
 export { IconButton } from "./IconButton";
 export { appIcons, type AppIconName } from "./icons";
 export { SegmentedControl } from "./SegmentedControl";
+export { Select } from "./Select";
 export { SideMenu, type SideMenuItem } from "./SideMenu";
 export { Skeleton } from "./Skeleton";
 export { StatusBadge, type Status } from "./StatusBadge";

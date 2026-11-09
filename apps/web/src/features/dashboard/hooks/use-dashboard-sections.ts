@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { appIcons } from "@/components/ui";
 import { usePathname } from "@/i18n/navigation";
 import { DASHBOARD_SECTIONS } from "../dashboard.constants";
+import { isCurrentPath } from "../dashboard.helpers";
 
 export type DashboardSection = {
   key: string;
@@ -28,6 +29,6 @@ export function useDashboardSections(): DashboardSection[] {
     shortLabel: t(`${key}.short`),
     icon: appIcons[icon],
     href,
-    isActive: href !== null && (pathname === href || pathname.startsWith(`${href}/`)),
+    isActive: href !== null && isCurrentPath(pathname, href),
   }));
 }

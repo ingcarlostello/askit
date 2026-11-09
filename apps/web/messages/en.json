@@ -207,6 +207,8 @@
       }
     },
     "icons": {
+      "back": "Back",
+      "newChat": "New chat",
       "overview": "Overview",
       "documents": "Documents",
       "conversations": "Conversations",
@@ -1017,7 +1019,8 @@
         "invalidName": "Its name can’t be used. Rename it and upload it again.",
         "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need, or upload a smaller file.",
         "signedOut": "Your session has ended. Reload the page and sign in again.",
-        "failed": "It couldn’t be uploaded. Check your connection and try again."
+        "network": "It couldn’t be uploaded. Check your connection and try again.",
+        "failed": "Something went wrong on our side. Try again in a moment."
       }
     },
     "paste": {
@@ -1038,7 +1041,7 @@
         "textTooLong": "The text is too long: up to {maxChars, number} characters.",
         "noRoom": "It doesn’t fit in your {limit, number} MB. Delete a document you no longer need.",
         "signedOut": "Your session has ended. Reload the page and sign in again.",
-        "failed": "It couldn’t be saved. Check your connection and try again."
+        "failed": "It couldn’t be saved: something went wrong on our side. Try again in a moment."
       }
     },
     "delete": {
@@ -1052,6 +1055,151 @@
         "signedOut": "Your session has ended. Reload the page and sign in again.",
         "failed": "It couldn’t be deleted. Try again in a moment."
       }
+    }
+  },
+  "testBot": {
+    "metaTitle": "Test my bot · Askit",
+    "title": "Test my bot",
+    "loading": "Loading the test chat",
+    "loadError": "We couldn’t load your documents. Try again in a moment.",
+    "retry": "Try again",
+    "noDocuments": {
+      "title": "You don’t have any ready documents yet.",
+      "detail": "Your assistant answers only with what your documents say. Upload your menu, opening hours or FAQs, then come back to test it.",
+      "action": "Go to Documents"
+    },
+    "chat": {
+      "title": "Test chat",
+      "subtitle": "Private · doesn’t count toward your monthly questions",
+      "newChat": "New chat",
+      "log": "Test chat messages",
+      "introTitle": "Try it before your customers do",
+      "introDetail": "Your assistant answers only with your {count, plural, one {# ready document} other {# ready documents}} and shows where each answer comes from.",
+      "searching": "Searching your documents…",
+      "sources": "Sources",
+      "refusalHint": "Not in your documents. If your customers ask it, add it to one.",
+      "seePassages": "See passages found",
+      "goToDocuments": "Go to Documents",
+      "mode": "Answer mode",
+      "modeDocuments": "With documents",
+      "modeSideBySide": "Side by side",
+      "withDocuments": "With your documents",
+      "withoutDocuments": "Without documents",
+      "inventedHint": "Made up · no source. Your customers never get this answer.",
+      "withoutDocumentsFailed": "The answer without documents couldn’t be made this time.",
+      "usage": "{seconds, number, ::.0} s · {tokens, plural, one {# token} other {# tokens}} · {cost}"
+    },
+    "composer": {
+      "label": "Your question",
+      "placeholder": "Ask like a customer would…",
+      "send": "Send"
+    },
+    "suggestions": {
+      "from": "Suggested from your documents",
+      "label": "Suggested questions"
+    },
+    "errors": {
+      "title": "Your assistant couldn’t answer",
+      "failed": "Something went wrong on our side. Try again in a moment.",
+      "network": "It couldn’t be sent. Check your connection and try again.",
+      "conversationLost": "This chat is no longer available. Try again to start a new one.",
+      "signedOut": "Your session has ended. Reload the page and sign in again.",
+      "retry": "Try again"
+    },
+    "sources": {
+      "title": "Sources",
+      "subtitle": "Where each answer comes from",
+      "for": "For “{question}”",
+      "found": "{found, plural, one {# passage found} other {# passages found}} · {cited, plural, =0 {none cited} other {# cited}}",
+      "empty": "Ask a question, then click a source to see the passage it comes from.",
+      "refusalNote": "None of these passages answers the question, so your assistant said so instead of guessing.",
+      "cited": "Cited",
+      "close": "Close sources",
+      "relevance": "Relevance",
+      "relevanceNote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
+      "compareNote": "The answer without documents didn’t use any of these passages."
+    }
+  },
+  "citations": {
+    "short": {
+      "page": "p. {page}",
+      "slide": "slide {slide}",
+      "row": "row {row}",
+      "sheetRow": "{sheet}, row {row}",
+      "section": "{section}"
+    },
+    "long": {
+      "page": "Page {page}",
+      "slide": "Slide {slide}",
+      "row": "Row {row}",
+      "sheetRow": "Sheet “{sheet}” · row {row}",
+      "section": "Section “{section}”"
+    }
+  },
+  "conversations": {
+    "metaTitle": "Conversations · Askit",
+    "title": "Conversations",
+    "loading": "Loading conversations",
+    "loadError": "We couldn’t load your conversations. Try again in a moment.",
+    "retry": "Try again",
+    "list": {
+      "title": "All conversations",
+      "subtitle": "Newest first"
+    },
+    "filters": {
+      "channel": "Channel",
+      "channels": {
+        "all": "All channels",
+        "test": "Test chats"
+      },
+      "answer": "Answer",
+      "answers": {
+        "all": "All",
+        "answered": "With source",
+        "refused": "Not in documents"
+      }
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "channel": {
+      "test": "Test"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "row": {
+      "info": "{languages} · {count, plural, one {# question} other {# questions}}",
+      "answered": "{count, plural, one {# with source} other {# with source}}",
+      "refused": "{count, plural, one {# not in documents} other {# not in documents}}"
+    },
+    "empty": {
+      "title": "No conversations yet.",
+      "detail": "Test your assistant and your chats show up here. Your customers’ chats join them when you share your assistant.",
+      "action": "Open Test my bot"
+    },
+    "noMatch": "No conversations match these filters.",
+    "detail": {
+      "back": "Back to conversations",
+      "loading": "Loading the conversation",
+      "loadError": "We couldn’t load this conversation. Try again in a moment.",
+      "notFound": "This conversation isn’t available anymore.",
+      "title": {
+        "test": "Test chat"
+      },
+      "who": {
+        "test": "You"
+      },
+      "when": "{day}, {time}",
+      "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",
+      "sources": "Sources",
+      "refused": "Not in your documents",
+      "passageFrom": "{file} · {location}",
+      "alsoWithout": "Also answered without documents",
+      "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
+      "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
     }
   }
 }

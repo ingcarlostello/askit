@@ -4,7 +4,7 @@ import asyncio
 import logging
 from collections.abc import Sequence
 from itertools import batched
-from typing import Final
+from typing import Final, Literal
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -24,6 +24,10 @@ TEXTS_PER_REQUEST: Final = 128
 RETRY_DELAYS: Final = (2.0, 10.0, 30.0)
 RETRYABLE_STATUSES: Final = frozenset({429, 500, 502, 503, 504})
 TIMEOUT: Final = httpx.Timeout(60.0, connect=5.0)
+
+# Voyage adds a different retrieval prompt to documents and to questions, so a
+# question lands close to the passages that answer it.
+type InputType = Literal["document", "query"]
 
 
 class _Embedding(BaseModel):
@@ -64,16 +68,19 @@ class VoyageEmbeddings:
         # One request at a time: gentler on the rate limits than all at once.
         vectors: list[list[float]] = []
         for batch in batched(texts, TEXTS_PER_REQUEST, strict=False):
-            vectors.extend(await self._embed(batch))
+            vectors.extend(await self._embed(batch, "document"))
         return vectors
 
-    async def _embed(self, texts: tuple[str, ...]) -> list[list[float]]:
+    async def embed_query(self, text: str) -> list[float]:
+        (vector,) = await self._embed((text,), "query")
+        return vector
+
+    async def _embed(self, texts: tuple[str, ...], input_type: InputType) -> list[list[float]]:
         response = await self._post(
             {
                 "input": list(texts),
                 "model": MODEL,
-                # Voyage adds a retrieval prompt for documents; questions use "query".
-                "input_type": "document",
+                "input_type": input_type,
                 "output_dimension": self._dimensions,
             }
         )
@@ -86,7 +93,12 @@ class VoyageEmbeddings:
             len(item.embedding) != self._dimensions for item in items
         ):
             raise EmbeddingError("response does not match the texts")
-        logger.info("voyage_embeddings texts=%s tokens=%s", len(texts), body.usage.total_tokens)
+        logger.info(
+            "voyage_embeddings input_type=%s texts=%s tokens=%s",
+            input_type,
+            len(texts),
+            body.usage.total_tokens,
+        )
         return [item.embedding for item in items]
 
     async def _post(self, payload: dict[str, object]) -> httpx.Response:

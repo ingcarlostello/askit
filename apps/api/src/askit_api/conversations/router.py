@@ -1,0 +1,54 @@
+from typing import Annotated, Any
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from askit_api.businesses.dependencies import get_current_business
+from askit_api.businesses.models import Business
+from askit_api.conversations.constants import ConversationChannel
+from askit_api.conversations.schemas import AnswerFilter, ConversationListOut, ConversationOut
+from askit_api.conversations.service import ConversationsService
+from askit_api.core.db import get_session
+from askit_api.core.errors import ErrorResponse
+
+router = APIRouter(prefix="/conversations", tags=["conversations"])
+
+# Any: FastAPI's `responses` mapping is untyped.
+_UNAUTHORIZED: dict[int | str, dict[str, Any]] = {
+    401: {"model": ErrorResponse, "description": "Missing or invalid session token"}
+}
+_NOT_FOUND: dict[int | str, dict[str, Any]] = {
+    404: {"model": ErrorResponse, "description": "CONVERSATION_NOT_FOUND"}
+}
+
+
+def get_conversations_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> ConversationsService:
+    return ConversationsService(session)
+
+
+CurrentBusiness = Annotated[Business, Depends(get_current_business)]
+Service = Annotated[ConversationsService, Depends(get_conversations_service)]
+
+
+@router.get("", responses=_UNAUTHORIZED)
+async def list_conversations(
+    business: CurrentBusiness,
+    service: Service,
+    channel: Annotated[ConversationChannel | None, Query()] = None,
+    answer: Annotated[AnswerFilter | None, Query()] = None,
+) -> ConversationListOut:
+    """The business's most recent conversations, optionally only one channel's,
+    or only those with an answered (or refused) question."""
+    conversations = await service.list(business.id, channel=channel, answer=answer)
+    return ConversationListOut(conversations=conversations)
+
+
+@router.get("/{conversation_id}", responses=_UNAUTHORIZED | _NOT_FOUND)
+async def get_conversation(
+    conversation_id: UUID, business: CurrentBusiness, service: Service
+) -> ConversationOut:
+    """A conversation's questions in order, each with its answer and citations."""
+    return await service.get(business.id, conversation_id)

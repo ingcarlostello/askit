@@ -20,10 +20,16 @@ src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
 ├── businesses/    the owner's business (GET /businesses/me)
+├── chat/          Test my bot (POST /chat/test): the answer with its sources, or the fixed refusal
+├── conversations/ the questions and answers kept per conversation, also the usage record (GET /conversations)
 ├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
 ├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
+├── llm/           LlmProvider protocol + DeepSeek (the only module that calls DeepSeek), prices
+├── prompts/       versioned prompts (answer.v1.md, …)
+├── retrieval/     the similarity search per business (ADR 0006)
 ├── storage/       FileStorage protocol + Cloudflare R2 (the only module that imports boto3)
+├── suggestions/   the suggested questions, written by DeepSeek from the passages (GET /suggested-questions)
 └── waitlist/      router → service → repository, plus models, schemas, constants
 migrations/        Alembic (the owner role runs them; the app connects as askit_app)
 tests/             Mirrors src/
@@ -78,6 +84,37 @@ The task takes only ids, so running it twice changes nothing. A document replace
 `GET /documents` queues again that business's documents whose task was lost, for example in a restart: 2 minutes queued, or 15 processing. Details: `docs/adr/0003-background-document-processing.md`.
 
 **Size guard:** no request may be bigger than the storage allowance plus 64 KB (`413 REQUEST_TOO_LARGE`), and a body without a declared length is refused (`411`).
+
+## Test my bot
+
+`POST /chat/test` answers the owner's question the way the bot will answer customers:
+
+1. **Search:** the question is embedded with Voyage (`query` mode) and compared with the business's passages; the 5 closest come back with their relevance and their document's format, which the sources panel labels (ADR 0006). With none, the answer is the fixed refusal and DeepSeek isn't called.
+2. **Answer:** DeepSeek writes JSON with prompt `answer.v1`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
+3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown). A sentence that isn't in its passage only loses its highlight.
+4. **Side by side** (`"mode": "side_by_side"`): the same question also goes to DeepSeek without documents (prompt `answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
+
+5. **Stored:** the question and its answer go into a test conversation, a new one unless the request sends `conversation_id`. The search's read transaction ends before DeepSeek is called, and the message is written in a transaction of its own, so no database connection waits on the model.
+
+Each answer carries its tokens, latency and cost in micro-USD, at the peak or off-peak price of its moment (`llm/pricing.py`). Test questions count toward no limit.
+
+## Conversations
+
+`GET /conversations` lists the business's 50 most recent conversations, newest first, with their first question and counts; `?channel=test` and `?answer=answered|refused` filter them. `GET /conversations/{id}` returns its questions in order, each with its answer and citations.
+
+- **Tables:** `conversations` and `messages`, with Row-Level Security and composite keys like `documents` and `chunks`. `askit_app` can't change or delete a message.
+- **Usage record (rules, 17):** each message keeps its answer's model, prompt version, number of LLM calls, tokens, cost and latency. The answer without documents of a side-by-side question keeps its own, in `without_documents`.
+- **Citations are copies:** each cited passage is stored as it was shown, so a conversation keeps its sources when a document is replaced or deleted.
+- **No visitor data** (plan, 6.1).
+
+## Suggested questions
+
+`GET /suggested-questions?locale=es` returns up to four questions the business's documents answer, in that language, for Test my bot (design 2b).
+
+- **Written once for each state of the passages:** each set is stored with a fingerprint of the business's passages (an md5 of their ids) and its prompt version. When no set matches the passages as they are now, DeepSeek writes one with prompt `suggested_questions.v1`, in English and Spanish at once. So the first request after a document changes waits for that call, a few seconds, and going back to earlier passages (a document added, then deleted) reuses their set.
+- **What the model reads:** a sample, since all the documents don't fit in one call. The first passage of each document, then the second of each, newest documents first, up to 12 passages and 8,000 characters.
+- **Checks:** a reply that isn't the expected JSON gets one more try. A question stays only if it names a passage the model was given, comes in both languages, fits a pill (80 characters) and repeats no other. A reply still invalid after the retry is stored as an empty set, since the same passages would get the same reply. If DeepSeek can't be reached, nothing is stored, and the next request tries again.
+- **Table:** `suggested_questions`, with Row-Level Security. One row per set, which is also that call's usage record (model, prompt version, calls, tokens, cost and latency); `askit_app` can't change or delete one.
 
 ## Waitlist
 

@@ -1,0 +1,25 @@
+import type { components } from "@/lib/api/schema";
+
+// From the API's OpenAPI schema, never described by hand (rules, 7).
+export type ConversationSummary = components["schemas"]["ConversationSummaryOut"];
+export type Conversation = components["schemas"]["ConversationOut"];
+export type Message = components["schemas"]["MessageOut"];
+export type Citation = components["schemas"]["CitationOut"];
+export type ConversationChannel = components["schemas"]["ConversationChannel"];
+export type AnswerFilter = components["schemas"]["AnswerFilter"];
+// A language a question was answered in.
+export type Language = components["schemas"]["Locale"];
+
+// The list's filters, from the URL: none set lists every conversation.
+export type ConversationFilters = { channel?: ConversationChannel; answer?: AnswerFilter };
+
+// The conversations of one day in the owner's time zone, newest first.
+export type DayGroup = {
+  // Today and yesterday by name; older days by their date.
+  day: "today" | "yesterday" | "earlier";
+  // A moment of that day, to write its date.
+  date: Date;
+  // From another year: its date also says the year.
+  isPastYear: boolean;
+  conversations: ConversationSummary[];
+};

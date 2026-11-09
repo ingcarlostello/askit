@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test) and v44 (Phase 4 finished) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done) and v57 (5g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04
-> **Version:** v44
-> **Last updated:** 2026-11-04
+> **Version:** v57
+> **Last updated:** 2026-11-07
 
 ---
 
@@ -209,7 +209,7 @@ When the monthly question limit is reached (10.3), the chat is blocked and the v
 **Implementation (don't rely on the prompt alone):**
 1. **Similarity threshold in retrieval:** if no chunk passes the threshold, the LLM isn't called → fixed reply, zero generation cost.
 2. **Strict system prompt:** answer only with the retrieved context.
-3. **Structured output** (JSON): answer + `answerable: true/false` + IDs of the cited chunks.
+3. **Structured output** (JSON): answer + `answerable: true/false` + IDs of the cited chunks, each with the exact sentence it relies on, which the chat highlights (design 2b).
 4. **Validate citations:** check that every cited chunk exists in the retrieved context.
 
 > ⚠️ The threshold is calibrated with the evaluation set (Phase 7): too high rejects valid questions, too low lets noise through.
@@ -525,8 +525,9 @@ Navigation (mobile and tablet details below):
 
 Screens:
 - [x] Waitlist landing (v4 in the canvas, with "waitlist" / "live" modes).
-- [ ] Chat (customer view) with the sources panel.
-- [ ] With / without RAG comparison view.
+- [x] Chat with the sources panel. *(2b, approved 2026-11-05: canvas "Askit · Fase 2b · Chat"; the demo and the widget reuse the panel without relevance or cost)*
+- [x] With / without RAG comparison view. *(2b, 2026-11-05)*
+- [x] Conversations, list and detail. *(2b, 2026-11-05)*
 - [ ] Widget: floating bubble + chat window (desktop and mobile browser).
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [ ] Business settings (includes the contact channel).
@@ -540,9 +541,9 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What is designed | Before |
 |---|---|---|
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
-| **2b** | Chat (customer view) with the sources panel; "not in the documents" and off-topic states | Phase 5 |
-| **2c** | With / without RAG comparison (Test my bot) and the demo business selector | Phases 5 and 7 |
-| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget | Phase 8 |
+| **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
+| **2c** | Demo business selector | Phase 7 |
+| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
 
@@ -610,27 +611,66 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
 
 ### Phase 5 — RAG chat with sources
-- [ ] Top-k retrieval filtered by `business_id`.
-- [ ] Answer with clickable citations (document + chunk).
-- [ ] Suggested questions.
-- [ ] Side-by-side **with / without RAG** comparison mode.
-- [ ] Answer streaming (optional).
 
-**Done when:** a documented question is answered correctly with its source visible.
+**Split into sub-phases (decided 2026-11-05).** The design comes first (2b) and is approved before any code. Then each sub-phase is a reviewable commit; they all live on the branch `feat/5-rag-chat` and reach `main` at the close of the phase, once production is configured.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **2b** ✅ | Design: the chat with the sources panel, its refusal states, Test my bot with the comparison, and Conversations (see Phase 2). Approved on 2026-11-05: canvas "Askit · Fase 2b · Chat" |
+| **5a** ✅ | API: the question's embedding (Voyage, `query` mode) and top-k retrieval with pgvector, filtered by `business_id` inside the query and by Row-Level Security, each tested on its own. The LLM provider: DeepSeek over its HTTP API, with JSON output, behind `LlmProvider` |
+| **5b** ✅ | API: the answer with sources for Test my bot. Versioned prompts (with and without documents); structured output (the answer, whether it could answer, the cited passages, each with the exact sentence it relies on) validated with one retry; only retrieved passages can be cited, and an answer that cites anything else, or nothing, becomes the fixed refusal; a sentence that isn't in its passage only loses its highlight; the refusal in EN / ES when the model can't answer; cost in micro-USD. Test my bot also gets the retrieved passages with their relevance, refusals included. Modes: with documents, or with and without documents side by side (2b). Checked against DeepSeek |
+| **5c** ✅ | API: conversations and their messages, with Row-Level Security. Every answer records its model, prompt version, tokens, cost and latency (the usage record of the architecture rules, 17). List and open conversations; a question asked side by side also keeps its answer without documents |
+| **5d1** ✅ | Web: Test my bot's chat as designed in 2b, after splitting the old 5d in two (approved 2026-11-07). The page and its link among the tools; ask and get the answer with its sources as chips; the refusal with its hint; searching, an error with "Try again", first use and no ready documents. The question goes through a server action with a longer timeout than the API client's 10 seconds. The source chip grows to 40 px, the touch minimum |
+| **5d2** ✅ | API + web: the sources panel. A chip opens its passage with the sentence highlighted, beside the chat on desktop and in a bottom sheet on tablet and mobile; under a refusal, "See passages found" and "Go to Documents". The API adds each passage's document format, for its label (decided 2026-11-07) |
+| **5h** ✅ | Web, plus an API test: two fixes found while recording an episode (added 2026-11-07), done before 5e so its new error messages follow them. **A rejected file's notice in view:** wherever the file came from (the upload zone at the bottom of the page on mobile, "Replace" on a row), the page jumps to the notice when it's out of view. **A server error doesn't blame the connection:** uploading a file, pasting a text and loading Test my bot say the problem is on Askit's side; only a browser upload that got no answer says "Check your connection", and the test chat says it only when the browser is offline. A test pins the API's readable 500 (`INTERNAL_ERROR` with its CORS header) |
+| **5e** ✅ | Web: with and without documents side by side, the retrieved passages with their relevance, and each answer's latency, tokens and cost, shown under the answer |
+| **5f1** ✅ | Web: Conversations as designed in 2b, after splitting the old 5f in two (approved 2026-11-07). The section and its page; the list grouped by day in the owner's time zone, with a channel filter and an answer filter in the URL (three answer options until Phase 6 tells the two refusals apart); empty, no matches, error and loading. The browser's time zone, kept in a cookie, until Account has one (Phase 8) |
+| **5f2** ✅ | Web: a conversation's detail, its id in the URL: beside the list from tablet up, its own screen on mobile; each answer's citations, which open their passage; the refusal's tag; folded, the answer without documents of a question asked side by side; the test chats' note |
+| **5g** ✅ | API + web: suggested questions. Askit proposes up to 4 questions that the business's documents answer, in English and Spanish in one model call, written again the first time Test my bot opens after the documents change; Test my bot shows them in the dashboard's language, under its welcome and then above the question box, and a click asks one |
+| **Close** | Production: a DeepSeek key and the new variables in Railway, the migration on Neon `main`, a check on askit.site; merge into `main` |
+
+- [x] Top-k retrieval filtered by `business_id` (5a). *(2026-11-05)*
+- [x] Answer with clickable citations (document + chunk) (5b, 5d1, 5d2). *(2026-11-07)*
+- [x] Citation validation, moved from Phase 6 (5b). *(2026-11-05)*
+- [x] Side-by-side **with / without RAG** comparison mode (5b, 5e). *(2026-11-07)*
+- [x] Dashboard sections Test my bot and Conversations (5d–5f). *(2026-11-07)*
+- [x] Suggested questions (5g). *(2026-11-07)*
+- Answer streaming moves to Phase 7 (decided 2026-11-05): an answer is checked (its format and its citations) before it's shown, which can't be done while it streams. It comes back only if the measured latency calls for it.
+
+**Decisions (2026-11-05):**
+- **Each question is answered on its own:** the earlier questions of the thread aren't used to search or to answer. Follow-up questions ("and on Sundays?") join the Phase 7 question set.
+- **Exact search per business, with no vector index:** 10 MB per account is at most a few thousand passages, and an approximate index filtered by business can leave results out. Measured in 5a and recorded in an ADR.
+- **DeepSeek** is called over its HTTP API with `httpx`, like Voyage, without its SDK. The model is a variable (`DEEPSEEK_MODEL`). Confirmed in DeepSeek's documentation in 5a: the model is `deepseek-flash` (V4.1 Flash), called with thinking off (DeepSeek turns it on by default) and JSON output; prices in 10.3.
+- **Without documents** exists only in Test my bot, marked as a made-up answer (red border; architecture rules, 17).
+- **Test chats are their own channel:** Conversations shows them marked as tests, with a channel filter; the demo (Phase 7), the widget and the link (Phase 8) join later. They never count toward the monthly limit and never reach Uncovered questions.
+- **Suggested questions** are proposed by Askit from the documents (one small LLM call when the documents change). In Phase 8 the owner can edit them in Assistant; La Terraza's are fixed in Phase 7.
+- **The 10 test questions per day stay in Phase 8:** the dashboard is invite-only until then, and the prepaid DeepSeek balance caps the spending.
+
+**Needs from Carlos:** approving 2b; at the start of 5b, a DeepSeek account with about USD 5 of balance (about 3,000 answers by the estimate in 10.3) and a development key; a production key at the close.
+
+**Done when:** on askit.site, with a synthetic La Terraza document, a question it answers gets the right answer with its source visible, in Spanish and in English; clicking the source shows the passage; the same question without documents shows next to it, marked as made up; and the exchange is listed in Conversations. Tests show that retrieval never crosses businesses, through the query filter or through Row-Level Security on its own.
 
 ### Phase 6 — Guardrails
+- [ ] **Passages for documents without titles, first** (added 2026-11-07, found while recording an episode). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
 - [ ] Similarity threshold.
 - [ ] Reply for "on topic, but not documented", with the business's contact channel if configured (section 6).
 - [ ] Reply for "off topic".
-- [ ] Citation validation.
-- [ ] Isolation test between businesses.
+- Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
+- [ ] Isolation test between businesses, end to end through the chat (retrieval's own isolation tests arrive in 5a).
+- [ ] Tenant cleanup on a reused connection (added 2026-11-05, from feedback on X). Today one test checks business A → commit → no business on the same backend. Two more, as regression guards, since `set_config(..., true)` should already make both safe: A → commit → B on the same connection sees only B's rows; A → rollback (or an exception mid-request) → no business sees nothing.
+- [ ] **CI on GitHub** (proposed 2026-11-05, to approve when the phase starts). The repo is on GitHub since Phase 4 (pull requests #2 and #3), but there is no CI, and the architecture rules (18) still say "no remote yet". Today, without `TEST_DATABASE_URL` and `TEST_APP_DATABASE_URL`, the database tests are skipped, so `uv run pytest` can pass with no Row-Level Security policy tested. Proposal:
+  - A GitHub Actions workflow that runs the checks of the architecture rules (20) for `apps/web` and `apps/api` on every pull request.
+  - The API tests against a Postgres + pgvector service container, with the owner role and `askit_app` created as on Neon, so no Neon credentials go to GitHub. It also avoids the ~6-minute runs and the connections Neon drops mid-test (v38, v47).
+  - In CI, a missing database fails the run instead of skipping its tests.
+  - Rule 18 is updated in the same commit.
 
 **Done when:** the dinosaur question and a nonexistent policy are rejected without making anything up.
 
 ### Phase 7 — Evaluation + public demo
-- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic and attempts to mix businesses.
+- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses, and follow-ups that depend on the previous question (Phase 5 answers each question on its own).
 - [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
 - [ ] Repeatable script to compare configurations (chunking, top-k, model).
+- [ ] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05).
 - [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate (an owner allowlist or the subscription): otherwise every signed-up user gets a business.
 - [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3).
 - [ ] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (this phase) and updated in Phase 8. See 7.3.
@@ -723,8 +763,8 @@ Prices are set after validating the scope with potential clients (they depend on
 | On reaching the limit | The chat is blocked until the next billing cycle. The visitor sees "Chat isn't available right now", without the contact channel. The owner gets an email and a dashboard notice at **80%** and **100%** |
 | Spam | **1 hour** block (see below) |
 
-**Calculation of the 2,000 questions** (prices checked on 2026-10-21):
-- **LLM:** DeepSeek V4.1 Flash costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours; off-peak it's half. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
+**Calculation of the 2,000 questions** (prices checked on 2026-10-21, and again on 2026-11-05):
+- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
 - **Embeddings:** Voyage, within the free plan.
 - **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
 - **Result:** of USD 19.99, ≈ USD 18 remain; minus 3.2 for the LLM, ≈ **USD 15 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone.
@@ -786,6 +826,15 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Embeddings with **1024 dimensions** (`voyage-4` default). *(2026-11-04)*
 - [x] Phase 4 reaches `main` at its close; the dashboard is **invite-only** in Clerk until Phase 8. *(2026-11-04)*
 - [x] PDF library: **`pypdf`** (BSD); `pymupdf` is AGPL-3.0 (ADR 0002). *(2026-11-04)*
+- [x] Phase 5 split into the design sub-phase 2b, sub-phases 5a–5g and a production close; 2b also designs Test my bot's comparison (moved from 2c) and Conversations. *(2026-11-05)*
+- [x] No answer streaming in Phase 5: an answer is checked before it's shown. Streaming moves to Phase 7, only if latency calls for it. *(2026-11-05)*
+- [x] Each question is answered on its own in Phase 5; follow-ups join the Phase 7 question set. *(2026-11-05)*
+- [x] Conversations shows the test chats from Phase 5, marked as tests; the customer channels join in Phases 7 and 8. *(2026-11-05)*
+- [x] Suggested questions in Phase 5: proposed by Askit from the documents; the owner can edit them in Phase 8. *(2026-11-05)*
+- [x] The 10 test questions per day stay in Phase 8. *(2026-11-05)*
+- [x] Design 2b approved (canvas "Askit · Fase 2b · Chat"): a source opens its passage with the sentence the answer relies on highlighted, an exact quote the model returns with each citation; a quote that isn't in its passage only loses its highlight. *(2026-11-05)*
+- [x] Test my bot has two modes, with documents and side by side; the answer without documents only shows next to the real one, marked in red. *(2026-11-05)*
+- [x] Each answer stores its cost in micro-USD when it's written, at the peak or off-peak price of that moment, instead of computing it each time it's shown. *(2026-11-05)*
 - [ ] Renewal price of the askit.site domain: left for later.
 - [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
 
@@ -849,6 +898,246 @@ Prices are set after validating the scope with potential clients (they depend on
     - Copy v44 to the Spanish plan.
 
   Next: Phase 5 (RAG chat with sources).
+
+- **2026-11-05 (v45)** — Phase 5 expanded into the design sub-phase 2b, sub-phases 5a–5g and a production close, with the code on the branch `feat/5-rag-chat`. Design 2b now also covers Test my bot with the with / without comparison (moved from 2c, which keeps only the demo business selector) and Conversations, which no sub-phase designed; the test chat's daily cap is designed in 2d. Citation validation moves from Phase 6 to 5b, because the chat can only show citations it has checked. Decisions: no answer streaming in Phase 5 (it moves to Phase 7, only if latency calls for it); each question is answered on its own, and follow-ups join the Phase 7 question set; exact search per business with no vector index (ADR in 5a); DeepSeek over its HTTP API, its model in `DEEPSEEK_MODEL`; Conversations shows the test chats, marked as tests; suggested questions proposed by Askit from the documents; the 10 test questions per day stay in Phase 8. The architecture rules (17) get a note: each check before the LLM applies from the phase that builds it. Needs from Carlos: approving 2b; a DeepSeek account with about USD 5 of balance and a development key at the start of 5b. Next: 2b. Follow-up: copy v45 to the Spanish plan.
+
+- **2026-11-05 (v46)** — Sub-phase 2b approved: Test my bot and Conversations are designed in a new canvas, "Askit · Fase 2b · Chat" (23 boards, EN / ES). Test my bot shows an answer with sources, a "not in the documents" refusal and an off-topic question on desktop, tablet and mobile, plus the mobile sources sheet; the side-by-side comparison; and the first use with suggested questions, no ready documents, searching, error and loading. Conversations shows its list and detail on desktop, tablet and mobile, and its empty, loading and error states. Decisions:
+  - **Highlighted sentence:** a source opens its passage with the sentence the answer relies on highlighted. The model returns that sentence, an exact quote, with each citation (5b); a quote that isn't in its passage only loses its highlight. The architecture rules (17) now say so.
+  - **Two modes:** "With documents" and "Side by side". The answer without documents only shows next to the real one, with a red border and "Made up · no source", so 5b no longer has a without-documents-only mode.
+  - **Latency, tokens and cost** go under each answer, instead of the dark card of the concept.
+  - **Refusals in Test my bot:** "See passages found" shows what Askit found and its relevance; "Go to Documents" leads to adding what's missing.
+  - **Sources panel:** beside the chat on desktop, a bottom sheet on tablet and mobile. Relevance and cost only show in Test my bot; the demo and the widget will reuse the panel without them.
+  - **Source chip:** from 28 to 40 px, the touch minimum; white inside the bubble and dark while its passage is open. It's a Phase 1 component, changed in 5d.
+  - **Conversations:** a channel filter and an answer filter, conversations grouped by day, test chats marked "Test", and a question asked side by side keeps its answer without documents, folded in the detail (5c stores it). Until Phase 6 tells the two refusals apart, the answer filter has three options.
+
+  As in 2a, the canvas is drawn in light mode only; dark mode comes from the tokens and is checked in code. Its latency, token and cost figures are examples. Next: 5a. Follow-up: copy v46 to the Spanish plan.
+
+- **2026-11-05 (v47)** — Sub-phase 5a done, on the branch `feat/5-rag-chat`. The API can now find a business's passages for a question, and its LLM provider is ready for 5b; no endpoint uses them yet.
+  - **The question's embedding:** Voyage `voyage-4` in `query` mode, the same model as the chunks, which use `document` mode.
+  - **The search:** the 5 passages closest to the question, by cosine distance, with relevance = 1 − distance. It looks only in the business and only among chunks embedded with the question's model, and the id breaks ties. Exact search with no vector index, measured and recorded in ADR 0006: 3.5 ms for 1,000 chunks and 27 ms for 8,000 (a 10 MB plain-text account), on the 0.25 CU compute.
+  - **Isolation, each barrier tested on its own:**
+    - **Query filter alone:** as the owner role, which Row-Level Security doesn't apply to, the query's filter keeps out another business's passage identical to the question.
+    - **Row-Level Security alone:** as `askit_app`, the same search with no filter finds only the bound business's passages, and nothing when no business is bound.
+  - **DeepSeek:** `LlmProvider` and its DeepSeek client over HTTP with `httpx`.
+    - **The call:** JSON output, thinking off and temperature 0. Each call returns its tokens (cached input included) and its latency.
+    - **Retries:** rate limits, server errors and network failures are retried twice, after 1 and 3 seconds. A 402 (balance used up) is never retried.
+    - **Checked in DeepSeek's documentation on 2026-11-05:** the models are `deepseek-flash` (V4.1 Flash) and `deepseek-v4-pro`; thinking is on unless the request turns it off; the prices of 10.3 are unchanged, half off outside the peak hours.
+  - **Tests:** 159 passing on the Neon `test` branch, the API as `askit_app`.
+    - **Missing URLs:** both test URLs were missing from `apps/api/.env`. `TEST_DATABASE_URL` (the owner) came from Neon, and `TEST_APP_DATABASE_URL` from the password script, which rotated `askit_app`'s password on the `test` branch only.
+    - **A dropped connection:** a first full run had 3 failures and 1 error, all from connections Neon closed in the middle of a test, in document tests this sub-phase didn't touch. They passed when run again, and so did a second full run.
+  - **For 5b:**
+    - `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` arrive with the endpoint that uses them, and so does Carlos's development key.
+    - Proposal for the cost in micro-USD: the peak or off-peak price of the moment of the answer. Chinese public holidays aren't tracked, so an answer on one counts at the peak price, never below what it cost.
+
+  Next: 5b. Follow-up: copy v47 to the Spanish plan.
+
+- **2026-11-05 (v48)** — Sub-phase 5b done, on the branch `feat/5-rag-chat`. `POST /chat/test` answers Test my bot's questions; the web uses it in 5d.
+  - **The answer:** the 5 closest passages (5a) go to DeepSeek `deepseek-flash` with the versioned prompt `answer.v1`, which treats the passages and the question as data. DeepSeek answers in JSON:
+    - the answer;
+    - whether it could answer;
+    - the question's language;
+    - each cited passage, with the exact sentence the answer relies on.
+
+    A reply that isn't that JSON gets one more try.
+  - **Citation validation (moved from Phase 6):**
+    - **What becomes the refusal:** an answer that can't answer, cites nothing, or cites a passage it wasn't given. It turns into the fixed refusal ("That's not in my database." / "I don't have information about that in my documents."), in the question's language. The reason is logged, never shown.
+    - **Waiting:** the refusal variant that names the business waits for business names (Phase 8).
+    - **Quotes:** a sentence that isn't in its passage only loses its highlight.
+    - **No passages:** with none found, the refusal comes without calling DeepSeek.
+  - **Side by side:** the question also goes to DeepSeek without documents (`answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
+  - **What it returns:**
+    - every passage found, with its relevance, whether it's cited and its sentence;
+    - per answer: the tokens (cached included), the latency and the cost in micro-USD.
+
+    The cost is computed when the answer is written, at the peak or off-peak price of that moment (decided: stored, not computed each time it's shown). Storing the answers is 5c.
+  - **New variables:** `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` (`deepseek-flash` or `deepseek-v4-pro`, the models whose price the API knows). Both are in `.env.example` and in `DEPLOYMENT.md`, which gets a DeepSeek section. Carlos's development key is in `apps/api/.env`. The web's API types are regenerated.
+  - **Checked against DeepSeek** on Neon `dev`, with a synthetic La Terraza document deleted afterwards. Five questions:
+    - "¿Tienen opciones vegetarianas?" and "Do you have vegetarian options?" were answered citing "Del huerto" with its exact sentence. The English answer came from the Spanish passage.
+    - "¿Tienen parqueadero?" and "When did the dinosaurs go extinct?" got the refusal in their language. Without documents, the parking question got a made-up "Sí, contamos con parqueadero".
+    - "Can I bring my dog?" was answered in English, citing "Mascotas".
+    - **Time and cost:** each answer took 1.6–2.3 s and cost 187–370 micro-USD at peak (about 660 input tokens). The answer without documents added about 70 micro-USD.
+    - **Top relevance:** 0.55–0.58 for the questions the documents answer, 0.41 for the parking question and 0.19 for the dinosaurs. It's a first data point for the Phase 6 threshold.
+  - **Tests:** 203 passing.
+    - **A fixed test:** a sign-in test built its "not yet valid" token when the tests were collected. With the new tests, the suite took long enough for that token to become valid; the test now builds it when it runs.
+    - **Dropped connections:** Neon closed connections mid-test twice more. A query left behind blocked the next test's cleanup until it was ended (`test` branch only).
+  - **Follow-up:** the connections Neon closes from this machine make the suite flaky. If it keeps happening, a local Postgres with pgvector would make it faster and steadier (already noted in v38).
+
+  Next: 5c (conversations and their messages). Follow-up: copy v48 to the Spanish plan.
+
+- **2026-11-07 (v49)** — Sub-phase 5c done, on the branch `feat/5-rag-chat`. Test my bot's questions are stored, and the API lists and opens conversations; the web shows them in 5f.
+  - **Tables (migration 0005):**
+    - `conversations`: its channel (only `test` until Phases 7–8) and the time of its last message.
+    - `messages`: one row per question.
+
+    Both have Row-Level Security and composite keys, like `documents` and `chunks`. `askit_app` can add messages but never change or delete them. The migration ran on Neon `dev`, and its downgrade was checked there.
+  - **Each message keeps:**
+    - the question;
+    - the answer or the refusal, with its language and the refusal's reason (never shown);
+    - a copy of each cited passage, so the conversation keeps its sources when a document is replaced or deleted;
+    - its usage: model, prompt version, number of LLM calls, tokens, cost and latency.
+
+    Messages are the usage record of the architecture rules (17). A question asked side by side also keeps its answer without documents, with its own usage. No visitor data is stored (plan, 6.1).
+  - **API:**
+    - **`POST /chat/test`** takes an optional `conversation_id` and returns the ids; without one, it starts a new chat (the "New chat" button). A conversation that isn't one of the business's test chats returns `CONVERSATION_NOT_FOUND` (404) before DeepSeek is called.
+    - **Transactions:** the search's read transaction ends before DeepSeek is called. The message is written in a transaction of its own, with the conversation locked, so two questions can't take the same place.
+    - **`GET /conversations`** lists the 50 most recent, with their first question, counts and languages. It filters by channel, and by answered or refused.
+    - **`GET /conversations/{id}`** returns the questions in order, with their citations.
+  - **A bug the real check found:** a question not asked side by side stored a JSON `null` instead of SQL `NULL`, so a usage query would have counted it as compared. A test now checks it in SQL, and the column stores SQL `NULL`.
+  - **Checked against DeepSeek** on Neon `dev`, with the synthetic document (deleted afterwards): two questions in one conversation, the second side by side. The list and the detail read them back correctly. On a Saturday the off-peak price applied, and the cached input brought the first answer down to 110 micro-USD.
+  - **Tests:** 217 passing. The isolation of conversations and messages is tested through the query filter and through Row-Level Security, each on its own. The full run took 18 minutes against Neon from this machine; it took about 6 in Phase 4.
+  - **Web:** the API types are regenerated; lint, type check, i18n and Vitest pass.
+
+  Next: 5d (Test my bot's chat on the web). Follow-up: copy v49 to the Spanish plan.
+
+- **2026-11-07 (v50)** — Sub-phase 5d1 done, on the branch `feat/5-rag-chat`, after splitting the old 5d in two (approved): 5d1 is Test my bot's chat and 5d2 the sources panel. The owner can now ask on the web and see each answer with its sources.
+  - **The page** `/[locale]/test`, linked from the tools rail and the side menu, which mark the open tool. It counts the ready documents on the server: with none, it sends the owner to Documents; if the API fails, it shows the error with "Try again".
+  - **The chat** follows 2b:
+    - the question box (52 px, up to the API's 1,000 characters) and the "New chat" button;
+    - first use, with the number of ready documents;
+    - "Searching your documents…" while the answer comes;
+    - the answer with a chip per cited passage: the file and where in it (page, slide, sheet and row, or section);
+    - the refusal with its amber border and a hint for the owner: "Not in your documents. If your customers ask it, add it to one.";
+    - an error with "Try again", except when the session has ended, where only signing in again helps.
+  - **How a question travels:** a server action checks it with Zod and sends it to `POST /chat/test` with the owner's session and a 60-second timeout (the API client's is 10 s). The chat keeps its `conversation_id`, so the next questions join the same conversation; if that conversation is gone, the next question starts a new one.
+  - **Decisions:**
+    - **Each visit starts a new chat.** Earlier chats are opened from Conversations (5f).
+    - **One refusal hint until Phase 6**, which tells "not in the documents" and off-topic apart.
+    - **The source chip is a label until 5d2**, when it becomes the button that opens its passage. It grows to 40 px, the touch minimum. When it doesn't fit, the file name is cut first: the location is what tells two chips of the same document apart.
+  - **Fixed after the browser check:**
+    - on a phone, two chips of the same document looked the same, because the location was the part that got cut (the chip rule above);
+    - the Spanish placeholder didn't fit on a phone: now "Pregunta como un cliente…";
+    - sending with the button, "Try again" and "New chat" left the focus on the page, because each one disables or removes the button that had it; it now goes back to the question box;
+    - in development, Next.js logged every server action with its arguments, so the questions (and the waitlist's emails) reached the terminal. Turned off in `next.config.ts` (architecture rules, 16).
+  - **Checked in the browser** with a real account against the local API and web, Neon `dev` and DeepSeek, with a synthetic La Terraza document deleted afterwards (the two test conversations stay in `dev`): no ready documents, first use, an answer in Spanish and one in English, the refusal, an answer citing two sections, the API stopped (the chat's error with "Try again", and the page's), "New chat", dark mode, and mobile (390 px) and tablet (834 px).
+    - **Time and cost:** five questions, 99–171 micro-USD each and 659 in all, at the off-peak price of a Saturday. DeepSeek took 1.9–3.0 s. The whole question took 3.4–6.4 s through the server action, and 8 s right after the API restarted.
+  - **Checks:** lint, type check, i18n (681 keys) and Vitest (116 tests) pass. New tests cover the chat's state, the location labels, the error codes, the question's validation and the tools' open link. The API didn't change.
+
+  Next: 5d2 (the sources panel). Follow-up: copy v50 to the Spanish plan.
+
+- **2026-11-07 (v51)** — Sub-phase 5d2 done, on the branch `feat/5-rag-chat`. Each source in Test my bot now opens its passage, with the sentence the answer relies on highlighted.
+  - **The sources panel (design 2b):** beside the chat on desktop; a bottom sheet on tablet (centered, up to 640 px) and on mobile.
+    - Empty until a source is clicked. Then, for that question, every passage found in order of relevance, each with its document's format, name and place, the cited ones marked "Cited".
+    - One passage open at a time, with its text and the highlighted sentence.
+    - Under a refusal, the panel adds "None of these passages answers the question…", and the chat offers "See passages found" and "Go to Documents".
+  - **The API adds the format** (decided 2026-11-07, Carlos's choice among three options): the search joins each passage with its document, and `PassageOut` carries `format`. The sub-phase was planned as web only; the other options were taking the format from the documents list the page loads (owner pages only) or dropping the label.
+  - **Decisions:**
+    - **The panel changes on a click**, as its empty text says: a new answer doesn't replace what it shows. "New chat" empties it.
+    - **Kept in view on desktop:** the panel sticks to the top while the chat scrolls, and scrolls on its own when it's taller than the screen.
+    - **Focus:** a source moves the focus to its open passage ("See passages found", to the panel); closing the sheet gives it back to the source.
+    - **Relevance, latency, tokens and cost stay in 5e**, as planned: 5d2 is the panel the demo and the widget will reuse without them.
+    - `CitedPassage` (Phase 1) gets an `on` option: white inside a grey row.
+  - **Checked in the browser** with a real account against the local API and web, Neon `dev` and DeepSeek, with a synthetic La Terraza document deleted afterwards (the test conversations stay in `dev`): a chip opening its passage, one passage open at a time, a refusal with "See passages found" and "Go to Documents", the sheet on mobile (390 px) and tablet (834 px) closed with its button and with Escape, English, dark mode, "New chat", and the page with no documents. The loading skeleton wasn't seen: the page loads too fast.
+    - **Fixed:** the format label reached screen readers in lowercase ("md"), because only CSS made it uppercase.
+    - **Time and cost:** four questions, 70–139 micro-USD each and 410 in all, at the off-peak price. DeepSeek took 2.1–2.7 s.
+  - **Checks:** API: ruff, mypy and pytest (217 tests) pass, and the web's API types are regenerated. Web: lint, type check, i18n (696 keys) and Vitest (127 tests) pass. New tests cover the panel's state in the reducer and the highlight.
+
+  Next: 5e (side by side, relevance and each answer's usage). Follow-up: copy v51 to the Spanish plan.
+
+- **2026-11-07 (v52)** — Three failures found while recording an episode, added to the plan (Carlos's decision). Checked in the code: all three still happened.
+  - **Sub-phase 5h (new, before 5e):** a rejected file's notice is brought into view, and a server error no longer says "Check your connection" (uploading a file, pasting a text, loading Test my bot). The API side was already right: a 500 reaches the browser as `INTERNAL_ERROR`. Before 5e so the new screens' error messages follow the fix.
+  - **Phase 6, first item:** passages for PDFs and plain text without titles, today one per page or per file below 1,500 characters. Before the similarity threshold, which depends on the passages' scores. How to split is decided when the phase starts.
+
+  Next: 5h. Follow-up: copy v52 to the Spanish plan.
+
+- **2026-11-07 (v53)** — Sub-phase 5h done, on the branch `feat/5-rag-chat`. The two failures from the episode are fixed: a rejected file's notice comes into view, and a server error no longer tells the owner to check their connection.
+  - **A rejected file's notice in view:** when a file is turned down, at once by the browser or by the API after it uploads, the page jumps to its notice if it's out of view; if it's already in view, nothing moves. Only the copy shown at that width moves (the mobile header or "Add documents").
+  - **A server error doesn't blame the connection** (EN / ES):
+    - Uploading a file: "Check your connection" only when the request got no answer (`NETWORK_ERROR`). Any error the API answers with, a 500 included, says "Something went wrong on our side. Try again in a moment."
+    - Pasting a text and loading Test my bot: the web's server is the one that calls the API, so they always say the problem is on Askit's side.
+    - **The test chat** (added at the kick-off, Carlos's decision): when its question couldn't even be sent, it said "on our side" even with the browser offline. Now an offline browser gets "It couldn't be sent. Check your connection…"; an online one keeps "on our side" (our server down, a new deploy).
+  - **A test for the API's readable 500** (added at the kick-off, Carlos's decision): `tests/core/test_errors.py` checks that an unexpected error answers 500 with `INTERNAL_ERROR` and the CORS header, and that its message stays out of the log. Without the header the browser hides the response and the web can only guess "network"; a throwaway script showed the header disappears if CORS goes inside the error middleware. No API code changed.
+  - **Deviations:**
+    - **An instant jump, not a smooth scroll:** the plan used the page's smooth scrolling. In Chrome, when the notice appears above the screen, scroll anchoring shifts the page and can cancel a smooth scroll halfway: it did in 3 of 5 tries, one of them started a frame later. The instant jump worked every time.
+    - **The log test turns its logger back on:** migrating the test database runs Alembic's `fileConfig` in the same process, which disables every logger that already exists. The test passed alone and failed in the full run until it re-enabled that logger while it runs.
+  - **Checked in the browser** (Chrome, local API and web, Neon `dev`). The window couldn't be resized, so mobile and tablet ran in a 390 px and an 834 px frame of the same page:
+    - Mobile: from the bottom of the page, a renamed photo (`foto.pdf`, turned down by the API) and a `.png` (turned down at once, three times) bring the notice into view; with the notice already in view, the page doesn't move. Tablet and desktop: the same in "Add documents", also after "Replace" on a row.
+    - A real 500, with the local API pointed at a closed database port and no code changed: uploading, pasting a text and loading Test my bot say the problem is on Askit's side. With the API stopped, an upload says "Check your connection". With the web's server stopped, the test chat says "on our side"; with the browser simulated offline, "Check your connection". English, and a notice in dark mode.
+    - A synthetic document ("Horario de prueba") made the test chat available and was deleted afterwards; no question reached the API.
+  - **Checks:** API: ruff, format, mypy and pytest (219 tests) pass. Web: lint, type check, i18n (698 keys) and Vitest (131 tests) pass.
+  - **Follow-ups:**
+    - The web has no `error.tsx`: if a server action can't even be sent (pasting a text or deleting while offline), the error has nowhere to show (architecture rules, 15; it fits with Sentry in Phase 7).
+    - `migrations/env.py` could call `fileConfig(..., disable_existing_loggers=False)`, so migrating in the same process never silences the API's logs.
+
+  Next: 5e (side by side, relevance and each answer's usage). Follow-up: copy v53 to the Spanish plan.
+
+- **2026-11-07 (v54)** — Sub-phase 5e done, on the branch `feat/5-rag-chat`. Test my bot now shows what each answer took, and compares it with what the model says without documents.
+  - **"With documents / Side by side"** in the chat's header (the Phase 1 `SegmentedControl`). It applies to the next questions: each answer shows the way it was asked, and "Try again" asks the same way.
+  - **Side by side:** two columns from tablet up, one under the other on mobile: "With your documents" and "Without documents", the latter with its red border and "Made up · no source. Your customers never get this answer.". If that call fails, its column says so; the API leaves it out and still sends the real answer.
+  - **Under each answer**, the made-up one too: latency, tokens and cost ("1.9 s · 704 tokens · USD 0.00011"), in the user's language.
+  - **The sources panel:** each passage's relevance, as a number and a bar (dark when cited), with "Relevance goes from 0 to 1…" at the foot. Side by side, it adds "The answer without documents didn't use any of these passages."
+  - **Decisions:**
+    - **The mode lives in the page:** each visit starts with "With documents", as the chat starts new.
+    - **The cost with exactly two significant digits** ("0,000040 USD"), not the design's four fixed decimals: most answers cost a hundredth of a cent and would all read "0,0001". Always two, so costs side by side compare at a glance; an answer with no model call reads "0". The integer micro-USD reaches `Intl` as an exact decimal string, never a binary float (architecture rules, 14).
+  - **Checked in the browser** with a real account against the local API and web, Neon `dev` and DeepSeek, with a synthetic La Terraza document deleted afterwards (the test conversations stay in `dev`): an answer with documents and its usage; side by side, a refusal and two answers; the panel's relevance and both notes; English and mobile (390 px) in a frame of the same page, tablet (834 px) and dark mode. Every cost on screen matched the usage record.
+    - **Fixed during the check:** allowing up to two significant digits, 40 micro-USD read "0,00004" next to "0,000037"; now always two.
+    - **Time and cost:** four questions, three of them side by side: seven DeepSeek calls, 450 micro-USD in all. The answers took 1.8–2.6 s; without documents, 1.0–1.4 s.
+    - **Seen:** without documents, the model invented the parking ("Yes, we have parking…"), but about dogs and Mondays it said it didn't know and suggested asking the restaurant. The fixed label still says "Made up · no source"; "No source" alone would fit both cases (to decide).
+    - **Seen:** after a few idle minutes, loading Documents took 10.2 s and the web gave up at its 10-second limit ("We couldn't load your documents"); the API answered 200 with no error, and trying again worked. Most likely Neon waking up and reconnecting. Not from 5e; to look at before the close, since Neon `main` also sleeps.
+  - **Checks:** web: lint, type check, i18n (709 keys) and Vitest (142 tests) pass. New tests: each question's mode through failure and retry, the panel's comparison flag, the cost in both languages, and the question's mode validation. The API didn't change.
+
+  Next: 5f (Conversations). Follow-up: copy v54 to the Spanish plan.
+
+- **2026-11-07 (v55)** — Sub-phase 5f1 done, on the branch `feat/5-rag-chat`, after splitting the old 5f in two (approved): 5f1 is the list of conversations, 5f2 a conversation's detail. The Conversations section now opens.
+  - **The list (design 2b):** grouped by day ("Today", "Yesterday", then the date), newest first. Each conversation shows its first question, the time of its last message, its channel and languages, how many questions it has, and how many got a source or not, each as a dot with its words.
+  - **Filters in the URL:** a channel select (all, or test chats, the only channel until Phases 7–8) and an answer filter: All, With source, Not in documents (one kind of refusal until Phase 6). A value the list doesn't know is ignored. The API filters, so changing one loads the list again.
+  - **States:** no conversations yet (with "Open Test my bot"), no matches, loading, and an error that says the problem is on Askit's side, as decided in 5h.
+  - **The owner's time zone** (decided 2026-11-07, Carlos's choice among three options): the dashboard keeps the browser's zone in a cookie (`askit_tz`), and the server writes dates and times in it. Before the browser has told it, UTC, and the page is drawn again once. Account's zone replaces it in Phase 8. The other options were Bogotá for everyone, or UTC.
+  - **Also:**
+    - `apiGet` takes a path's query, typed from the API's OpenAPI.
+    - The load errors of Documents, Test my bot and now Conversations are one shared component, `LoadError`, extracted on its third copy (architecture rules, 2).
+    - `Select` (Phase 1) is now exported with the other base components.
+    - The answer filter wraps on a phone, as in the design: "No está en los documentos" didn't fit at 390 px.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with the test conversations from 5d1–5e (no DeepSeek call): both filters in the URL, alone and together; values the list doesn't know, ignored; times in Bogotá's zone from the cookie; Spanish and English; mobile (390 px) and tablet (834 px) in a frame of the same page; dark mode. Not seen: the empty list (the account has conversations), the error and the loading skeleton.
+    - **Seen, in development only:** a dev server started before the section's link was turned on kept drawing "Conversations" as a coming-soon tab on the server while the browser drew a link, so React reported a hydration error and drew that part again. The compiled code on disk was already right; restarting the dev server should clear it (to confirm).
+  - **Checks:** web: lint, type check, i18n (735 keys) and Vitest (160 tests) pass. New tests cover the grouping by day in the owner's zone (late at night, across a new year), the URL's filters and reading the time zone cookie. The API didn't change.
+
+  Next: 5f2 (a conversation's detail). Follow-up: copy v55 to the Spanish plan.
+
+- **2026-11-07 (v56)** — Sub-phase 5f2 done, on the branch `feat/5-rag-chat`. A conversation now opens in Conversations, with its citations.
+  - **The detail (design 2b):** beside the list from tablet up; on a phone, its own screen with "← Conversations", which keeps the filters. It shows the channel, who and when (in the owner's time zone), the languages and the number of questions. Then each question and its answer:
+    - each citation as a chip that opens its passage below the answer, as it was when the answer was written, with the sentence highlighted; one open at a time;
+    - a refusal's tag, "Not in your documents" (one kind of refusal until Phase 6);
+    - folded, "Also answered without documents", with the made-up answer and "Made up · no source. Only you saw it, in Test my bot.";
+    - for test chats, the note that they count toward nothing.
+  - **In the URL:** `?conversation=<id>`, next to the filters. Without one, wide screens show the newest; changing a filter closes the open one. A value that isn't an id is ignored; an id that isn't the business's says the conversation isn't available.
+  - **Decisions:**
+    - **No citation open at first**, as in Test my bot's panel: one click opens it.
+    - **Focus:** after the owner picks a conversation, the focus goes to its title, which on a phone also brings the detail into view. Never on the page's first load.
+    - **Shared:** the citations' place labels (`citations.short`, `citations.long`) and the highlight (`src/utils/citations.helpers.ts`) moved out of Test my bot, now that two sections use them (architecture rules, 4). `apiGet` also fills a path's parameters.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with the stored test chats (no DeepSeek call): the newest open by default; opening another, with the focus on its title; one citation open at a time, highlighted; the fold; the phone's screen and its way back; a filter change; a value that isn't an id and an id that doesn't exist; English and dark mode.
+  - **Checks:** web: lint, type check, i18n (749 keys) and Vitest (169 tests) pass. New tests cover the day of a single moment, the conversation's link with the filters, each language once, and the open conversation's id. The API didn't change.
+
+  Next: 5g (suggested questions). Follow-up: copy v56 to the Spanish plan.
+
+- **2026-11-07 (v57)** — Sub-phase 5g done, on the branch `feat/5-rag-chat`. Askit now suggests questions from the owner's documents, and in Test my bot a click asks one. It stayed one sub-phase, about 600 lines of code, at the limit (Carlos's choice at the kick-off; the recommendation was to split API and web).
+  - **API (`GET /suggested-questions?locale=…`):**
+    - DeepSeek writes up to four questions with the versioned prompt `suggested_questions.v1`, which treats the passages as data. It reads a sample, since all the documents don't fit in one call: the first passage of each document, then the second of each, newest documents first, up to 12 passages and 8,000 characters.
+    - **English and Spanish in one call** (decided 2026-11-07, Carlos's choice): switching the dashboard's language needs no other call, and both versions are there for Assistant to edit in Phase 8 (architecture rules, 12). The other option was a call per language.
+    - **What Askit keeps:** a question that names a passage the model was given, comes in both languages, fits a pill (80 characters) and repeats no other. A reply that isn't the expected JSON gets one more try; if it's still invalid, an empty set is stored, since the same passages would get the same reply. If DeepSeek can't be reached, nothing is stored, and the next visit tries again.
+  - **When they're written** (decided 2026-11-07, Carlos's choice): the first time Test my bot opens after the passages change. Several uploads in a row cost one call, and an account that doesn't open the page costs nothing. The other option was a call each time a document is ready or deleted.
+    - Each set is stored with a fingerprint of the passages (an md5 of their ids) and its prompt version. The page shows the newest set for the passages as they are now: going back to earlier passages (a document added, then deleted) reuses theirs, and a new prompt version writes them again.
+  - **Table `suggested_questions` (migration 0006):** Row-Level Security, tested through the query filter and through the policy, each on its own. One row per set, which is also that call's usage record (architecture rules, 17); `askit_app` can't change or delete one. The migration ran on Neon `dev`, and its downgrade was checked there.
+  - **Web (design 2b):**
+    - **First use:** under the welcome, "Suggested from your documents" and the questions in white pills that wrap.
+    - **After the first question:** a row of grey pills that scrolls sideways, above the question box.
+    - **A click** asks the question in the chosen mode and moves the focus to the question box. While an answer is on its way, the pills can't be pressed.
+    - **The chat never waits for them:** the page starts the request without waiting, and three pill-shaped blocks hold the place meanwhile. With no suggestions, or if the request fails, nothing shows.
+    - **Asked questions leave the list** until "New chat" (my call).
+    - `SuggestedQuestions` (Phase 1) now asks on click, can be disabled, and has the first use's wrapped layout. `apiGet` takes a longer timeout, like the owner's POST.
+  - **Changed during the browser check:** the API compared only with the newest set. Adding a document and deleting it would have cost a second call for passages that already had their questions, and a new prompt version wouldn't have written them again. It now looks for the set of these passages with this prompt.
+  - **Checked in the browser** against the local API and web, Neon `dev` and DeepSeek. It used the account's four ready La Terraza documents, plus a synthetic text, "Clases de cocina (prueba)", pasted and then deleted (the test conversations stay in `dev`):
+    - **First visit:** four questions in 2.0 s (1,513 input tokens, 134 output, 308 micro-USD at the weekend price). Reloading and switching to English showed them at once, with no call.
+    - **A change and back:** pasting the text wrote a new set (2.2 s, 277 micro-USD). Deleting it brought back the first set, with no call.
+    - **Clicked:** three suggestions, "¿Puedo ir con mi perro?", "¿Cuál es su horario de atención?" and "¿Hacen domicilios?", were each answered from the documents with their sources: 100–190 micro-USD each, in 2.4–7.1 s.
+    - **Also:** mobile (390 px) and tablet (834 px) in a frame of the same page, dark mode, "New chat", and no console errors.
+  - **Checks:** API: ruff, format, mypy and pytest (252 tests) pass. Web: lint, type check, i18n (751 keys) and Vitest (172 tests) pass, and the web's API types are regenerated.
+    - **API tests:** the sample and what Askit accepts from the model; the fingerprint, the sample's order and the set lookup through the query filter alone, and the policy alone; the endpoint with a fake DeepSeek: the first visit, reuse in both languages, a change, going back, a new prompt, invalid replies, DeepSeek down, and another business's set.
+    - **Web test:** the questions already asked.
+    - **Seen:** the first full API run hit Neon dropping a connection while a test set up its tables (v38, v47). It passed when run again.
+
+  Next: the close of Phase 5 (production), which needs a DeepSeek production key. Before it, two pending items from v54: the "Made up · no source" label, and Documents' 10-second load. Follow-up: copy v57 to the Spanish plan.
+
+- **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
 - **2026-11-03 (v31)** — Phase 1 (design system) finished: Carlos approved the reference page. `main` of the `askit` repo at `e51fca6`, with light and dark tokens, base components and a bilingual reference page at `/[locale]/design-system`. Document status: in development. Still open: where the user picks the theme; the brand kit in `public/` stays in Phase 3.
 - **2026-11-03 (v30)** — Architecture decisions (Carlos delegated them; details in `askit-architecture-rules.md`, section 21). Those affecting the product: only the API touches the database, including the waitlist, and all emails go out from the API (7, 7.3); original files are stored in private Cloudflare R2 so they can be reindexed, and are deleted with the document or the account (7, 7.3, Phase 4); Row-Level Security in Postgres as a second isolation barrier (7); daily limits reset at 00:00 UTC and the monthly one follows the Polar billing cycle (10.3). New reference to the architecture rules in 7.4.

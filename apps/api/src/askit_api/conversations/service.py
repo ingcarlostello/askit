@@ -1,0 +1,113 @@
+from dataclasses import dataclass
+from uuid import UUID
+
+from pydantic import TypeAdapter
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from askit_api.conversations import repository
+from askit_api.conversations.constants import (
+    CONVERSATIONS_LIMIT,
+    TEST_CHANNEL,
+    ConversationChannel,
+)
+from askit_api.conversations.exceptions import ConversationNotFoundError
+from askit_api.conversations.repository import NewMessage
+from askit_api.conversations.schemas import (
+    AnswerFilter,
+    CitationOut,
+    ConversationOut,
+    ConversationSummaryOut,
+    MessageOut,
+)
+from askit_api.core.i18n import Locale
+
+# Stored values read back through the same validation as the API's output.
+CITATIONS: TypeAdapter[list[CitationOut]] = TypeAdapter(list[CitationOut])
+CHANNEL: TypeAdapter[ConversationChannel] = TypeAdapter(ConversationChannel)
+LANGUAGE: TypeAdapter[Locale] = TypeAdapter(Locale)
+
+
+@dataclass(frozen=True)
+class RecordedMessage:
+    conversation_id: UUID
+    message_id: UUID
+
+
+class ConversationsService:
+    """The session must be bound to the business (ADR 0001)."""
+
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def check_test_conversation(self, business_id: UUID, conversation_id: UUID) -> None:
+        """Raises ConversationNotFoundError unless it's a test conversation of
+        this business."""
+        conversation = await repository.find_conversation(
+            self._session, business_id, conversation_id
+        )
+        if conversation is None or conversation.channel != TEST_CHANNEL:
+            raise ConversationNotFoundError()
+
+    async def record_test_message(
+        self, business_id: UUID, conversation_id: UUID | None, message: NewMessage
+    ) -> RecordedMessage:
+        """Stores the question and its answer in its own transaction: in a new
+        test conversation without `conversation_id`, else at the end of it."""
+        if conversation_id is None:
+            conversation = await repository.add_conversation(
+                self._session, business_id, TEST_CHANNEL
+            )
+        else:
+            # Locked, so two questions at once can't take the same position.
+            found = await repository.find_conversation(
+                self._session, business_id, conversation_id, for_update=True
+            )
+            if found is None or found.channel != TEST_CHANNEL:
+                raise ConversationNotFoundError()
+            conversation = found
+        message_id = await repository.add_message(self._session, conversation, message)
+        await self._session.commit()
+        return RecordedMessage(conversation_id=conversation.id, message_id=message_id)
+
+    async def list(
+        self, business_id: UUID, *, channel: str | None, answer: AnswerFilter | None
+    ) -> list[ConversationSummaryOut]:
+        summaries = await repository.list_conversations(
+            self._session, business_id, channel=channel, answer=answer, limit=CONVERSATIONS_LIMIT
+        )
+        return [
+            ConversationSummaryOut.model_validate(summary, from_attributes=True)
+            for summary in summaries
+        ]
+
+    async def get(self, business_id: UUID, conversation_id: UUID) -> ConversationOut:
+        conversation = await repository.find_conversation(
+            self._session, business_id, conversation_id
+        )
+        if conversation is None:
+            raise ConversationNotFoundError()
+        messages = await repository.list_messages(self._session, business_id, conversation_id)
+        return ConversationOut(
+            id=conversation.id,
+            channel=CHANNEL.validate_python(conversation.channel),
+            created_at=conversation.created_at,
+            updated_at=conversation.updated_at,
+            messages=[
+                MessageOut(
+                    id=message.id,
+                    question=message.question,
+                    answerable=message.answerable,
+                    answer=message.answer,
+                    language=LANGUAGE.validate_python(message.language),
+                    citations=CITATIONS.validate_python(message.citations),
+                    without_documents_answer=_answer_without_documents(message.without_documents),
+                    created_at=message.created_at,
+                )
+                for message in messages
+            ],
+        )
+
+
+def _answer_without_documents(stored: dict[str, object] | None) -> str | None:
+    answer = stored.get("answer") if stored is not None else None
+    return answer if isinstance(answer, str) else None

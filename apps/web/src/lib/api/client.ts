@@ -10,27 +10,55 @@ export type { ApiError };
 type JsonPost<Body> = { post: { requestBody: { content: { "application/json": Body } } } };
 type PostPath = { [P in keyof paths]: paths[P] extends JsonPost<unknown> ? P : never }[keyof paths];
 type PostBody<P extends PostPath> = paths[P] extends JsonPost<infer Body> ? Body : never;
+type JsonContent<Data> = { content: { "application/json": Data } };
+type PostData<P extends PostPath> = paths[P] extends { post: { responses: { 200: JsonContent<infer Data> } } }
+  ? Data
+  : paths[P] extends { post: { responses: { 201: JsonContent<infer Data> } } }
+    ? Data
+    : never;
 
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
 type GetData<P extends GetPath> = paths[P] extends JsonGet<infer Data> ? Data : never;
+// The query a path takes, `never` for one that takes none.
+type GetQuery<P extends GetPath> = paths[P] extends {
+  get: { parameters: { query?: infer Query extends object } };
+}
+  ? Query
+  : never;
+// The values of a path's {placeholders}, `never` for one without them.
+type GetParams<P extends GetPath> = paths[P] extends {
+  get: { parameters: { path: infer Params extends object } };
+}
+  ? Params
+  : never;
+type GetRequest<P extends GetPath> = { params?: GetParams<P>; query?: GetQuery<P> };
 
 type RequestOptions = {
   // The visitor's IP, for the API's rate limits. Only sent server-to-server.
   clientIp?: string;
 };
 
+type OwnerOptions = {
+  // For calls that take longer than most, like an answer written by the LLM.
+  timeoutMs?: number;
+};
+
 const TIMEOUT_MS = 10_000;
 
 // The single HTTP client to apps/api. Never throws for HTTP or network
 // failures: callers get a Result with a stable error code (rules, 15).
-async function send(path: string, init: RequestInit): Promise<Result<unknown, ApiError>> {
+async function send(
+  path: string,
+  init: RequestInit,
+  timeoutMs: number = TIMEOUT_MS,
+): Promise<Result<unknown, ApiError>> {
   let response: Response;
   try {
     response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
       ...init,
       cache: "no-store",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     return { ok: false, error: NETWORK_ERROR };
@@ -56,13 +84,33 @@ export async function apiPost<P extends PostPath>(
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });
 }
 
+// The path with its {placeholders} filled, each value URL-encoded, and the
+// query's values that are set: "/conversations/0b6f…?answer=refused".
+function withParams(path: string, { params, query }: { params?: object; query?: object }): string {
+  let filled = path;
+  for (const [name, value] of Object.entries(params ?? {})) {
+    filled = filled.replace(`{${name}}`, encodeURIComponent(String(value)));
+  }
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== null) search.set(key, String(value));
+  }
+  return search.size > 0 ? `${filled}?${search}` : filled;
+}
+
 // Dashboard calls, on behalf of the signed-in owner: `token` is their Clerk
 // session token, which the API verifies (src/lib/auth/session.ts).
 export async function apiGet<P extends GetPath>(
   path: P,
   token: string,
+  request: GetRequest<P> = {},
+  options: OwnerOptions = {},
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(path, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  const result = await send(
+    withParams(path, request),
+    { method: "GET", headers: { Authorization: `Bearer ${token}` } },
+    options.timeoutMs,
+  );
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;
@@ -72,12 +120,20 @@ export async function apiPostAsOwner<P extends PostPath>(
   path: P,
   body: PostBody<P>,
   token: string,
-): Promise<Result<unknown, ApiError>> {
-  return send(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(body),
-  });
+  options: OwnerOptions = {},
+): Promise<Result<PostData<P>, ApiError>> {
+  const result = await send(
+    path,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    },
+    options.timeoutMs,
+  );
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<PostData<P>, ApiError>;
 }
 
 // `path` carries its ids already, each one URL-encoded.

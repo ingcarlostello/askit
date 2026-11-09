@@ -74,8 +74,10 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `R2_BUCKET` | `askit-documents` | Private bucket for the originals | No |
 | `MAX_STORAGE_MB` | `10` | Storage per account in MB (1 MB = 1,048,576 bytes), originals included (plan, 10.3) | No |
 | `VOYAGE_API_KEY` | `pa-xxxxxxxx…` | Production key of the Voyage AI account, for embeddings (see Voyage AI below) | Yes |
+| `DEEPSEEK_API_KEY` | `sk-xxxxxxxx…` | Production key of the DeepSeek account, the LLM that writes the answers (see DeepSeek below) | Yes |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | `deepseek-flash` or `deepseek-v4-pro`, the models whose price the API knows (plan, 10.3) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`.
 
 **Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
 
@@ -145,6 +147,20 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 - **Changing the model:** documents and questions must use the same model, which every chunk records. A new model means re-embedding every chunk from the originals in R2.
 
 **Check:** a document uploaded in the dashboard reaches `ready`, and the API log shows `voyage_embeddings texts=… tokens=…` lines and no `voyage_retry`.
+
+## DeepSeek (answers)
+
+The API writes each answer with DeepSeek, from the passages the search found (plan, Phase 5). Only the API calls DeepSeek; the web never holds its key.
+
+- **Account:** the owner's DeepSeek account (platform.deepseek.com). Prepaid: when the balance runs out, DeepSeek answers `402` and Test my bot shows its error until the balance is topped up. About USD 5 covers thousands of answers (plan, 10.3).
+- **Model:** `DEEPSEEK_MODEL`, `deepseek-flash` by default. The API only accepts models whose price it knows (`askit_api.llm.pricing`); a price change means updating that table.
+- **Keys** (DeepSeek platform → API keys), so each one can be revoked on its own:
+  - one for development, in `apps/api/.env`;
+  - one for production, in Railway, created at the close of Phase 5.
+- **Calls:** the HTTP API directly (`askit_api.llm.deepseek`), with JSON output and thinking off. Rate limits (429), server errors and network failures are retried after 1 and 3 seconds; a `402` or a bad key is not.
+- **Cost:** each answer stores its cost in micro-USD, at the peak or off-peak price of the moment it was written.
+
+**Check:** a question in Test my bot gets an answer with its source, and the API log shows a `deepseek_completion` line with its tokens and no `deepseek_retry`.
 
 ## Hostinger (domain and DNS)
 
