@@ -551,7 +551,7 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 
 ## 18. Testing
 
-- **API:** pytest with an async test client, against a real Postgres with pgvector (a Neon dev branch or a local container), so RLS and the vector query are tested for real.
+- **API:** pytest with an async test client, against a real Postgres with pgvector (the container in `apps/api/test-db`, as in CI, or the Neon `test` branch), so RLS and the vector query are tested for real.
 - **Web:** **Vitest** for unit tests, next to the file. **Playwright** only for the critical flows: a question answered with its source, a refusal, uploading a document until it's ready, and switching language (EN ↔ ES).
 - **Always** test what is critical, where a bug costs a business its trust, its quota or its data:
   - **Isolation:** retrieval and every repository never cross `business_id`; RLS blocks another business's rows even when a query forgets the filter; ownership checks on every panel endpoint; public key + allowed domains for the widget.
@@ -568,7 +568,8 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 - **Never** call real DeepSeek or Voyage in unit tests; use fakes of `LlmProvider` / `EmbeddingProvider`. Real calls belong to `eval/`.
 - **Evals** (`eval/`, Phase 7): ~30 questions in English and Spanish (easy, ambiguous, unanswerable, off-topic, cross-business). Once there is a baseline, a PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
   - The threshold is set from the **first measurement in Phase 7** and written here.
-  - The repo has no remote yet, so there is no CI: until there is, the checks and evals run locally and their result goes in the PR description. When the repo is on GitHub, CI runs the checklist of section 20 on every PR.
+  - Evals run locally, and their result goes in the PR description.
+- **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs the checks of section 20 on every pull request and every push to `main`, with no secrets: the web with fake values, the API tests against the `apps/api/test-db` container. There a missing database fails the run instead of skipping its tests, and a third job checks that `schema.d.ts` matches the API's OpenAPI.
 
 ---
 
@@ -587,8 +588,8 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 
 ## 20. Checklist before opening a PR
 
-- [ ] Web: lint, type check, Vitest and `check:i18n` pass, with the package manager whose lockfile is already in `apps/web` (never two lockfiles). API: `uv run ruff check`, `uv run ruff format --check`, `uv run mypy` and `uv run pytest` pass.
-- [ ] If an API schema changed, the OpenAPI types were regenerated; if a model changed, there is an Alembic migration (with RLS policy for new business tables).
+- [ ] Web: lint, type check, Vitest, `check:i18n` and the production build (`npm run build`) pass, with the package manager whose lockfile is already in `apps/web` (never two lockfiles). API: `uv run ruff check`, `uv run ruff format --check`, `uv run mypy` and `uv run pytest` pass, with the database tests run, not skipped. CI runs all of them on the PR (section 18).
+- [ ] If an API schema changed, the OpenAPI types were regenerated (CI checks it); if a model changed, there is an Alembic migration (with RLS policy for new business tables).
 - [ ] No `any` / unjustified `Any`, `console.log` / `print`, commented-out code or `TODO` without an issue.
 - [ ] Every new external input is validated (Zod on the web, Pydantic on the API), including LLM output and webhooks.
 - [ ] Every new user-facing text exists in English and Spanish; the screen was checked in both languages.
@@ -622,7 +623,7 @@ Rules from the Xtrakto version that depended on its stack were left open in v1. 
 | D11 | Limit boundaries | Daily limits reset at 00:00 UTC; monthly limit follows the Polar billing cycle | Same rule for everyone and simple to test; the monthly quota matches what was paid | 14 |
 | D12 | Package manager | The one already in the boilerplate (by its lockfile) | No churn on working setup | 20 |
 | D13 | Branch naming | `fase-1-design-system` stays; new branches `<type>/<phase>-<description>` | No renaming of in-flight work | 19 |
-| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote | No invented number; no CI without a remote | 18 |
+| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote (in place since Phase 6e, 2026-11-10) | No invented number; no CI without a remote | 18 |
 | D15 | Global client state | No library | The four lower levels are enough | 11 |
 | D16 | How `eval/` runs configurations | Evaluation endpoint that exists only in development | Compares chunking, top-k and models through the real pipeline | 1 |
 | D17 | Ingestion library | Format libraries directly (pypdf, python-docx, python-pptx, openpyxl, stdlib csv), no LlamaIndex. PDF changed from pymupdf to pypdf on 2026-11-04 (ADR 0002) | Fewer dependencies, full control of chunk metadata and citations | 17 |

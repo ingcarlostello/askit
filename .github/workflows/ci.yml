@@ -1,0 +1,105 @@
+# The checks of the architecture rules (section 20) on every pull request and
+# every push to main. No secrets and no external services: the web builds with
+# fake values, and the API tests run against a throwaway Postgres
+# (apps/api/test-db), never against Neon.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A new push to a pull request replaces its run; every commit on main keeps its own.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    env:
+      # Fake values with the shape lib/env.ts checks: the build refuses to run without them.
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      INTERNAL_API_SECRET: ci-only-internal-secret-0123456789abcdef
+      # Clerk reads its host from the key: "example.clerk.accounts.dev$" in base64.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ZXhhbXBsZS5jbGVyay5hY2NvdW50cy5kZXYk
+      CLERK_SECRET_KEY: sk_test_ci_only
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run check:i18n
+      - run: npm test
+      - run: npm run build
+
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          working-directory: apps/api
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run mypy
+      - name: Start the test database
+        run: docker compose -f test-db/compose.yaml up -d --wait
+      - name: Prepare it (migrations, askit_app login, .env.test)
+        run: uv run python scripts/prepare_test_db.py
+      # CI=true: a missing database fails the run instead of skipping its tests.
+      - run: uv run --env-file .env.test pytest
+
+  api-types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          working-directory: apps/api
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Export the API's OpenAPI
+        working-directory: apps/api
+        run: uv run --env-file .env.example python scripts/export_openapi.py "$RUNNER_TEMP/openapi.json"
+      - name: Install the web's dependencies
+        working-directory: apps/web
+        # Only openapi-typescript runs here: no install scripts needed.
+        run: npm ci --ignore-scripts
+      - name: Compare with the committed types
+        working-directory: apps/web
+        run: |
+          npx openapi-typescript "$RUNNER_TEMP/openapi.json" -o "$RUNNER_TEMP/schema.d.ts"
+          if ! diff -u src/lib/api/schema.d.ts "$RUNNER_TEMP/schema.d.ts"; then
+            echo "::error file=apps/web/src/lib/api/schema.d.ts::Out of date with the API's schemas. With the API running, run npm run gen:api-types in apps/web and commit the result."
+            exit 1
+          fi

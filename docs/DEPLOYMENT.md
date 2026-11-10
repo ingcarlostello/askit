@@ -24,7 +24,7 @@ The browser never calls the API for the waitlist: the web server does, with a sh
 ## Neon (Postgres)
 
 - **Project:** `askit`, region **AWS us-east-1** (same region as Railway), Postgres 18, free plan.
-- **Branches:** `main` (production), `dev` (local development), `test` (`pytest`, which empties the tables). Each branch has its own passwords: a dev key never opens production.
+- **Branches:** `main` (production), `dev` (local development), `test` (`pytest`, which empties the tables). Each branch has its own passwords: a dev key never opens production. CI (GitHub Actions) uses no Neon branch and holds no credential: its tests run against a throwaway container (`apps/api/test-db`), which local runs can use too.
 - **Database:** `askit`.
 - **Roles:**
   - `askit_owner` owns the tables. Only migrations use it (`MIGRATIONS_DATABASE_URL`).

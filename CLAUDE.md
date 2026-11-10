@@ -19,6 +19,7 @@ A simple monorepo with no Turborepo or Nx. The two apps share no packages.
 
 - Node.js 22+ and npm
 - Python 3.13+ and uv
+- Docker, for the API tests' database (without it, they can use the Neon `test` branch)
 
 ## Run locally
 
@@ -30,6 +31,15 @@ uv sync
 cp .env.example .env   # Neon dev branch URLs and INTERNAL_API_SECRET
 uv run --env-file .env alembic upgrade head
 uv run --env-file .env uvicorn askit_api.main:create_app --factory --reload
+```
+
+API tests, against Postgres 18 + pgvector in Docker, as in CI (`apps/api/README.md`, Checks):
+
+```bash
+cd apps/api
+docker compose -f test-db/compose.yaml up -d --wait
+uv run python scripts/prepare_test_db.py   # migrations, askit_app login, writes .env.test
+uv run --env-file .env.test pytest
 ```
 
 Web:
@@ -53,8 +63,9 @@ Work follows the phases of the living plan (`docs/chatbot-atencion-cliente.md`, 
 2. **Human gates.** If the phase needs a decision, an account, a credential, a payment or anything else only the human can provide, stop and wait for the human before writing code.
 3. **Scope.** Implement only what the phase asks. No work from later phases, no speculative abstractions, no dependencies the phase doesn't need. If work from a later phase turns out to be required, stop and propose a reordering.
 4. **Checks.** Finish by running the checks of section 20 of the architecture rules for every app the phase touched. Everything must pass, and the reply reports the result.
-   - Web (`apps/web`): `npm run lint`, `npm run typecheck`, `npm run check:i18n`, `npm test`.
-   - API (`apps/api`): `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`.
+   - Web (`apps/web`): `npm run lint`, `npm run typecheck`, `npm run check:i18n`, `npm test`, `npm run build`.
+   - API (`apps/api`): `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run --env-file .env.test pytest` (with the test database of "Run locally": the database tests must run, not be skipped).
+   - CI runs the same checks on every pull request (`.github/workflows/ci.yml`).
 5. **Plan update.** Mark the phase as done in the plan and add an entry to its changelog (section 12) with what was done, deviations and follow-ups.
 6. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push.
 7. **Stop.** Wait for the human to say "continue" before starting the next phase.
