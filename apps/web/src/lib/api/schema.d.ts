@@ -183,7 +183,7 @@ export interface paths {
         /**
          * List Conversations
          * @description The business's most recent conversations, optionally only one channel's,
-         *     or only those with an answered (or refused) question.
+         *     or only those with a question answered, not documented or off topic.
          */
         get: operations["list_conversations_conversations_get"];
         put?: never;
@@ -243,7 +243,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /** @enum {string} */
-        AnswerFilter: "answered" | "refused";
+        AnswerFilter: "answered" | "not_documented" | "off_topic";
         /** @enum {string} */
         AnswerMode: "documents" | "side_by_side";
         BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
@@ -368,8 +368,10 @@ export interface components {
             message_count: number;
             /** Answered Count */
             answered_count: number;
-            /** Refused Count */
-            refused_count: number;
+            /** Not Documented Count */
+            not_documented_count: number;
+            /** Off Topic Count */
+            off_topic_count: number;
             /** Languages */
             languages: components["schemas"]["Locale"][];
         };
@@ -481,6 +483,7 @@ export interface components {
             question: string;
             /** Answerable */
             answerable: boolean;
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
             /** Answer */
             answer: string;
             language: components["schemas"]["Locale"];
@@ -540,6 +543,8 @@ export interface components {
             text: string;
         };
         PersonName: string;
+        /** @enum {string} */
+        RefusalKind: "not_documented" | "off_topic";
         /** RowLocation */
         RowLocation: {
             /**
@@ -596,6 +601,7 @@ export interface components {
             message_id: string;
             /** Answerable */
             answerable: boolean;
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
             /** Answer */
             answer: string;
             language: components["schemas"]["Locale"];

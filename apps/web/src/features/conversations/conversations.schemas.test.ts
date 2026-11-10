@@ -19,16 +19,20 @@ describe("chosenConversationSchema", () => {
 
 describe("conversationFiltersSchema", () => {
   it("reads the channel and answer filters from the URL", () => {
-    expect(conversationFiltersSchema.parse({ channel: "test", answer: "refused" })).toEqual({
+    expect(conversationFiltersSchema.parse({ channel: "test", answer: "off_topic" })).toEqual({
       channel: "test",
-      answer: "refused",
+      answer: "off_topic",
     });
+  });
+
+  it.each(["answered", "not_documented", "off_topic"])("accepts the answer filter %s", (answer) => {
+    expect(conversationFiltersSchema.parse({ answer })).toEqual({ answer });
   });
 
   it.each([
     ["a channel that doesn't exist yet", { channel: "widget" }],
-    ["an answer filter the API doesn't have", { answer: "off_topic" }],
-    ["a filter given twice", { answer: ["answered", "refused"] }],
+    ["an answer filter the API doesn't have", { answer: "refused" }],
+    ["a filter given twice", { answer: ["answered", "off_topic"] }],
     ["the option for every conversation", { channel: "all", answer: "all" }],
   ])("ignores %s, as if it weren't there", (_case, params) => {
     expect(conversationFiltersSchema.parse(params)).toEqual({});

@@ -158,6 +158,31 @@ async def test_a_document_queued_again_gets_its_chunks_rebuilt_not_duplicated(
     ]
 
 
+async def test_reindex_rebuilds_only_the_ready_documents_of_that_business(
+    db_engine: AsyncEngine, storage: InMemoryStorage, processor: DocumentProcessor
+) -> None:
+    ready = await store_document(db_engine, storage)
+    broken = await store_document(db_engine, storage, b"%PDF-1.4 broken")
+    other = await store_document(db_engine, storage, owner="user_owner_b")
+    for stored in (ready, broken, other):
+        await processor.process(stored.business_id, stored.document_id)
+    ready_before = [chunk.id for chunk in await load_chunks(db_engine, ready.document_id)]
+    other_before = [chunk.id for chunk in await load_chunks(db_engine, other.document_id)]
+
+    assert await processor.reindex(ready.business_id) == 1
+
+    document = await load_document(db_engine, ready.document_id)
+    assert document is not None
+    assert (document.status, document.chunk_count, document.processing_attempts) == ("ready", 2, 1)
+    assert set(ready_before).isdisjoint(
+        chunk.id for chunk in await load_chunks(db_engine, ready.document_id)
+    )
+    assert [chunk.id for chunk in await load_chunks(db_engine, other.document_id)] == other_before
+    failed = await load_document(db_engine, broken.document_id)
+    assert failed is not None
+    assert (failed.status, failed.processing_attempts) == ("error", 1)
+
+
 @pytest.mark.parametrize(
     ("data", "code"),
     [

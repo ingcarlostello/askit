@@ -8,8 +8,10 @@ from askit_api.conversations.constants import ConversationChannel
 from askit_api.core.i18n import Locale
 from askit_api.ingestion.extractors.base import BlockLocation
 
-# Answered or refused. Phase 6 tells the two kinds of refusal apart.
-type AnswerFilter = Literal["answered", "refused"]
+# The two refusals of the plan's section 6: on topic but not in the documents,
+# or nothing to do with the business.
+type RefusalKind = Literal["not_documented", "off_topic"]
+type AnswerFilter = Literal["answered", "not_documented", "off_topic"]
 
 
 class CitationOut(BaseModel):
@@ -33,7 +35,8 @@ class ConversationSummaryOut(BaseModel):
     first_question: str
     message_count: int
     answered_count: int
-    refused_count: int
+    not_documented_count: int
+    off_topic_count: int
     # The languages its questions were answered in.
     languages: list[Locale]
 
@@ -48,6 +51,8 @@ class MessageOut(BaseModel):
     id: UUID
     question: str
     answerable: bool
+    # Which refusal it is; None for an answer.
+    refusal_kind: RefusalKind | None
     # The answer, or the fixed refusal.
     answer: str
     language: Locale

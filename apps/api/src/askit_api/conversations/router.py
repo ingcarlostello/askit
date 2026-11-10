@@ -41,7 +41,7 @@ async def list_conversations(
     answer: Annotated[AnswerFilter | None, Query()] = None,
 ) -> ConversationListOut:
     """The business's most recent conversations, optionally only one channel's,
-    or only those with an answered (or refused) question."""
+    or only those with a question answered, not documented or off topic."""
     conversations = await service.list(business.id, channel=channel, answer=answer)
     return ConversationListOut(conversations=conversations)
 

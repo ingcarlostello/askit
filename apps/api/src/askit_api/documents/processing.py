@@ -58,6 +58,17 @@ class DocumentProcessor:
             return
         await self._save(claim, chunks, started)
 
+    async def reindex(self, business_id: UUID) -> int:
+        """Builds the business's ready documents again from their originals, one
+        at a time, and returns how many it took."""
+        async with self._sessions() as session:
+            await bind_business(session, business_id)
+            document_ids = await repository.queue_ready_documents(session, business_id)
+            await session.commit()
+        for document_id in document_ids:
+            await self.process(business_id, document_id)
+        return len(document_ids)
+
     async def _claim(self, business_id: UUID, document_id: UUID) -> ClaimedDocument | None:
         async with self._sessions() as session:
             await bind_business(session, business_id)

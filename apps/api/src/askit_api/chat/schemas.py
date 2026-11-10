@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from askit_api.chat.constants import QUESTION_MAX_CHARS
+from askit_api.conversations.schemas import RefusalKind
 from askit_api.core.i18n import Locale
 from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
@@ -28,7 +29,7 @@ class TestQuestionRequest(BaseModel):
 class CallUsageOut(BaseModel):
     """What an answer took, retries included (rules, 17)."""
 
-    # None when the model wasn't called (no passage found).
+    # None when the model wasn't called (no passage reached the threshold).
     model: str | None
     input_tokens: int
     cached_input_tokens: int
@@ -68,6 +69,8 @@ class TestAnswerOut(BaseModel):
     message_id: UUID
     # False: `answer` is the fixed refusal.
     answerable: bool
+    # Which refusal it is; None for an answer.
+    refusal_kind: RefusalKind | None
     answer: str
     language: Locale
     passages: list[PassageOut]
@@ -82,10 +85,12 @@ class ModelCitation(BaseModel):
 
 
 class ModelAnswer(BaseModel):
-    """What prompt answer.v1 asks the model to write, validated (rules, 7 and 17)."""
+    """What prompt answer.v2 asks the model to write, validated (rules, 7 and 17)."""
 
     language: Locale
     answerable: bool
+    # Only counts when it isn't answerable.
+    off_topic: bool = False
     answer: str = ""
     citations: list[ModelCitation] = Field(default_factory=list)
 

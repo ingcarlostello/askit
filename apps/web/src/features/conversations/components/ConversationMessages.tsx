@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { appIcons, BotBubble, CitedPassage, CustomerBubble, SourceChip } from "@/components/ui";
+import { cx } from "@/lib/cx";
 import { locationLabel, splitAroundQuote } from "@/utils/citations.helpers";
 import type { Citation, Message } from "../conversations.types";
 
@@ -66,11 +67,16 @@ function MessageItem({ message, openIndex, onToggle }: MessageItemProps) {
             </ul>
           )}
         </BotBubble>
-        {/* One kind of refusal until Phase 6 tells "off topic" apart. */}
-        {!message.answerable && (
+        {message.refusal_kind && (
           <p className="flex items-start gap-2 text-label">
-            <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-warning" />
-            {t("refused")}
+            <span
+              aria-hidden
+              className={cx(
+                "mt-1.5 size-2 shrink-0 rounded-full",
+                message.refusal_kind === "off_topic" ? "bg-neutral" : "bg-warning",
+              )}
+            />
+            {t(message.refusal_kind === "off_topic" ? "offTopic" : "notDocumented")}
           </p>
         )}
       </div>

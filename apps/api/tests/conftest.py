@@ -2,6 +2,7 @@ import os
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
 from pathlib import Path
+from typing import NoReturn
 
 import jwt
 import pytest
@@ -29,6 +30,7 @@ from askit_api.main import create_app
 INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
 WEB_ORIGIN = "http://localhost:3000"
 TEST_STORAGE_MB = 1
+TEST_SIMILARITY_THRESHOLD = 0.3
 # Never fetched: tests replace the key source with a local key.
 TEST_JWKS_URL = "https://example.clerk.accounts.dev/.well-known/jwks.json"
 API_DIR = Path(__file__).resolve().parents[1]
@@ -36,9 +38,20 @@ API_DIR = Path(__file__).resolve().parents[1]
 # Tests that touch the database run against a real Postgres (rules, 18): a Neon
 # branch reserved for tests. Migrations, cleanup and checks use the owner role;
 # the API under test connects as askit_app, so Row-Level Security applies as in
-# production. Both URLs are needed; without them the database tests are skipped.
+# production. Both URLs are needed; without them the database tests are skipped,
+# except in CI, where that fails the run (GitHub Actions sets CI=true).
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 TEST_APP_DATABASE_URL = os.environ.get("TEST_APP_DATABASE_URL")
+IS_CI = os.environ.get("CI") == "true"
+
+
+def stop_without_database(reason: str) -> NoReturn:
+    """Skips a database test locally; in CI, fails it, so a run can't pass
+    with Row-Level Security untested."""
+    if IS_CI:
+        pytest.fail(reason, pytrace=False)
+    pytest.skip(reason)
+
 
 # Stands in for the Clerk instance: signs the tokens the tests send.
 TEST_SIGNING_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -178,6 +191,7 @@ def make_settings(database_url: str | None = None) -> Settings:
         # Never used: tests replace the provider with FakeLlm.
         deepseek_api_key=SecretStr("test-deepseek-key"),
         deepseek_model="deepseek-flash",
+        similarity_threshold=TEST_SIMILARITY_THRESHOLD,
     )
 
 
@@ -219,7 +233,7 @@ async def client(app: FastAPI) -> AsyncIterator[AsyncClient]:
 @pytest.fixture(scope="session")
 def migrated_database_url() -> Iterator[str]:
     if TEST_DATABASE_URL is None or TEST_APP_DATABASE_URL is None:
-        pytest.skip("TEST_DATABASE_URL and TEST_APP_DATABASE_URL are not both set")
+        stop_without_database("TEST_DATABASE_URL and TEST_APP_DATABASE_URL are not both set")
     config = Config(str(API_DIR / "alembic.ini"))
     config.attributes["database_url"] = TEST_DATABASE_URL
     command.upgrade(config, "head")
@@ -249,7 +263,7 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
 async def app_sessions(db_engine: AsyncEngine) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
     """Sessions as askit_app, built like the API's, so Row-Level Security applies."""
     if TEST_APP_DATABASE_URL is None:
-        pytest.skip("TEST_APP_DATABASE_URL is not set")
+        stop_without_database("TEST_APP_DATABASE_URL is not set")
     engine = create_engine(TEST_APP_DATABASE_URL)
     yield create_session_factory(engine)
     await engine.dispose()

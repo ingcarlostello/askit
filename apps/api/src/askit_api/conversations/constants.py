@@ -12,3 +12,8 @@ CONVERSATIONS_LIMIT: Final = 50
 MODEL_MAX_LENGTH: Final = 50
 PROMPT_VERSION_MAX_LENGTH: Final = 50
 REFUSAL_REASON_MAX_LENGTH: Final = 30
+
+# The stored reasons (chat.helpers.RefusalReason) of a question that has
+# nothing to do with the business: the model said so, or nothing in the
+# documents came close (plan, 6b). Any other refusal is "not documented".
+OFF_TOPIC_REASONS: Final = ("OFF_TOPIC", "BELOW_THRESHOLD")

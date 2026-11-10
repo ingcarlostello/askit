@@ -73,6 +73,15 @@ def make_docx() -> bytes:
     return _save(document)
 
 
+def make_docx_with_a_title() -> bytes:
+    """The document's title right above its first heading, with nothing between."""
+    document = WordDocument()
+    document.add_heading("La Terraza: horarios", level=0)
+    document.add_heading("Horarios", level=1)
+    document.add_paragraph("Abrimos a las 12.")
+    return _save(document)
+
+
 def make_pptx() -> bytes:
     presentation = Presentation()
     # Layout 1 has a title and a body placeholder.

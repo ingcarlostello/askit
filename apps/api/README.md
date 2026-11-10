@@ -126,11 +126,18 @@ Each answer carries its tokens, latency and cost in micro-USD, at the peak or of
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
-uv run --env-file .env pytest
+docker compose -f test-db/compose.yaml up -d --wait
+uv run python scripts/prepare_test_db.py
+uv run --env-file .env.test pytest
 ```
 
-Database tests run on a Neon branch reserved for tests and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so. To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Tests never call Clerk, R2 or Voyage: they sign their own tokens with a local key and use in-memory fakes for storage and embeddings.
+Database tests run against a real Postgres with pgvector and need two URLs: `TEST_DATABASE_URL` (the owner role: migrations, cleanup and checks) and `TEST_APP_DATABASE_URL` (`askit_app`, the role the API under test uses, so Row-Level Security applies). Without both they are skipped and pytest says so; in CI that fails the run instead.
+
+- **Docker, as in CI:** `test-db/compose.yaml` runs Postgres 18 with pgvector 0.8.6, the versions on Neon, with its data in memory. `scripts/prepare_test_db.py` migrates it, gives `askit_app` a login and writes both URLs to `.env.test` (git-ignored). The suite takes under a minute. `docker compose -f test-db/compose.yaml down` stops it.
+- **Neon:** the `test` branch, with both URLs in `.env` (`uv run --env-file .env pytest`). To get the second one, run the password script against the test branch (see `docs/DEPLOYMENT.md`, Neon). Slower: about 13 minutes.
+
+Tests never call Clerk, R2, Voyage or DeepSeek: they sign their own tokens with a local key and use in-memory fakes for storage, embeddings and the model.
 
 ## OpenAPI
 
-The web generates its types from this API's OpenAPI. With the API running, run `npm run gen:api-types` in `apps/web` after changing a schema, and commit `src/lib/api/schema.d.ts` with the change.
+The web generates its types from this API's OpenAPI. With the API running, run `npm run gen:api-types` in `apps/web` after changing a schema, and commit `src/lib/api/schema.d.ts` with the change. CI checks that it matches: `scripts/export_openapi.py` writes the OpenAPI without starting the server.

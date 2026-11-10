@@ -10,6 +10,7 @@ import {
   SourceChip,
 } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { cx } from "@/lib/cx";
 import { locationLabel } from "@/utils/citations.helpers";
 import type {
   AnswerMode,
@@ -109,6 +110,7 @@ function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & 
   // Each chip keeps its passage's place among all those found: the panel lists them all.
   const cited = answer.passages.flatMap((passage, index) => (passage.cited ? [{ passage, index }] : []));
   const isEveryPassageShown = isShown && open === null;
+  const isOffTopic = answer.refusal_kind === "off_topic";
 
   return (
     <div className="flex flex-col gap-2">
@@ -134,8 +136,11 @@ function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & 
       </BotBubble>
       {!answer.answerable && (
         <p className="flex items-start gap-2 text-label">
-          <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-warning" />
-          {t("chat.refusalHint")}
+          <span
+            aria-hidden
+            className={cx("mt-1.5 size-2 shrink-0 rounded-full", isOffTopic ? "bg-neutral" : "bg-warning")}
+          />
+          {t(isOffTopic ? "chat.offTopicHint" : "chat.refusalHint")}
         </p>
       )}
       <AnswerUsage usage={answer.usage} />
@@ -149,10 +154,13 @@ function WithDocuments({ answer, isShown, open, onShowSources }: SourcesProps & 
           >
             {t("chat.seePassages")}
           </Button>
-          <Link href="/documents" className={buttonStyles({ variant: "secondary" })}>
-            <appIcons.documents size={16} aria-hidden />
-            {t("chat.goToDocuments")}
-          </Link>
+          {/* Nothing to add to the documents for a question about something else. */}
+          {!isOffTopic && (
+            <Link href="/documents" className={buttonStyles({ variant: "secondary" })}>
+              <appIcons.documents size={16} aria-hidden />
+              {t("chat.goToDocuments")}
+            </Link>
+          )}
         </div>
       )}
     </div>

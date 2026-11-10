@@ -17,7 +17,8 @@ function conversation(id: string, updatedAt: string): ConversationSummary {
     first_question: "¿Tienen opciones vegetarianas?",
     message_count: 1,
     answered_count: 1,
-    refused_count: 0,
+    not_documented_count: 0,
+    off_topic_count: 0,
     languages: ["es"],
   };
 }
@@ -80,9 +81,9 @@ describe("dayOf", () => {
 
 describe("conversationHref", () => {
   it("opens a conversation and keeps the list's filters", () => {
-    expect(conversationHref({ answer: "refused" }, "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a")).toEqual({
+    expect(conversationHref({ answer: "off_topic" }, "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a")).toEqual({
       pathname: "/conversations",
-      query: { answer: "refused", conversation: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a" },
+      query: { answer: "off_topic", conversation: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a" },
     });
   });
 });

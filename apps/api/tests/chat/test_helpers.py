@@ -2,13 +2,16 @@ from uuid import uuid4
 
 import pytest
 
-from askit_api.chat.constants import REFUSALS
+from askit_api.chat.constants import OFF_TOPIC_REFUSALS, REFUSALS
 from askit_api.chat.helpers import (
     CheckedAnswer,
+    RefusalReason,
     build_user_message,
     check_answer,
     describe_location,
+    detect_language,
     find_quote,
+    passages_reaching,
     refusal_text,
 )
 from askit_api.chat.schemas import ModelAnswer, ModelCitation
@@ -19,10 +22,16 @@ GARDEN = "Del huerto. Platos sin carne: risotto de hongos y lasaña de berenjena
 HOURS = "Horario. De martes a domingo, de 12:00 a 23:00 (cocina hasta 22:30)."
 
 
-def answer(*citations: tuple[int, str], answerable: bool = True, text: str = "Sí.") -> ModelAnswer:
+def answer(
+    *citations: tuple[int, str],
+    answerable: bool = True,
+    text: str = "Sí.",
+    off_topic: bool = False,
+) -> ModelAnswer:
     return ModelAnswer(
         language="es",
         answerable=answerable,
+        off_topic=off_topic,
         answer=text,
         citations=[ModelCitation(passage=number, quote=quote) for number, quote in citations],
     )
@@ -49,6 +58,7 @@ def test_accepts_an_answer_that_cites_its_passages() -> None:
     ("model_answer", "reason"),
     [
         (answer((1, "risotto de hongos"), answerable=False), "NOT_ANSWERABLE"),
+        (answer(answerable=False, off_topic=True), "OFF_TOPIC"),
         (answer((1, "risotto de hongos"), text="  "), "NOT_ANSWERABLE"),
         (answer(), "NO_CITATION"),
         (answer((3, "risotto de hongos")), "INVENTED_CITATION"),
@@ -62,12 +72,81 @@ def test_turns_into_the_refusal_an_answer_without_valid_citations(
     assert check_answer(model_answer, [GARDEN, HOURS]) == reason
 
 
+def test_an_answer_with_its_citations_counts_even_if_also_marked_off_topic() -> None:
+    checked = check_answer(answer((1, "risotto de hongos"), off_topic=True), [GARDEN])
+
+    assert checked == CheckedAnswer(answer="Sí.", quotes={0: "risotto de hongos"})
+
+
+def passage_scored(score: float) -> RetrievedChunk:
+    return RetrievedChunk(
+        id=uuid4(),
+        document_id=uuid4(),
+        source_name="carta.pdf",
+        format="pdf",
+        location={"kind": "page", "page": 2},
+        content=GARDEN,
+        score=score,
+    )
+
+
+def test_keeps_the_passages_that_reach_the_threshold_including_one_exactly_on_it() -> None:
+    found = [passage_scored(0.7), passage_scored(0.3), passage_scored(0.29)]
+
+    assert passages_reaching(found, 0.3) == found[:2]
+
+
+def test_no_passage_reaches_the_threshold() -> None:
+    assert passages_reaching([passage_scored(0.29), passage_scored(0.1)], 0.3) == []
+
+
+@pytest.mark.parametrize(
+    ("question", "language"),
+    [
+        pytest.param("¿En qué año se extinguieron los dinosaurios?", "es", id="es-opening-mark"),
+        pytest.param("tienen wifi", "es", id="es-common-word"),
+        pytest.param("Escribe un poema sobre el mar", "es", id="es-no-marks"),
+        pytest.param("hola", "es", id="es-greeting"),
+        pytest.param("What year did the dinosaurs go extinct?", "en", id="en"),
+        pytest.param("How do I fix a flat tire?", "en", id="en-how"),
+        pytest.param("Is the café open?", "en", id="en-with-an-accent"),
+    ],
+)
+@pytest.mark.parametrize("fallback", ["en", "es"])
+def test_detects_the_language_of_a_question(
+    question: str, language: Locale, fallback: Locale
+) -> None:
+    assert detect_language(question, fallback) == language
+
+
+@pytest.mark.parametrize("fallback", ["en", "es"])
+@pytest.mark.parametrize("question", ["wifi?", "Explain quantum physics", "12345"])
+def test_an_inconclusive_question_uses_the_fallback(question: str, fallback: Locale) -> None:
+    assert detect_language(question, fallback) == fallback
+
+
 @pytest.mark.parametrize("locale", ["en", "es"])
 def test_the_refusal_is_in_the_given_language_and_stable(locale: Locale) -> None:
-    text = refusal_text(locale, "¿Tienen parqueadero?")
+    text = refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE")
 
     assert text in REFUSALS[locale]
-    assert refusal_text(locale, "¿Tienen parqueadero?") == text
+    assert refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE") == text
+
+
+@pytest.mark.parametrize("locale", ["en", "es"])
+@pytest.mark.parametrize("reason", ["OFF_TOPIC", "BELOW_THRESHOLD"])
+def test_an_off_topic_question_gets_its_own_refusal(locale: Locale, reason: RefusalReason) -> None:
+    assert refusal_text(locale, "¿Y los dinosaurios?", reason) in OFF_TOPIC_REFUSALS[locale]
+
+
+@pytest.mark.parametrize(
+    "reason",
+    ["NO_PASSAGES", "INVALID_OUTPUT", "NOT_ANSWERABLE", "NO_CITATION", "INVENTED_CITATION"],
+)
+def test_every_other_reason_gets_the_refusal_for_what_isnt_documented(
+    reason: RefusalReason,
+) -> None:
+    assert refusal_text("es", "¿Tienen parqueadero?", reason) in REFUSALS["es"]
 
 
 @pytest.mark.parametrize(

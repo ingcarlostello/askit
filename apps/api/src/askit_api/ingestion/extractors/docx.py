@@ -50,7 +50,8 @@ def _is_heading(paragraph: Paragraph) -> bool:
 
 def _close_section(blocks: list[ExtractedBlock], heading: str | None, lines: list[str]) -> None:
     text = normalize_text("\n".join(lines))
-    if not text:
+    # A heading with nothing under it adds no information.
+    if not text or text == heading:
         return
     location = SectionLocation(section=heading) if heading else DocumentLocation()
     blocks.append(ExtractedBlock(text=text, location=location))

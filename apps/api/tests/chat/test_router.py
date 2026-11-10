@@ -5,9 +5,15 @@ import json
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from askit_api.chat.constants import ANSWER_PROMPT, ANSWER_WITHOUT_DOCUMENTS_PROMPT, REFUSALS
+from askit_api.chat.constants import (
+    ANSWER_PROMPT,
+    ANSWER_WITHOUT_DOCUMENTS_PROMPT,
+    OFF_TOPIC_REFUSALS,
+    REFUSALS,
+)
 from askit_api.prompts.loader import load_prompt
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
@@ -15,13 +21,21 @@ from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 pytestmark = pytest.mark.db
 
 ASK = {"question": "¿Tienen opciones vegetarianas?", "locale": "es"}
+# Points away from every passage of `terraza`: no similarity reaches the threshold.
+UNRELATED = vector(0.0, 0.0, 0.0, 1.0)
 
 
-def reply(*citations: tuple[int, str], language: str = "es", answerable: bool = True) -> str:
+def reply(
+    *citations: tuple[int, str],
+    language: str = "es",
+    answerable: bool = True,
+    off_topic: bool = False,
+) -> str:
     return json.dumps(
         {
             "language": language,
             "answerable": answerable,
+            "off_topic": off_topic,
             "answer": "Sí, risotto de hongos." if answerable else "",
             "citations": [{"passage": number, "quote": quote} for number, quote in citations],
         }
@@ -72,6 +86,7 @@ async def test_answers_citing_the_passages_found(client: AsyncClient, llm: FakeL
     assert body["usage"]["input_tokens"] == 1000
     assert body["usage"]["cost_micro_usd"] > 0
     assert body["without_documents"] is None
+    assert body["refusal_kind"] is None
     system, user = llm.calls[0]
     assert system == load_prompt(ANSWER_PROMPT)
     assert '<passage number="1" source="carta.md, section Risotto de hongos">' in user
@@ -86,8 +101,34 @@ async def test_an_invented_citation_becomes_the_refusal(client: AsyncClient, llm
 
     assert body["answerable"] is False
     assert body["answer"] in REFUSALS["es"]
+    assert body["refusal_kind"] == "not_documented"
     assert not any(passage["cited"] for passage in body["passages"])
     assert len(llm.calls) == 1
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_a_question_the_model_finds_off_topic_gets_its_own_refusal(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.with_documents_replies = [reply(answerable=False, off_topic=True)]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    assert body["answerable"] is False
+    assert body["answer"] in OFF_TOPIC_REFUSALS["es"]
+    assert body["refusal_kind"] == "off_topic"
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_a_question_about_the_business_that_isnt_documented_says_so(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.with_documents_replies = [reply(answerable=False)]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    assert body["answer"] in REFUSALS["es"]
+    assert body["refusal_kind"] == "not_documented"
 
 
 @pytest.mark.usefixtures("terraza")
@@ -105,16 +146,94 @@ async def test_a_reply_that_isnt_the_expected_json_is_tried_once_more(
 
 
 @pytest.mark.usefixtures("terraza")
-async def test_two_invalid_replies_give_the_refusal_in_the_dashboard_language(
+async def test_two_invalid_replies_give_the_refusal_in_the_language_of_the_question(
     client: AsyncClient, llm: FakeLlm
 ) -> None:
     llm.with_documents_replies = ["", "{}"]
 
     body = (await client.post("/chat/test", json=ASK | {"locale": "en"}, headers=bearer())).json()
 
-    assert (body["answerable"], body["language"]) == (False, "en")
-    assert body["answer"] in REFUSALS["en"]
+    assert (body["answerable"], body["language"]) == (False, "es")
+    assert body["answer"] in REFUSALS["es"]
     assert len(llm.calls) == 2
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_refuses_without_the_model_when_no_passage_reaches_the_threshold(
+    client: AsyncClient, llm: FakeLlm, embeddings: FakeEmbeddings, db_engine: AsyncEngine
+) -> None:
+    embeddings.query_vector = UNRELATED
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    assert body["answerable"] is False
+    assert body["answer"] in OFF_TOPIC_REFUSALS["es"]
+    assert body["refusal_kind"] == "off_topic"
+    assert llm.calls == []
+    assert (body["usage"]["model"], body["usage"]["cost_micro_usd"]) == (None, 0)
+    # The owner still sees what the search found, and why it wasn't enough.
+    assert [passage["cited"] for passage in body["passages"]] == [False, False, False]
+    async with db_engine.connect() as connection:
+        reason = await connection.scalar(text("SELECT refusal_reason FROM messages"))
+    assert reason == "BELOW_THRESHOLD"
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_the_refusal_without_the_model_is_in_the_language_of_the_question(
+    client: AsyncClient, embeddings: FakeEmbeddings
+) -> None:
+    embeddings.query_vector = UNRELATED
+    question = "What year did the dinosaurs go extinct?"
+
+    body = (
+        await client.post("/chat/test", json=ASK | {"question": question}, headers=bearer())
+    ).json()
+
+    assert (body["answerable"], body["language"]) == (False, "en")
+    assert body["answer"] in OFF_TOPIC_REFUSALS["en"]
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_the_model_only_gets_the_passages_that_reach_the_threshold(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.with_documents_replies = [reply((1, "Risotto de hongos"))]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    _system, user = llm.calls[0]
+    assert "Risotto de hongos" in user
+    assert "Horario de cocina" not in user
+    # The panel still lists all of them.
+    assert len(body["passages"]) == 3
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_citing_a_passage_below_the_threshold_becomes_the_refusal(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.with_documents_replies = [reply((3, "Horario de cocina"))]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    assert body["answerable"] is False
+    assert not any(passage["cited"] for passage in body["passages"])
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_side_by_side_below_the_threshold_still_answers_without_documents(
+    client: AsyncClient, llm: FakeLlm, embeddings: FakeEmbeddings
+) -> None:
+    embeddings.query_vector = UNRELATED
+    llm.without_documents_replies = ['{"answer": "Hace 66 millones de años."}']
+
+    body = (
+        await client.post("/chat/test", json=ASK | {"mode": "side_by_side"}, headers=bearer())
+    ).json()
+
+    assert body["answerable"] is False
+    assert body["without_documents"]["answer"] == "Hace 66 millones de años."
+    assert [system for system, _user in llm.calls] == [load_prompt(ANSWER_WITHOUT_DOCUMENTS_PROMPT)]
 
 
 @pytest.mark.usefixtures("terraza")
