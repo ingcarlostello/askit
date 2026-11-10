@@ -24,6 +24,38 @@ async def visible_business_ids(session: AsyncSession) -> tuple[set[UUID], set[UU
     return documents, chunks
 
 
+async def backend_pid(session: AsyncSession) -> int:
+    """The database connection a session is on."""
+    pid: int = (await session.execute(text("SELECT pg_backend_pid()"))).scalar_one()
+    return pid
+
+
+async def assert_no_business_left_on(sessions: Sessions, connection: int) -> None:
+    """The pool hands the same connection to a session with no business, and
+    that session sees nothing."""
+    async with sessions() as session:
+        same_connection = await backend_pid(session)
+        documents, chunks = await visible_business_ids(session)
+
+    assert same_connection == connection
+    assert documents == chunks == set()
+
+
+async def work_past_a_commit(session: AsyncSession, business_id: UUID) -> int:
+    """A request up to the point where it fails, and the connection it is on.
+    Services commit midway (the chat does, before calling the model): a value
+    that outlives that commit is one the later rollback can't undo."""
+    await bind_business(session, business_id)
+    await visible_business_ids(session)
+    await session.commit()
+    assert await visible_business_ids(session) == ({business_id}, {business_id})
+    return await backend_pid(session)
+
+
+class RequestFailedError(Exception):
+    """Stands in for whatever goes wrong in the middle of a request."""
+
+
 async def test_the_app_role_cannot_bypass_row_level_security(app_sessions: Sessions) -> None:
     async with app_sessions() as session:
         role = (
@@ -66,16 +98,53 @@ async def test_an_unbound_session_sees_nothing_even_on_a_connection_used_before(
     business_a, _ = businesses
     async with app_sessions() as session:
         await bind_business(session, business_a.id)
-        backend_pid = (await session.execute(text("SELECT pg_backend_pid()"))).scalar_one()
+        connection = await backend_pid(session)
+        assert await visible_business_ids(session) == ({business_a.id}, {business_a.id})
+        await session.commit()
+
+    await assert_no_business_left_on(app_sessions, connection)
+
+
+async def test_the_next_business_on_a_connection_sees_only_its_own_rows(
+    app_sessions: Sessions, businesses: tuple[SeededBusiness, SeededBusiness]
+) -> None:
+    business_a, business_b = businesses
+    async with app_sessions() as session:
+        await bind_business(session, business_a.id)
+        connection = await backend_pid(session)
         assert await visible_business_ids(session) == ({business_a.id}, {business_a.id})
         await session.commit()
 
     async with app_sessions() as session:
-        same_connection = (await session.execute(text("SELECT pg_backend_pid()"))).scalar_one()
+        await bind_business(session, business_b.id)
+        same_connection = await backend_pid(session)
         documents, chunks = await visible_business_ids(session)
 
-    assert same_connection == backend_pid
-    assert documents == chunks == set()
+    assert same_connection == connection
+    assert documents == chunks == {business_b.id}
+
+
+async def test_a_rollback_leaves_no_business_on_the_connection(
+    app_sessions: Sessions, businesses: tuple[SeededBusiness, SeededBusiness]
+) -> None:
+    business_a, _ = businesses
+    async with app_sessions() as session:
+        connection = await work_past_a_commit(session, business_a.id)
+        await session.rollback()
+
+    await assert_no_business_left_on(app_sessions, connection)
+
+
+async def test_an_exception_mid_request_leaves_no_business_on_the_connection(
+    app_sessions: Sessions, businesses: tuple[SeededBusiness, SeededBusiness]
+) -> None:
+    business_a, _ = businesses
+    with pytest.raises(RequestFailedError):
+        async with app_sessions() as session:
+            connection = await work_past_a_commit(session, business_a.id)
+            raise RequestFailedError
+
+    await assert_no_business_left_on(app_sessions, connection)
 
 
 async def test_a_bound_session_cannot_write_a_row_for_another_business(
