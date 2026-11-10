@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done) and v63 (6c done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done) and v64 (6d done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v63
+> **Version:** v64
 > **Last updated:** 2026-11-09
 
 ---
@@ -659,7 +659,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **6a** ✅ | API: passages for documents without titles, a title with nothing under it no longer a passage, and a script that rebuilds the passages of ready documents |
 | **6b** ✅ | API: the similarity threshold, set from the scores of the new passages, and the refusal without the model in the language of the question |
 | **6c** ✅ | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Test my bot and Conversations tell the two refusals apart. The contact channel moves to Phase 8, with the screen that configures it |
-| **6d** | API: the isolation test through the chat and the tenant cleanup tests |
+| **6d** ✅ | API: the isolation test through the chat and the tenant cleanup tests |
 | **6e** | CI on GitHub, approved 2026-11-09, and rule 18 updated |
 
 - [x] **Passages for documents without titles, first** (6a; added 2026-11-07, found while recording an episode; done 2026-11-09). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
@@ -669,8 +669,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Reply for "off topic" (6c). *(2026-11-09)*
 - [x] The bot's voice, in the same new prompt version as the two replies above (6c; found in recordings, 2026-11-07): first person plural, speaking as the business, in both languages. *(2026-11-09)*
 - Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
-- [ ] Isolation test between businesses, end to end through the chat (retrieval's own isolation tests arrive in 5a).
-- [ ] Tenant cleanup on a reused connection (added 2026-11-05, from feedback on X). Today one test checks business A → commit → no business on the same backend. Two more, as regression guards, since `set_config(..., true)` should already make both safe: A → commit → B on the same connection sees only B's rows; A → rollback (or an exception mid-request) → no business sees nothing.
+- [x] Isolation test between businesses, end to end through the chat (6d; retrieval's own isolation tests arrive in 5a). *(2026-11-09)*
+- [x] Tenant cleanup on a reused connection (6d; added 2026-11-05, from feedback on X). One test already checked business A → commit → no business on the same backend. Added as regression guards, since `set_config(..., true)` already makes them safe: A → commit → B on the same connection sees only B's rows; A → rollback, or an exception mid-request → no business sees nothing. *(2026-11-09)*
 - [ ] **CI on GitHub** (proposed 2026-11-05, to approve when the phase starts). The repo is on GitHub since Phase 4 (pull requests #2 and #3), but there is no CI, and the architecture rules (18) still say "no remote yet". Today, without `TEST_DATABASE_URL` and `TEST_APP_DATABASE_URL`, the database tests are skipped, so `uv run pytest` can pass with no Row-Level Security policy tested. Proposal:
   - A GitHub Actions workflow that runs the checks of the architecture rules (20) for `apps/web` and `apps/api` on every pull request.
   - The API tests against a Postgres + pgvector service container, with the owner role and `askit_app` created as on Neon, so no Neon credentials go to GitHub. It also avoids the ~6-minute runs and the connections Neon drops mid-test (v38, v47).
@@ -1224,6 +1224,14 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (762 keys), Vitest (178 tests) and the production build pass. API: ruff, format and mypy pass; pytest: 331 of 332 passed and one failed on a connection timeout to Neon, `tests/documents/test_rls.py`, whose 9 tests pass when run again on their own.
 
   Next: 6d (the isolation test through the chat and the tenant cleanup tests). Follow-up: copy v63 to the Spanish plan.
+
+- **2026-11-09 (v64)** — Sub-phase 6d done, on the branch `feat/6-guardrails`. Tests only: no production code changed.
+  - **Through the chat:** two restaurants with nearly identical passages ask through `POST /chat/test`, as `askit_app`. Each gets only its own passages, the text sent to the model has nothing of the other, each message is stored with its business and its own citations, and a business without documents finds nothing in another one and doesn't call the model.
+  - **Tenant cleanup on a reused connection:** A → commit → B sees only B's rows; a rollback and an exception mid-request leave no business behind. Both failures come after a commit, as in the chat, which commits before calling the model: without that commit, even a session-level value would be undone by the rollback.
+  - **Checked that they can fail,** with temporary changes, all reverted. `set_config(..., false)` fails the rollback, the exception and the existing A → commit → none tests. It doesn't fail A → B, since B's value replaces A's; that test fails, with B seeing A's rows, when the first binding of a connection also can't be replaced. Through the chat, the three tests fail without the query filter and with the app connected as the table owner, and pass with either barrier alone.
+  - **Checks:** API: ruff, format and mypy pass; pytest: 338 passed, in a single run. The web wasn't touched.
+
+  Next: 6e (CI on GitHub and rule 18). Follow-up: copy v64 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
