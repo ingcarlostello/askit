@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done) and v64 (6d done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done) and v65 (6e done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v64
-> **Last updated:** 2026-11-09
+> **Version:** v65
+> **Last updated:** 2026-11-10
 
 ---
 
@@ -660,7 +660,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **6b** ✅ | API: the similarity threshold, set from the scores of the new passages, and the refusal without the model in the language of the question |
 | **6c** ✅ | API + web: the replies for "on topic, but not documented" and "off topic", and the bot's voice, in `answer.v2`. Test my bot and Conversations tell the two refusals apart. The contact channel moves to Phase 8, with the screen that configures it |
 | **6d** ✅ | API: the isolation test through the chat and the tenant cleanup tests |
-| **6e** | CI on GitHub, approved 2026-11-09, and rule 18 updated |
+| **6e** ✅ | CI on GitHub, approved 2026-11-09, and rule 18 updated |
 
 - [x] **Passages for documents without titles, first** (6a; added 2026-11-07, found while recording an episode; done 2026-11-09). Today a PDF is one block per page and a `.txt` one block for the whole file, and a block is split only beyond 1,500 characters. So a page with opening hours and five policies becomes a single passage, and the sources panel (5d2) shows the whole page as the source. Fixed before the threshold, which is set from the passages' scores and would have to be set again after. To decide when the phase starts: split by paragraphs even when the text is short, by lines that look like titles, or both. Existing documents are reindexed from their originals in R2.
   - Same work, found in recordings (2026-11-07): a Markdown FAQ whose questions are bold, or plain lines as in the paste form's own example, stays one passage, with its `**` showing; the guide promises "each heading or question becomes a passage". A PDF's visual line breaks cut the highlighted sentence. A chip no longer cuts its section when there's room (v60); once passages change, check whether a section that only repeats the document's title is worth showing. A Word document's title with nothing under it becomes a passage of its own and takes a place among those retrieved (found 2026-11-09); the Markdown extractor already skips it.
@@ -671,7 +671,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - Citation validation moves to Phase 5 (5b), where the chat first shows citations (decided 2026-11-05).
 - [x] Isolation test between businesses, end to end through the chat (6d; retrieval's own isolation tests arrive in 5a). *(2026-11-09)*
 - [x] Tenant cleanup on a reused connection (6d; added 2026-11-05, from feedback on X). One test already checked business A → commit → no business on the same backend. Added as regression guards, since `set_config(..., true)` already makes them safe: A → commit → B on the same connection sees only B's rows; A → rollback, or an exception mid-request → no business sees nothing. *(2026-11-09)*
-- [ ] **CI on GitHub** (proposed 2026-11-05, to approve when the phase starts). The repo is on GitHub since Phase 4 (pull requests #2 and #3), but there is no CI, and the architecture rules (18) still say "no remote yet". Today, without `TEST_DATABASE_URL` and `TEST_APP_DATABASE_URL`, the database tests are skipped, so `uv run pytest` can pass with no Row-Level Security policy tested. Proposal:
+- [x] **CI on GitHub** (6e; proposed 2026-11-05, approved 2026-11-09, done 2026-11-10; details in v65). The repo is on GitHub since Phase 4 (pull requests #2 and #3), but there is no CI, and the architecture rules (18) still say "no remote yet". Today, without `TEST_DATABASE_URL` and `TEST_APP_DATABASE_URL`, the database tests are skipped, so `uv run pytest` can pass with no Row-Level Security policy tested. Proposal:
   - A GitHub Actions workflow that runs the checks of the architecture rules (20) for `apps/web` and `apps/api` on every pull request.
   - The API tests against a Postgres + pgvector service container, with the owner role and `askit_app` created as on Neon, so no Neon credentials go to GitHub. It also avoids the ~6-minute runs and the connections Neon drops mid-test (v38, v47).
   - In CI, a missing database fails the run instead of skipping its tests.
@@ -1232,6 +1232,19 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format and mypy pass; pytest: 338 passed, in a single run. The web wasn't touched.
 
   Next: 6e (CI on GitHub and rule 18). Follow-up: copy v64 to the Spanish plan.
+
+- **2026-11-10 (v65)** — Sub-phase 6e done, on the branch `feat/6-guardrails`: CI on GitHub Actions, and a test database in Docker that local runs use too.
+  - **Workflow** `.github/workflows/ci.yml`, on every pull request and every push to `main`, read-only and with no secrets. `web`: lint, type check, i18n, Vitest and the production build, with fake values. `api`: ruff, format, mypy and pytest. `api-types`: the API's OpenAPI, exported without starting the server, turned into types with the repo's `openapi-typescript` and compared with `schema.d.ts`.
+  - **Test database:** `apps/api/test-db` runs Postgres 18.6 with pgvector 0.8.6, the versions on Neon, with its data in memory. `scripts/prepare_test_db.py` migrates as `askit_owner`, gives `askit_app` a login with the script of `DEPLOYMENT.md` and writes `.env.test`. CI and local runs use the same three commands. The suite takes about 35 s, against about 13 min on the Neon `test` branch.
+  - **One difference from Neon:** in plain Postgres only a superuser can create pgvector, so the container creates it before the migrations. On Neon, `askit_owner` can, through `neon_superuser`.
+  - **Deviation from the proposal:** the database runs with Docker Compose in a step of the job, not as a `services:` container, so local runs and CI share one definition.
+  - **In CI a missing database fails the run:** with `CI=true` and no URLs, the database tests fail instead of being skipped. Locally they are still skipped.
+  - **Decisions (Carlos, 2026-11-10):** `npm run build` joins the web checks, as v58 asked; CI checks `schema.d.ts`; the Docker database is used for local runs too. Rules 18, 20 and D14, `CLAUDE.md`, the API's README and `DEPLOYMENT.md` updated.
+  - **Checked locally,** since the workflow itself first runs on GitHub. The `api` job's steps against the container: 338 tests in about 35 s, with `CI=true`. The `web` job in a Linux Node 22 container, with only the fake values and a clean install: lint, type check, i18n (762 keys), Vitest (178 tests) and the build pass. `api-types` gives a `schema.d.ts` identical to the committed one, and a temporary change to an endpoint's description makes them differ. actionlint 1.7.12 finds no problem.
+  - **Found on the way:** with `localhost` in the URLs, the suite took 8 minutes on Windows. Windows tries IPv6 first, where nothing listens, and every new connection waited for that refusal; the script uses `127.0.0.1`.
+  - **Optional, after the first green run:** require the three checks for `main` in GitHub's branch rules.
+
+  Next: close Phase 6. The pull request to `main`, where CI first runs; `SIMILARITY_THRESHOLD=0.30` in Railway before the merge, or the API won't start; the 6a reindex in production, if it has documents; and the "Done when" check on askit.site. Follow-up: copy v64 and v65 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
