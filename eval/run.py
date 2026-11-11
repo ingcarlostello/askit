@@ -20,7 +20,7 @@ from pathlib import Path
 
 import httpx
 
-from report import Record, Run, render_summary
+from report import Record, Run, render_summary, score_record
 from scoring import EvalAnswer, Question, question_from, score
 
 HERE = Path(__file__).resolve().parent
@@ -117,7 +117,6 @@ def ask(
     if response.status_code != 200:
         sys.exit(f"{question.id}: the API answered {response.status_code}: {response.text}")
     answer: EvalAnswer = response.json()
-    result = score(question, answer)
     return {
         "id": question.id,
         "category": question.category,
@@ -128,14 +127,7 @@ def ask(
         "accept": list(question.accept),
         "answer": answer,
         "wall_ms": wall_ms,
-        "score": {
-            "outcome": result.outcome,
-            "outcome_ok": result.outcome_ok,
-            "language_ok": result.language_ok,
-            "source_ok": result.source_ok,
-            "facts_ok": result.facts_ok,
-            "passed": result.passed,
-        },
+        "score": score_record(score(question, answer)),
     }
 
 

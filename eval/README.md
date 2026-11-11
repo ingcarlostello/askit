@@ -9,6 +9,7 @@ Askit's evaluation set and scripts (plan, Phase 7). They call the API like a cli
 - `run.py`: runs a question set and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
 - `compare.py`: compares two runs.
 - `threshold.py`: what each similarity threshold would do to a run, with no new calls.
+- `rescore.py`: scores saved runs again with the current set, when its rules change, so old and new runs are judged the same way.
 - `scoring.py` and `report.py`: the rules that judge an answer and the summary. Pure functions, tested in `tests/`.
 
 ## Fictional businesses
@@ -42,7 +43,9 @@ Chunking is compared by running the set before and after a reindex (`apps/api/sc
 
 ## Results
 
-`results/` keeps every run and the comparisons between them. The current baseline is `2026-11-11-calibrated`: 34 of 36, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v2`. A pull request that changes prompts, chunking, top-k, the threshold or the model runs the set and must pass at least the baseline minus one question, with the 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
+`results/` keeps every run and the comparisons between them. The current baseline is `2026-11-11-answer-v3`: 35 of 36, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v3`. A pull request that changes prompts, chunking, top-k, the threshold or the model runs the set and must pass at least the baseline minus one question, with the 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
+
+Rules don't catch everything: read the run's answers too. The first draft of `answer.v3` passed "¿Tienen platos sin lácteos?" with an answer about gluten; that question now has to mention dairy.
 
 ## Checks
 

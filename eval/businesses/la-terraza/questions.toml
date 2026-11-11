@@ -179,6 +179,8 @@ question = "¿Tienen platos sin lácteos?"
 # Only the allergens column says it, dish by dish.
 accept = ["answer", "not_documented"]
 sources = [{ file = "carta.csv" }]
+# An answer about something else (gluten) isn't one about dairy.
+facts_any = ["lácteos", "leche"]
 
 [[questions]]
 id = "ambiguous-cheapest-en"

@@ -3,7 +3,7 @@
 from collections.abc import Callable, Sequence
 from typing import Final, TypedDict
 
-from scoring import Config, EvalAnswer, Passage, best_relevance, percentile
+from scoring import Config, EvalAnswer, Passage, Score, best_relevance, percentile
 
 CATEGORIES: Final = (
     "easy",
@@ -47,6 +47,18 @@ class Run(TypedDict):
     overrides: dict[str, str | int | float]
     config: Config
     records: list[Record]
+
+
+def score_record(result: Score) -> ScoreRecord:
+    """A score as the results file keeps it."""
+    return {
+        "outcome": result.outcome,
+        "outcome_ok": result.outcome_ok,
+        "language_ok": result.language_ok,
+        "source_ok": result.source_ok,
+        "facts_ok": result.facts_ok,
+        "passed": result.passed,
+    }
 
 
 def render_summary(run: Run) -> str:
