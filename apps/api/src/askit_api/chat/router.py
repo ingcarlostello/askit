@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.businesses.dependencies import get_current_business
 from askit_api.businesses.models import Business
-from askit_api.chat.answering import AnswerConfig, AnswerService
+from askit_api.chat.answering import AnswerService, answer_config_from
 from askit_api.chat.schemas import TestAnswerOut, TestQuestionRequest
 from askit_api.chat.service import TestChatService
 from askit_api.conversations.service import ConversationsService
@@ -15,8 +15,6 @@ from askit_api.core.errors import ErrorResponse
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
 from askit_api.llm.base import LlmProvider
-from askit_api.llm.pricing import PEAK_PRICES
-from askit_api.retrieval.constants import DEFAULT_TOP_K
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -39,14 +37,8 @@ def get_test_chat_service(
     llm: Annotated[LlmProvider, Depends(get_llm_provider)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TestChatService:
-    config = AnswerConfig(
-        top_k=DEFAULT_TOP_K,
-        similarity_threshold=settings.similarity_threshold,
-        prices=PEAK_PRICES[settings.deepseek_model],
-    )
-    return TestChatService(
-        AnswerService(session, embeddings, llm, config), ConversationsService(session)
-    )
+    answers = AnswerService(session, embeddings, llm, answer_config_from(settings))
+    return TestChatService(answers, ConversationsService(session))
 
 
 CurrentBusiness = Annotated[Business, Depends(get_current_business)]

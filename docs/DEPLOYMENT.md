@@ -49,6 +49,22 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 
 **Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
 
+### The demo business (Phase 7)
+
+The public demo answers from a normal business of an account of Askit's own, marked as a demo business. Each branch has its own: in `dev`, the Clerk development account `la-terraza+clerk_test@example.com`; in `main`, a second account of the owner's, invited in Clerk's production instance.
+
+1. Sign in with that account, open the dashboard once (it creates the business) and upload La Terraza's documents from `eval/businesses/la-terraza/documents/`.
+2. Find the account's Clerk user id (Clerk dashboard → Users) and mark its business, as the owner role:
+
+```bash
+cd apps/api
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set_demo_business.py --owner-user-id user_xxx --slug la-terraza
+```
+
+`--clear` instead of `--slug` takes the mark off. The app role can't change it: only this script, as the owner.
+
+**Check:** `GET /demo` with any signed-in session lists `la-terraza`.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
@@ -77,9 +93,10 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `DEEPSEEK_API_KEY` | `sk-xxxxxxxx…` | Production key of the DeepSeek account, the LLM that writes the answers (see DeepSeek below) | Yes |
 | `DEEPSEEK_MODEL` | `deepseek-flash` | `deepseek-flash` or `deepseek-v4-pro`, the models whose price the API knows (plan, 10.3) | No |
 | `SIMILARITY_THRESHOLD` | `0.18` | How close a passage must be to the question (cosine similarity, between 0 and 1). If none reaches it, the fixed refusal goes out without calling the model (plan, section 6). Calibrated with the Phase 7 evaluation (`eval/results/`): it only stops what's clearly unrelated, so every question about the business reaches the model, which tells "not in the documents" from "off topic" | No |
+| `DEMO_QUESTIONS_PER_DAY` | `10` | Questions a signed-up account can ask the public demo per day; the count starts again at 00:00 UTC (plan, 10.3) | No |
 | `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` is new in Phase 7: the same applies before Phase 7 reaches `main`. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 

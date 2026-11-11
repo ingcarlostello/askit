@@ -5,11 +5,7 @@ from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.conversations import repository
-from askit_api.conversations.constants import (
-    CONVERSATIONS_LIMIT,
-    TEST_CHANNEL,
-    ConversationChannel,
-)
+from askit_api.conversations.constants import CONVERSATIONS_LIMIT, ConversationChannel
 from askit_api.conversations.exceptions import ConversationNotFoundError
 from askit_api.conversations.helpers import refusal_kind
 from askit_api.conversations.repository import NewMessage
@@ -40,30 +36,35 @@ class ConversationsService:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def check_test_conversation(self, business_id: UUID, conversation_id: UUID) -> None:
-        """Raises ConversationNotFoundError unless it's a test conversation of
-        this business."""
+    async def check_conversation(
+        self, business_id: UUID, conversation_id: UUID, channel: ConversationChannel
+    ) -> None:
+        """Raises ConversationNotFoundError unless it's a conversation of this
+        business in this channel."""
         conversation = await repository.find_conversation(
             self._session, business_id, conversation_id
         )
-        if conversation is None or conversation.channel != TEST_CHANNEL:
+        if conversation is None or conversation.channel != channel:
             raise ConversationNotFoundError()
 
-    async def record_test_message(
-        self, business_id: UUID, conversation_id: UUID | None, message: NewMessage
+    async def record_message(
+        self,
+        business_id: UUID,
+        conversation_id: UUID | None,
+        message: NewMessage,
+        channel: ConversationChannel,
     ) -> RecordedMessage:
         """Stores the question and its answer in its own transaction: in a new
-        test conversation without `conversation_id`, else at the end of it."""
+        conversation of `channel` without `conversation_id`, else at the end
+        of that one."""
         if conversation_id is None:
-            conversation = await repository.add_conversation(
-                self._session, business_id, TEST_CHANNEL
-            )
+            conversation = await repository.add_conversation(self._session, business_id, channel)
         else:
             # Locked, so two questions at once can't take the same position.
             found = await repository.find_conversation(
                 self._session, business_id, conversation_id, for_update=True
             )
-            if found is None or found.channel != TEST_CHANNEL:
+            if found is None or found.channel != channel:
                 raise ConversationNotFoundError()
             conversation = found
         message_id = await repository.add_message(self._session, conversation, message)

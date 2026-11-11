@@ -1,10 +1,14 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, String, func, text
+from sqlalchemy import CheckConstraint, DateTime, String, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from askit_api.businesses.constants import OWNER_USER_ID_MAX_LENGTH
+from askit_api.businesses.constants import (
+    DEMO_SLUG_MAX_LENGTH,
+    DEMO_SLUG_PATTERN,
+    OWNER_USER_ID_MAX_LENGTH,
+)
 from askit_api.core.db import Base
 
 
@@ -17,8 +21,14 @@ class Business(Base):
     """
 
     __tablename__ = "businesses"
+    __table_args__ = (
+        CheckConstraint(f"demo_slug ~ '{DEMO_SLUG_PATTERN}'", name="demo_slug_format"),
+    )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, server_default=text("gen_random_uuid()"))
     # The Clerk user id (`sub` of the session token).
     owner_user_id: Mapped[str] = mapped_column(String(OWNER_USER_ID_MAX_LENGTH), unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Set only for a demo business, which answers anyone signed in (plan,
+    # Phase 7). Only the owner role sets it (scripts/set_demo_business.py).
+    demo_slug: Mapped[str | None] = mapped_column(String(DEMO_SLUG_MAX_LENGTH), unique=True)

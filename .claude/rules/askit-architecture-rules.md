@@ -339,6 +339,7 @@ class DocumentOut(BaseModel):
 
 - **Always** authenticate panel and demo requests by verifying the Clerk JWT against `CLERK_JWKS_URL`. The user id comes **only** from the verified token.
 - **Always** check, inside the service, that the business belongs to that user before reading or changing anything. Never trust a `user_id` or `business_id` sent by the client as proof of ownership.
+  - The one exception is a **demo business** (plan, Phase 7): anyone signed in may ask it, because the owner role marked it so (`businesses.demo_slug`, set only by `scripts/set_demo_business.py`). The demo finds it by that slug, never by an id, so a business that isn't marked can't be reached; it only asks, never reads or changes the business's data, and binds the business for Row-Level Security like any other request.
 - **Always** authenticate widget and public-link requests with the business's **public key** plus the allowed-domains check (section 16). They never carry a Clerk token or a secret.
 - **Always** verify the signature of every webhook (Polar with `POLAR_WEBHOOK_SECRET`, Clerk if used) before parsing it, and process each event **idempotently** by its event id.
 - **Never** call the database from a router. Routers call services; services call repositories.
@@ -497,7 +498,7 @@ class StorageLimitReachedError(AppError):
   - The API sets that value per transaction with `SET LOCAL`, or `set_config(..., true)`, its form with bind parameters (never a plain `SET` or `set_config(..., false)`, which would leak to the next request through the connection pool). How it is wired: [ADR 0001](../../docs/adr/0001-business-scoped-sessions-for-rls.md).
   - The app connects with a database role that does **not** own the tables and cannot bypass RLS; migrations run with a separate owner role.
   - RLS never replaces the `business_id` filter in the query: both are required, and the isolation test checks each one on its own.
-  - Tables without `business_id` (accounts, waitlist, processed webhook events) are only reached by their own service.
+  - Tables without `business_id` (accounts, waitlist, processed webhook events, the demo's daily count per account) are only reached by their own service.
 
 ### Widget and public link
 

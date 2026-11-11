@@ -11,6 +11,7 @@ from askit_api.chat.schemas import (
     TestQuestionRequest,
     WithoutDocumentsOut,
 )
+from askit_api.conversations.constants import TEST_CHANNEL
 from askit_api.conversations.helpers import refusal_kind
 from askit_api.conversations.repository import AnswerUsage, NewMessage
 from askit_api.conversations.service import ConversationsService
@@ -35,7 +36,9 @@ class TestChatService:
         of the business's test chats, and EmbeddingError or LlmError if a
         provider fails."""
         if request.conversation_id is not None:
-            await self._conversations.check_test_conversation(business_id, request.conversation_id)
+            await self._conversations.check_conversation(
+                business_id, request.conversation_id, TEST_CHANNEL
+            )
         without_documents: AnswerWithoutDocuments | None = None
         if request.mode == "side_by_side":
             # The answer without documents needs no search: both run at once.
@@ -45,10 +48,11 @@ class TestChatService:
             )
         else:
             answer = await self._answers.answer(business_id, request.question, request.locale)
-        recorded = await self._conversations.record_test_message(
+        recorded = await self._conversations.record_message(
             business_id,
             request.conversation_id,
-            _new_message(request.question, answer, without_documents),
+            new_message(request.question, answer, without_documents),
+            TEST_CHANNEL,
         )
         timings = answer.timings
         logger.info(
@@ -87,9 +91,11 @@ def usage_out(usage: AnswerUsage) -> CallUsageOut:
     )
 
 
-def _new_message(
+def new_message(
     question: str, answer: DocumentsAnswer, without_documents: AnswerWithoutDocuments | None
 ) -> NewMessage:
+    """The stored question: its answer, the cited passages as they were and the
+    usage record (rules, 17). No visitor data (plan, 6.1)."""
     return NewMessage(
         question=question,
         answerable=answer.answerable,

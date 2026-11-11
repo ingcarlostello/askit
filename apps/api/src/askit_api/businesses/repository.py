@@ -11,6 +11,16 @@ async def find_by_id(session: AsyncSession, business_id: UUID) -> Business | Non
     return await session.get(Business, business_id)
 
 
+async def find_by_demo_slug(session: AsyncSession, demo_slug: str) -> Business | None:
+    statement = select(Business).where(Business.demo_slug == demo_slug)
+    return (await session.execute(statement)).scalar_one_or_none()
+
+
+async def list_demo_businesses(session: AsyncSession) -> list[Business]:
+    statement = select(Business).where(Business.demo_slug.is_not(None)).order_by(Business.demo_slug)
+    return list((await session.execute(statement)).scalars())
+
+
 async def find_by_owner(session: AsyncSession, owner_user_id: str) -> Business | None:
     statement = select(Business).where(Business.owner_user_id == owner_user_id)
     return (await session.execute(statement)).scalar_one_or_none()

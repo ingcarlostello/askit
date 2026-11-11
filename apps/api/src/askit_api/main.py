@@ -16,6 +16,8 @@ from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_
 from askit_api.core.logging import configure_logging
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.core.request_limits import RequestSizeLimitMiddleware
+from askit_api.demo.constants import IP_WINDOW, QUESTIONS_PER_IP
+from askit_api.demo.router import router as demo_router
 from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
 from askit_api.embeddings.voyage import VoyageEmbeddings
@@ -50,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.session_factory = create_session_factory(engine)
     app.state.waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
+    app.state.demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
     app.state.file_storage = R2Storage(
@@ -97,6 +100,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(chat_router)
     app.include_router(conversations_router)
     app.include_router(suggestions_router)
+    app.include_router(demo_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for

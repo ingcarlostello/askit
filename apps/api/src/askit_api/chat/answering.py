@@ -31,13 +31,15 @@ from askit_api.chat.helpers import (
 )
 from askit_api.chat.schemas import ModelAnswer, ModelAnswerWithoutDocuments, PassageOut
 from askit_api.conversations.repository import AnswerUsage
+from askit_api.core.config import Settings
 from askit_api.core.i18n import Locale
 from askit_api.embeddings.base import EmbeddingProvider
 from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
 from askit_api.llm.base import LlmCompletion, LlmError, LlmProvider
-from askit_api.llm.pricing import TokenPrices, call_cost_micro_usd
+from askit_api.llm.pricing import PEAK_PRICES, TokenPrices, call_cost_micro_usd
 from askit_api.prompts.loader import load_prompt
+from askit_api.retrieval.constants import DEFAULT_TOP_K
 from askit_api.retrieval.service import RetrievalService, elapsed_ms
 
 logger = logging.getLogger(__name__)
@@ -55,6 +57,15 @@ class AnswerConfig:
     similarity_threshold: float
     # The price of the model the provider calls.
     prices: TokenPrices
+
+
+def answer_config_from(settings: Settings) -> AnswerConfig:
+    """The configuration every chat answers with: the API's own settings."""
+    return AnswerConfig(
+        top_k=DEFAULT_TOP_K,
+        similarity_threshold=settings.similarity_threshold,
+        prices=PEAK_PRICES[settings.deepseek_model],
+    )
 
 
 @dataclass(frozen=True)

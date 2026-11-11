@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     # as found (plan, section 6). An environment variable so production can tune
     # it (rules, 10). Below it for every passage, the model isn't called.
     similarity_threshold: float = Field(gt=0, lt=1)
+    # Questions a signed-up account can ask the public demo per day; the count
+    # starts again at 00:00 UTC (plan, 10.3). An environment variable so
+    # production can tune it (rules, 10).
+    demo_questions_per_day: int = Field(gt=0)
     # Development only: registers the evaluation endpoint, which compares
     # configurations (rules, 1). Never set in production, where the endpoint
     # then doesn't exist at all.

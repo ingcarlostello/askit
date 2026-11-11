@@ -18,6 +18,13 @@ class BusinessService:
         person: the dashboard finds the business by its signed-in owner."""
         return await repository.find_by_id(self._session, business_id)
 
+    async def find_demo(self, demo_slug: str) -> Business | None:
+        """A demo business by its slug; never a business that isn't one."""
+        return await repository.find_by_demo_slug(self._session, demo_slug)
+
+    async def list_demo(self) -> list[Business]:
+        return await repository.list_demo_businesses(self._session)
+
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
         """The owner's business, created on their first dashboard visit.
 
