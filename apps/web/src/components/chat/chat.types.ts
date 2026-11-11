@@ -21,10 +21,20 @@ export type ChatAnswer = {
 };
 
 // The messages namespace of a chat's texts: the same keys under each.
-export type ChatNamespace = "testBot";
+export type ChatNamespace = "testBot" | "demo";
 
-// Why a question got no answer: a key under <namespace>.errors.
-export type AskError = "signedOut" | "conversationLost" | "network" | "failed";
+// Values a chat's texts may use: the demo's name its business.
+export type ChatTextValues = Record<string, string>;
+
+// Why a question got no answer: a key under <namespace>.errors. Only the demo
+// has a daily limit and a per-IP backup so far.
+export type AskError =
+  | "signedOut"
+  | "conversationLost"
+  | "network"
+  | "failed"
+  | "limitReached"
+  | "rateLimited";
 
 // One question of a chat, asked in one mode (the demo always asks with
 // documents), and what became of it.

@@ -136,6 +136,27 @@ export async function apiPostAsOwner<P extends PostPath>(
   return result as Result<PostData<P>, ApiError>;
 }
 
+// Calls for a signed-in visitor (the demo): their Clerk session token, and
+// their IP for the API's per-IP limit, which the API only trusts from us,
+// with the internal secret.
+export async function apiPostAsVisitor<P extends PostPath>(
+  path: P,
+  body: PostBody<P>,
+  token: string,
+  options: RequestOptions & OwnerOptions = {},
+): Promise<Result<PostData<P>, ApiError>> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+    "X-Internal-Secret": env.INTERNAL_API_SECRET,
+  };
+  if (options.clientIp) headers["X-Client-IP"] = options.clientIp;
+  const result = await send(path, { method: "POST", headers, body: JSON.stringify(body) }, options.timeoutMs);
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<PostData<P>, ApiError>;
+}
+
 // `path` carries its ids already, each one URL-encoded.
 export async function apiDeleteAsOwner(path: string, token: string): Promise<Result<unknown, ApiError>> {
   return send(path, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });

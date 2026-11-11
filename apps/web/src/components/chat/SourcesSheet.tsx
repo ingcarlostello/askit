@@ -3,13 +3,14 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { appIcons, IconButton } from "@/components/ui";
-import type { ChatNamespace, SourcesView } from "./chat.types";
+import type { ChatNamespace, ChatTextValues, SourcesView } from "./chat.types";
 import { SourcesPanel } from "./SourcesPanel";
 
 const TITLE_ID = "sources-sheet-title";
 
 type SourcesSheetProps = {
   namespace: ChatNamespace;
+  values?: ChatTextValues;
   open: boolean;
   view: SourcesView | null;
   onToggle: (index: number) => void;
@@ -20,7 +21,7 @@ type SourcesSheetProps = {
 // centered and at most 640px wide on tablet. A native modal <dialog> handles
 // focus, Escape and the inert page behind it, and gives the focus back to the
 // source that opened it.
-export function SourcesSheet({ namespace, open, view, onToggle, onClose }: SourcesSheetProps) {
+export function SourcesSheet({ namespace, values, open, view, onToggle, onClose }: SourcesSheetProps) {
   const t = useTranslations(`${namespace}.sources`);
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -50,10 +51,11 @@ export function SourcesSheet({ namespace, open, view, onToggle, onClose }: Sourc
         <span aria-hidden className="h-1 w-9 self-center rounded-full bg-inset" />
         <SourcesPanel
           namespace={namespace}
+          values={values}
           titleId={TITLE_ID}
           view={view}
           onToggle={onToggle}
-          action={<IconButton icon={appIcons.close} label={t("close")} size={44} onClick={onClose} />}
+          action={<IconButton icon={appIcons.close} label={t("close", values)} size={44} onClick={onClose} />}
         />
       </div>
     </dialog>

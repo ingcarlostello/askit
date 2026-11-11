@@ -5,18 +5,24 @@ import type { ReactNode } from "react";
 import { appIcons, BotBubble, Button, CustomerBubble, SourceChip } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { locationLabel } from "@/utils/citations.helpers";
+import { canRetry } from "./chat.helpers";
 import type {
   AnswerMode,
   AskError,
   ChatAnswer,
   ChatNamespace,
+  ChatTextValues,
   ChatTurn,
   SourcesSelection,
 } from "./chat.types";
 
-type ChatTurnViewProps<A extends ChatAnswer> = {
+type Texts = {
   /** Where the texts are: Test my bot speaks to the owner, the demo to a visitor. */
   namespace: ChatNamespace;
+  values?: ChatTextValues;
+};
+
+type ChatTurnViewProps<A extends ChatAnswer> = Texts & {
   turn: ChatTurn<A>;
   /** What the sources panel shows, to mark the open source. */
   selection: SourcesSelection | null;
@@ -36,6 +42,7 @@ type ChatTurnViewProps<A extends ChatAnswer> = {
 // One question and what became of it: searching, the answer, or the error.
 export function ChatTurnView<A extends ChatAnswer>({
   namespace,
+  values,
   turn,
   selection,
   onShowSources,
@@ -49,6 +56,7 @@ export function ChatTurnView<A extends ChatAnswer>({
     const withDocuments = (
       <WithDocuments
         namespace={namespace}
+        values={values}
         answer={turn.answer}
         isShown={isShown}
         open={selection?.open ?? null}
@@ -61,16 +69,16 @@ export function ChatTurnView<A extends ChatAnswer>({
   return (
     <div className="flex flex-col gap-2.5">
       <CustomerBubble>{turn.question}</CustomerBubble>
-      {turn.status === "pending" && <Searching namespace={namespace} />}
+      {turn.status === "pending" && <Searching namespace={namespace} values={values} />}
       {answer}
       {turn.status === "failed" && (
-        <Failure namespace={namespace} error={turn.error} onRetry={onRetry} />
+        <Failure namespace={namespace} values={values} error={turn.error} onRetry={onRetry} />
       )}
     </div>
   );
 }
 
-function Searching({ namespace }: { namespace: ChatNamespace }) {
+function Searching({ namespace, values }: Texts) {
   const t = useTranslations(`${namespace}.chat`);
   return (
     <div role="status">
@@ -81,15 +89,14 @@ function Searching({ namespace }: { namespace: ChatNamespace }) {
               <span key={dot} className="size-1.5 rounded-full bg-neutral motion-safe:animate-pulse" />
             ))}
           </span>
-          {t("searching")}
+          {t("searching", values)}
         </span>
       </BotBubble>
     </div>
   );
 }
 
-type WithDocumentsProps<A extends ChatAnswer> = {
-  namespace: ChatNamespace;
+type WithDocumentsProps<A extends ChatAnswer> = Texts & {
   answer: A;
   /** The sources panel shows this question. */
   isShown: boolean;
@@ -104,6 +111,7 @@ type WithDocumentsProps<A extends ChatAnswer> = {
 // sources panel; or the refusal, with its hint and what Askit found.
 function WithDocuments<A extends ChatAnswer>({
   namespace,
+  values,
   answer,
   isShown,
   open,
@@ -125,7 +133,7 @@ function WithDocuments<A extends ChatAnswer>({
       <BotBubble tone={answer.answerable ? "answer" : "refusal"}>
         <p>{answer.answer}</p>
         {cited.length > 0 && (
-          <ul aria-label={t("sources")} className="flex flex-wrap gap-1.5">
+          <ul aria-label={t("sources", values)} className="flex flex-wrap gap-1.5">
             {cited.map(({ passage, index }) => {
               const label = locationLabel(passage.location);
               return (
@@ -148,7 +156,7 @@ function WithDocuments<A extends ChatAnswer>({
             aria-hidden
             className={cx("mt-1.5 size-2 shrink-0 rounded-full", isOffTopic ? "bg-neutral" : "bg-warning")}
           />
-          {t(isOffTopic ? "offTopicHint" : "refusalHint")}
+          {t(isOffTopic ? "offTopicHint" : "refusalHint", values)}
         </p>
       )}
       {renderUsage?.(answer)}
@@ -160,7 +168,7 @@ function WithDocuments<A extends ChatAnswer>({
             aria-pressed={isEveryPassageShown}
             onClick={() => onShowSources(null)}
           >
-            {t("seePassages")}
+            {t("seePassages", values)}
           </Button>
           {/* Nothing to add to the documents for a question about something else. */}
           {!isOffTopic && gapAction}
@@ -172,10 +180,10 @@ function WithDocuments<A extends ChatAnswer>({
 
 function Failure({
   namespace,
+  values,
   error,
   onRetry,
-}: {
-  namespace: ChatNamespace;
+}: Texts & {
   error: AskError;
   onRetry: () => void;
 }) {
@@ -186,13 +194,12 @@ function Failure({
       className="flex flex-wrap items-center justify-between gap-3 rounded-md border-l-3 border-danger bg-control px-4 py-3"
     >
       <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1 text-body-sm">
-        <p className="font-medium">{t("title")}</p>
-        <p>{t(error)}</p>
+        <p className="font-medium">{t("title", values)}</p>
+        <p>{t(error, values)}</p>
       </div>
-      {/* A signed-out person has to reload and sign in: trying again can't help. */}
-      {error !== "signedOut" && (
+      {canRetry(error) && (
         <Button icon={appIcons.replace} onClick={onRetry}>
-          {t("retry")}
+          {t("retry", values)}
         </Button>
       )}
     </div>

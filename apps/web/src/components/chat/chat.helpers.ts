@@ -24,6 +24,12 @@ export function askErrorWhenActionThrows(isOnline: boolean): AskError {
   return isOnline ? "failed" : "network";
 }
 
+// Whether trying a question again can help: not for someone signed out, who
+// has to reload and sign in, nor past the day's limit.
+export function canRetry(error: AskError): boolean {
+  return error !== "signedOut" && error !== "limitReached";
+}
+
 export const EMPTY_CHAT: ChatState<never> = { conversationId: null, turns: [], sources: null };
 
 export type ChatAction<A extends ChatAnswer> =

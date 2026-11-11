@@ -1218,5 +1218,78 @@
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
       "testNote": "Los chats de prueba no cuentan para tus preguntas del mes ni llegan a Preguntas sin responder."
     }
+  },
+  "demo": {
+    "metaTitle": "{business} · Demo de Askit",
+    "title": "Demo",
+    "breadcrumb": "Ruta",
+    "loading": "Cargando el chat",
+    "loadError": "No pudimos cargar la demo. Vuelve a intentarlo en un momento.",
+    "retry": "Reintentar",
+    "footnote": "Negocio ficticio. Guardamos las preguntas que se hacen aquí, nunca quién las hizo.",
+    "businesses": {
+      "la-terraza": {
+        "name": "La Terraza",
+        "initials": "LT",
+        "kind": "Restaurante ficticio",
+        "description": "Responde solo con sus 4 documentos",
+        "greeting": "¡Hola! Soy el asistente de La Terraza",
+        "welcome": "Pregúntame por la carta, el horario, las reservas o las políticas de la casa. Solo respondo con los documentos del restaurante y te muestro de dónde sale cada respuesta.",
+        "documentsLanguage": "español",
+        "suggestions": [
+          "¿Tienen opciones vegetarianas?",
+          "¿A qué hora abren los domingos?",
+          "¿Puedo reservar para un grupo de 10?",
+          "¿Puedo ir con mi perro?"
+        ]
+      }
+    },
+    "chat": {
+      "title": "Chatea con {business}",
+      "log": "Chat con {business}",
+      "newChat": "Nuevo chat",
+      "searching": "Buscando en los documentos de {business}…",
+      "sources": "Fuentes",
+      "refusalHint": "Los documentos de {business} no lo dicen, así que el asistente no adivina.",
+      "offTopicHint": "Fuera de tema. Este asistente solo responde sobre {business}.",
+      "seePassages": "Ver pasajes encontrados"
+    },
+    "quota": {
+      "left": "Te quedan {left} de {total} preguntas hoy · se reinician a las {time}",
+      "low": "{left, plural, one {Solo te queda # pregunta hoy} other {Solo te quedan # preguntas hoy}} · se reinician a las {time}",
+      "limitTitle": "Ya usaste las {total} preguntas de hoy",
+      "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
+      "limitAction": "Volver a Askit"
+    },
+    "composer": {
+      "label": "Tu pregunta",
+      "placeholder": "Pregúntale algo a {business}…",
+      "send": "Enviar"
+    },
+    "suggestions": {
+      "from": "Prueba con",
+      "label": "Preguntas sugeridas"
+    },
+    "errors": {
+      "title": "El asistente no pudo responder",
+      "failed": "Algo falló de nuestro lado y esta pregunta no contó. Vuelve a intentarlo en un momento.",
+      "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+      "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
+      "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+      "limitReached": "Ya usaste todas las preguntas de hoy, así que esta no se respondió.",
+      "rateLimited": "Demasiadas preguntas desde tu conexión en la última hora. Vuelve a intentarlo más tarde: esta no contó.",
+      "retry": "Reintentar"
+    },
+    "sources": {
+      "title": "Fuentes",
+      "subtitle": "De dónde sale cada respuesta",
+      "for": "Para «{question}»",
+      "found": "{found, plural, one {# pasaje encontrado} other {# pasajes encontrados}} · {cited, plural, =0 {ninguno citado} one {# citado} other {# citados}}",
+      "empty": "Haz una pregunta y luego haz clic en una fuente para ver el pasaje de donde sale.",
+      "refusalNote": "Ninguno de estos pasajes responde la pregunta, así que el asistente lo dijo en vez de adivinar.",
+      "cited": "Citado",
+      "close": "Cerrar fuentes",
+      "footnote": "El asistente solo puede citar estos pasajes. Se muestran tal como están escritos en los documentos de {business}."
+    }
   }
 }

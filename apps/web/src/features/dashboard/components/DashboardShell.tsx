@@ -1,11 +1,11 @@
 import { UserButton } from "@clerk/nextjs";
 import type { ReactNode } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
+import { TimeZoneSync } from "@/components/TimeZoneSync";
 import { Link } from "@/i18n/navigation";
 import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
 import { BottomBar } from "./BottomBar";
 import { SectionTabs } from "./SectionTabs";
-import { TimeZoneSync } from "./TimeZoneSync";
 import { ToolsMenu } from "./ToolsMenu";
 import { ToolsRail } from "./ToolsRail";
 

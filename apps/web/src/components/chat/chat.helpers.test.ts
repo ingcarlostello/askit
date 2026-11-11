@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   askErrorKey,
   askErrorWhenActionThrows,
+  canRetry,
   chatReducer,
   citedFirst,
   EMPTY_CHAT,
@@ -269,5 +270,15 @@ describe("askErrorWhenActionThrows", () => {
 
   it("takes the blame when the browser is online", () => {
     expect(askErrorWhenActionThrows(true)).toBe("failed");
+  });
+});
+
+describe("canRetry", () => {
+  it.each(["failed", "network", "conversationLost", "rateLimited"] as const)("offers to try %s again", (error) => {
+    expect(canRetry(error)).toBe(true);
+  });
+
+  it.each(["signedOut", "limitReached"] as const)("doesn't offer it when %s", (error) => {
+    expect(canRetry(error)).toBe(false);
   });
 });

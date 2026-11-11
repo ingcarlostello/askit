@@ -1218,5 +1218,78 @@
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
       "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
     }
+  },
+  "demo": {
+    "metaTitle": "{business} · Askit demo",
+    "title": "Demo",
+    "breadcrumb": "Breadcrumb",
+    "loading": "Loading the chat",
+    "loadError": "We couldn’t load the demo. Try again in a moment.",
+    "retry": "Try again",
+    "footnote": "Fictional business. We keep the questions asked here, never who asked them.",
+    "businesses": {
+      "la-terraza": {
+        "name": "La Terraza",
+        "initials": "LT",
+        "kind": "Fictional restaurant",
+        "description": "Answers only from its 4 documents",
+        "greeting": "Hi! I’m La Terraza’s assistant",
+        "welcome": "Ask me about the menu, opening hours, bookings or house policies. I only answer from the restaurant’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "Spanish",
+        "suggestions": [
+          "Do you have vegetarian options?",
+          "What time do you open on Sundays?",
+          "Can I book for a group of 10?",
+          "Can I bring my dog?"
+        ]
+      }
+    },
+    "chat": {
+      "title": "Chat with {business}",
+      "log": "Chat with {business}",
+      "newChat": "New chat",
+      "searching": "Searching {business}’s documents…",
+      "sources": "Sources",
+      "refusalHint": "{business}’s documents don’t say, so the assistant doesn’t guess.",
+      "offTopicHint": "Off topic. This assistant only answers about {business}.",
+      "seePassages": "See passages found"
+    },
+    "quota": {
+      "left": "{left} of {total} questions left today · resets at {time}",
+      "low": "{left, plural, one {Only # question left today} other {Only # questions left today}} · resets at {time}",
+      "limitTitle": "You’ve used today’s {total} questions",
+      "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
+      "limitAction": "Back to Askit"
+    },
+    "composer": {
+      "label": "Your question",
+      "placeholder": "Ask {business} something…",
+      "send": "Send"
+    },
+    "suggestions": {
+      "from": "Try asking",
+      "label": "Suggested questions"
+    },
+    "errors": {
+      "title": "The assistant couldn’t answer",
+      "failed": "Something went wrong on our side, and this question didn’t count. Try again in a moment.",
+      "network": "It couldn’t be sent. Check your connection and try again.",
+      "conversationLost": "This chat is no longer available. Try again to start a new one.",
+      "signedOut": "Your session has ended. Reload the page and sign in again.",
+      "limitReached": "You’ve used all of today’s questions, so this one wasn’t answered.",
+      "rateLimited": "Too many questions from your connection in the last hour. Try again later: this one didn’t count.",
+      "retry": "Try again"
+    },
+    "sources": {
+      "title": "Sources",
+      "subtitle": "Where each answer comes from",
+      "for": "For “{question}”",
+      "found": "{found, plural, one {# passage found} other {# passages found}} · {cited, plural, =0 {none cited} other {# cited}}",
+      "empty": "Ask a question, then click a source to see the passage it comes from.",
+      "refusalNote": "None of these passages answers the question, so the assistant said so instead of guessing.",
+      "cited": "Cited",
+      "close": "Close sources",
+      "footnote": "The assistant can only cite these passages. They show as written in {business}’s documents, which are in {documentsLanguage}."
+    }
   }
 }

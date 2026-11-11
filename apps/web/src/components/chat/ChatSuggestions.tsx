@@ -9,10 +9,10 @@ import type { ChatNamespace, ChatTurn } from "./chat.types";
 
 type Layout = "wrap" | "row";
 
-// The questions a chat suggests (design 2b): in the chat's first use, wrapped
-// under its welcome; then in a row above the question box. They come after
-// the chat, from the request the page started, and a click asks one. Nothing
-// shows when there are none.
+// The questions a chat suggests (designs 2b and 2c): in the chat's first use,
+// wrapped under its welcome; then in a row above the question box. A click
+// asks one. Test my bot's come after the chat, from the request its page
+// started; the demo's are fixed. Nothing shows when there are none.
 export function ChatSuggestions({
   namespace,
   suggestions,
@@ -22,14 +22,15 @@ export function ChatSuggestions({
   onAsk,
 }: {
   namespace: ChatNamespace;
-  suggestions: Promise<string[]>;
+  suggestions: readonly string[] | Promise<string[]>;
   turns: readonly ChatTurn[];
   layout: Layout;
   isPending: boolean;
   onAsk: (question: string) => void;
 }) {
   const t = useTranslations(`${namespace}.suggestions`);
-  const questions = unaskedSuggestions(use(suggestions), turns);
+  const all = suggestions instanceof Promise ? use(suggestions) : suggestions;
+  const questions = unaskedSuggestions(all, turns);
   if (questions.length === 0) return null;
 
   return (

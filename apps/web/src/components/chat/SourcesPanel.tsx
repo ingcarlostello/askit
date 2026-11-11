@@ -4,11 +4,12 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { EmptyState } from "@/components/ui";
 import { citedFirst } from "./chat.helpers";
-import type { ChatNamespace, SourcesView } from "./chat.types";
+import type { ChatNamespace, ChatTextValues, SourcesView } from "./chat.types";
 import { PassageItem } from "./PassageItem";
 
 type SourcesPanelProps = {
   namespace: ChatNamespace;
+  values?: ChatTextValues;
   titleId: string;
   view: SourcesView | null;
   onToggle?: (index: number) => void;
@@ -19,7 +20,7 @@ type SourcesPanelProps = {
 // Where an answer comes from (design 2b): every passage the search found for
 // one question, the cited ones first. Empty until a source is clicked; from
 // then on it follows each new answer.
-export function SourcesPanel({ namespace, titleId, view, onToggle, action }: SourcesPanelProps) {
+export function SourcesPanel({ namespace, values, titleId, view, onToggle, action }: SourcesPanelProps) {
   const t = useTranslations(`${namespace}.sources`);
   const cited = view?.passages.filter((passage) => passage.cited).length ?? 0;
 
@@ -28,14 +29,14 @@ export function SourcesPanel({ namespace, titleId, view, onToggle, action }: Sou
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 id={titleId} className="text-card-title">
-            {t("title")}
+            {t("title", values)}
           </h2>
           <p className="text-caption text-fg-muted wrap-anywhere">
-            {view ? t("for", { question: view.question }) : t("subtitle")}
+            {view ? t("for", { ...values, question: view.question }) : t("subtitle", values)}
           </p>
           {view && (
             <p className="text-caption text-fg-muted">
-              {t("found", { found: view.passages.length, cited })}
+              {t("found", { ...values, found: view.passages.length, cited })}
             </p>
           )}
         </div>
@@ -45,7 +46,7 @@ export function SourcesPanel({ namespace, titleId, view, onToggle, action }: Sou
         <>
           {(!view.answerable || view.isCompared) && (
             <p className="rounded-md bg-control px-4 py-3 text-label">
-              {t(view.answerable ? "compareNote" : "refusalNote")}
+              {t(view.answerable ? "compareNote" : "refusalNote", values)}
             </p>
           )}
           <ul className="flex flex-col gap-2">
@@ -59,10 +60,10 @@ export function SourcesPanel({ namespace, titleId, view, onToggle, action }: Sou
               />
             ))}
           </ul>
-          <p className="text-caption text-fg-muted">{t("footnote")}</p>
+          <p className="text-caption text-fg-muted">{t("footnote", values)}</p>
         </>
       ) : (
-        <EmptyState message={t("empty")} />
+        <EmptyState message={t("empty", values)} />
       )}
     </div>
   );
