@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done) and v65 (6e done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done) and v66 (Web Analytics) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v65
+> **Version:** v66
 > **Last updated:** 2026-11-10
 
 ---
@@ -567,6 +567,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Before 2026-12-01: move the API's pre-deploy command and health check from `railway.json` to the Railway service settings (Railway retires Config as Code that day). *(2026-11-04, at the close of Phase 4; `railway.json` deleted)*
 - [ ] Gmail filter so mail to `@askit.site` never goes to Spam (owner).
 - [ ] English LinkedIn banner for the brand kit.
+- [ ] Count the site's visits with Vercel Web Analytics (v66): the code is on the branch `chore/vercel-web-analytics`; done once the deploy shows visits in the Analytics tab.
 - A test sign-up (`prueba-produccion@example.com`) stays in production on purpose.
 - [x] Notice to subscribers when it's ready: **one email** (via Resend), in the language they signed up with.
 - [x] Form with an optional **business type** field.
@@ -1245,6 +1246,18 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Optional, after the first green run:** require the three checks for `main` in GitHub's branch rules.
 
   Next: close Phase 6. The pull request to `main`, where CI first runs; `SIMILARITY_THRESHOLD=0.30` in Railway before the merge, or the API won't start; the 6a reindex in production, if it has documents; and the "Done when" check on askit.site. Follow-up: copy v64 and v65 to the Spanish plan.
+
+- **2026-11-10 (v66)** — Vercel Web Analytics for askit.site, on the branch `chore/vercel-web-analytics`, outside the phases at Carlos's request.
+  - **In Vercel:** Web Analytics was already on in the `askit` project (since 2026-11-09); Speed Insights stays off. The account is on Hobby: 50,000 events a month shared by all its projects, then collection pauses; one month of data; no custom events or UTM parameters (Pro, and UTM only with the Web Analytics Plus add-on).
+  - **The code was missing:** the production deploy (`4850881`) loaded no script, so no visit was counted. `<Analytics />` from `@vercel/analytics` 2.0.1, in the `[locale]` layout, counts page views on every page. It renders inside its own `<Suspense>`, so the legal pages are still prerendered.
+  - **Left out:** the custom events `waitlist_signup` and `waitlist_error`, which Hobby doesn't record; they wait for Pro. No `beforeSend` to clean URLs: none carries personal data, and Vercel, which already hosts the site, filters query parameters.
+  - **The script's path:** on Vercel, version 2 takes it from the build (`/<unique-path>/script.js`); `/_vercel/insights/script.js` is only its fallback elsewhere, so the check after the deploy looks at the script the page loads.
+  - **Privacy policy (Carlos's choice among three options):** "What we collect" now says the waitlist form is the only personal data, and adds the visit counting: no cookies, no IP address, only aggregated figures. Each legal document keeps its own date: privacy moves to 2026-11-10, and the data policy stays at 2026-11-03, the `DATA_POLICY_VERSION` people accept, so the API doesn't change. The cookies section was still true. Not chosen: moving the four documents and the API's version to 2026-11-10, or leaving the texts as they were.
+  - **For Phase 8:** the widget's `/embed` and `/c` pages would sit under the same layout and count visits from customers' sites against the account's 50,000 events; decide then whether they load the script.
+  - **Checked** with the production build on localhost: the privacy page shows the new paragraph and date in both languages, the terms and the data policy keep 2026-11-03, and `<Analytics />` injects its script and queues the first page view (the script itself only exists on Vercel).
+  - **Checks:** web: lint, type check, i18n (762 keys), Vitest (178 tests) and the production build pass. The API didn't change.
+
+  Next: Carlos deploys; then askit.site must load the script with a 200 and the visits must show in the Analytics tab, which ticks the Phase 3 follow-up. Follow-up: copy v66 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
