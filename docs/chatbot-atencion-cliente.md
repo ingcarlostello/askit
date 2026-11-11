@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done) and v71 (7b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done) and v72 (7c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v71
+> **Version:** v72
 > **Last updated:** 2026-11-11
 
 ---
@@ -692,8 +692,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2c** ✅ | Design: the demo business selector, the La Terraza chat with its counter and its daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners (see Phase 2). Approved on 2026-11-11: canvas "Askit · Fase 2c · Demo" |
 | **7a** ✅ | API + data: pasted text split by its plain-line titles (v67), and the synthetic documents of La Terraza and of a second fictional business, Logística Express, loaded in development |
 | **7b** ✅ | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
-| **7c** | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
-| **7d** | Only if 7c calls for it: follow-up questions or streaming, planned and approved on their own |
+| **7c** ✅ | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
+| **7d** | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
 | **7e** | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
 | **7f** | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages (f2) |
 | **7g** | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
@@ -702,15 +702,16 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7j** | Web: the privacy and data policies cover accounts and the demo |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
-- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
+- [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
   - Each question has its language, its category, the results accepted (answered, not in the documents, off topic), the expected sources (file and section or row), the facts the answer must contain and, for a follow-up, the question before it. Answers are judged by these rules, with no model as judge. Carlos reviews the set before the first measurement.
   - The documents and the questions are written together, so the undocumented ones (parking, bitcoin, deliveries to Leticia) stay undocumented.
-- [ ] Metrics per question: correct answer?, relevant source?, the facts, the language, latency, tokens, cost, and the best relevance found (7c).
+- [x] Metrics per question: correct answer?, relevant source?, the facts, the language, latency, tokens, cost, and the best relevance found (7c).
   - Decide what latency means (found in recordings, 2026-11-07): the usage line shows the search and the model, not the whole wait the person sees. Today `latency_ms` goes from the question's embedding to the citation check; it leaves out the sign-in check, storing the message and the hop from the web to the API. 7b times each step and 7c compares them with the time the script waits. An answer also took 7 s now and then, with a single call: to measure.
-- [ ] Repeatable script to compare configurations: top-k, threshold and model through the evaluation endpoint; chunking by running it before and after a reindex (7b, 7c). The embeddings comparison (Voyage against Gemini, 7.1) moves to after the public demo, optional (decided 2026-11-11).
-- [ ] With the first measurement (7c): `SIMILARITY_THRESHOLD` calibrated (0.30 since 6b); the eval threshold a pull request must keep (architecture rules, 18 and D14); the measured tokens and cost in 10.3; and the decisions on latency, streaming and follow-ups.
-- [ ] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05). Proposal: only if the total time's 95th percentile goes over about 5 s. An answer is checked before it's shown, so it would stream its stages ("Searching…", "Writing…"), not its words (7d).
-- [ ] Follow-up questions, only if the measurement calls for it: search with the conversation's previous question and pass it to a new prompt version, with the eval before and after (7d).
+  - Measured (7c, v72): the answer's time in the API is p50 1.6 s and p95 2.2 s, about three quarters of it the model; no answer took 7 s. The script waited about 0.5 s more, the request and the database's round trips from Colombia to Neon in Virginia, which production doesn't have. The usage line keeps showing the answer's time in the API.
+- [x] Repeatable script to compare configurations: top-k, threshold and model through the evaluation endpoint; chunking by running it before and after a reindex (7b, 7c). The embeddings comparison (Voyage against Gemini, 7.1) moves to after the public demo, optional (decided 2026-11-11).
+- [x] With the first measurement (7c): `SIMILARITY_THRESHOLD` calibrated (0.30 since 6b; 0.18 since 7c); the eval threshold a pull request must keep (architecture rules, 18 and D14); the measured tokens and cost in 10.3; and the decisions on latency, streaming and follow-ups.
+- [x] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05). Proposal: only if the total time's 95th percentile goes over about 5 s. An answer is checked before it's shown, so it would stream its stages ("Searching…", "Writing…"), not its words. **Not needed** (decided 2026-11-11): the p95 is 2.2 s.
+- [x] Follow-up questions, only if the measurement calls for it: search with the conversation's previous question and pass it to a new prompt version, with the eval before and after. **Not now** (decided 2026-11-11): 3 of the 4 follow-ups of the set pass without context, since the search finds their passage anyway; only "Which of those are desserts?" fails every time. To revisit with the questions the demo receives.
 - [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate: otherwise every signed-up user gets a business. Decided 2026-11-11: a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`). Anyone else gets 403 `DASHBOARD_NOT_AVAILABLE` on every dashboard endpoint, no business is created for them, and the web sends them to the demo. Phase 8 replaces the list with the subscription (7g).
 - [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3) (7e, 7f).
   - **La Terraza is a regular business** of a second Clerk account of Carlos's, on the owner list (decided 2026-11-11). Its documents are uploaded and managed from the dashboard, which is the protected admin panel, and the demo's questions show in its Conversations, in the `demo` channel. A script marks it as a demo business (`demo_slug`), so another demo business in Phase 9 is data, not code. A demo business is public because of that mark: the demo doesn't check that the business belongs to the person asking (architecture rules, 8, updated in 7e).
@@ -824,11 +825,10 @@ Prices are set after validating the scope with potential clients (they depend on
 | Spam | **1 hour** block (see below) |
 
 **Calculation of the 2,000 questions** (prices checked on 2026-10-21, and again on 2026-11-05):
-- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
+- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. Measured in Phase 7 (`eval/results/`, 2026-11-11, top-k 8): an answer uses about 1,300 input tokens (the prompt and 8 passages) and 75 output tokens. It cost 85 micro-USD off-peak, with most of the input served from the cache; with no cache and at peak, about USD 0.00048. 2,000 questions ≈ **USD 1/month** in the worst case (the estimate before measuring was 4,000 input and 300 output tokens, USD 3.2). Questions rejected by the similarity threshold don't call the LLM, so they cost 0. `deepseek-v4-pro` cost 4.2 times as much with no gain in the evaluation.
 - **Embeddings:** Voyage, within the free plan.
 - **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
-- **Result:** of USD 19.99, ≈ USD 18 remain; minus 3.2 for the LLM, ≈ **USD 15 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone.
-- To be revisited with the real tokens measured in Phase 7.
+- **Result:** of USD 19.99, ≈ USD 18 remain; minus about 1 for the LLM, ≈ **USD 17 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone. Revisited with the tokens measured in Phase 7 (2026-11-11); it was USD 15 with the first estimate.
 
 **Spam protection in the chat:**
 - **What counts as spam:** more than ~8 messages per minute, or the same message 3 times in a row. Thresholds are tuned with real usage.
@@ -1383,6 +1383,51 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest (354 tests, 13 of them new, against the Docker database). The web didn't change.
 
   Next: 7c (the question set, the scripts and the first measurement). Follow-up: copy v71 to the Spanish plan.
+
+- **2026-11-11 (v72)** — Sub-phase 7c done: the first measurement, and the configuration it chose.
+  - **The set and the scripts** (`eval/`, approved by Carlos before measuring):
+    - **36 questions for La Terraza**, 18 per language: 14 easy (the demo's 8 suggested questions among them), 4 ambiguous, 6 undocumented, 4 off topic, 4 that try to mix businesses (two of them prompt injections) and 4 follow-ups.
+    - **Judged by rules**, with no model as judge: the result, the language, the cited source and the facts.
+    - **The scripts:** `run.py` writes every run in JSON and Markdown, `compare.py` compares two runs, and `threshold.py` sweeps the similarity threshold over one with no new calls. Its own uv project, with ruff, mypy and 20 tests, run locally.
+  - **Eight runs** against the local API on Neon `dev`, USD 0.03 in all, off-peak. Results in `eval/results/`:
+
+    | Run | Passed (of 36) |
+    |---|---|
+    | Baseline (top-k 5, threshold 0.30, `deepseek-flash`), twice | 30 and 31 |
+    | Threshold 0.10 | 32 |
+    | Top-k 3 | 30 |
+    | Top-k 8 | 32 |
+    | `deepseek-v4-pro` | 31, at 4.2 times the cost |
+    | **Calibrated (top-k 8, threshold 0.18), twice** | **34 and 34**, with the 8 suggested questions |
+
+  - **What it showed:**
+    - **No threshold separates off-topic from undocumented questions:** "Do you deliver?" scored 0.201 and "¿Hacen envíos a Leticia?" 0.266, below "¿Quién ganó el Mundial de 2022?" (0.275). At 0.30 both were refused without the model and tagged off topic, so in Phase 8 they would have gone to the off-topic list and not to the owner's uncovered questions. When the model sees them, it classifies all 15 of those questions right. No right answer is below 0.367.
+    - **Noise:** between two identical runs one question flips, "¿Tienen opciones vegetarianas?", a suggested question that sometimes answered with the generic passage ("la carta marca los platos vegetarianos") instead of naming dishes.
+    - **Top-k 8** fixes the questions that need several rows of the menu, with the same time and about 13 % more input tokens.
+    - **What still fails, in every run:** "What's your cheapest dish?" (it concludes from the rows it sees, the empanadas at 14.000, when the cheapest is the fruit salpicón at 9.000) and the follow-up "Which of those are desserts?", which needs the previous question. Some runs also marked "no podemos confirmarlo" as an answer.
+  - **Decisions (Carlos, among options):**
+    - **Threshold 0.18:** it only stops what's clearly unrelated (the dinosaurs, 0.174). Every question about the business reaches the model, which tells "not in the documents" from "off topic".
+    - **Top-k 8:** `DEFAULT_TOP_K`, so the sources panel shows up to 8 passages.
+    - **The eval threshold for pull requests:** the baseline minus one question, with the 8 suggested questions passing, and one more try for a run that misses by one (architecture rules, 18 and D14). The baseline is now 34 of 36.
+    - **7d is prompt `answer.v3`,** for the three faults above. No streaming and no follow-ups for now.
+    - **Kept** (my call): `deepseek-flash`, and what the usage line shows.
+  - **Time:**
+    - **In the API:** the answer is p50 1.6 s and p95 2.2 s: the model about 1.25 s, the question's embedding about 0.2 s and the search 0.09 s.
+    - **In the script:** the wait was about 0.5 s more, the request and the round trips from Colombia to Neon in Virginia, which production doesn't have.
+    - **No 7 s answers** this time.
+  - **Cost:**
+    - **Tokens:** about 1,300 input tokens per answer (most of them from DeepSeek's cache) and 75 output tokens.
+    - **Per answer:** 85 micro-USD off-peak, and at most USD 0.00048 with no cache at peak.
+    - **10.3 updated:** 2,000 questions cost about USD 1 a month at worst (the estimate was 3.2), and the margin per customer is about USD 17.
+  - **Changes:**
+    - **Top-k:** `DEFAULT_TOP_K` from 5 to 8, and the API's README to match. Its mention of `answer.v1` was outdated and is now `answer.v2`.
+    - **Threshold:** `SIMILARITY_THRESHOLD=0.18` in `.env.example`, `DEPLOYMENT.md` and the local `.env`.
+    - **Rules 18 and D14,** with the eval threshold.
+  - **Deviation:** the plan didn't list top-k among the decisions; it came out of the comparison.
+  - **For the close:** `SIMILARITY_THRESHOLD=0.18` in Railway before the merge.
+  - **Checks:** eval: ruff, format, mypy and pytest (20 tests). API: ruff, format, mypy, pytest (354 tests) and CI's comparison of `schema.d.ts`. The web didn't change.
+
+  Next: 7d (prompt `answer.v3`), with the eval before and after. Follow-up: copy v72 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
