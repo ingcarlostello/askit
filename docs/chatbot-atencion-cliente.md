@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done) and v73 (7d done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done) and v74 (7e done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v73
+> **Version:** v74
 > **Last updated:** 2026-11-11
 
 ---
@@ -694,7 +694,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7b** ✅ | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
 | **7c** ✅ | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
 | **7d** ✅ | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
-| **7e** | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
+| **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
 | **7f** | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages (f2) |
 | **7g** | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
@@ -1458,6 +1458,47 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest (354 tests). Eval: ruff, format, mypy and pytest (20 tests). The web didn't change.
 
   Next: 7e (the demo's API). Follow-up: copy v73 to the Spanish plan.
+
+- **2026-11-11 (v74)** — Sub-phase 7e done: the demo's API.
+  - **Migration 0007:**
+    - `businesses.demo_slug` marks a demo business. It's unique, lowercase words joined by dashes, and only the owner role sets it, with `scripts/set_demo_business.py`: `askit_app` can't update businesses.
+    - The `demo` channel joins `test` in conversations.
+    - `demo_question_counts` holds each account's questions per UTC day. It has no `business_id` and so no Row-Level Security, and only its service reaches it (rule 16). `askit_app` can select, insert and update; never delete.
+    - The downgrade was checked on the Docker database. Applied on Neon `dev`.
+  - **`GET /demo`** (any Clerk session): the demo businesses, and the account's questions for today (the limit, how many are left, and the next 00:00 UTC).
+  - **`POST /chat/demo`**, which the web server calls with the visitor's Clerk session, the internal secret and the visitor's IP:
+    - **Before the model**, in the order of rule 17:
+      1. The backup per IP: 50 questions an hour, in memory.
+      2. The account's daily limit (`DEMO_QUESTIONS_PER_DAY`, a new required variable, 10). A question takes its place in one statement, committed before the answer, so two questions at once can't both take the last place. A question that fails on Askit's side (Voyage, DeepSeek) gets its place back.
+      3. Then the answer as in Test my bot: threshold, model, citation check.
+    - **Stored** in the `demo` channel of the demo business, with no visitor data.
+    - **It returns** the answer, its passages without relevance or cost, and the questions left.
+    - **Errors:** `DEMO_LIMIT_REACHED` (429, with `Retry-After` and when the count starts again), `DEMO_BUSINESS_NOT_FOUND` (404, also for a business that isn't marked), `RATE_LIMITED` (429), and `CONVERSATION_NOT_FOUND` for a conversation of another channel. None of them spends a question.
+  - **Conversations:** checking and storing a message take the channel (`test` or `demo`), and the list filters by `?channel=demo`.
+  - **Tests:** 21 new, 375 in all.
+    - **The day:** 00:00 UTC, the last second of the day, Bogotá in the evening, New Year.
+    - **The count:** reserving up to the limit, two questions at once for the last place, and giving a question back.
+    - **Through the API:**
+      - an answer stored in the demo channel, and a chat that continues;
+      - the 4th question blocked until the next day, while another account keeps its questions;
+      - a refusal that counts, and a failure that's given back;
+      - a business that isn't a demo, a test chat that can't be continued from the demo, and the backup per IP;
+      - isolation: the demo never uses another business's passages;
+      - the demo chats in the demo channel of the business's Conversations.
+  - **Rules:** rule 8 now names the demo business as the one exception to "the business belongs to the user": reached only by its mark, never by an id, and only to ask. Rule 16 lists the new table. `DEPLOYMENT.md` has the variable and how to mark the demo business in each branch.
+  - **Development:** La Terraza's business (the Clerk test account of 7a) is marked `la-terraza` on Neon `dev`.
+  - **Deviations:**
+    - **`GET /demo` returns only each business's slug.** Its name, texts and document list go in the web's messages, like its greeting: reading the documents would mean binding several businesses in one session (ADR 0001).
+    - **The `demo` channel in Conversations, moved forward from 7f:** the web's regenerated types required it. It has an icon, its texts in English and Spanish ("Demo", "Demo chat", "A demo visitor") and its place in the filter.
+  - **Size:** about 650 lines outside tests, comments included, slightly over the guideline.
+  - **Checks:**
+    - **API:** ruff, format, mypy, pytest (375 tests), the migration down and up, and a start with the new variable (both routes answer 401 without credentials and are in the OpenAPI).
+    - **Web:** lint, type check, i18n (766 keys), Vitest (178 tests) and the build, with `schema.d.ts` regenerated.
+    - **Seen:** from Git Bash, Vitest loads two copies of itself (the drive letter's case) and every suite fails at its first `describe`; from PowerShell they all pass.
+  - **Not checked yet:** a question with a real Clerk session, which the browser makes in 7f.
+  - **For the close:** `DEMO_QUESTIONS_PER_DAY=10` in Railway before the merge, migration 0007 on Neon `main` (pre-deploy), and marking the production La Terraza.
+
+  Next: 7f (the shared chat, and the demo's pages). Follow-up: copy v74 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
