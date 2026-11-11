@@ -17,6 +17,7 @@ from askit_api.eval.router import get_llm_for_model
 from askit_api.llm.base import LlmProvider
 from askit_api.llm.pricing import DeepSeekModel
 from askit_api.main import create_app
+from askit_api.retrieval.constants import DEFAULT_TOP_K
 from tests.conftest import (
     INTERNAL_SECRET,
     TEST_APP_DATABASE_URL,
@@ -136,7 +137,7 @@ async def test_answers_with_the_api_settings_and_stores_nothing(
         None,
     )
     assert body["config"] == {
-        "top_k": 5,
+        "top_k": DEFAULT_TOP_K,
         "similarity_threshold": 0.3,
         "model": "deepseek-flash",
         "prompt_version": "answer.v2",

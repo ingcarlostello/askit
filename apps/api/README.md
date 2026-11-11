@@ -89,8 +89,8 @@ The task takes only ids, so running it twice changes nothing. A document replace
 
 `POST /chat/test` answers the owner's question the way the bot will answer customers:
 
-1. **Search:** the question is embedded with Voyage (`query` mode) and compared with the business's passages; the 5 closest come back with their relevance and their document's format, which the sources panel labels (ADR 0006). With none, the answer is the fixed refusal and DeepSeek isn't called.
-2. **Answer:** DeepSeek writes JSON with prompt `answer.v1`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
+1. **Search:** the question is embedded with Voyage (`query` mode) and compared with the business's passages; the 8 closest (measured in Phase 7) come back with their relevance and their document's format, which the sources panel labels (ADR 0006). With none, the answer is the fixed refusal and DeepSeek isn't called.
+2. **Answer:** DeepSeek writes JSON with prompt `answer.v2`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
 3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown). A sentence that isn't in its passage only loses its highlight.
 4. **Side by side** (`"mode": "side_by_side"`): the same question also goes to DeepSeek without documents (prompt `answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
 
