@@ -12,6 +12,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from askit_api.chat.constants import ANSWER_PROMPT
 from askit_api.documents.router import get_embedding_provider
 from askit_api.eval.router import get_llm_for_model
 from askit_api.llm.base import LlmProvider
@@ -140,7 +141,7 @@ async def test_answers_with_the_api_settings_and_stores_nothing(
         "top_k": DEFAULT_TOP_K,
         "similarity_threshold": 0.3,
         "model": "deepseek-flash",
-        "prompt_version": "answer.v2",
+        "prompt_version": ANSWER_PROMPT,
     }
     assert [passage["cited"] for passage in body["passages"]] == [True, False, False]
     assert body["usage"]["model"] == "deepseek-flash"
@@ -183,7 +184,7 @@ async def test_the_settings_asked_for_change_the_search_the_threshold_and_the_mo
         "top_k": 2,
         "similarity_threshold": 0.5,
         "model": "deepseek-v4-pro",
-        "prompt_version": "answer.v2",
+        "prompt_version": ANSWER_PROMPT,
     }
 
 
