@@ -40,6 +40,10 @@ uv run python compare.py results/<date>-baseline.json results/<date>-top-k-3.jso
 
 Chunking is compared by running the set before and after a reindex (`apps/api/scripts/reindex_documents.py`): it changes the passages themselves, not a setting of the answer.
 
+## Results
+
+`results/` keeps every run and the comparisons between them. The current baseline is `2026-11-11-calibrated`: 34 of 36, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v2`. A pull request that changes prompts, chunking, top-k, the threshold or the model runs the set and must pass at least the baseline minus one question, with the 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
+
 ## Checks
 
 ```bash

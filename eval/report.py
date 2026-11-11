@@ -154,8 +154,8 @@ def _cost_section(records: Sequence[Record]) -> list[str]:
     return [
         "## Tokens and cost",
         "",
-        f"{len(called)} questions called the model and {len(records) - len(called)} were "
-        "refused without it.",
+        f"{len(called)} of {len(records)} questions called the model; the rest were refused"
+        " without it.",
         f"Per question that called it: {mean_input} input tokens ({mean_cached} of them cached)"
         f" and {mean_output} output tokens, {round(total / len(called))} micro-USD.",
         f"All the run: {total} micro-USD (USD {total / 1_000_000:.4f}), at the price of the"
