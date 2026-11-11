@@ -567,8 +567,9 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 - **Always**, when fixing a bug, first add the test that reproduces it.
 - Test names describe behavior: `test_question_to_restaurant_never_retrieves_clinic_chunks`, `it("shows the Spanish greeting when the browser is in Spanish")`.
 - **Never** call real DeepSeek or Voyage in unit tests; use fakes of `LlmProvider` / `EmbeddingProvider`. Real calls belong to `eval/`.
-- **Evals** (`eval/`, Phase 7): ~30 questions in English and Spanish (easy, ambiguous, unanswerable, off-topic, cross-business). Once there is a baseline, a PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
-  - The threshold is set from the **first measurement in Phase 7** and written here.
+- **Evals** (`eval/`, Phase 7): 36 questions in English and Spanish (easy, ambiguous, undocumented, off-topic, cross-business, follow-ups), judged by rules. A PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
+  - **The threshold** (set from the first measurement, 2026-11-11): the run passes at least as many questions as the current baseline **minus one**, and all **8 suggested questions** of the demo pass. One question flipped between two identical runs, so a run that misses by one gets one more try before the PR is rejected.
+  - **The current baseline** is the latest `results/<date>-calibrated` run in `eval/`: 34 of 36 since 2026-11-11 (top-k 8, threshold 0.18, `deepseek-flash`, `answer.v2`). A PR that raises it updates this line.
   - Evals run locally, and their result goes in the PR description.
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs the checks of section 20 on every pull request and every push to `main`, with no secrets: the web with fake values, the API tests against the `apps/api/test-db` container. There a missing database fails the run instead of skipping its tests, and a third job checks that `schema.d.ts` matches the API's OpenAPI.
 
@@ -624,7 +625,7 @@ Rules from the Xtrakto version that depended on its stack were left open in v1. 
 | D11 | Limit boundaries | Daily limits reset at 00:00 UTC; monthly limit follows the Polar billing cycle | Same rule for everyone and simple to test; the monthly quota matches what was paid | 14 |
 | D12 | Package manager | The one already in the boilerplate (by its lockfile) | No churn on working setup | 20 |
 | D13 | Branch naming | `fase-1-design-system` stays; new branches `<type>/<phase>-<description>` | No renaming of in-flight work | 19 |
-| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote (in place since Phase 6e, 2026-11-10) | No invented number; no CI without a remote | 18 |
+| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement (2026-11-11: the baseline minus one question, with the 8 suggested questions passing); CI once the repo has a remote (in place since Phase 6e, 2026-11-10) | No invented number; no CI without a remote; one question of margin for the noise measured between identical runs | 18 |
 | D15 | Global client state | No library | The four lower levels are enough | 11 |
 | D16 | How `eval/` runs configurations | Evaluation endpoint that exists only in development | Compares chunking, top-k and models through the real pipeline | 1 |
 | D17 | Ingestion library | Format libraries directly (pypdf, python-docx, python-pptx, openpyxl, stdlib csv), no LlamaIndex. PDF changed from pymupdf to pypdf on 2026-11-04 (ADR 0002) | Fewer dependencies, full control of chunk metadata and citations | 17 |
