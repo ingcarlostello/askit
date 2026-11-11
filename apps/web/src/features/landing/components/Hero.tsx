@@ -1,5 +1,5 @@
 import { ArrowUpRight, Bell } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { buttonStyles } from "@/components/ui/Button";
@@ -7,7 +7,8 @@ import { ValueTag } from "@/components/ui/ValueTag";
 import { cx } from "@/lib/cx";
 import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
-import { CTA_HREF, SAMPLE_STATS, SECTION_IDS } from "../landing.constants";
+import { SAMPLE_STATS, SECTION_IDS } from "../landing.constants";
+import { ctaHref } from "../landing.helpers";
 
 // Staggered entrance for the hero, one step every 120 ms.
 function delay(step: number): CSSProperties {
@@ -16,6 +17,7 @@ function delay(step: number): CSSProperties {
 
 export function Hero({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.hero");
+  const locale = useLocale();
 
   return (
     <section aria-labelledby="hero-title" className="flex flex-col items-center gap-5.5 pt-10 text-center sm:pt-14">
@@ -33,7 +35,7 @@ export function Hero({ mode }: { mode: LandingMode }) {
         {t("lead")}
       </p>
       <div style={delay(3)} className="mt-1 flex flex-wrap justify-center gap-2.5 motion-safe:animate-rise">
-        <a href={CTA_HREF[mode]} className={buttonStyles({ ink: true, size: "lg" })}>
+        <a href={ctaHref(mode, locale)} className={buttonStyles({ ink: true, size: "lg" })}>
           {t(`cta.${mode}`)}
           <ArrowUpRight size={16} aria-hidden />
         </a>

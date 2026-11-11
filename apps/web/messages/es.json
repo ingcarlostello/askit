@@ -872,6 +872,11 @@
       "passwordPlaceholder": "Escribe tu contraseña",
       "newPasswordPlaceholder": "Crea una contraseña",
       "signUpLink": "Regístrate"
+    },
+    "signUpIntro": {
+      "eyebrow": "Demo",
+      "title": "Crea tu cuenta para probar la demo",
+      "detail": "Es gratis y toma un minuto. Cada cuenta tiene {perDay} preguntas al día con La Terraza, un restaurante ficticio."
     }
   },
   "dashboard": {
@@ -1241,6 +1246,30 @@
           "¿A qué hora abren los domingos?",
           "¿Puedo reservar para un grupo de 10?",
           "¿Puedo ir con mi perro?"
+        ],
+        "about": "Un restaurante de temporada con terraza en el centro. Su asistente conoce la carta y los precios, el horario, las reservas y las políticas de la casa.",
+        "documentsNote": "Sus documentos están en español. Pregunta en español o en inglés: responde en tu idioma.",
+        "documents": [
+          {
+            "format": "CSV",
+            "name": "carta.csv",
+            "about": "Carta con precios y alérgenos"
+          },
+          {
+            "format": "MD",
+            "name": "preguntas-frecuentes.md",
+            "about": "Preguntas frecuentes"
+          },
+          {
+            "format": "DOCX",
+            "name": "politicas.docx",
+            "about": "Reservas, cancelaciones y normas de la casa"
+          },
+          {
+            "format": "TXT",
+            "name": "horarios-y-ubicacion.txt",
+            "about": "Horario y cómo llegar"
+          }
         ]
       }
     },
@@ -1259,7 +1288,8 @@
       "low": "{left, plural, one {Solo te queda # pregunta hoy} other {Solo te quedan # preguntas hoy}} · se reinician a las {time}",
       "limitTitle": "Ya usaste las {total} preguntas de hoy",
       "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
-      "limitAction": "Volver a Askit"
+      "limitAction": "Volver a Askit",
+      "none": "No te quedan preguntas hoy · vuelven a las {time}"
     },
     "composer": {
       "label": "Tu pregunta",
@@ -1290,6 +1320,18 @@
       "cited": "Citado",
       "close": "Cerrar fuentes",
       "footnote": "El asistente solo puede citar estos pasajes. Se muestran tal como están escritos en los documentos de {business}."
+    },
+    "selector": {
+      "metaTitle": "Demo · Askit",
+      "eyebrow": "Demo",
+      "title": "Chatea con un negocio ficticio",
+      "detail": "Cada asistente responde solo con los documentos de su negocio y muestra el pasaje detrás de cada respuesta. Si algo no está, lo dice.",
+      "knows": "Lo que sabe",
+      "soonTitle": "Pronto, más negocios",
+      "soonDetail": "Vienen más negocios ficticios, cada uno con sus propios documentos. Ninguno ve los de otro.",
+      "noticeTitle": "El panel llega con el plan Pro",
+      "noticeDetail": "Todavía no está abierto. Mientras tanto, prueba Askit con La Terraza.",
+      "footnote": "Todos los datos de aquí son ficticios. Guardamos las preguntas, nunca quién las hizo."
     }
   }
 }

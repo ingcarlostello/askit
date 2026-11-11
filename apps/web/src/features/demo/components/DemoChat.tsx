@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChatColumns } from "@/components/chat/ChatColumns";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ChatSuggestions } from "@/components/chat/ChatSuggestions";
@@ -12,6 +12,7 @@ import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
 import { appIcons, Card, IconButton } from "@/components/ui";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { askDemoQuestionAction } from "../actions/ask-demo-question.action";
 import type { DemoBusiness, DemoQuota } from "../demo.types";
 import { BusinessAvatar } from "./BusinessAvatar";
@@ -25,13 +26,15 @@ type DemoChatProps = {
   // Today's questions when the page loaded; each answer brings them up to date.
   quota: DemoQuota;
   timeZone: string;
+  // One of its suggested questions, picked on the businesses' page.
+  initialQuestion?: string;
 };
 
 // The demo (design 2c): a signed-up visitor asks a fictional business the way
 // a customer would, up to the day's limit, and each source opens its passage
 // beside the chat, or in a sheet below desktop. Without what only an owner
 // sees in Test my bot: relevance, cost, side by side and "Go to Documents".
-export function DemoChat({ business, quota: loadedQuota, timeZone }: DemoChatProps) {
+export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuestion }: DemoChatProps) {
   const t = useTranslations("demo.chat");
   const format = useFormatter();
   // Its own state, so "New chat" keeps the day's count.
@@ -54,6 +57,19 @@ export function DemoChat({ business, quota: loadedQuota, timeZone }: DemoChatPro
   // 00:00 UTC, in the visitor's time.
   const resetTime = format.dateTime(new Date(quota.resets_at), { timeStyle: "short", timeZone });
   const ask = thenFocusComposer((question: string) => chat.ask(question, "documents"));
+  const router = useRouter();
+  const pathname = usePathname();
+  const hasAskedInitial = useRef(false);
+
+  // A question picked on the businesses' page is asked on arrival (design
+  // 2c). An effect, since sending is the browser's job. Once: it also leaves
+  // the URL, so a reload doesn't spend another question.
+  useEffect(() => {
+    if (!initialQuestion || hasAskedInitial.current) return;
+    hasAskedInitial.current = true;
+    router.replace(pathname);
+    if (canAsk) ask(initialQuestion);
+  }, [initialQuestion, canAsk, ask, router, pathname]);
 
   return (
     <>

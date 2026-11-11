@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { enUS, esES } from "@clerk/localizations";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { DEMO_PATH } from "@/lib/site.constants";
 import { DASHBOARD_HOME_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from "./auth.constants";
 
 // Pill buttons and inputs, as in the design system; colors and font come from
@@ -33,8 +34,10 @@ async function clerkLocalization(locale: string) {
   };
 }
 
-// Clerk only on the dashboard and the sign-in pages: the landing never loads
-// it. Inside <body>, as Cache Components require.
+// Clerk only on the dashboard, the demo and the sign-in pages: the landing
+// never loads it. Inside <body>, as Cache Components require. A new account
+// is a demo visitor's, so it lands in the demo unless sign-up was given a
+// page to go back to (src/proxy.ts).
 export async function AuthProvider({ locale, children }: { locale: string; children: ReactNode }) {
   const prefix = `/${locale}`;
 
@@ -44,7 +47,7 @@ export async function AuthProvider({ locale, children }: { locale: string; child
       signInUrl={prefix + SIGN_IN_PATH}
       signUpUrl={prefix + SIGN_UP_PATH}
       signInFallbackRedirectUrl={prefix + DASHBOARD_HOME_PATH}
-      signUpFallbackRedirectUrl={prefix + DASHBOARD_HOME_PATH}
+      signUpFallbackRedirectUrl={prefix + DEMO_PATH}
       afterSignOutUrl={prefix}
       appearance={appearance}
     >

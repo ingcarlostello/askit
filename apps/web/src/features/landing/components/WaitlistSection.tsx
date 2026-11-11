@@ -1,13 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { buttonStyles } from "@/components/ui/Button";
 import { WaitlistForm } from "@/features/waitlist/components/WaitlistForm";
 import type { LandingMode } from "@/lib/env";
-import { CTA_HREF, SECTION_IDS } from "../landing.constants";
+import { SECTION_IDS } from "../landing.constants";
+import { ctaHref } from "../landing.helpers";
 
 // The one lime card on the page: the waitlist before launch, the demo after.
 export function WaitlistSection({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.closing");
+  const locale = useLocale();
 
   return (
     <section id={SECTION_IDS.waitlist} aria-labelledby="closing-title" className="scroll-mt-4 pb-16">
@@ -19,7 +21,7 @@ export function WaitlistSection({ mode }: { mode: LandingMode }) {
         {mode === "waitlist" ? (
           <WaitlistForm />
         ) : (
-          <a href={CTA_HREF.live} className={buttonStyles({ ink: true, size: "lg" })}>
+          <a href={ctaHref("live", locale)} className={buttonStyles({ ink: true, size: "lg" })}>
             {t("live.cta")}
             <ArrowUpRight size={16} aria-hidden />
           </a>

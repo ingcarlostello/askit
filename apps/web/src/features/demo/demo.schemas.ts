@@ -13,3 +13,14 @@ export const askDemoQuestionSchema = z.object({
 });
 
 export type AskDemoQuestionInput = z.infer<typeof askDemoQuestionSchema>;
+
+// The businesses' page's URL: ?from=dashboard says the visitor was sent from
+// the dashboard, which isn't theirs (design 2c; plan, 7g). Anything else is ignored.
+export const demoPageSearchSchema = z.object({
+  from: z.literal("dashboard").optional().catch(undefined),
+});
+
+// A chat's URL: ?q= a suggested question picked on the businesses' page.
+export const demoChatSearchSchema = z.object({
+  q: z.string().optional().catch(undefined),
+});

@@ -6,6 +6,7 @@ export function isCurrentPath(pathname: string, href: string): boolean {
 
 // The locale of a dashboard page's path ("/es/documents" → "es"), including the
 // pages under a section ("/en/conversations/0b6c"), or null for any other path.
+// src/proxy.ts also uses it for the demo's pages.
 export function dashboardPathLocale(
   pathname: string,
   locales: readonly string[],

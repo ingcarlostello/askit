@@ -1,11 +1,3 @@
-import type { LandingMode } from "@/lib/env";
-
-// Where each call to action goes: the waitlist form before launch, the demo after.
-export const CTA_HREF: Record<LandingMode, string> = {
-  waitlist: "#waitlist",
-  live: "/demo",
-};
-
 export const SECTION_IDS = {
   top: "top",
   features: "features",

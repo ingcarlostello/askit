@@ -3,6 +3,10 @@
 // another business is its texts here and its mark there (Phase 9).
 export const DEMO_BUSINESS_SLUGS = ["la-terraza"] as const;
 
+// How many of a business's suggested questions its card on the businesses'
+// page offers (design 2c); its chat shows them all.
+export const SUGGESTIONS_ON_CARD = 3;
+
 // With this many questions left or fewer, the counter warns with an amber dot (design 2c).
 export const LOW_QUESTIONS_LEFT = 3;
 

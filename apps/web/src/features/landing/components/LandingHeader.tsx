@@ -1,10 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { buttonStyles } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import type { LandingMode } from "@/lib/env";
-import { CTA_HREF, SECTION_IDS } from "../landing.constants";
+import { SECTION_IDS } from "../landing.constants";
+import { ctaHref } from "../landing.helpers";
 
 const NAV_ITEMS = [
   { key: "home", href: `#${SECTION_IDS.top}` },
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 
 export function LandingHeader({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.header");
+  const locale = useLocale();
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 py-6 motion-safe:animate-fade">
@@ -48,7 +50,7 @@ export function LandingHeader({ mode }: { mode: LandingMode }) {
       <div className="flex items-center gap-2">
         <LocaleSwitcher />
         <span className="hidden sm:block">
-          <a href={CTA_HREF[mode]} className={buttonStyles({ ink: true })}>
+          <a href={ctaHref(mode, locale)} className={buttonStyles({ ink: true })}>
             {t(`cta.${mode}`)}
           </a>
         </span>

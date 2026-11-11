@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askDemoQuestionSchema } from "./demo.schemas";
+import { askDemoQuestionSchema, demoChatSearchSchema, demoPageSearchSchema } from "./demo.schemas";
 
 const VALID = {
   business: "la-terraza",
@@ -29,5 +29,28 @@ describe("askDemoQuestionSchema", () => {
     ["a conversation id that isn't one", { ...VALID, conversationId: "not-an-id" }],
   ])("turns down %s", (_name, input) => {
     expect(askDemoQuestionSchema.safeParse(input).success).toBe(false);
+  });
+});
+
+describe("demoPageSearchSchema", () => {
+  it("knows a visitor sent from the dashboard", () => {
+    expect(demoPageSearchSchema.parse({ from: "dashboard" }).from).toBe("dashboard");
+  });
+
+  it.each([["another value", { from: "landing" }], ["a repeated one", { from: ["dashboard", "x"] }], ["none", {}]])(
+    "ignores %s",
+    (_name, params) => {
+      expect(demoPageSearchSchema.parse(params).from).toBeUndefined();
+    },
+  );
+});
+
+describe("demoChatSearchSchema", () => {
+  it("reads the picked question", () => {
+    expect(demoChatSearchSchema.parse({ q: "¿Puedo ir con mi perro?" }).q).toBe("¿Puedo ir con mi perro?");
+  });
+
+  it("ignores a repeated one", () => {
+    expect(demoChatSearchSchema.parse({ q: ["a", "b"] }).q).toBeUndefined();
   });
 });

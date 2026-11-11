@@ -872,6 +872,11 @@
       "passwordPlaceholder": "Enter your password",
       "newPasswordPlaceholder": "Create a password",
       "signUpLink": "Sign up"
+    },
+    "signUpIntro": {
+      "eyebrow": "Demo",
+      "title": "Create your account to try the demo",
+      "detail": "It’s free and takes a minute. Each account gets {perDay} questions a day with La Terraza, a fictional restaurant."
     }
   },
   "dashboard": {
@@ -1241,6 +1246,30 @@
           "What time do you open on Sundays?",
           "Can I book for a group of 10?",
           "Can I bring my dog?"
+        ],
+        "about": "A seasonal restaurant with a terrace in the old town. Its assistant knows the menu and prices, opening hours, bookings and house policies.",
+        "documentsNote": "Its documents are in Spanish. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "CSV",
+            "name": "carta.csv",
+            "about": "Menu with prices and allergens"
+          },
+          {
+            "format": "MD",
+            "name": "preguntas-frecuentes.md",
+            "about": "Frequently asked questions"
+          },
+          {
+            "format": "DOCX",
+            "name": "politicas.docx",
+            "about": "Bookings, cancellations and house rules"
+          },
+          {
+            "format": "TXT",
+            "name": "horarios-y-ubicacion.txt",
+            "about": "Opening hours and how to get there"
+          }
         ]
       }
     },
@@ -1259,7 +1288,8 @@
       "low": "{left, plural, one {Only # question left today} other {Only # questions left today}} · resets at {time}",
       "limitTitle": "You’ve used today’s {total} questions",
       "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
-      "limitAction": "Back to Askit"
+      "limitAction": "Back to Askit",
+      "none": "No questions left today · they come back at {time}"
     },
     "composer": {
       "label": "Your question",
@@ -1290,6 +1320,18 @@
       "cited": "Cited",
       "close": "Close sources",
       "footnote": "The assistant can only cite these passages. They show as written in {business}’s documents, which are in {documentsLanguage}."
+    },
+    "selector": {
+      "metaTitle": "Demo · Askit",
+      "eyebrow": "Demo",
+      "title": "Chat with a fictional business",
+      "detail": "Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
+      "knows": "What it knows",
+      "soonTitle": "More businesses soon",
+      "soonDetail": "More fictional businesses are on the way, each with its own documents. None of them sees another’s.",
+      "noticeTitle": "The dashboard comes with the Pro plan",
+      "noticeDetail": "It isn’t open yet. Meanwhile, try Askit with La Terraza.",
+      "footnote": "All the data here is fictional. We keep the questions asked, never who asked them."
     }
   }
 }

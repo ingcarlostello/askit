@@ -2,14 +2,28 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
 import { getTimeZone } from "@/lib/time-zone";
+import { demoChatSearchSchema } from "../demo.schemas";
 import { getDemo } from "../demo.service";
 import type { DemoBusiness, DemoBusinessSlug } from "../demo.types";
 import { DemoChat } from "./DemoChat";
 
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
 // The chat, read with the visitor's session (design 2c): the questions left
 // today, and the business's texts in the page's language.
-export async function DemoChatOverview({ business }: { business: DemoBusinessSlug }) {
-  const [result, timeZone, t] = await Promise.all([getDemo(), getTimeZone(), getTranslations("demo")]);
+export async function DemoChatOverview({
+  business,
+  searchParams,
+}: {
+  business: DemoBusinessSlug;
+  searchParams: SearchParams;
+}) {
+  const [result, timeZone, t, { q }] = await Promise.all([
+    getDemo(),
+    getTimeZone(),
+    getTranslations("demo"),
+    searchParams.then((params) => demoChatSearchSchema.parse(params)),
+  ]);
   if (!result.ok) return <LoadError message={t("loadError")} retryLabel={t("retry")} />;
   // Only a business marked as a demo in this environment's database is asked.
   if (!result.value.businesses.some(({ slug }) => slug === business)) notFound();
@@ -30,5 +44,15 @@ export async function DemoChatOverview({ business }: { business: DemoBusinessSlu
       : [],
   };
 
-  return <DemoChat business={demoBusiness} quota={result.value.quota} timeZone={timeZone} />;
+  // Only one of its own suggestions: a link from anywhere else can't spend a question.
+  const question = demoBusiness.suggestions.find((suggestion) => suggestion === q);
+
+  return (
+    <DemoChat
+      business={demoBusiness}
+      quota={result.value.quota}
+      timeZone={timeZone}
+      initialQuestion={question}
+    />
+  );
 }
