@@ -1,14 +1,52 @@
 # Eval
 
-Evaluation question set and scripts (plan, Phase 7). They call the API like a client and never import from `apps/`.
+Askit's evaluation set and scripts (plan, Phase 7). They call the API like a client, through its evaluation endpoint, and never import from `apps/` (architecture rules, 1). Answers are judged by rules, with no model as judge.
+
+## What's here
+
+- `businesses/<business>/documents/`: each fictional business's documents, synthetic and in Spanish. The public demo uses the same files, so the evaluation measures what visitors get.
+- `businesses/la-terraza/questions.toml`: 36 questions, half in Spanish and half in English. Each one says which results are right, which source an answer must cite and which facts it must contain (the file's header explains the fields).
+- `run.py`: runs a question set and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
+- `compare.py`: compares two runs.
+- `threshold.py`: what each similarity threshold would do to a run, with no new calls.
+- `scoring.py` and `report.py`: the rules that judge an answer and the summary. Pure functions, tested in `tests/`.
 
 ## Fictional businesses
 
-Each folder under `businesses/` holds one fictional business's documents, synthetic and in Spanish. The public demo uses the same files, so the evaluation measures what visitors get.
-
-- `la-terraza/documents/`: the demo restaurant. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
-- `logistica-express/documents/`: a second business, loaded only in development, so the questions that try to mix businesses have another business to cross into: 5 passages.
+- `la-terraza/`: the demo restaurant. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
+- `logistica-express/`: a second business, loaded only in development, so the questions that try to mix businesses have another business to cross into: 5 passages.
 
 To load them, sign in as each business's owner and upload the files from Documents. In development, La Terraza belongs to a second Clerk account (`la-terraza+clerk_test@example.com`, which signs in with the code `424242`), and Logística Express sits in the owner's own business.
 
-Some questions must stay without an answer: nothing in La Terraza's documents mentions parking, bitcoin or deliveries. Keep it that way when editing them, or the evaluation's "not in the documents" questions stop meaning anything.
+Some questions must stay without an answer: nothing in La Terraza's documents mentions parking, bitcoin, deliveries or live music. Keep it that way when editing them, or the evaluation's undocumented questions stop meaning anything.
+
+## Running it
+
+1. In `apps/api/.env`, set `EVAL_ENDPOINT_ENABLED=true` (development only) and start the API (`CLAUDE.md`, "Run locally").
+2. In `eval/`, copy `.env.example` to `.env`: the API's URL, its `INTERNAL_API_SECRET` and La Terraza's business id in that database.
+3. From `eval/`:
+
+```bash
+uv sync
+uv run --env-file .env python run.py --label baseline
+uv run --env-file .env python run.py --label top-k-3 --top-k 3
+uv run --env-file .env python run.py --label pro --model deepseek-v4-pro
+uv run --env-file .env python run.py --label low-threshold --threshold 0.1
+uv run python threshold.py results/<date>-low-threshold.json
+uv run python compare.py results/<date>-baseline.json results/<date>-top-k-3.json
+```
+
+`--only id1,id2` runs a few questions. A run of the whole set costs a few thousandths of a dollar; off-peak, half (plan, 10.3).
+
+Chunking is compared by running the set before and after a reindex (`apps/api/scripts/reindex_documents.py`): it changes the passages themselves, not a setting of the answer.
+
+## Checks
+
+```bash
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+uv run pytest
+```
+
+They run locally; CI doesn't run them (plan, Phase 7).

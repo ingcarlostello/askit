@@ -1,0 +1,30 @@
+[project]
+name = "askit-eval"
+version = "0.1.0"
+description = "Askit's evaluation set and scripts: they call the API like a client (plan, Phase 7)."
+requires-python = ">=3.13"
+dependencies = ["httpx>=0.28"]
+
+[dependency-groups]
+dev = ["mypy>=1.18", "pytest>=8.4", "ruff>=0.14"]
+
+[tool.uv]
+# Scripts, not a package to install.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "DTZ", "N", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["."]
+exclude = ["^\\.venv/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The scripts are modules at the top of eval/, not a package.
+pythonpath = ["."]
