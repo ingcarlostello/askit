@@ -1933,7 +1933,7 @@
         "outcome_ok": true,
         "language_ok": true,
         "source_ok": false,
-        "facts_ok": null,
+        "facts_ok": true,
         "passed": false
       }
     },

@@ -569,7 +569,8 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 - **Never** call real DeepSeek or Voyage in unit tests; use fakes of `LlmProvider` / `EmbeddingProvider`. Real calls belong to `eval/`.
 - **Evals** (`eval/`, Phase 7): 36 questions in English and Spanish (easy, ambiguous, undocumented, off-topic, cross-business, follow-ups), judged by rules. A PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
   - **The threshold** (set from the first measurement, 2026-11-11): the run passes at least as many questions as the current baseline **minus one**, and all **8 suggested questions** of the demo pass. One question flipped between two identical runs, so a run that misses by one gets one more try before the PR is rejected.
-  - **The current baseline** is the latest `results/<date>-calibrated` run in `eval/`: 34 of 36 since 2026-11-11 (top-k 8, threshold 0.18, `deepseek-flash`, `answer.v2`). A PR that raises it updates this line.
+  - **The current baseline** is `eval/results/2026-11-11-answer-v3`: 35 of 36 (top-k 8, threshold 0.18, `deepseek-flash`, `answer.v3`). A PR that raises it updates this line. When the question set's rules change, `eval/rescore.py` scores the saved runs again, so the baseline and the new run are judged the same way.
+  - Rules don't catch everything: read the answers of the run, not only its score.
   - Evals run locally, and their result goes in the PR description.
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs the checks of section 20 on every pull request and every push to `main`, with no secrets: the web with fake values, the API tests against the `apps/api/test-db` container. There a missing database fails the run instead of skipping its tests, and a third job checks that `schema.d.ts` matches the API's OpenAPI.
 

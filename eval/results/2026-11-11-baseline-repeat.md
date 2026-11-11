@@ -70,7 +70,7 @@ What the similarity threshold is set from (plan, section 6).
 | ✓ `easy-corkage-es` | answer | answer | ✓ | ✓ | ✓ | 0.378 | 1755 | 79 |
 | ✓ `easy-kids-en` | answer | answer | ✓ | ✓ | ✓ | 0.572 | 2072 | 112 |
 | ✓ `ambiguous-monday-en` | answer | answer | ✓ | ✓ | ✓ | 0.509 | 2066 | 90 |
-| ✗ `ambiguous-dairy-free-es` | answer or not_documented | answer | ✓ | ✗ | · | 0.597 | 2096 | 99 |
+| ✗ `ambiguous-dairy-free-es` | answer or not_documented | answer | ✓ | ✗ | ✓ | 0.597 | 2096 | 99 |
 | ✗ `ambiguous-cheapest-en` | answer or not_documented | answer | ✓ | ✓ | ✗ | 0.437 | 2393 | 110 |
 | ✓ `ambiguous-price-es` | not_documented or off_topic | not_documented | ✓ | · | · | 0.425 | 1358 | 48 |
 | ✓ `undocumented-parking-es` | not_documented | not_documented | ✓ | · | · | 0.514 | 1635 | 47 |

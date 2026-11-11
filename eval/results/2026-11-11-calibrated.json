@@ -2628,7 +2628,7 @@
         "outcome_ok": true,
         "language_ok": true,
         "source_ok": true,
-        "facts_ok": null,
+        "facts_ok": true,
         "passed": true
       }
     },
