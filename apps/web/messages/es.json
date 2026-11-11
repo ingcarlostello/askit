@@ -1126,7 +1126,7 @@
       "cited": "Citado",
       "close": "Cerrar fuentes",
       "relevance": "Relevancia",
-      "relevanceNote": "La relevancia va de 0 a 1: qué tan cerca está un pasaje de la pregunta. Tu asistente solo puede citar estos pasajes.",
+      "footnote": "La relevancia va de 0 a 1: qué tan cerca está un pasaje de la pregunta. Tu asistente solo puede citar estos pasajes.",
       "compareNote": "La respuesta sin documentos no usó ninguno de estos pasajes."
     }
   },

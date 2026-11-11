@@ -3,11 +3,12 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { EmptyState } from "@/components/ui";
-import { citedFirst } from "../test-bot.helpers";
-import type { SourcesView } from "../test-bot.types";
+import { citedFirst } from "./chat.helpers";
+import type { ChatNamespace, SourcesView } from "./chat.types";
 import { PassageItem } from "./PassageItem";
 
 type SourcesPanelProps = {
+  namespace: ChatNamespace;
   titleId: string;
   view: SourcesView | null;
   onToggle?: (index: number) => void;
@@ -17,10 +18,9 @@ type SourcesPanelProps = {
 
 // Where an answer comes from (design 2b): every passage the search found for
 // one question, the cited ones first. Empty until a source is clicked; from
-// then on it follows each new answer. The demo and the widget will reuse it
-// without the relevance (Phases 7 and 8).
-export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelProps) {
-  const t = useTranslations("testBot.sources");
+// then on it follows each new answer.
+export function SourcesPanel({ namespace, titleId, view, onToggle, action }: SourcesPanelProps) {
+  const t = useTranslations(`${namespace}.sources`);
   const cited = view?.passages.filter((passage) => passage.cited).length ?? 0;
 
   return (
@@ -52,13 +52,14 @@ export function SourcesPanel({ titleId, view, onToggle, action }: SourcesPanelPr
             {citedFirst(view.passages).map(({ passage, index }) => (
               <PassageItem
                 key={passage.chunk_id}
+                namespace={namespace}
                 passage={passage}
                 isOpen={view.open === index}
                 onToggle={() => onToggle?.(index)}
               />
             ))}
           </ul>
-          <p className="text-caption text-fg-muted">{t("relevanceNote")}</p>
+          <p className="text-caption text-fg-muted">{t("footnote")}</p>
         </>
       ) : (
         <EmptyState message={t("empty")} />

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { ChatColumns } from "@/components/chat/ChatColumns";
 import { Card, Skeleton } from "@/components/ui";
-import { TestBotColumns } from "./TestBotColumns";
 
 // Shaped like the chat card and, on desktop, the sources beside it while the
 // page loads (design 2b).
@@ -9,7 +9,7 @@ export async function TestBotSkeleton() {
 
   return (
     <div role="status" aria-label={t("loading")}>
-      <TestBotColumns
+      <ChatColumns
         chat={
           <Card className="flex flex-col gap-4">
             <Skeleton className="h-6 w-40" />

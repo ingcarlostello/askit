@@ -4,29 +4,31 @@ import { useTranslations } from "next-intl";
 import { use } from "react";
 import { appIcons, Skeleton, SuggestedQuestions } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { unaskedSuggestions } from "../test-bot.helpers";
-import type { ChatTurn } from "../test-bot.types";
+import { unaskedSuggestions } from "./chat.helpers";
+import type { ChatNamespace, ChatTurn } from "./chat.types";
 
 type Layout = "wrap" | "row";
 
-// The questions Askit suggests from the owner's documents (design 2b): in the
-// chat's first use, wrapped under its welcome; then in a row above the
-// question box. They come after the chat, from the request the page started,
-// and a click asks one. Nothing shows when there are none.
+// The questions a chat suggests (design 2b): in the chat's first use, wrapped
+// under its welcome; then in a row above the question box. They come after
+// the chat, from the request the page started, and a click asks one. Nothing
+// shows when there are none.
 export function ChatSuggestions({
+  namespace,
   suggestions,
   turns,
   layout,
   isPending,
   onAsk,
 }: {
+  namespace: ChatNamespace;
   suggestions: Promise<string[]>;
   turns: readonly ChatTurn[];
   layout: Layout;
   isPending: boolean;
   onAsk: (question: string) => void;
 }) {
-  const t = useTranslations("testBot.suggestions");
+  const t = useTranslations(`${namespace}.suggestions`);
   const questions = unaskedSuggestions(use(suggestions), turns);
   if (questions.length === 0) return null;
 

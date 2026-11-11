@@ -1126,7 +1126,7 @@
       "cited": "Cited",
       "close": "Close sources",
       "relevance": "Relevance",
-      "relevanceNote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
+      "footnote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
       "compareNote": "The answer without documents didn’t use any of these passages."
     }
   },

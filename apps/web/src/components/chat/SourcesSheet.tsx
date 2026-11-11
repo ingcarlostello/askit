@@ -3,12 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { appIcons, IconButton } from "@/components/ui";
-import type { SourcesView } from "../test-bot.types";
+import type { ChatNamespace, SourcesView } from "./chat.types";
 import { SourcesPanel } from "./SourcesPanel";
 
 const TITLE_ID = "sources-sheet-title";
 
 type SourcesSheetProps = {
+  namespace: ChatNamespace;
   open: boolean;
   view: SourcesView | null;
   onToggle: (index: number) => void;
@@ -19,8 +20,8 @@ type SourcesSheetProps = {
 // centered and at most 640px wide on tablet. A native modal <dialog> handles
 // focus, Escape and the inert page behind it, and gives the focus back to the
 // source that opened it.
-export function SourcesSheet({ open, view, onToggle, onClose }: SourcesSheetProps) {
-  const t = useTranslations("testBot.sources");
+export function SourcesSheet({ namespace, open, view, onToggle, onClose }: SourcesSheetProps) {
+  const t = useTranslations(`${namespace}.sources`);
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -48,6 +49,7 @@ export function SourcesSheet({ open, view, onToggle, onClose }: SourcesSheetProp
       <div className="flex flex-col gap-3.5 px-4 pt-2 pb-[max(--spacing(6),env(safe-area-inset-bottom))]">
         <span aria-hidden className="h-1 w-9 self-center rounded-full bg-inset" />
         <SourcesPanel
+          namespace={namespace}
           titleId={TITLE_ID}
           view={view}
           onToggle={onToggle}

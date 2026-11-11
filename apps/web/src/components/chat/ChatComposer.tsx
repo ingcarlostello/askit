@@ -3,20 +3,23 @@
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type Ref } from "react";
 import { appIcons } from "@/components/ui";
-import { QUESTION_MAX_LENGTH } from "../test-bot.constants";
+import { QUESTION_MAX_LENGTH } from "./chat.constants";
+import type { ChatNamespace } from "./chat.types";
 
 // The question box: a 52px pill with the send button inside (design 2b).
 // Nothing is sent while the last question waits for its answer.
 export function ChatComposer({
+  namespace,
   inputRef,
   isPending,
   onAsk,
 }: {
+  namespace: ChatNamespace;
   inputRef: Ref<HTMLInputElement>;
   isPending: boolean;
   onAsk: (question: string) => void;
 }) {
-  const t = useTranslations("testBot.composer");
+  const t = useTranslations(`${namespace}.composer`);
   const inputId = useId();
   const [question, setQuestion] = useState("");
   const trimmed = question.trim();

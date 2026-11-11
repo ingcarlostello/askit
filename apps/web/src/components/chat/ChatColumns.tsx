@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 // The chat and, on desktop, its sources beside it, kept in view while the
 // chat scrolls (design 2b). Below desktop the sources open in a sheet.
-export function TestBotColumns({ chat, sources }: { chat: ReactNode; sources: ReactNode }) {
+export function ChatColumns({ chat, sources }: { chat: ReactNode; sources: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
       <div className="min-w-0 lg:grow-8 lg:basis-130">{chat}</div>

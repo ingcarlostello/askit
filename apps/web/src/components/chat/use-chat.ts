@@ -2,24 +2,34 @@
 
 import { useLocale } from "next-intl";
 import { useReducer, useTransition } from "react";
-import { askTestQuestionAction } from "../actions/ask-test-question.action";
-import { askErrorWhenActionThrows, chatReducer, EMPTY_CHAT, sourcesView } from "../test-bot.helpers";
-import type { AnswerMode } from "../test-bot.types";
+import type { Result } from "@/lib/result.types";
+import { askErrorWhenActionThrows, chatReducer, EMPTY_CHAT, sourcesView } from "./chat.helpers";
+import type { AnswerMode, AskError, ChatAnswer } from "./chat.types";
+
+// What a chat sends its server action. The action checks it again: it comes
+// from the browser.
+export type AskInput = {
+  question: string;
+  locale: string;
+  conversationId: string | null;
+  mode: AnswerMode;
+};
+export type AskQuestion<A extends ChatAnswer> = (input: AskInput) => Promise<Result<A, AskError>>;
 
 type Question = { id: string; question: string; mode: AnswerMode };
 
-// Test my bot's chat and its sources panel. A question waits for its answer
-// before the next one can be sent; "New chat" forgets the conversation, which
-// stays in Conversations, and empties the panel.
-export function useTestChat() {
+// A chat and its sources panel, whatever sends its questions: Test my bot or
+// the demo. A question waits for its answer before the next one can be sent;
+// "New chat" forgets the conversation, which stays stored, and empties the panel.
+export function useChat<A extends ChatAnswer>(askQuestion: AskQuestion<A>) {
   const locale = useLocale();
-  const [state, dispatch] = useReducer(chatReducer, EMPTY_CHAT);
+  const [state, dispatch] = useReducer(chatReducer<A>, EMPTY_CHAT);
   const [isPending, startTransition] = useTransition();
 
   function send({ id, question, mode }: Question, conversationId: string | null) {
     startTransition(async () => {
       try {
-        const result = await askTestQuestionAction({ question, locale, conversationId, mode });
+        const result = await askQuestion({ question, locale, conversationId, mode });
         dispatch(
           result.ok
             ? { type: "answered", id, answer: result.value }

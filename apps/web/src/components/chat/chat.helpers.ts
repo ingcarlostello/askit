@@ -1,0 +1,144 @@
+import type {
+  AnswerMode,
+  AskError,
+  ChatAnswer,
+  ChatPassage,
+  ChatState,
+  ChatTurn,
+  SourcesView,
+} from "./chat.types";
+
+// The API's error code as a key under <namespace>.errors. The web's server
+// calls the API, so even a network error there is on Askit's side: "failed".
+export function askErrorKey(code: string): AskError {
+  if (code === "UNAUTHORIZED") return "signedOut";
+  if (code === "CONVERSATION_NOT_FOUND") return "conversationLost";
+  return "failed";
+}
+
+// When the question's server action couldn't run at all. The browser being
+// offline is the one sure sign that the person's connection is the cause; an
+// online browser may still lack internet, but then it's more likely Askit's
+// side (a new deploy, say).
+export function askErrorWhenActionThrows(isOnline: boolean): AskError {
+  return isOnline ? "failed" : "network";
+}
+
+export const EMPTY_CHAT: ChatState<never> = { conversationId: null, turns: [], sources: null };
+
+export type ChatAction<A extends ChatAnswer> =
+  | { type: "asked"; id: string; question: string; mode: AnswerMode }
+  | { type: "answered"; id: string; answer: A }
+  | { type: "failed"; id: string; error: AskError }
+  | { type: "retried"; id: string }
+  | { type: "sourcesShown"; turnId: string; open: number | null }
+  | { type: "passageToggled"; index: number }
+  | { type: "sourcesClosed" }
+  | { type: "reset" };
+
+function update<A extends ChatAnswer>(
+  turns: ChatTurn<A>[],
+  id: string,
+  next: (turn: ChatTurn<A>) => ChatTurn<A>,
+): ChatTurn<A>[] {
+  return turns.map((turn) => (turn.id === id ? next(turn) : turn));
+}
+
+// A chat's state after each step of a question.
+export function chatReducer<A extends ChatAnswer>(state: ChatState<A>, action: ChatAction<A>): ChatState<A> {
+  switch (action.type) {
+    case "asked":
+      return {
+        ...state,
+        turns: [
+          ...state.turns,
+          { id: action.id, question: action.question, mode: action.mode, status: "pending" },
+        ],
+      };
+    case "answered":
+      return {
+        ...state,
+        // Every answer names its conversation: the next question continues it.
+        conversationId: action.answer.conversation_id,
+        // A panel showing an earlier answer moves on to this one; an empty one stays empty.
+        sources: state.sources && { turnId: action.id, open: null },
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
+          id,
+          question,
+          mode,
+          status: "answered",
+          answer: action.answer,
+        })),
+      };
+    case "failed":
+      return {
+        ...state,
+        // A conversation that's gone can't be continued: trying again starts a new one.
+        conversationId: action.error === "conversationLost" ? null : state.conversationId,
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
+          id,
+          question,
+          mode,
+          status: "failed",
+          error: action.error,
+        })),
+      };
+    case "retried":
+      return {
+        ...state,
+        // Asked again the way it was first asked, whatever the mode is now.
+        turns: update(state.turns, action.id, ({ id, question, mode }) => ({
+          id,
+          question,
+          mode,
+          status: "pending",
+        })),
+      };
+    case "sourcesShown":
+      return { ...state, sources: { turnId: action.turnId, open: action.open } };
+    case "passageToggled":
+      if (!state.sources) return state;
+      // One passage open at a time; clicking the open one closes it.
+      return {
+        ...state,
+        sources: {
+          ...state.sources,
+          open: state.sources.open === action.index ? null : action.index,
+        },
+      };
+    case "sourcesClosed":
+      return state.sources ? { ...state, sources: null } : state;
+    case "reset":
+      return EMPTY_CHAT;
+  }
+}
+
+// The suggested questions this chat hasn't asked yet, in their order: one
+// asked, by a click or typed, leaves the list until "New chat".
+export function unaskedSuggestions(suggestions: readonly string[], turns: readonly ChatTurn[]): string[] {
+  const asked = new Set(turns.map(({ question }) => question));
+  return suggestions.filter((question) => !asked.has(question));
+}
+
+// The passages as the panel lists them: the cited ones first, each group in
+// the order the search returned them. Each keeps its place among those found,
+// which is how a chip opens it.
+export function citedFirst(passages: readonly ChatPassage[]): { passage: ChatPassage; index: number }[] {
+  return passages
+    .map((passage, index) => ({ passage, index }))
+    .sort((a, b) => Number(b.passage.cited) - Number(a.passage.cited));
+}
+
+// What the sources panel shows; null until a source is clicked.
+export function sourcesView<A extends ChatAnswer>({ turns, sources }: ChatState<A>): SourcesView | null {
+  if (!sources) return null;
+  const turn = turns.find((candidate) => candidate.id === sources.turnId);
+  if (turn?.status !== "answered") return null;
+  return {
+    question: turn.question,
+    answerable: turn.answer.answerable,
+    isCompared: turn.answer.without_documents != null,
+    passages: turn.answer.passages,
+    open: sources.open,
+  };
+}
