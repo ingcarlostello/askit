@@ -68,7 +68,7 @@ def split_sections(text: str) -> list[Section]:
     paragraph. A lone line above the first title (usually the document's name)
     goes with that section: alone it would be a passage with no information."""
     sections = _split_at_titles(text)
-    if len(sections) > 1 and sections[0].title is None and _is_label(sections[0].text):
+    if len(sections) > 1 and sections[0].title is None and is_label(sections[0].text):
         first, second, *rest = sections
         sections = [Section(second.title, f"{first.text}\n{second.text}"), *rest]
     return [
@@ -87,7 +87,7 @@ def _split_at_titles(text: str) -> list[Section]:
     title: str | None = None
     body: list[str] = []
     for line, next_line in with_next_line(text.split("\n")):
-        if next_line is not None and _is_title(line, next_line):
+        if next_line is not None and is_title(line, next_line):
             _close(sections, title, body)
             title, body = line, [line]
         else:
@@ -102,11 +102,13 @@ def _close(sections: list[Section], title: str | None, body: list[str]) -> None:
         sections.append(Section(title, text))
 
 
-def _is_title(line: str, next_line: str) -> bool:
-    return is_question_title(line, next_line) or (_is_label(line) and _reads_as_text(next_line))
+def is_title(line: str, next_line: str) -> bool:
+    """A question above its answer, or a short line above text."""
+    return is_question_title(line, next_line) or (is_label(line) and _reads_as_text(next_line))
 
 
-def _is_label(line: str) -> bool:
+def is_label(line: str) -> bool:
+    """A short line that could name what follows: no final punctuation."""
     return (
         0 < len(line) <= TITLE_MAX_CHARS
         and "\n" not in line
