@@ -735,7 +735,7 @@
         },
         "collect": {
           "title": "Qué datos recogemos",
-          "body": "<p>Hoy solo recogemos lo que escribes en el formulario de la lista de espera: tu nombre, tu correo y, si quieres, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</p><p>No guardamos tu dirección IP en nuestra base de datos. Solo la usamos en memoria, por poco tiempo, para evitar inscripciones repetidas.</p>"
+          "body": "<p>Hoy, los únicos datos personales que recogemos son los que escribes en el formulario de la lista de espera: tu nombre, tu correo y, si quieres, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</p><p>No guardamos tu dirección IP en nuestra base de datos. Solo la usamos en memoria, por poco tiempo, para evitar inscripciones repetidas.</p><p>También contamos las visitas al sitio con Vercel Web Analytics: qué páginas se ven y desde qué país, dispositivo, navegador y sitio web llegan. No usa cookies ni guarda tu dirección IP, y solo nos muestra cifras agregadas que no te identifican.</p>"
         },
         "use": {
           "title": "Para qué los usamos",

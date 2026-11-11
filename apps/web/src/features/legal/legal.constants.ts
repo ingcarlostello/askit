@@ -1,7 +1,3 @@
-// Date the four legal documents were last updated (2026-11-03; months are
-// 0-based in Date.UTC). Formatted with next-intl on each page, never by hand.
-export const LEGAL_UPDATED_AT = Date.UTC(2026, 10, 3);
-
 // Sections of each document, in reading order. Each key has a title and a
 // body under legal.<document>.sections.<key> in messages/*.json, and doubles
 // as the section's anchor.
@@ -45,6 +41,17 @@ export const LEGAL_SECTIONS = {
 } as const;
 
 export type LegalDocumentId = keyof typeof LEGAL_SECTIONS;
+
+// Date each legal document was last updated (months are 0-based in Date.UTC).
+// Formatted with next-intl on each page, never by hand. Each document keeps
+// its own date because the data policy's is the version people accept on the
+// waitlist: it must match DATA_POLICY_VERSION in the API.
+export const LEGAL_UPDATED_AT = {
+  terms: Date.UTC(2026, 10, 3),
+  privacy: Date.UTC(2026, 10, 10),
+  dataPolicy: Date.UTC(2026, 10, 3),
+  refunds: Date.UTC(2026, 10, 3),
+} as const satisfies Record<LegalDocumentId, number>;
 
 export const SIC_URL = "https://www.sic.gov.co";
 export const POLAR_URL = "https://polar.sh";

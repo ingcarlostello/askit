@@ -46,7 +46,7 @@ Clerk signs owners in, only on the dashboard and on `/[locale]/sign-in` and `/[l
 
 ## Legal pages
 
-`/[locale]/terms`, `/privacy`, `/data-policy` and `/refunds` (route group `src/app/[locale]/(legal)`), rendered by `src/features/legal`. Their texts live in the `legal` namespace of `messages/*.json`; the date they were last updated is `LEGAL_UPDATED_AT` in `legal.constants.ts` and must match `DATA_POLICY_VERSION` in the API.
+`/[locale]/terms`, `/privacy`, `/data-policy` and `/refunds` (route group `src/app/[locale]/(legal)`), rendered by `src/features/legal`. Their texts live in the `legal` namespace of `messages/*.json`; the date each one was last updated is in `LEGAL_UPDATED_AT` (`legal.constants.ts`), and the data policy's must match `DATA_POLICY_VERSION` in the API.
 
 ## Design system
 
