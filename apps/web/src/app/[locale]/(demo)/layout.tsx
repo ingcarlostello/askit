@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { DemoShell } from "@/features/demo/components/DemoShell";
+import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { requireSignedIn } from "@/lib/auth/session";
 
@@ -18,7 +20,9 @@ export default async function DemoLayout({ children, params }: LayoutProps<"/[lo
 
   return (
     <AuthProvider locale={locale}>
-      <DemoShell>{children}</DemoShell>
+      <ClientMessages namespaces={CLIENT_NAMESPACES.demo}>
+        <DemoShell>{children}</DemoShell>
+      </ClientMessages>
     </AuthProvider>
   );
 }

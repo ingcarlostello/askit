@@ -3,6 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import { DashboardShell } from "@/features/dashboard/components/DashboardShell";
 import { NOT_OWNER_HREF } from "@/features/dashboard/dashboard.constants";
 import { getDashboardAccess } from "@/features/dashboard/dashboard.service";
+import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { redirect } from "@/i18n/navigation";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { requireSignedIn } from "@/lib/auth/session";
@@ -28,7 +30,9 @@ export default async function DashboardLayout({ children, params }: LayoutProps<
 
   return (
     <AuthProvider locale={locale}>
-      <DashboardShell>{children}</DashboardShell>
+      <ClientMessages namespaces={CLIENT_NAMESPACES.dashboard}>
+        <DashboardShell>{children}</DashboardShell>
+      </ClientMessages>
     </AuthProvider>
   );
 }

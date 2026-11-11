@@ -4,35 +4,40 @@ import { Suspense } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Skeleton } from "@/components/ui";
+import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { Link } from "@/i18n/navigation";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 
 export const metadata: Metadata = { robots: { index: false } };
 
 // Sign-in and sign-up: the logo, the language switcher and Clerk's card.
+// Clerk's texts come from AuthProvider; the browser only needs the switcher's.
 export default async function AuthLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   return (
     <AuthProvider locale={locale}>
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8">
-          <Link href="/" className="rounded-full">
-            <AskitLogo title="Askit" className="h-8" />
-          </Link>
-          {/* It reads the URL too; the placeholder keeps its size. */}
-          <Suspense fallback={<Skeleton className="h-12 w-27" />}>
-            <LocaleSwitcher />
-          </Suspense>
-        </header>
-        <main className="flex flex-1 justify-center px-4 pt-6 pb-12 sm:items-center">
-          {/* Clerk reads the URL of these catch-all routes, known only per request. */}
-          <Suspense fallback={<Skeleton className="h-120 w-full max-w-100 rounded-xl" />}>
-            {children}
-          </Suspense>
-        </main>
-      </div>
+      <ClientMessages namespaces={CLIENT_NAMESPACES.auth}>
+        <div className="flex flex-1 flex-col">
+          <header className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8">
+            <Link href="/" className="rounded-full">
+              <AskitLogo title="Askit" className="h-8" />
+            </Link>
+            {/* It reads the URL too; the placeholder keeps its size. */}
+            <Suspense fallback={<Skeleton className="h-12 w-27" />}>
+              <LocaleSwitcher />
+            </Suspense>
+          </header>
+          <main className="flex flex-1 justify-center px-4 pt-6 pb-12 sm:items-center">
+            {/* Clerk reads the URL of these catch-all routes, known only per request. */}
+            <Suspense fallback={<Skeleton className="h-120 w-full max-w-100 rounded-xl" />}>
+              {children}
+            </Suspense>
+          </main>
+        </div>
+      </ClientMessages>
     </AuthProvider>
   );
 }

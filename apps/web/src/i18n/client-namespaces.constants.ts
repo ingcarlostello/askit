@@ -1,0 +1,16 @@
+// The message namespaces each part of the app reads in the browser (plan, 7i):
+// its layout sends only these, not the whole file for the language. A nested
+// provider replaces the one above it, so each list holds everything its part's
+// client components read. Server components read all messages on the server.
+export const CLIENT_NAMESPACES = {
+  // [locale]/error.tsx, the only client component outside the parts below.
+  root: ["errorPages"],
+  landing: ["LocaleSwitcher", "waitlist"],
+  legal: ["LocaleSwitcher"],
+  auth: ["LocaleSwitcher"],
+  // The shared chat reads testBot.* and citations.
+  dashboard: ["dashboard", "documents", "conversations", "testBot", "citations"],
+  // The shared chat reads demo.* and citations.
+  demo: ["LocaleSwitcher", "demo", "citations"],
+  designSystem: ["LocaleSwitcher", "DesignSystem"],
+} as const satisfies Record<string, readonly string[]>;
