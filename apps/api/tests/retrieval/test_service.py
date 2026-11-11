@@ -27,8 +27,10 @@ async def test_embeds_the_question_as_a_query_and_searches_its_business(
 
     assert embeddings.queries == ["¿Tienen opciones vegetarianas?"]
     assert embeddings.calls == []
-    assert [chunk.content for chunk in found] == [
+    assert [chunk.content for chunk in found.passages] == [
         "Risotto de hongos",
         "Lasaña de berenjena",
         "Horario de cocina",
     ]
+    assert found.embedding_ms >= 0
+    assert found.search_ms >= 0
