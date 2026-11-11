@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done) and v78 (7g done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done) and v79 (7h done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v78
+> **Version:** v79
 > **Last updated:** 2026-11-11
 
 ---
@@ -697,7 +697,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
 | **7f** ✅ | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b). Checked in the browser on 2026-11-11 |
 | **7g** ✅ | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
-| **7h** | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
+| **7h** ✅ | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** | Web: each layout sends the browser only the messages it uses (v43) |
 | **7j** | Web: the privacy and data policies cover accounts and the demo |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
@@ -720,8 +720,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **Before the model** (architecture rules, 17): the per-IP backup, then the daily limit, then the similarity threshold. The question goes through a server action with the session, the internal secret and the visitor's IP, like the waitlist, so the per-IP backup can trust the IP.
   - **What's stored:** each question and its answer in the `demo` channel, with no visitor data; the daily count per account in a table of its own, without `business_id` (architecture rules, 16). The visitor sees the passages without relevance or cost (design 2b).
   - **Texts:** the demo's name, greeting and fixed suggested questions are in the web's messages, in both languages: they're Askit's content, not an owner's.
-- [ ] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
-- [ ] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i); the first load after Neon sleeps (v54, v59, 7h).
+- [x] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
+- [ ] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i); the first load after Neon sleeps (v54, v59, 7h: investigated 2026-11-11, not reproduced, no change).
 - [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the privacy policy (close).
 - [x] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (Phase 3) and updated since; Phase 7 adds Sentry, the new variables, the demo's admin account and the open sign-up. See 7.3.
 
@@ -1600,6 +1600,49 @@ Prices are set after validating the scope with potential clients (they depend on
   - **For the close:** `DASHBOARD_OWNER_IDS` in Railway **before** the merge, with the **production** instance's ids of Carlos's and La Terraza's accounts. Without it the API won't start; with the development ids the owners themselves get 403.
 
   Next: 7h (Sentry, the error pages, a translated 404 and the first load after Neon sleeps). Its gate: a Sentry account with two projects and their DSNs. Follow-up: copy v78 to the Spanish plan.
+
+- **2026-11-11 (v79)** — Sub-phase 7h done: Sentry, the error pages, and the first load after Neon sleeps.
+  - **Sentry's projects:** `askit-web` (Next.js) and `askit-api` (FastAPI), created with the connector in Carlos's organization `carlos-a4` (US region, team `carlos`), as he chose.
+  - **What an event carries:** only unexpected errors, with their type, stack, route and runtime.
+    - **Never sent:** the exception's message, the request's headers, cookies, body or query string, the user, local variables, tracing, Replay or logs.
+    - **How:** each SDK is set to collect none of it (`dataCollection` / `data_collection`), and a last filter in each app removes it if an integration adds it.
+    - **The message too:** like the logs, an event never carries the exception's message. A hydration error in the web quotes the page's text, which can be a question.
+  - **API:** `sentry-sdk` in `core/monitoring.py`, the only module that imports it. `UnexpectedErrorMiddleware` reports what it catches; the FastAPI integration doesn't report it a second time. `SENTRY_DSN` is optional (unset, nothing is sent) and `SENTRY_ENVIRONMENT` defaults to `development`.
+  - **Web:**
+    - **Setup:** `@sentry/nextjs` 11.12 (supports Next 16 with Turbopack): `instrumentation.ts` for the server (with `onRequestError`), `instrumentation-client.ts` for the browser, and the shared settings in `lib/monitoring.ts`.
+    - **Variables:** `NEXT_PUBLIC_SENTRY_DSN` and `NEXT_PUBLIC_SENTRY_ENVIRONMENT`. With `SENTRY_AUTH_TOKEN`, only in Vercel's builds, the source maps go up to Sentry and are deleted from the deploy.
+  - **Error pages:**
+    - **`[locale]/error.tsx`:** «Algo salió mal», with «Reintentar» and «Ir a Askit». It reports browser errors; a server one, which has a digest, was already reported by `onRequestError`.
+    - **`global-error.tsx`:** for when the root layout itself breaks. It says the same in both languages with its own texts, the one justified exception to rule 12: neither the messages nor the page's language are there.
+    - **A translated 404** (`[locale]/not-found.tsx`): for an address no page answers (a `[...rest]` catch-all) or a page that says it doesn't exist. Its title is a React `<title>`, since a `not-found` below the root takes no metadata; Next still adds its own `<title>Askit</title>` after it, and the browser shows the first.
+    - **The frame,** shared by the 404 and the error page, is a new component, `StatusScreen`.
+  - **Checked against the real Sentry:**
+    - one error from the API, and one from the web's server and one from its browser, sent through two temporary pages that were deleted afterwards;
+    - each arrived once, titled only with its type, its URL without the query, and no headers, cookies or body.
+    - Seen: the web's development error from Carlos's demo tab when the server restarted.
+    - **Sentry adds `user.geo`** (the city), worked out from the IP that sends the event: the visitor's, for the web. It does so even with IPs off. At Carlos's request, both settings were made in his Chrome, since the connector can't change them: "Prevent Storing of IP Addresses" on, and the rule `[Remove] [Anything] from [$user.geo.**]`, in the organization, so they apply to both projects (`DEPLOYMENT.md`, Sentry). Both survived a reload. The 4 test issues were then deleted, with his confirmation.
+    - Also seen: the 404 and the error page in both languages, and no instant-navigation warning (the catch-all declares `instant = false`: it never renders a page).
+  - **The first load after Neon sleeps (v54, v59): investigated, not reproduced, no change.** Measured from Colombia against Neon `dev` (Virginia), with the API's engine:
+    - **a suspended compute under an open pool** (suspended through Neon's API): the stale connection's query took 1.35 s, since the ping sees it's dead, reconnects and Neon wakes up;
+    - **a new connection to a suspended compute:** 2.16 s;
+    - **warm:** 0.56 s per pooled query, and 1.7 s to open a connection;
+    - **seven idle minutes with a pooled connection open:** the compute didn't suspend (an open connection seems to keep it awake), and the next query took 0.66 s;
+    - **Clerk's keys,** fetched again every 5 minutes: 0.3 s.
+
+    Nothing on Askit's side comes near the web's 10-second limit. The 10.2 s of v54 is most likely a slow wake-up on Neon's side, or the local `--reload`. Sentry and the API's logs will show it if it happens in production.
+  - **Tests:** API, 2 new (393 in all): a real error reported once without the question, email, token, cookie or query, generated at run time so none of them is in the source lines Sentry quotes; and the filter on its own. Web, 7 new (224 in all): the filter, breadcrumbs (console ones dropped, addresses without queries) and telling a server error from a browser one.
+  - **Docs:** `DEPLOYMENT.md` has the Sentry variables of both apps and a Sentry section, and `.env.example` in each app has them. Rule 15 says what an event carries.
+  - **Locally,** the DSNs went in the `.env` files only for the check and are empty again: Sentry is off in development.
+  - **Size:** about 400 lines outside tests and messages.
+  - **Checks:**
+    - **API:** ruff, format, mypy, pytest (393 tests), and CI's OpenAPI export with `.env.example` (`schema.d.ts` unchanged).
+    - **Web:** lint, type check, i18n (855 keys), Vitest (224 tests) and the build.
+  - **For the close:**
+    - **Railway:** `SENTRY_DSN` (askit-api) and `SENTRY_ENVIRONMENT=production`.
+    - **Vercel:** `NEXT_PUBLIC_SENTRY_DSN` (askit-web) and `NEXT_PUBLIC_SENTRY_ENVIRONMENT=production`; and `SENTRY_AUTH_TOKEN` (an organization token, Secret, Production).
+    - **After the deploy,** an error from each app reaches Sentry with environment `production`.
+
+  Next: 7i (each layout sends only its messages). Follow-up: copy v79 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

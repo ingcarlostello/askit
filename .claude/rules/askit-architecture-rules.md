@@ -465,7 +465,10 @@ Askit is not a financial product, but it shows prices, costs per question and li
 - **Expected errors** (invalid format, scanned PDF without text, storage or question limit reached, spam block, unknown business, domain not allowed) are part of the contract, not crashes.
   - **Web:** server actions and services **return** them as values: `Result<T>`.
   - **API:** services raise a typed subclass of `AppError` with a stable `code`; one exception handler turns it into a 4xx JSON body `{ "error": { "code": "...", "params": {...} } }`.
-- **Unexpected errors** (bug, provider outage) are thrown, return a generic 500 without details, are caught by `error.tsx` on the web, and are reported to **Sentry** (web and API, set up before the public demo in Phase 7; until then, logged with ids only). Sentry is configured to send no request bodies, question text or document content.
+- **Unexpected errors** (bug, provider outage) are thrown, return a generic 500 without details, are caught by `error.tsx` on the web, and are reported to **Sentry** (web and API, since Phase 7h). Sentry is configured to send no request bodies, question text or document content.
+  - **What an event carries:** its type, stack, route and runtime. Never the exception's message, the request's headers, cookies, body or query string, the user, or local variables: the SDKs collect none of it, and a last filter in each app (`monitoring`) removes it if an integration adds it.
+  - **On Sentry's side**, the organization doesn't store IPs and drops the location it derives from them (`docs/DEPLOYMENT.md`, Sentry).
+  - **Only `core/monitoring.py` (API) and the web's Sentry setup** import the SDK.
 - **Never** leave an empty `except` / `catch`, a bare `except:`, or one that only prints.
 - **Always** tell the user what happened and what they can do, in plain language and in their language. Never a technical message or a stack trace. A rejected file names the file and lists the accepted formats (plan 10.3).
 
