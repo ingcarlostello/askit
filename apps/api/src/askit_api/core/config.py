@@ -1,13 +1,17 @@
 from typing import Annotated, Final
 
 from fastapi import Request
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, StringConstraints, field_validator
 from pydantic_settings import BaseSettings, NoDecode
 
 from askit_api.llm.pricing import DeepSeekModel
 
 # Long enough that it can't be guessed; generate it with `openssl rand -hex 32`.
 INTERNAL_SECRET_MIN_LENGTH: Final = 32
+
+# A Clerk user id, as in a session token's `sub`: "user_" and then letters,
+# digits or underscores. It catches an email or a name pasted by mistake.
+ClerkUserId = Annotated[str, StringConstraints(pattern=r"^user_\w+$")]
 
 
 class Settings(BaseSettings):
@@ -45,16 +49,20 @@ class Settings(BaseSettings):
     # starts again at 00:00 UTC (plan, 10.3). An environment variable so
     # production can tune it (rules, 10).
     demo_questions_per_day: int = Field(gt=0)
+    # Comma-separated Clerk user ids: the accounts the dashboard is open to
+    # (plan, 7g). Until the Pro subscription (Phase 8), anyone else signed in
+    # only has the demo.
+    dashboard_owner_ids: Annotated[list[ClerkUserId], NoDecode] = Field(min_length=1)
     # Development only: registers the evaluation endpoint, which compares
     # configurations (rules, 1). Never set in production, where the endpoint
     # then doesn't exist at all.
     eval_endpoint_enabled: bool = False
 
-    @field_validator("allowed_origins", mode="before")
+    @field_validator("allowed_origins", "dashboard_owner_ids", mode="before")
     @classmethod
-    def split_origins(cls, value: object) -> object:
+    def split_comma_separated(cls, value: object) -> object:
         if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            return [item.strip() for item in value.split(",") if item.strip()]
         return value
 
 

@@ -3,10 +3,13 @@ Phase 7), or takes the mark off.
 
 The demo business is a normal business of an account of Askit's own (in
 production, a second account of the owner's). Run it once per database, as the
-owner role, after that account's first dashboard visit created its business:
+owner role, after that account's first dashboard visit created its business;
+for that, the account must be in DASHBOARD_OWNER_IDS:
 
-    uv run --env-file .env python scripts/set_demo_business.py --owner-user-id user_xxx --slug la-terraza
-    uv run --env-file .env python scripts/set_demo_business.py --owner-user-id user_xxx --clear
+    uv run --env-file .env python scripts/set_demo_business.py \\
+        --owner-user-id user_xxx --slug la-terraza
+    uv run --env-file .env python scripts/set_demo_business.py \\
+        --owner-user-id user_xxx --clear
 
 It reads MIGRATIONS_DATABASE_URL: the app role can't change businesses.
 """

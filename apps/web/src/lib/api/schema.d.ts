@@ -50,7 +50,8 @@ export interface paths {
         };
         /**
          * Get My Business
-         * @description The signed-in owner's business, created on the first call.
+         * @description The signed-in owner's business, created on the first call. The web's
+         *     dashboard asks it first: an account off the owner list gets 403.
          */
         get: operations["get_my_business_businesses_me_get"];
         put?: never;
@@ -867,6 +868,15 @@ export interface operations {
             };
             /** @description Missing or invalid session token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
