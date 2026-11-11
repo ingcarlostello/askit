@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done) and v77 (7f done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done) and v78 (7g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v77
+> **Version:** v78
 > **Last updated:** 2026-11-11
 
 ---
@@ -696,7 +696,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7d** ✅ | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
 | **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
 | **7f** ✅ | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b). Checked in the browser on 2026-11-11 |
-| **7g** | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
+| **7g** ✅ | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** | Web: each layout sends the browser only the messages it uses (v43) |
 | **7j** | Web: the privacy and data policies cover accounts and the demo |
@@ -712,7 +712,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] With the first measurement (7c): `SIMILARITY_THRESHOLD` calibrated (0.30 since 6b; 0.18 since 7c); the eval threshold a pull request must keep (architecture rules, 18 and D14); the measured tokens and cost in 10.3; and the decisions on latency, streaming and follow-ups.
 - [x] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05). Proposal: only if the total time's 95th percentile goes over about 5 s. An answer is checked before it's shown, so it would stream its stages ("Searching…", "Writing…"), not its words. **Not needed** (decided 2026-11-11): the p95 is 2.2 s.
 - [x] Follow-up questions, only if the measurement calls for it: search with the conversation's previous question and pass it to a new prompt version, with the eval before and after. **Not now** (decided 2026-11-11): 3 of the 4 follow-ups of the set pass without context, since the search finds their passage anyway; only "Which of those are desserts?" fails every time. To revisit with the questions the demo receives.
-- [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate: otherwise every signed-up user gets a business. Decided 2026-11-11: a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`). Anyone else gets 403 `DASHBOARD_NOT_AVAILABLE` on every dashboard endpoint, no business is created for them, and the web sends them to the demo. Phase 8 replaces the list with the subscription (7g).
+- [x] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate: otherwise every signed-up user gets a business. Decided 2026-11-11: a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`). Anyone else gets 403 `DASHBOARD_NOT_AVAILABLE` on every dashboard endpoint, no business is created for them, and the web sends them to the demo. Phase 8 replaces the list with the subscription (7g).
 - [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3) (7e, 7f).
   - **La Terraza is a regular business** of a second Clerk account of Carlos's, on the owner list (decided 2026-11-11). Its documents are uploaded and managed from the dashboard, which is the protected admin panel, and the demo's questions show in its Conversations, in the `demo` channel. A script marks it as a demo business (`demo_slug`), so another demo business in Phase 9 is data, not code. A demo business is public because of that mark: the demo doesn't check that the business belongs to the person asking (architecture rules, 8, updated in 7e).
   - **Its documents** are synthetic and in Spanish, in four formats (the menu in CSV, an FAQ in Markdown, the policies in Word, opening hours and location in a text file), committed in `eval/businesses/la-terraza/documents/`: the same copy feeds the demo and the evaluation, so the evaluation measures what visitors get.
@@ -1575,6 +1575,31 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Follow-up (7h):** the 404 is Next's own page, only in English. The error pages of 7h can include a translated `not-found`.
 
   Next: 7g (the dashboard's gate). Follow-up: copy v77 to the Spanish plan.
+
+- **2026-11-11 (v78)** — Sub-phase 7g done: the dashboard's gate.
+  - **API:**
+    - **`DASHBOARD_OWNER_IDS`,** a new required variable: Clerk user ids, comma-separated. The API won't start without at least one, or with a value that isn't a Clerk id, like a pasted email.
+    - **`get_dashboard_owner`** comes before `get_current_business`, the dependency of every dashboard endpoint, and before `GET /businesses/me`. An account off the list gets 403 `DASHBOARD_NOT_AVAILABLE`, and no business is created for it. The demo (`GET /demo`, `POST /chat/demo`) is still open to anyone signed in.
+    - **`.env.example`, `DEPLOYMENT.md` and rule 8** have the variable and the gate.
+    - **In development,** the owners are Carlos and La Terraza; the demo's test account stays off the list.
+  - **Web:**
+    - **The dashboard's layout** asks `GET /businesses/me` after the session. A 403 sends the account to `/[locale]/demo?from=dashboard`, whose notice (f2b) says the dashboard comes with the Pro plan.
+    - **Any other failure** of that call still opens the dashboard, and each page shows what it couldn't load, as before.
+    - **`requireOwner`** is gone: the layout uses `requireSignedIn` and the API's answer.
+    - **`schema.d.ts`** is regenerated: `/businesses/me` documents its 403.
+  - **Also fixed:** a line of `scripts/set_demo_business.py`'s docstring, from 7e, was over ruff's length limit and would have failed CI. It now also says that La Terraza's account must be on the list, so its first dashboard visit can create its business.
+  - **Tests:** API, 16 new, 391 in all: each of the 10 dashboard endpoints turns away an account off the list without creating a business, the session is still asked first, and the list's format. Web, 5 new, 217 in all: what the API's answer means for the dashboard.
+  - **Size:** about 120 lines outside tests.
+  - **Checks:**
+    - **API:** ruff, format, mypy and pytest (391 tests).
+    - **Web:** lint, type check, i18n (847 keys), Vitest (217 tests) and the build.
+    - **In the browser:**
+      - with Carlos's account on the list, Documents and Conversations open;
+      - with the local API started with only La Terraza on the list (for that command only), `/es/documents` went to `/es/demo?from=dashboard` with its notice, `/en/test` to `/en/demo?from=dashboard`, and the demo kept working for that account.
+      - **Checked by Carlos** with the demo's test account, which isn't on the list: opening Documents took it to `/en/demo?from=dashboard`, with the notice and its own 10 questions.
+  - **For the close:** `DASHBOARD_OWNER_IDS` in Railway **before** the merge, with the **production** instance's ids of Carlos's and La Terraza's accounts. Without it the API won't start; with the development ids the owners themselves get 403.
+
+  Next: 7h (Sentry, the error pages, a translated 404 and the first load after Neon sleeps). Its gate: a Sentry account with two projects and their DSNs. Follow-up: copy v78 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
