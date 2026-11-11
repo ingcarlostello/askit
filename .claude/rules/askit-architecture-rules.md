@@ -344,6 +344,7 @@ class DocumentOut(BaseModel):
 - **Never** call the database from a router. Routers call services; services call repositories.
 - **Never** import an external SDK (OpenAI-compatible client for DeepSeek, Voyage, the S3 client for R2, Resend, Polar, Sentry) outside its own module (`llm/`, `embeddings/`, `storage/`, `email/`, `billing/`, `core/`). The rest of the code depends on the abstraction.
 - Endpoints that third parties call (webhooks) are the only ones without a user session; they still validate their input and log nothing of their content.
+- Two endpoints are called server to server with `INTERNAL_API_SECRET` instead of a session: the waitlist, which our web server calls, and the evaluation endpoint, which only exists in development (section 1). The evaluation endpoint takes the business it measures by id: the only place a `business_id` comes from the caller, which is why it never exists in production.
 
 ---
 

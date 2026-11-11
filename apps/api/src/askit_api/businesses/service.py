@@ -1,4 +1,5 @@
 import logging
+from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,6 +12,11 @@ logger = logging.getLogger(__name__)
 class BusinessService:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
+
+    async def find(self, business_id: UUID) -> Business | None:
+        """A business by its id. Only for callers that never get the id from a
+        person: the dashboard finds the business by its signed-in owner."""
+        return await repository.find_by_id(self._session, business_id)
 
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
         """The owner's business, created on their first dashboard visit.

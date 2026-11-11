@@ -1,8 +1,14 @@
+from uuid import UUID
+
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.businesses.models import Business
+
+
+async def find_by_id(session: AsyncSession, business_id: UUID) -> Business | None:
+    return await session.get(Business, business_id)
 
 
 async def find_by_owner(session: AsyncSession, owner_user_id: str) -> Business | None:

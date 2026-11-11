@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     # as found (plan, section 6). An environment variable so production can tune
     # it (rules, 10). Below it for every passage, the model isn't called.
     similarity_threshold: float = Field(gt=0, lt=1)
+    # Development only: registers the evaluation endpoint, which compares
+    # configurations (rules, 1). Never set in production, where the endpoint
+    # then doesn't exist at all.
+    eval_endpoint_enabled: bool = False
 
     @field_validator("allowed_origins", mode="before")
     @classmethod
