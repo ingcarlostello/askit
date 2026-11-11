@@ -1333,5 +1333,19 @@
       "noticeDetail": "Todavía no está abierto. Mientras tanto, prueba Askit con La Terraza.",
       "footnote": "Todos los datos de aquí son ficticios. Guardamos las preguntas, nunca quién las hizo."
     }
+  },
+  "errorPages": {
+    "error": {
+      "title": "Algo salió mal",
+      "detail": "Es de nuestro lado y ya nos avisaron. Vuelve a intentarlo o empieza de nuevo desde el inicio de Askit.",
+      "retry": "Reintentar",
+      "home": "Ir a Askit"
+    },
+    "notFound": {
+      "metaTitle": "Página no encontrada · Askit",
+      "title": "Esta página no existe",
+      "detail": "Revisa la dirección o empieza desde el inicio de Askit.",
+      "home": "Ir a Askit"
+    }
   }
 }

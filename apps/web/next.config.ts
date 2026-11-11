@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -21,4 +22,15 @@ const nextConfig: NextConfig = {
 
 const withNextIntl = createNextIntlPlugin();
 
-export default withNextIntl(nextConfig);
+// Sentry's build step: with SENTRY_AUTH_TOKEN (Vercel's builds only, never in
+// the app), it uploads the source maps so errors show readable code, then
+// deletes them from the deploy. Without it, the build only warns.
+export default withSentryConfig(withNextIntl(nextConfig), {
+  org: "carlos-a4",
+  project: "askit-web",
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  telemetry: false,
+  widenClientFileUpload: true,
+  sourcemaps: { deleteSourcemapsAfterUpload: true },
+});

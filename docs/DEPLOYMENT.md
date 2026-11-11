@@ -95,6 +95,8 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 | `SIMILARITY_THRESHOLD` | `0.18` | How close a passage must be to the question (cosine similarity, between 0 and 1). If none reaches it, the fixed refusal goes out without calling the model (plan, section 6). Calibrated with the Phase 7 evaluation (`eval/results/`): it only stops what's clearly unrelated, so every question about the business reaches the model, which tells "not in the documents" from "off topic" | No |
 | `DEMO_QUESTIONS_PER_DAY` | `10` | Questions a signed-up account can ask the public demo per day; the count starts again at 00:00 UTC (plan, 10.3) | No |
 | `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and La Terraza's for the demo). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
+| `SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999379969` | DSN of Sentry's `askit-api` project (organization `carlos-a4`), where unexpected errors are reported without question text, document content or personal data (architecture rules, 15). Unset, nothing is sent | No |
+| `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
 | `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
 
 The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
@@ -120,10 +122,23 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
 | `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
+| `NEXT_PUBLIC_SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999314432` | DSN of Sentry's `askit-web` project. A DSN is public by design. Unset, nothing is sent (see Sentry below) | Yes |
+| `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | `production` | What Sentry files the web's errors under (Preview: `preview`). `development` when unset | Yes |
+| `SENTRY_AUTH_TOKEN` | `sntrys_…` | Sentry organization token, used only while building to upload the source maps (then deleted from the deploy). Type **Secret**, Production only. Without it the build still works, with unreadable stack traces | No (secret) |
 
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
 **Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
+
+## Sentry (errors)
+
+- **Organization** `carlos-a4` (region US) with two projects: `askit-web` (Next.js) and `askit-api` (FastAPI), both of the team `carlos`. Created on 2026-11-11 (plan, 7h).
+- **What reaches it:** unexpected errors only, with their type, stack, route and runtime. Never an exception's message, a request's body, headers, cookies or query string, the user, or local variables: the SDKs are set to collect none of it (`src/lib/monitoring.ts` in the web, `askit_api/core/monitoring.py` in the API), and a last filter removes it if an integration adds it. No tracing, Replay or logs.
+- **Set once in Sentry's dashboard** (the SDKs can't do it), in Organization Settings > Security & Privacy, so it applies to both projects. Done on 2026-11-11:
+  - **Prevent Storing of IP Addresses** is on;
+  - the Advanced Data Scrubbing rule **`[Remove] [Anything] from [$user.geo.**]`** is in place: Sentry works out the city from the IP that sends the event, the visitor's for the web, even with IPs off.
+- **Source maps:** create an organization auth token (Settings > Auth Tokens) and set it as `SENTRY_AUTH_TOKEN` in Vercel (Production, Secret).
+- **Check after a deploy:** an error from each app shows in its project with environment `production`, and its event has no message, query string or `user.geo`.
 
 ## Clerk (dashboard sign-in)
 
