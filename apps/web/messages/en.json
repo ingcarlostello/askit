@@ -735,7 +735,7 @@
         },
         "collect": {
           "title": "What we collect",
-          "body": "<p>Today we only collect what you type in the waitlist form: your name, your email and, if you want, your type of business. We also store the language you signed up in and the date, time and version of the policy you accepted.</p><p>We don’t store your IP address in our database. We only use it in memory, for a short time, to prevent repeated sign-ups.</p>"
+          "body": "<p>Today the only personal data we collect is what you type in the waitlist form: your name, your email and, if you want, your type of business. We also store the language you signed up in and the date, time and version of the policy you accepted.</p><p>We don’t store your IP address in our database. We only use it in memory, for a short time, to prevent repeated sign-ups.</p><p>We also count visits to the site with Vercel Web Analytics: which pages are viewed, and the country, device, browser and website visitors come from. It doesn’t use cookies or keep your IP address, and it only shows us aggregated figures that don’t identify you.</p>"
         },
         "use": {
           "title": "What we use it for",

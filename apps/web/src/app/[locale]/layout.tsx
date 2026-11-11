@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -65,6 +66,8 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col bg-canvas text-body text-fg">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* Page views only: the Hobby plan doesn't record custom events. */}
+        <Analytics />
       </body>
     </html>
   );

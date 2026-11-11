@@ -69,7 +69,10 @@ export function LegalDocument({ document }: { document: LegalDocumentId }) {
   const format = useFormatter();
   const sections = LEGAL_SECTIONS[document];
 
-  const updated = format.dateTime(LEGAL_UPDATED_AT, { dateStyle: "long", timeZone: "UTC" });
+  const updated = format.dateTime(LEGAL_UPDATED_AT[document], {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
   const values = {
     ...TAGS,
     email: CONTACT_EMAIL,
