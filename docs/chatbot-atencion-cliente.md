@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished) and v68 (Phase 7 expanded) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved) and v70 (7a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v68
+> **Version:** v70
 > **Last updated:** 2026-11-11
 
 ---
@@ -531,7 +531,7 @@ Screens:
 - [ ] Widget: floating bubble + chat window (desktop and mobile browser).
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [ ] Business settings (includes the contact channel).
-- [ ] Demo business selector.
+- [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
 - [ ] ES / EN language switcher on the landing, the dashboard and the widget.
 
 States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
@@ -542,7 +542,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|---|
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
 | **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
-| **2c** | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
+| **2c** ✅ | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
 | **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
@@ -689,8 +689,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Sub-phase | What it delivers |
 |---|---|
-| **2c** | Design: the demo business selector, the La Terraza chat with its counter and its daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners (see Phase 2) |
-| **7a** | API + data: pasted text split by its plain-line titles (v67), and the synthetic documents of La Terraza and of a second fictional business, Logística Express, loaded in development |
+| **2c** ✅ | Design: the demo business selector, the La Terraza chat with its counter and its daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners (see Phase 2). Approved on 2026-11-11: canvas "Askit · Fase 2c · Demo" |
+| **7a** ✅ | API + data: pasted text split by its plain-line titles (v67), and the synthetic documents of La Terraza and of a second fictional business, Logística Express, loaded in development |
 | **7b** | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
 | **7c** | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
 | **7d** | Only if 7c calls for it: follow-up questions or streaming, planned and approved on their own |
@@ -720,7 +720,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **What's stored:** each question and its answer in the `demo` channel, with no visitor data; the daily count per account in a table of its own, without `business_id` (architecture rules, 16). The visitor sees the passages without relevance or cost (design 2b).
   - **Texts:** the demo's name, greeting and fixed suggested questions are in the web's messages, in both languages: they're Askit's content, not an owner's.
 - [ ] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
-- [ ] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a); each layout sends only its messages (v43, 7i); the first load after Neon sleeps (v54, v59, 7h).
+- [ ] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i); the first load after Neon sleeps (v54, v59, 7h).
 - [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the privacy policy (close).
 - [x] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (Phase 3) and updated since; Phase 7 adds Sentry, the new variables, the demo's admin account and the open sign-up. See 7.3.
 
@@ -1329,6 +1329,41 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Found while planning, in the code:** every Clerk account that calls a dashboard endpoint gets a business, and the web's dashboard only checks that there is a session; `latency_ms` covers the search and the model, not the whole request; the landing's link to the demo has no locale; `DEPLOYMENT.md` already exists (Phase 3), so its Phase 7 item is ticked and the document is updated in the phase.
 
   Next: the brief for design 2c. Follow-up: copy v68 to the Spanish plan.
+
+- **2026-11-11 (v69)** — Sub-phase 2c approved: the demo is designed in a new canvas, "Askit · Fase 2c · Demo" (20 boards, EN / ES, desktop, tablet and mobile).
+  - **What it covers:**
+    - the La Terraza chat, with its sources sheet on mobile;
+    - the demo's page, `/demo`, where a visitor picks a business;
+    - the first use, searching, few questions left, the daily limit, an error and loading;
+    - the sign-up asked for to enter, and the account that isn't an owner arriving from the dashboard.
+  - **Decisions:**
+    - **The chat is 2b's** without what only the owner sees: relevance, tokens, cost, the side-by-side mode and "Go to Documents". The header has the logo, the ES / EN switcher and the account, with no dashboard tabs.
+    - **Passages as written:** La Terraza's documents are in Spanish, so an English question gets an English answer and its passage shows in Spanish, as written.
+    - **"See passages found" only under "not in the documents".** An off-topic question gets no button: without relevance, the passages found would only confuse. The hints speak to the visitor ("La Terraza's documents don't say, so the assistant doesn't guess").
+    - **The counter** sits under the question box ("7 of 10 questions left today · resets at 7:00 PM", in the visitor's time). With 3 or fewer it gets an amber dot. At 0, a notice takes the box's place and the chat stays readable, sources included. An error says the question didn't count.
+    - **`/demo`:** La Terraza's card lists its 4 documents with their format, three questions to try and "Chat with La Terraza". A card holds the place for more businesses (Phase 9). A line tells the visitor that the questions are kept, never who asked them.
+    - **Sign-up:** a short text above Clerk's card says why an account is asked for (10 questions a day per account). The card is today's, plus the consent box to the terms and privacy policy, turned on at the close. No Google.
+    - **The dashboard's notice:** an account that isn't an owner lands on `/demo` with "The dashboard comes with the Pro plan".
+  - As in 2a and 2b, the canvas is drawn in light mode only, and dark mode is checked in code. Its answers, documents and prices are examples: 7a writes the real documents, and the suggested questions must have an answer in them.
+
+  Next: 7a (pasted text split by its plain-line titles, and the fictional businesses' documents). Follow-up: copy v69 to the Spanish plan.
+
+- **2026-11-11 (v70)** — Sub-phase 7a done. A pasted text splits at its plain-line titles, and La Terraza and Logística Express have their documents, loaded in development.
+  - **Markdown titles (Carlos's decision at the kick-off: all Markdown, not only pasted text):**
+    - A short line above its text ("Horarios", "Mascotas") is a title in Markdown too, with the same rule as text files (6a), which `ingestion/sections.py` now shares. The other option, pasted text only, would have made the extractor depend on where a document came from.
+    - A lone line above the first title (usually the document's name) joins that section instead of standing alone, as in text files. A bold line above a heading now joins it too; one test changed for that.
+    - A list of short lines, like a menu with prices, still isn't split line by line.
+  - **The documents,** synthetic and in Spanish, in `eval/businesses/`:
+    - **La Terraza:** the menu (`carta.csv`, 23 dishes with price, vegetarian, vegan and allergens), the FAQ (`preguntas-frecuentes.md`, 8 questions), the policies (`politicas.docx`, 7 sections with heading styles) and the opening hours and location (`horarios-y-ubicacion.txt`, 5 sections). That makes 43 passages, one per idea.
+    - **Logística Express:** rates and times (`tarifas.md`, 5 passages).
+    - **Nothing mentions parking, bitcoin or deliveries,** so those questions stay without an answer for 7c. Emails use the reserved `.example` domain, and there are no phone numbers. The Word file was written once by a throwaway script, with "Askit" as its author.
+  - **Development:** La Terraza belongs to a second Clerk dev account (`la-terraza+clerk_test@example.com`, which signs in with the code `424242` and receives no email), as decided in v68. Logística Express is in Carlos's own dev business. Checked in the browser against the local web and API, Neon `dev`, R2 and Voyage:
+    - every document reached "Ready" with the passages the extractors predicted;
+    - v67's case, a pasted text with three plain-line titles, became 3 passages (deleted afterwards).
+  - **Checks:** API: ruff, format, mypy and pytest (341 tests, against the Docker database). The web didn't change.
+  - **For the close:** reindex production's pasted La Terraza text (kept since v67) with `scripts/reindex_documents.py`, so it takes these titles.
+
+  Next: 7b (the answering path separated from the test chat, the evaluation endpoint and the time of each step). Follow-up: copy v70 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
