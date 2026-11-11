@@ -89,6 +89,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 - **Domains:** `askit.site` (production) and `www.askit.site` redirecting to it (307). The `*.vercel.app` URLs are behind Vercel Authentication; only the custom domain is public.
 - **Variable types:** `NEXT_PUBLIC_*` must be type **Config** (Vercel refuses to save a public variable as Secret, and a Secret can't be switched later: delete and recreate it). `INTERNAL_API_SECRET` is **Secret**.
 - `NEXT_PUBLIC_*` values are baked in at build time: after changing one, redeploy.
+- **Web Analytics:** on, in the project's Analytics tab; Speed Insights off. The app counts page views with `<Analytics />` from `@vercel/analytics` in `src/app/[locale]/layout.tsx`, with no custom events. On the Hobby plan: 50,000 events a month shared by every project of the account (collection pauses after that), one month of data, and no custom events or UTM parameters. Version 2 of the package loads the script from a path Vercel picks at build time (`/<unique-path>/script.js`); `/_vercel/insights/script.js` is only its fallback outside Vercel.
 
 | Variable | Example | What it is | Public |
 |---|---|---|---|
@@ -101,7 +102,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
-**Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`.
+**Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
 
 ## Clerk (dashboard sign-in)
 
