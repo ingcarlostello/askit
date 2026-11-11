@@ -1160,7 +1160,8 @@
       "channel": "Canal",
       "channels": {
         "all": "Todos los canales",
-        "test": "Chats de prueba"
+        "test": "Chats de prueba",
+        "demo": "Chats de la demo"
       },
       "answer": "Respuesta",
       "answers": {
@@ -1175,7 +1176,8 @@
       "yesterday": "Ayer"
     },
     "channel": {
-      "test": "Prueba"
+      "test": "Prueba",
+      "demo": "Demo"
     },
     "languages": {
       "en": "Inglés",
@@ -1199,10 +1201,12 @@
       "loadError": "No pudimos cargar esta conversación. Inténtalo de nuevo en un momento.",
       "notFound": "Esta conversación ya no está disponible.",
       "title": {
-        "test": "Chat de prueba"
+        "test": "Chat de prueba",
+        "demo": "Chat de la demo"
       },
       "who": {
-        "test": "Tú"
+        "test": "Tú",
+        "demo": "Un visitante de la demo"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",

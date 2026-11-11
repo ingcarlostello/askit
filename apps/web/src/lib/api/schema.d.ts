@@ -238,6 +238,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Demo
+         * @description The demo businesses, and the signed-in account's questions left today.
+         */
+        get: operations["get_demo_demo_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Demo Question
+         * @description The public demo: anyone signed in asks a demo business. The web server
+         *     calls it with the internal secret and the visitor's IP; each account asks
+         *     up to DEMO_QUESTIONS_PER_DAY questions a day, refusals included, and a
+         *     question that fails on Askit's side is given back. Stored in the demo
+         *     channel, with no visitor data.
+         */
+        post: operations["ask_demo_question_chat_demo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -313,8 +357,8 @@ export interface components {
             /** Quote */
             quote: string | null;
         };
-        /** @constant */
-        ConversationChannel: "test";
+        /** @enum {string} */
+        ConversationChannel: "test" | "demo";
         /**
          * ConversationListOut
          * @description The most recent conversations first.
@@ -374,6 +418,84 @@ export interface components {
             off_topic_count: number;
             /** Languages */
             languages: components["schemas"]["Locale"][];
+        };
+        /** DemoAnswerOut */
+        DemoAnswerOut: {
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Answerable */
+            answerable: boolean;
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
+            /** Answer */
+            answer: string;
+            language: components["schemas"]["Locale"];
+            /** Passages */
+            passages: components["schemas"]["DemoPassageOut"][];
+            quota: components["schemas"]["DemoQuotaOut"];
+        };
+        /** DemoBusinessOut */
+        DemoBusinessOut: {
+            /** Slug */
+            slug: string;
+        };
+        /**
+         * DemoOut
+         * @description The demo's businesses: their texts are the web's, by slug.
+         */
+        DemoOut: {
+            /** Businesses */
+            businesses: components["schemas"]["DemoBusinessOut"][];
+            quota: components["schemas"]["DemoQuotaOut"];
+        };
+        /**
+         * DemoPassageOut
+         * @description A passage the search found, as the visitor sees it: no relevance or
+         *     cost (design 2c).
+         */
+        DemoPassageOut: {
+            /**
+             * Chunk Id
+             * Format: uuid
+             */
+            chunk_id: string;
+            /** Source Name */
+            source_name: string;
+            format: components["schemas"]["DocumentFormat"];
+            location: components["schemas"]["BlockLocation"];
+            /** Content */
+            content: string;
+            /** Cited */
+            cited: boolean;
+            /** Quote */
+            quote: string | null;
+        };
+        /** DemoQuestionRequest */
+        DemoQuestionRequest: {
+            /** Business */
+            business: string;
+            /** Question */
+            question: string;
+            locale: components["schemas"]["Locale"];
+            /** Conversation Id */
+            conversation_id?: string | null;
+        };
+        /**
+         * DemoQuotaOut
+         * @description The signed-in account's questions for today (plan, 10.3).
+         */
+        DemoQuotaOut: {
+            /** Questions Per Day */
+            questions_per_day: number;
+            /** Questions Left */
+            questions_left: number;
+            /**
+             * Resets At
+             * Format: date-time
+             */
+            resets_at: string;
         };
         /** @enum {string} */
         DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
@@ -1193,6 +1315,98 @@ export interface operations {
             };
             /** @description VALIDATION_ERROR */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_demo_demo_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_demo_question_chat_demo_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoAnswerOut"];
+                };
+            };
+            /** @description Missing session token or internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS_NOT_FOUND, CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_LIMIT_REACHED, RATE_LIMITED */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -1160,7 +1160,8 @@
       "channel": "Channel",
       "channels": {
         "all": "All channels",
-        "test": "Test chats"
+        "test": "Test chats",
+        "demo": "Demo chats"
       },
       "answer": "Answer",
       "answers": {
@@ -1175,7 +1176,8 @@
       "yesterday": "Yesterday"
     },
     "channel": {
-      "test": "Test"
+      "test": "Test",
+      "demo": "Demo"
     },
     "languages": {
       "en": "English",
@@ -1199,10 +1201,12 @@
       "loadError": "We couldn’t load this conversation. Try again in a moment.",
       "notFound": "This conversation isn’t available anymore.",
       "title": {
-        "test": "Test chat"
+        "test": "Test chat",
+        "demo": "Demo chat"
       },
       "who": {
-        "test": "You"
+        "test": "You",
+        "demo": "A demo visitor"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",
