@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done) and v79 (7h done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done) and v80 (7i done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v79
+> **Version:** v80
 > **Last updated:** 2026-11-11
 
 ---
@@ -698,7 +698,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7f** ✅ | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b). Checked in the browser on 2026-11-11 |
 | **7g** ✅ | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** ✅ | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
-| **7i** | Web: each layout sends the browser only the messages it uses (v43) |
+| **7i** ✅ | Web: each layout sends the browser only the messages it uses (v43) |
 | **7j** | Web: the privacy and data policies cover accounts and the demo |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
@@ -721,7 +721,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **What's stored:** each question and its answer in the `demo` channel, with no visitor data; the daily count per account in a table of its own, without `business_id` (architecture rules, 16). The visitor sees the passages without relevance or cost (design 2b).
   - **Texts:** the demo's name, greeting and fixed suggested questions are in the web's messages, in both languages: they're Askit's content, not an owner's.
 - [x] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
-- [ ] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i); the first load after Neon sleeps (v54, v59, 7h: investigated 2026-11-11, not reproduced, no change).
+- [x] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i, done 2026-11-11); the first load after Neon sleeps (v54, v59, 7h: investigated 2026-11-11, not reproduced, no change).
 - [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the privacy policy (close).
 - [x] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (Phase 3) and updated since; Phase 7 adds Sentry, the new variables, the demo's admin account and the open sign-up. See 7.3.
 
@@ -1643,6 +1643,55 @@ Prices are set after validating the scope with potential clients (they depend on
     - **After the deploy,** an error from each app reaches Sentry with environment `production`.
 
   Next: 7i (each layout sends only its messages). Follow-up: copy v79 to the Spanish plan.
+
+- **2026-11-11 (v80)** — Sub-phase 7i done: each layout sends the browser only the messages it uses (v43).
+  - **Before:** the root layout's `NextIntlClientProvider` sent every page all the app's messages. The landing carried the dashboard's, the demo's and the legal texts, and the dashboard carried the landing's.
+  - **Now:** each part of the site has its list of namespaces in `i18n/client-namespaces.constants.ts`. Its layout passes only those to the browser through `ClientMessages`, a server component around the provider.
+    - **The root:** `errorPages`, for the error page, which sits outside every part's layout.
+    - **The landing, the legal pages, and sign-in and sign-up:** the language switcher's, plus the waitlist form's on the landing.
+    - **The dashboard:** `dashboard`, `documents`, `conversations`, `testBot` and `citations`.
+    - **The demo:** `demo`, `citations` and the language switcher's.
+    - **The design system's page:** its own texts and the switcher's.
+  - **New layouts:** the landing's (`(marketing)/layout.tsx`) and the design system's. The legal, sign-in, dashboard and demo layouts now wrap their content.
+  - **Each list stands on its own:**
+    - A nested provider replaces its parent's messages instead of adding to them, which is why the switcher is on several lists.
+    - Server components still read every message on the server. Only what reaches the browser changed.
+  - **Measured** on the production build:
+
+    | Page | Before | After |
+    |---|---|---|
+    | `/es` (landing), gzip | 43.2 KB | 24.4 KB (−43 %) |
+    | `/en` (landing), gzip | 41.7 KB | 24.0 KB (−42 %) |
+    | `/es/privacy`, gzip | 28.8 KB | 9.1 KB (−68 %) |
+    | `/es/sign-in`, gzip | 89.7 KB | 50.9 KB (−43 %) |
+    | A 404, gzip | 46.0 KB | 8.6 KB (−81 %) |
+    | `/es/documents`, transferred | 73.6 KB | 40.2 KB (−45 %) |
+    | `/es/demo/la-terraza`, transferred | 94.7 KB | 59.5 KB (−37 %) |
+
+    - **The first five** are the HTML document fetched without a session.
+    - **The last two** are the document in Chrome with Carlos's session. The demo's page no longer carries the dashboard's texts, and Documents no longer carries the demo's.
+  - **Tests:** `client-namespaces.test.ts`, 7 new (231 in all).
+    - **Every namespace on a list** exists in both languages.
+    - **Each part's list** covers what its client code reads with `useTranslations`: the dashboard's four features, the demo, the waitlist, the design system and the shared chat.
+    - **The error page's namespaces** are on the root's list.
+    - **Not checked:** a namespace built at run time, such as the shared chat's (`testBot` or `demo`). Each part lists its own.
+  - **Rule 12:** a namespace a client component reads goes on its part's list.
+  - **Size:** about 95 lines outside tests.
+  - **Checks:**
+    - **Web:** lint, type check, i18n (855 keys), Vitest (231 tests) and the build.
+    - **In the browser** (the dev server with Carlos's session):
+      - Test my bot: a question, its sources and the highlighted quote.
+      - Conversations: a filter and a cited passage.
+      - Documents: the paste-text form.
+      - The demo: the businesses' page, and a question in La Terraza's chat with its sources and the counter going down.
+      - The landing in both languages: the waitlist form and the language switcher.
+      - The terms in English, the design system and the 404.
+
+      No message key showed in any page's text, and the console had no `MISSING_MESSAGE`.
+    - **The production build** ran on another port. The API turned the session away there, since its token names that origin, which isn't in the local `ALLOWED_ORIGINS`, so the interactive checks ran on the dev server. That build's public pages showed no message keys either.
+  - **For Phase 8:** a new part with client components (the widget, the public link) adds its list, and adds its folders to the test.
+
+  Next: 7j (the privacy and data policies cover accounts and the demo). Its gate: Carlos approves the texts. Follow-up: copy v80 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

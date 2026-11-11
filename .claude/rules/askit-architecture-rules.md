@@ -413,6 +413,7 @@ The app is bilingual: **everything a person sees exists in both languages** (pla
 
 - **Never** write user-facing text directly in a component, page, metadata, toast, email or endpoint. Web text lives in `messages/en.json` and `messages/es.json` and is read with next-intl.
 - **Always** add every new key to **both** files in the same commit. `check:i18n` fails if a key exists in one language and not the other, and it runs in the PR checklist.
+- **Always** add a namespace that a client component reads to its part's list in `src/i18n/client-namespaces.constants.ts`. Each layout sends the browser only the namespaces on its list (plan, 7i), so a missing one shows the key instead of the text; `client-namespaces.test.ts` checks the lists against the code.
 - **Always** use next-intl's formatters (or `Intl`) for dates, numbers, currency and plurals. Never concatenate translated fragments or build plurals by hand.
 - **Always** keep the locale in the URL for the landing and public pages (`/en`, `/es`, with `hreflang`). The panel uses the account's language; the widget and public link use the visitor's browser language.
 - **API texts that reach a person** (the bot's fixed messages from plan section 6, the contact-channel line, "chat not available", email templates) have an `en` and an `es` version and are chosen by an explicit `locale` parameter, never by guessing inside the function.
