@@ -13,12 +13,6 @@ export async function requireSignedIn(locale: string): Promise<string> {
   return userId;
 }
 
-// The dashboard's owner: for now anyone signed in, until the dashboard has its
-// own gate (plan, 7g).
-export async function requireOwner(locale: string): Promise<string> {
-  return requireSignedIn(locale);
-}
-
 // The owner's Clerk session token, which the API verifies on each request
 // (sub-phase 4a). Null when signed out. Read per request, never cached.
 export async function getSessionToken(): Promise<string | null> {

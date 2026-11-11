@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, Card } from "@/components/ui";
+import { FROM_DASHBOARD } from "@/lib/site.constants";
 import { getTimeZone } from "@/lib/time-zone";
 import { DEMO_BUSINESS_SLUGS } from "../demo.constants";
 import { isLowOnQuestions } from "../demo.helpers";
@@ -22,7 +23,7 @@ export async function DemoBusinessesOverview({ searchParams }: { searchParams: S
 
   return (
     <>
-      {from === "dashboard" && (
+      {from === FROM_DASHBOARD && (
         <Card role="status" className="flex items-start gap-3 px-4 py-3.5">
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-control">
             <appIcons.lock size={18} />

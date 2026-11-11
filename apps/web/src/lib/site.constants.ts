@@ -11,6 +11,9 @@ export const LEGAL_PATHS = {
 // The demo's businesses (plan, Phase 7), without the locale: the landing's
 // call to action, sign-up and src/proxy.ts lead there.
 export const DEMO_PATH = "/demo";
+// The value of the demo's ?from= for an account the dashboard turned away
+// (plan, 7g): the businesses' page then says why (design 2c).
+export const FROM_DASHBOARD = "dashboard";
 
 // Public contact address, also the channel for data requests (Ley 1581). It
 // forwards to the owner's inbox; the forwarding is set up in docs/DEPLOYMENT.md.

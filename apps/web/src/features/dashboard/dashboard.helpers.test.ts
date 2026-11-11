@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DASHBOARD_PATHS } from "./dashboard.constants";
-import { dashboardPathLocale, isCurrentPath } from "./dashboard.helpers";
+import { dashboardAccess, dashboardPathLocale, isCurrentPath } from "./dashboard.helpers";
 
 const LOCALES = ["en", "es"];
 const PATHS = ["/documents", "/conversations"];
@@ -44,4 +44,21 @@ describe("isCurrentPath", () => {
   ])("%s is the page of %s: %s", (pathname, href, expected) => {
     expect(isCurrentPath(pathname, href)).toBe(expected);
   });
+});
+
+describe("dashboardAccess", () => {
+  it("opens the dashboard to an owner", () => {
+    expect(dashboardAccess({ ok: true, value: {} })).toBe("open");
+  });
+
+  it("turns away an account off the owner list", () => {
+    expect(dashboardAccess({ ok: false, error: { code: "DASHBOARD_NOT_AVAILABLE" } })).toBe("notOwner");
+  });
+
+  it.each(["NETWORK_ERROR", "UNAUTHORIZED", "UNEXPECTED_ERROR"])(
+    "still opens it when the check fails with %s: each page says what it couldn't load",
+    (code) => {
+      expect(dashboardAccess({ ok: false, error: { code } })).toBe("open");
+    },
+  );
 });
