@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved) and v70 (7a done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done) and v71 (7b done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v70
+> **Version:** v71
 > **Last updated:** 2026-11-11
 
 ---
@@ -691,7 +691,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|
 | **2c** ✅ | Design: the demo business selector, the La Terraza chat with its counter and its daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners (see Phase 2). Approved on 2026-11-11: canvas "Askit · Fase 2c · Demo" |
 | **7a** ✅ | API + data: pasted text split by its plain-line titles (v67), and the synthetic documents of La Terraza and of a second fictional business, Logística Express, loaded in development |
-| **7b** | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
+| **7b** ✅ | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
 | **7c** | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
 | **7d** | Only if 7c calls for it: follow-up questions or streaming, planned and approved on their own |
 | **7e** | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
@@ -1364,6 +1364,25 @@ Prices are set after validating the scope with potential clients (they depend on
   - **For the close:** reindex production's pasted La Terraza text (kept since v67) with `scripts/reindex_documents.py`, so it takes these titles.
 
   Next: 7b (the answering path separated from the test chat, the evaluation endpoint and the time of each step). Follow-up: copy v70 to the Spanish plan.
+
+- **2026-11-11 (v71)** — Sub-phase 7b done. The API can answer a question with any configuration without storing it, and times each step of an answer.
+  - **The answering path, on its own:** search, threshold, model and citation check move from Test my bot's service to `chat/answering.py`.
+    - It takes a configuration (top-k, similarity threshold, the model's prices) and stores nothing.
+    - Test my bot keeps its conversation, the side-by-side mode and storing the message, with no change in behavior: the existing tests pass untouched, except the search's test, which now also gets the times.
+  - **The time of each step:** the search returns how long the question's embedding and the search took, and the answer adds the model (every call, retries included) and the total, which is the stored `latency_ms`, unchanged. Test my bot logs the four numbers with the message id (`answer_timings`), with no text, so a slow answer in production can be traced.
+  - **`POST /eval/ask`** (architecture rules, 1 and D16):
+    - It exists only with `EVAL_ENDPOINT_ENABLED=true`, a new optional setting, false by default. Without it, the route isn't registered (404); with it, it asks for the internal secret (401 without). It's never in the OpenAPI, so `schema.d.ts` doesn't change (CI's comparison checked locally, with the endpoint off and on).
+    - It takes a business id, a question, a locale and, optionally, `top_k` (1 to 20), `similarity_threshold` and `model`. It returns the answer, the refusal's kind and reason, every passage with its relevance and citation, tokens, cost, the four times and the configuration used.
+    - It stores nothing, binds the business for Row-Level Security, and answers `BUSINESS_NOT_FOUND` (404) for an unknown id. Each model comes from one provider factory in `main.py`.
+    - Rule 8 now says which two endpoints go without a session, with the internal secret: the waitlist and this one, the only place a `business_id` comes from the caller. `EVAL_ENDPOINT_ENABLED` is in `.env.example` and in `DEPLOYMENT.md`, marked "never in production".
+  - **Deviation:** the plan put the times in the evaluation's commit; they're in the refactor's, since they live in the same files as the answering path.
+  - **Checked against `dev`** (local API with the endpoint on, Neon `dev`, Voyage, DeepSeek), two questions to La Terraza:
+    - "¿A qué hora abren los domingos?" was answered from `horarios-y-ubicacion.txt`, section "Horario" (relevance 0.587).
+    - "Do you have parking?" got the refusal "That's not in my database." (best relevance 0.447).
+    - Times: model 1.3 s both times. The search took 695 ms on the first question (a new connection to Neon) and 85 ms on the next. The client waited 0.6 to 1.9 s more than the answer's `total_ms`: the measurement in 7c says where that goes. 231 micro-USD in all.
+  - **Checks:** API: ruff, format, mypy and pytest (354 tests, 13 of them new, against the Docker database). The web didn't change.
+
+  Next: 7c (the question set, the scripts and the first measurement). Follow-up: copy v71 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
