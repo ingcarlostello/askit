@@ -10,6 +10,8 @@ from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from askit_api.core.monitoring import report_unexpected
+
 logger = logging.getLogger(__name__)
 
 type ErrorParam = str | int | list[str]
@@ -127,6 +129,8 @@ class UnexpectedErrorMiddleware:
                 scope.get("path", ""),
                 "".join(traceback.format_tb(exc.__traceback__)),
             )
+            # Caught here, so nothing above reports it: Sentry gets it from us.
+            report_unexpected(exc)
             # Once the response has started, the client only sees a closed connection.
             if not response_started:
                 await error_response("INTERNAL_ERROR", 500)(scope, receive, send)

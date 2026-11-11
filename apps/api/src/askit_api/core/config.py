@@ -57,6 +57,16 @@ class Settings(BaseSettings):
     # configurations (rules, 1). Never set in production, where the endpoint
     # then doesn't exist at all.
     eval_endpoint_enabled: bool = False
+    # Sentry, where unexpected errors are reported (rules, 15). Unset or empty,
+    # nothing is sent: local development and tests.
+    sentry_dsn: str | None = Field(default=None, pattern=r"^https://\S+$")
+    # What Sentry files the errors under: "production" in Railway.
+    sentry_environment: str = Field(default="development", min_length=1)
+
+    @field_validator("sentry_dsn", mode="before")
+    @classmethod
+    def empty_as_unset(cls, value: object) -> object:
+        return value or None
 
     @field_validator("allowed_origins", "dashboard_owner_ids", mode="before")
     @classmethod

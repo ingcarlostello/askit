@@ -14,6 +14,7 @@ from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_handlers
 from askit_api.core.logging import configure_logging
+from askit_api.core.monitoring import init_monitoring
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.core.request_limits import RequestSizeLimitMiddleware
 from askit_api.demo.constants import IP_WINDOW, QUESTIONS_PER_IP
@@ -37,6 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """App factory. Run it with `uvicorn askit_api.main:create_app --factory`."""
     settings = settings or Settings()
     configure_logging()
+    init_monitoring(settings.sentry_dsn, settings.sentry_environment)
     # The engine connects lazily, on the first query.
     engine = create_engine(settings.database_url)
     # One HTTP client for the external APIs; it also opens connections lazily.
