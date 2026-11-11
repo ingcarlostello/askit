@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done) and v74 (7e done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done) and v75 (7f's f1 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v74
+> **Version:** v75
 > **Last updated:** 2026-11-11
 
 ---
@@ -695,7 +695,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7c** ✅ | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
 | **7d** ✅ | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
 | **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
-| **7f** | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages (f2) |
+| **7f** | Web: the chat shared by Test my bot and the demo (f1 ✅, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b) |
 | **7g** | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** | Web: each layout sends the browser only the messages it uses (v43) |
@@ -727,7 +727,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 **Evaluation endpoint (decided 2026-11-11):** `POST /eval/ask` exists only when `EVAL_ENDPOINT_ENABLED=true`. It's false by default and never set in production, so production doesn't register it at all. It stays out of the OpenAPI, so CI's comparison with `schema.d.ts` doesn't depend on it; it takes the internal secret and stores nothing. It takes a business id, a question and, optionally, `top_k`, `similarity_threshold` and `model`, and returns the result, the refusal's kind and reason, the passages with their relevance, the tokens, the cost and the time of each step. The scripts in `eval/` call it like a client (architecture rules, 1 and D16). A second fictional business, Logística Express, is loaded in Carlos's development business, so the questions that try to mix businesses have another business to cross into.
 
-**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` and `feat(web)`; 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `feat(legal)`. Each one with the plan's update.
+**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `feat(legal)`. Each one with the plan's update.
 
 **Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk; `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in is optional: it needs Carlos's own OAuth client from Google Cloud.
 
@@ -1499,6 +1499,22 @@ Prices are set after validating the scope with potential clients (they depend on
   - **For the close:** `DEMO_QUESTIONS_PER_DAY=10` in Railway before the merge, migration 0007 on Neon `main` (pre-deploy), and marking the production La Terraza.
 
   Next: 7f (the shared chat, and the demo's pages). Follow-up: copy v74 to the Spanish plan.
+
+- **2026-11-11 (v75)** — Sub-phase 7f, f1 done: the chat shared by Test my bot and the demo, with no visible change.
+  - **Moved to `src/components/chat/`** (rule 4: two features use it):
+    - the chat's state: the reducer, and `useChat`, which now receives the server action that sends each question;
+    - the turn, the sources panel with its passages, the panel beside the chat and the sheet;
+    - the question box, the suggestions and the columns.
+  - **Also shared: `useChatFocus`,** which was inside `TestChat`. It decides where the sources open (beside the chat on desktop, in a sheet below it) and where the focus goes. The demo needs the same, so f2 doesn't touch Test my bot.
+  - **What only the owner sees stays in Test my bot** and is passed to the turn: side by side (`SideBySide`), the latency, tokens and cost, "Go to Documents", and "See passages found" under an off-topic refusal.
+  - **Texts:** each shared component takes the namespace of its texts, `testBot` now and `demo` in f2, with the same keys under each. `testBot.sources.relevanceNote` is now `footnote`: the panel's last line, which each chat words its own way.
+  - **Relevance only when the passage has it:** the demo's passages don't (design 2c), so they show neither the bar nor the number.
+  - **Tests:** the chat's tests moved with it, plus one for an answer with nothing to compare, like the demo's. Test my bot keeps the cost format's.
+  - **f2 split in two** (announced at 7f's kickoff): f2a, the demo chat; f2b, the selector, the dashboard notice and the way in (sign-up and the landing's link).
+  - **Size:** most of the change is moved code.
+  - **Checks:** web: lint, type check, i18n (766 keys), Vitest (179 tests) and the build.
+
+  Next: 7f's f2a (the demo chat). Follow-up: copy v75 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
