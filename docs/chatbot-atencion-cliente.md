@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done) and v75 (7f's f1 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done) and v76 (7f's f2a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v75
+> **Version:** v76
 > **Last updated:** 2026-11-11
 
 ---
@@ -695,7 +695,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7c** ✅ | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
 | **7d** ✅ | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
 | **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
-| **7f** | Web: the chat shared by Test my bot and the demo (f1 ✅, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b) |
+| **7f** | Web: the chat shared by Test my bot and the demo (f1 ✅, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a ✅), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b) |
 | **7g** | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** | Web: each layout sends the browser only the messages it uses (v43) |
@@ -1515,6 +1515,32 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (766 keys), Vitest (179 tests) and the build.
 
   Next: 7f's f2a (the demo chat). Follow-up: copy v75 to the Spanish plan.
+
+- **2026-11-11 (v76)** — Sub-phase 7f, f2a done: the demo chat (design 2c).
+  - **The page** `/[locale]/demo/[business]`, in a `(demo)` route group with its own frame: the logo (back to the landing), the language and the account. Not indexed.
+    - **Who enters:** anyone signed in; for now a signed-out visitor goes to sign-in, like the dashboard. f2b sends them to sign-up and back.
+    - **Which business:** one the web has texts for (`DEMO_BUSINESS_SLUGS`) and the API marks as a demo in that environment (`GET /demo`); any other slug is a 404.
+    - **Around the chat:** above it, the way back to the demo's businesses and the business's name and kind; below it, the note that it's fictional and that the questions are kept without who asked them.
+  - **The chat** is the shared one, with the visitor's texts in the `demo` namespace (English and Spanish), which name the business:
+    - the greeting with La Terraza's four suggested questions, the same as the eval's 8;
+    - the answer with its sources, and the two refusals with their hints;
+    - "See passages found" only under "not in the documents" (design 2c).
+  - **The day's questions:**
+    - **The counter,** under the question box: "7 of 10 questions left today · resets at 7:00 PM", in the visitor's time zone. With 3 or fewer, an amber dot.
+    - **Kept up to date:** each answer brings the new count, a question turned away at the limit sets it to zero, and "New chat" keeps it.
+    - **At zero,** a card takes the question box's place. The chat and its sources can still be read.
+  - **Sending:** `ask-demo-question.action.ts` checks the input with Zod (a known business, the question, the language and the conversation). The web's server calls `POST /chat/demo` with the session, the internal secret and the visitor's IP (`apiPostAsVisitor`), and waits up to 60 s.
+  - **Errors:** two new ones, `limitReached` (without "Try again") and `rateLimited`; the rest as in Test my bot.
+  - **Shared chat:** its texts take values (the business's name), its suggestions can be a fixed list, and `canRetry` decides whether a failed question offers to try again.
+  - **Moved:** `TimeZoneSync` to `src/components`, since the dashboard and the demo use it. The session module has `requireSignedIn`, and `requireOwner` uses it until 7g.
+  - **Tests:** 25 new, 204 in all: the demo's error codes, the amber dot's edge, the action's schema and `canRetry`.
+  - **Deviations:**
+    - **The avatar's color** is the `demo-brand` token, La Terraza's on the landing. Another business's color comes with Phase 9.
+    - **"Demo" in the way back** leads to a 404 until f2b adds the businesses' page.
+  - **Size:** about 640 lines outside tests and messages, slightly over the guideline.
+  - **Checks:** web: lint, type check, i18n (819 keys), Vitest (204 tests) and the build.
+
+  Next: 7f's f2b (the selector, the dashboard notice and the way in). Follow-up: copy v76 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
