@@ -47,3 +47,22 @@ async def test_an_unexpected_error_leaves_its_message_out_of_the_log(
 
     assert "unexpected_error type=RuntimeError" in caplog.text
     assert PRIVATE_DETAIL not in caplog.text
+
+
+async def test_malformed_json_is_reported_on_the_body(client: AsyncClient) -> None:
+    response = await client.post(
+        "/waitlist", content='{"email": ', headers={"Content-Type": "application/json"}
+    )
+
+    assert response.status_code == 422
+    # A field name, never the position in the text where the JSON broke.
+    assert response.json() == {
+        "error": {"code": "VALIDATION_ERROR", "params": {"fields": ["body"]}}
+    }
+
+
+async def test_a_401_tells_the_client_how_to_authenticate(client: AsyncClient) -> None:
+    response = await client.get("/businesses/me")
+
+    assert response.status_code == 401
+    assert response.headers["www-authenticate"] == "Bearer"

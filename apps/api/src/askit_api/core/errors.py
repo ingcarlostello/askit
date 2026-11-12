@@ -1,7 +1,7 @@
 import logging
 import traceback
 from collections.abc import Mapping
-from typing import ClassVar
+from typing import Any, ClassVar, Final
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -29,6 +29,14 @@ class ErrorResponse(BaseModel):
     error: ErrorDetail
 
 
+# Any: FastAPI's `responses` mapping is untyped. For an operation with a path
+# or query parameter but no body: without it, the OpenAPI would show FastAPI's
+# own 422 body, which the API never sends.
+INVALID_REQUEST: Final[dict[int | str, dict[str, Any]]] = {
+    422: {"model": ErrorResponse, "description": "VALIDATION_ERROR"}
+}
+
+
 class AppError(Exception):
     """An expected error that is part of the contract, not a crash."""
 
@@ -46,6 +54,11 @@ class AppError(Exception):
 class UnauthorizedError(AppError):
     code = "UNAUTHORIZED"
     status_code = 401
+
+    def headers(self) -> dict[str, str]:
+        # A 401 names how to authenticate (RFC 9110, 15.5.2): the dashboard and
+        # the demo take a Clerk session token as a Bearer token.
+        return {"WWW-Authenticate": "Bearer"}
 
 
 class RateLimitedError(AppError):
@@ -80,8 +93,17 @@ async def handle_validation_error(_request: Request, exc: Exception) -> JSONResp
     if not isinstance(exc, RequestValidationError):
         raise exc
     # Field names only: the rejected values may be personal data.
-    fields = sorted({str(error["loc"][-1]) for error in exc.errors() if error.get("loc")})
+    fields = sorted({_field_name(error) for error in exc.errors() if error.get("loc")})
     return error_response("VALIDATION_ERROR", 422, {"fields": fields})
+
+
+# Any: a validation error is a free-form dict.
+def _field_name(error: Mapping[str, Any]) -> str:
+    # JSON that doesn't parse has no field: its location ends at the position
+    # where the text broke.
+    if error.get("type") == "json_invalid":
+        return "body"
+    return str(error["loc"][-1])
 
 
 async def handle_http_error(_request: Request, exc: Exception) -> JSONResponse:
