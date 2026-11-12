@@ -71,7 +71,8 @@ export function SegmentedControl<T extends string>({
             onClick={() => select(option.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cx(
-              "h-8 cursor-pointer whitespace-nowrap rounded-md px-4 text-body-sm transition duration-200 ease-out",
+              // 44px to touch below desktop (rules, 13); the group stays 40px tall on desktop.
+              "h-11 cursor-pointer whitespace-nowrap rounded-md px-4 text-body-sm transition duration-200 ease-out lg:h-8",
               checked
                 ? "bg-raised text-fg shadow-segment"
                 : "text-fg-muted hover:text-fg",
