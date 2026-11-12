@@ -130,7 +130,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
-**Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
+**Check:** `https://askit.site` redirects to `/en` or `/es`; `curl -I https://askit.site/es` shows `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `Permissions-Policy` (set in `apps/web/next.config.ts`); `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
 
 ## Sentry (errors)
 
