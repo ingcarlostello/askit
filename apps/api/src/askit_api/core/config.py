@@ -86,3 +86,16 @@ class MigrationSettings(BaseSettings):
     """Only Alembic reads this: migrations run as the role that owns the tables."""
 
     migrations_database_url: str = Field(min_length=1)
+
+
+class LaunchEmailSettings(BaseSettings):
+    """Only scripts/send_launch_email.py reads this (plan, 7k): the API itself
+    sends no email yet."""
+
+    # Resend, the email provider (rules, 8): a key with sending access only.
+    resend_api_key: SecretStr = Field(min_length=1)
+    # The sender, on the domain verified in Resend. Replies go to hola@askit.site,
+    # which forwards to the owner (docs/DEPLOYMENT.md).
+    email_from: str = Field(default="Askit <hola@askit.site>", min_length=1)
+    # The demo's questions a day, which the email mentions (plan, 10.3).
+    demo_questions_per_day: int = Field(gt=0)
