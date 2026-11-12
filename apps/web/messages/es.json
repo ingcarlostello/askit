@@ -585,6 +585,14 @@
         "data": {
           "question": "¿Qué hacen con mis datos?",
           "answer": "Solo usamos tu nombre y tu correo para avisarte del lanzamiento, según nuestra política de tratamiento de datos (Ley 1581 de 2012). Puedes pedir que los borremos cuando quieras."
+        },
+        "demoCost": {
+          "question": "¿La demo tiene costo?",
+          "answer": "No. Es gratis y no pedimos tarjeta: solo creas una cuenta con tu correo. Tienes {perDay} preguntas al día."
+        },
+        "demoData": {
+          "question": "¿Qué hacen con mis datos?",
+          "answer": "Tu cuenta la gestiona Clerk, y nosotros solo guardamos su identificador. Tus preguntas se guardan 12 meses, sin saber quién las hizo, para mejorar Askit, según nuestra política de tratamiento de datos (Ley 1581 de 2012). Puedes pedir que borremos tus datos cuando quieras."
         }
       }
     },
@@ -655,7 +663,7 @@
       "metaTitle": "Términos del servicio · Askit",
       "metaDescription": "Las condiciones para usar askit.site y el servicio Askit: lista de espera, demo, plan Pro, pagos con Polar y responsabilidades.",
       "title": "Términos del servicio",
-      "intro": "<p>Estos términos regulan el uso de askit.site y del servicio Askit. Al usar el sitio, unirte a la lista de espera o, cuando esté disponible, crear una cuenta, los aceptas.</p>",
+      "intro": "<p>Estos términos regulan el uso de askit.site y del servicio Askit. Al usar el sitio, unirte a la lista de espera o crear una cuenta, los aceptas.</p>",
       "sections": {
         "operator": {
           "title": "Quién presta el servicio",
@@ -667,15 +675,15 @@
         },
         "stage": {
           "title": "Etapa actual",
-          "body": "<p>Hoy Askit está en prelanzamiento. El sitio tiene una lista de espera gratuita, sin tarjeta, y solo te escribiremos un correo, el día que abra la demo. Unirte a la lista no te obliga a comprar nada.</p><p>Las secciones sobre cuentas, la demo y el plan Pro aplican cuando esos servicios estén disponibles.</p>"
+          "body": "<p>Askit abre por etapas. Hoy puedes crear una cuenta gratuita y probar la demo. El plan Pro, para crear el asistente de tu negocio, aún no está abierto, así que no hay pagos.</p><p>Las secciones sobre el plan Pro y tus documentos aplican cuando el plan esté disponible.</p>"
         },
         "accounts": {
           "title": "Cuentas",
-          "body": "<p>Para usar la demo y el plan Pro necesitarás una cuenta. Te comprometes a dar datos verdaderos, a cuidar el acceso a tu cuenta y a avisarnos si alguien la usa sin tu permiso. Eres responsable de lo que se haga desde tu cuenta.</p>"
+          "body": "<p>Para usar la demo necesitas una cuenta, con tu correo y una contraseña; el plan Pro también la pedirá. Debes tener 18 años o más. Te comprometes a dar datos verdaderos, a cuidar el acceso a tu cuenta y a avisarnos si alguien la usa sin tu permiso. Eres responsable de lo que se haga desde tu cuenta.</p><p>Hoy una cuenta solo da acceso a la demo: el panel para crear tu asistente llegará con el plan Pro.</p>"
         },
         "demo": {
           "title": "Demo gratuita",
-          "body": "<p>La demo permite chatear con La Terraza, un restaurante ficticio, hasta {perDay} preguntas al día por usuario registrado. Es gratuita y no pide tarjeta.</p>"
+          "body": "<p>La demo permite chatear gratis con negocios ficticios, hoy La Terraza, un restaurante. Cada cuenta tiene {perDay} preguntas al día, que se reinician a las 00:00 UTC. Cuenta toda pregunta enviada, también las que el asistente no puede responder; si una falla por un error nuestro, no cuenta. No pide tarjeta.</p><p>Las respuestas salen de documentos ficticios: no describen un negocio real. No escribas datos personales en tus preguntas. Podemos cambiar la demo y su límite, o cerrarla, en cualquier momento.</p>"
         },
         "plan": {
           "title": "Plan Pro y pagos",
@@ -691,7 +699,7 @@
         },
         "acceptableUse": {
           "title": "Uso aceptable",
-          "body": "<p>No puedes usar Askit para:</p><ul><li>Actividades ilegales o fraudulentas.</li><li>Publicar contenido que infrinja derechos de otros o que sea engañoso, ofensivo o dañino.</li><li>Intentar acceder a datos de otros negocios o afectar el funcionamiento del servicio.</li><li>Enviar preguntas automáticas o masivas, por ejemplo para consumir la cuota de otro negocio o saltarte los límites del plan.</li></ul>"
+          "body": "<p>No puedes usar Askit para:</p><ul><li>Actividades ilegales o fraudulentas.</li><li>Publicar contenido que infrinja derechos de otros o que sea engañoso, ofensivo o dañino.</li><li>Intentar acceder a datos de otros negocios o afectar el funcionamiento del servicio.</li><li>Enviar preguntas automáticas o masivas, o usar varias cuentas, por ejemplo para consumir la cuota de otro negocio o saltarte los límites del plan o de la demo.</li></ul>"
         },
         "privacy": {
           "title": "Datos personales",
@@ -735,35 +743,35 @@
         },
         "collect": {
           "title": "Qué datos recogemos",
-          "body": "<p>Hoy, los únicos datos personales que recogemos son los que escribes en el formulario de la lista de espera: tu nombre, tu correo y, si quieres, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</p><p>No guardamos tu dirección IP en nuestra base de datos. Solo la usamos en memoria, por poco tiempo, para evitar inscripciones repetidas.</p><p>También contamos las visitas al sitio con Vercel Web Analytics: qué páginas se ven y desde qué país, dispositivo, navegador y sitio web llegan. No usa cookies ni guarda tu dirección IP, y solo nos muestra cifras agregadas que no te identifican.</p>"
+          "body": "<p>Depende de lo que hagas en askit.site:</p><ul><li><strong>Si creas una cuenta</strong> para probar la demo: tu correo y tu contraseña. Los guarda Clerk, nuestro proveedor de cuentas, que verifica tu correo con un código y guarda la contraseña de forma que nadie puede leerla. Clerk también registra la dirección IP y el navegador de tus sesiones, para protegerlas. Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</li><li><strong>Si usas la demo:</strong> tus preguntas y sus respuestas, sin tu correo, tu IP ni tu cuenta: no sabemos quién hizo cada pregunta. Aparte, contamos cuántas preguntas hace tu cuenta cada día, para aplicar el límite de {perDay}.</li><li><strong>Si te uniste a la lista de espera:</strong> tu nombre, tu correo y, si lo indicaste, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</li></ul><p>No guardamos tu dirección IP en nuestra base de datos. Nuestra API solo la usa en memoria, por poco tiempo, para frenar inscripciones o preguntas repetidas desde una misma conexión.</p><p>También contamos las visitas al sitio con Vercel Web Analytics: qué páginas se ven y desde qué país, dispositivo, navegador y sitio web llegan. No usa cookies ni guarda tu dirección IP, y solo nos muestra cifras agregadas que no te identifican.</p><p>Si algo falla en el sitio o en la API, Sentry recibe un reporte del error: su tipo, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe tus preguntas ni tus datos de contacto, y no guarda tu dirección IP.</p>"
         },
         "use": {
           "title": "Para qué los usamos",
-          "body": "<p>Para enviarte un solo correo el día que abra la demo, en el idioma en que te inscribiste, y para contar, de forma anónima, cuántos negocios de cada tipo se inscribieron. No vendemos tus datos ni te enviaremos publicidad.</p>"
+          "body": "<ul><li><strong>Tu cuenta:</strong> para que entres a la demo y para aplicar su límite diario.</li><li><strong>Tus preguntas en la demo:</strong> para responderlas y, después, para ver qué pregunta la gente y mejorar Askit.</li><li><strong>La lista de espera:</strong> para enviarte un solo correo, el día que abra la demo, en el idioma en que te inscribiste, y para contar, de forma anónima, cuántos negocios de cada tipo se inscribieron.</li><li><strong>Los reportes de errores:</strong> para encontrar y corregir fallas.</li></ul><p>No vendemos tus datos ni los usamos para publicidad. Además del correo de la lista de espera, solo recibirás los correos que tu cuenta necesita, como el código para verificar tu correo, que envía Clerk.</p>"
         },
         "share": {
           "title": "Con quién los compartimos",
-          "body": "<p>Solo con los proveedores que necesitamos para funcionar, todos en Estados Unidos: Vercel (sitio web), Railway (API), Neon (base de datos) y Resend (envío del correo). Ellos tratan los datos por cuenta nuestra y solo para prestarnos su servicio.</p>"
+          "body": "<p>Solo con los proveedores que necesitamos para funcionar. Tratan los datos por cuenta nuestra y solo para prestarnos su servicio:</p><ul><li><strong>En Estados Unidos:</strong> Vercel (sitio web y visitas), Railway (API), Neon (base de datos), Clerk (cuentas), Voyage AI (prepara tus preguntas de la demo para encontrar los pasajes que las responden), Sentry (reportes de errores) y Resend (el correo de la lista de espera).</li><li><strong>En China:</strong> DeepSeek, el modelo que escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos. Aun así, no escribas datos personales en tus preguntas: la demo no los necesita.</p>"
         },
         "cookies": {
           "title": "Cookies",
-          "body": "<p>No usamos cookies de analítica ni de publicidad. Solo usamos una cookie técnica, <code>NEXT_LOCALE</code>, que guarda el idioma del sitio cuando no coincide con el de tu navegador o cuando lo cambias. Es una cookie de sesión: se borra al cerrar el navegador.</p>"
+          "body": "<p>No usamos cookies de analítica ni de publicidad. Solo usamos cookies técnicas, necesarias para que el sitio funcione:</p><ul><li><code>NEXT_LOCALE</code> guarda el idioma del sitio cuando no coincide con el de tu navegador o cuando lo cambias. Es una cookie de sesión: se borra al cerrar el navegador.</li><li><code>askit_tz</code> guarda la zona horaria de tu navegador, para mostrarte en tu hora local cuándo se reinician tus preguntas de la demo. Dura un año.</li><li>Las cookies de Clerk, como <code>__session</code> y <code>__client_uat</code>, mantienen tu sesión iniciada y la protegen. Clerk las crea cuando inicias sesión.</li></ul>"
         },
         "retention": {
           "title": "Cuánto tiempo los guardamos",
-          "body": "<p>Hasta enviar el correo de lanzamiento y, después, como máximo seis meses. Luego los borramos. Si nos lo pides, los borramos antes.</p>"
+          "body": "<ul><li><strong>Tu cuenta:</strong> mientras la tengas. Si nos pides borrarla, la borramos junto con el conteo de tus preguntas.</li><li><strong>Tus preguntas en la demo, sus respuestas y el conteo diario:</strong> 12 meses. Luego los borramos.</li><li><strong>La lista de espera:</strong> hasta enviar el correo de lanzamiento y, después, como máximo seis meses. Luego la borramos.</li><li><strong>Los reportes de errores:</strong> Sentry los borra a los 90 días como máximo.</li></ul><p>Si nos pides que borremos tus datos, lo hacemos antes.</p>"
         },
         "rights": {
           "title": "Tus derechos",
-          "body": "<p>Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos, o retirar tu autorización. Escríbenos a <mail>{email}</mail>. Los plazos y el procedimiento están en la <dataPolicy>política de tratamiento de datos</dataPolicy>.</p>"
+          "body": "<p>Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos, borrar tu cuenta o retirar tu autorización. Escríbenos a <mail>{email}</mail>. Los plazos y el procedimiento están en la <dataPolicy>política de tratamiento de datos</dataPolicy>.</p>"
         },
         "minors": {
           "title": "Menores de edad",
-          "body": "<p>Askit no está dirigido a menores de 18 años.</p>"
+          "body": "<p>Askit no está dirigido a menores de 18 años, y no pueden crear una cuenta.</p>"
         },
         "changes": {
           "title": "Cambios",
-          "body": "<p>Antes de abrir la demo y el plan Pro publicaremos una nueva versión de esta política, que incluirá los datos de cuentas, pagos, documentos y conversaciones. La fecha de la última actualización siempre aparece al inicio de esta página.</p>"
+          "body": "<p>Antes de abrir el plan Pro publicaremos una nueva versión de esta política, que incluirá los pagos, los documentos de cada negocio y las conversaciones de sus clientes. La fecha de la última actualización siempre aparece al inicio de esta página.</p>"
         }
       }
     },
@@ -779,27 +787,27 @@
         },
         "scope": {
           "title": "Alcance",
-          "body": "<p>Esta política aplica a los datos personales que recogemos en askit.site. Hoy Askit está en prelanzamiento: el sitio solo tiene una lista de espera gratuita, sin cuentas, pagos ni chat abiertos al público.</p>"
+          "body": "<p>Esta política aplica a los datos personales que recogemos en askit.site: los de la lista de espera, los de las cuentas y los de la demo. El plan Pro, con pagos y asistentes de negocios reales, todavía no está abierto: llegará con una nueva versión de esta política.</p>"
         },
         "data": {
           "title": "Datos que tratamos",
-          "body": "<p>Cuando te unes a la lista de espera guardamos:</p><ul><li>Tu nombre.</li><li>Tu correo electrónico, en minúsculas. Si te inscribes dos veces con el mismo correo, conservamos un solo registro.</li><li>El tipo de negocio, si decides indicarlo: restaurante o café, tienda en línea, servicios u otro.</li><li>El idioma en que te inscribiste: español o inglés.</li><li>La fecha y la hora en que aceptaste esta política y la versión que aceptaste.</li></ul><p>No pedimos datos sensibles.</p><p>Tu dirección IP no se guarda en nuestra base de datos. Nuestra API la usa solo en memoria, por poco tiempo, para limitar inscripciones repetidas desde una misma conexión. Los proveedores de alojamiento pueden registrarla en sus registros técnicos por seguridad.</p>"
+          "body": "<p><strong>Lista de espera.</strong> Cuando te unes guardamos:</p><ul><li>Tu nombre.</li><li>Tu correo electrónico, en minúsculas. Si te inscribes dos veces con el mismo correo, conservamos un solo registro.</li><li>El tipo de negocio, si decides indicarlo: restaurante o café, tienda en línea, servicios u otro.</li><li>El idioma en que te inscribiste: español o inglés.</li><li>La fecha y la hora en que aceptaste esta política y la versión que aceptaste.</li></ul><p><strong>Cuentas.</strong> Para que pruebes la demo, Clerk, nuestro proveedor de cuentas, guarda:</p><ul><li>Tu correo electrónico, que verifica con un código.</li><li>Tu contraseña, guardada de forma que nadie puede leerla, ni Clerk ni nosotros.</li><li>La fecha y la hora en que aceptaste esta política.</li><li>Datos técnicos de tus sesiones, como la dirección IP y el navegador, para mantenerlas abiertas y protegerlas.</li></ul><p>Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</p><p><strong>Demo.</strong> Cuando le preguntas a un negocio de la demo guardamos:</p><ul><li>Tu pregunta y su respuesta, con sus fuentes, el idioma y la fecha. No guardamos quién la hizo: ni tu cuenta, ni tu correo, ni tu IP. Las vemos en el panel del negocio de la demo.</li><li>Cuántas preguntas hizo tu cuenta cada día, en hora UTC, para aplicar el límite de {perDay} al día.</li></ul><p><strong>Reportes de errores.</strong> Si algo falla en el sitio o en la API, Sentry recibe el tipo de error, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe el texto de tus preguntas, tu correo ni los datos de tu cuenta, y lo configuramos para que no guarde tu dirección IP ni la ubicación que deduce de ella.</p><p>No pedimos datos sensibles, y te pedimos que no escribas datos personales en tus preguntas de la demo.</p><p>Tu dirección IP no se guarda en nuestra base de datos. Nuestra API la usa solo en memoria, por poco tiempo, para limitar inscripciones y preguntas repetidas desde una misma conexión. Los proveedores de alojamiento pueden registrarla en sus registros técnicos por seguridad.</p>"
         },
         "authorization": {
           "title": "Autorización",
-          "body": "<p>Al marcar la casilla del formulario nos das tu autorización previa, expresa e informada para tratar tus datos según esta política. Guardamos la fecha, la hora y la versión de la política que aceptaste como prueba de esa autorización.</p>"
+          "body": "<p>Nos das tu autorización previa, expresa e informada para tratar tus datos según esta política:</p><ul><li><strong>En la lista de espera</strong>, al marcar la casilla del formulario. Guardamos la fecha, la hora y la versión de la política que aceptaste como prueba de esa autorización.</li><li><strong>Al crear tu cuenta</strong>, al marcar la casilla en la que aceptas los términos y esta política. Clerk guarda la fecha y la hora, y como cada versión de esta política lleva su fecha, con ellas sabemos cuál aceptaste.</li></ul><p>Tu autorización incluye enviar tus preguntas de la demo a los Encargados de la sección siguiente, también a DeepSeek, en China.</p>"
         },
         "purposes": {
           "title": "Tratamiento y finalidades",
-          "body": "<p>Recogemos, guardamos, consultamos, usamos y, al final, borramos tus datos solo para:</p><ul><li>Administrar la lista de espera.</li><li>Enviarte <strong>un solo correo</strong> el día que abra la demo de Askit, en el idioma en que te inscribiste.</li><li>Hacer estadísticas agregadas y anónimas de los tipos de negocio inscritos.</li><li>Atender tus consultas, reclamos y solicitudes sobre tus datos.</li></ul><p>No vendemos tus datos, no los compartimos con terceros para publicidad y no te enviaremos otros correos.</p>"
+          "body": "<p>Recogemos, guardamos, consultamos, usamos y, al final, borramos tus datos solo para:</p><ul><li>Administrar la lista de espera y enviarte <strong>un solo correo</strong> el día que abra la demo de Askit, en el idioma en que te inscribiste.</li><li>Hacer estadísticas agregadas y anónimas de los tipos de negocio inscritos.</li><li>Crear y mantener tu cuenta, verificar tu correo y proteger tu acceso.</li><li>Responder tus preguntas en la demo y aplicar su límite diario y sus controles contra el abuso.</li><li>Revisar las preguntas de la demo, sin saber quién las hizo, para mejorar Askit.</li><li>Encontrar y corregir errores del sitio y de la API.</li><li>Atender tus consultas, reclamos y solicitudes sobre tus datos.</li></ul><p>No vendemos tus datos ni los compartimos con terceros para publicidad. No te enviaremos correos de marketing: solo el de la lista de espera, si te inscribiste, y los que tu cuenta necesita, como el código de verificación, que envía Clerk.</p>"
         },
         "processors": {
           "title": "Encargados y transmisión internacional",
-          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API que recibe el formulario.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos de la lista de espera.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de lanzamiento.</li></ul><p>Por eso tus datos se envían fuera de Colombia. Al aceptar esta política autorizas esa transmisión a Estados Unidos, país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017).</p>"
+          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones.</p>"
         },
         "retention": {
           "title": "Tiempo de conservación",
-          "body": "<p>Guardamos tus datos hasta enviar el correo de lanzamiento y, después, como máximo seis meses para atender respuestas y solicitudes. Luego los borramos. Si nos pides antes que los borremos, lo hacemos antes.</p><p>La base de datos de la lista de espera estará vigente mientras exista la lista y durante ese mismo plazo.</p>"
+          "body": "<ul><li><strong>Lista de espera:</strong> hasta enviar el correo de lanzamiento y, después, como máximo seis meses para atender respuestas y solicitudes. Luego la borramos.</li><li><strong>Cuentas:</strong> mientras tengas tu cuenta. Si nos pides borrarla, la borramos en Clerk junto con tus conteos diarios de la demo.</li><li><strong>Preguntas y respuestas de la demo, y conteos diarios:</strong> 12 meses. Luego los borramos.</li><li><strong>Reportes de errores:</strong> Sentry los borra a los 90 días como máximo.</li></ul><p>Si nos pides antes que borremos tus datos, lo hacemos antes, salvo que la ley nos obligue a conservarlos. Como no guardamos quién hizo cada pregunta de la demo, para borrar una que tenga un dato tuyo dinos qué escribiste y más o menos cuándo.</p><p>Cada base de datos estará vigente mientras exista su finalidad y durante estos mismos plazos.</p>"
         },
         "rights": {
           "title": "Derechos del Titular",
@@ -807,7 +815,7 @@
         },
         "requests": {
           "title": "Atención de consultas y reclamos",
-          "body": "<p>Las consultas y los reclamos los atiende Carlos Tello, como Responsable del Tratamiento, en <mail>{email}</mail>. Pueden presentarlos tú, tus causahabientes o tu representante o apoderado, acreditando esa calidad.</p><p>En tu mensaje indica tu nombre, el correo con el que te inscribiste y qué pides. Si es un reclamo, describe los hechos que lo motivan y adjunta los documentos que quieras hacer valer. Podemos pedirte información adicional para verificar tu identidad.</p>"
+          "body": "<p>Las consultas y los reclamos los atiende Carlos Tello, como Responsable del Tratamiento, en <mail>{email}</mail>. Pueden presentarlos tú, tus causahabientes o tu representante o apoderado, acreditando esa calidad.</p><p>En tu mensaje indica tu nombre, el correo de tu cuenta o con el que te inscribiste y qué pides. Si es un reclamo, describe los hechos que lo motivan y adjunta los documentos que quieras hacer valer. Podemos pedirte información adicional para verificar tu identidad.</p>"
         },
         "procedure": {
           "title": "Procedimiento y plazos",
@@ -815,15 +823,15 @@
         },
         "security": {
           "title": "Seguridad",
-          "body": "<p>Usamos conexiones cifradas (HTTPS/TLS). Solo el Responsable tiene acceso a la base de datos, y sus credenciales se guardan en secreto. El sitio web nunca se conecta directamente a la base de datos: solo lo hace nuestra API.</p>"
+          "body": "<p>Usamos conexiones cifradas (HTTPS/TLS). Solo el Responsable tiene acceso a la base de datos, y sus credenciales se guardan en secreto. El sitio web nunca se conecta directamente a la base de datos: solo lo hace nuestra API. Los registros técnicos de la API y los reportes de errores no llevan el texto de tus preguntas ni tus datos de contacto.</p>"
         },
         "minors": {
           "title": "Menores de edad",
-          "body": "<p>Askit no está dirigido a menores de 18 años y no recogemos a sabiendas sus datos. Si crees que un menor se inscribió, escríbenos y borraremos sus datos.</p>"
+          "body": "<p>Askit no está dirigido a menores de 18 años: no pueden crear una cuenta, y no recogemos a sabiendas sus datos. Si crees que un menor se inscribió o creó una cuenta, escríbenos y borraremos sus datos.</p>"
         },
         "changes": {
           "title": "Cambios a esta política",
-          "body": "<p>Cuando abramos la demo y el plan Pro publicaremos una nueva versión de esta política <strong>antes</strong> de recoger datos nuevos, como los de cuentas (Clerk), pagos (Polar), documentos y conversaciones.</p><p>Publicaremos cualquier cambio sustancial en esta página antes de aplicarlo. Si el cambio afecta la finalidad para la que diste tus datos, te pediremos una nueva autorización.</p>"
+          "body": "<p>Cuando abramos el plan Pro publicaremos una nueva versión de esta política <strong>antes</strong> de recoger datos nuevos, como los de pagos (Polar), los documentos de cada negocio y las conversaciones de sus clientes.</p><p>Publicaremos cualquier cambio sustancial en esta página antes de aplicarlo. Si el cambio afecta la finalidad para la que diste tus datos, te pediremos una nueva autorización.</p>"
         },
         "validity": {
           "title": "Vigencia",
@@ -871,7 +879,8 @@
       "emailPlaceholder": "Escribe tu correo electrónico",
       "passwordPlaceholder": "Escribe tu contraseña",
       "newPasswordPlaceholder": "Crea una contraseña",
-      "signUpLink": "Regístrate"
+      "signUpLink": "Regístrate",
+      "legalConsent": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
     },
     "signUpIntro": {
       "eyebrow": "Demo",

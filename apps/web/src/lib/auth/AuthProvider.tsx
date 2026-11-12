@@ -25,12 +25,30 @@ const appearance = {
 async function clerkLocalization(locale: string) {
   const t = await getTranslations({ locale, namespace: "auth.clerk" });
   const base = locale === "es" ? esES : enUS;
+  const legalConsent = base.signUp?.legalConsent;
+  // The sign-up box links the terms and the data processing policy (plan,
+  // 7j), whose URLs are set in Clerk's dashboard. Raw, since the text keeps
+  // Clerk's own {{ … }} template, which next-intl would take for its braces.
+  const legalConsentLabel: unknown = t.raw("legalConsent");
   return {
     ...base,
     formFieldInputPlaceholder__emailAddress: t("emailPlaceholder"),
     formFieldInputPlaceholder__password: t("passwordPlaceholder"),
     formFieldInputPlaceholder__signUpPassword: t("newPasswordPlaceholder"),
     signIn: { ...base.signIn, start: { ...base.signIn?.start, actionLink: t("signUpLink") } },
+    signUp: {
+      ...base.signUp,
+      legalConsent: {
+        ...legalConsent,
+        checkbox: {
+          ...legalConsent?.checkbox,
+          label__termsOfServiceAndPrivacyPolicy:
+            typeof legalConsentLabel === "string"
+              ? legalConsentLabel
+              : legalConsent?.checkbox?.label__termsOfServiceAndPrivacyPolicy,
+        },
+      },
+    },
   };
 }
 

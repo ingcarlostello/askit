@@ -56,7 +56,7 @@ export default function LandingPage({ params }: PageProps<"/[locale]">) {
           <HowItWorks />
           <Comparison />
           <Pricing mode={mode} />
-          <Faq />
+          <Faq mode={mode} />
           <WaitlistSection mode={mode} />
         </main>
         <LandingFooter />
