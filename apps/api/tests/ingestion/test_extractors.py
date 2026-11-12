@@ -143,6 +143,48 @@ def test_markdown_takes_a_plain_question_above_its_answer_as_a_title() -> None:
     ]
 
 
+def test_markdown_takes_a_short_plain_line_above_its_text_as_a_title() -> None:
+    data = (
+        "Horarios\nDe martes a domingo, de 12:00 a 23:00.\n"
+        "Mascotas\nSí, en la terraza, siempre con correa.\n"
+        "¿Dónde quedan?\nEn la calle 10 # 4-21.\n"
+    ).encode()
+
+    assert located("md", data) == [
+        (
+            {"kind": "section", "section": "Horarios"},
+            "Horarios\nDe martes a domingo, de 12:00 a 23:00.",
+        ),
+        (
+            {"kind": "section", "section": "Mascotas"},
+            "Mascotas\nSí, en la terraza, siempre con correa.",
+        ),
+        (
+            {"kind": "section", "section": "¿Dónde quedan?"},
+            "¿Dónde quedan?\nEn la calle 10 # 4-21.",
+        ),
+    ]
+
+
+def test_markdown_keeps_a_list_of_short_lines_whole() -> None:
+    data = b"Postres\nTorta de zanahoria 12.000\nFlan de coco 10.000\n"
+
+    assert located("md", data) == [
+        ({"kind": "document"}, "Postres\nTorta de zanahoria 12.000\nFlan de coco 10.000"),
+    ]
+
+
+def test_markdown_puts_a_lone_line_above_the_first_title_in_that_section() -> None:
+    data = "Preguntas frecuentes\n¿Abren los lunes?\nNo, cerramos.\n".encode()
+
+    assert located("md", data) == [
+        (
+            {"kind": "section", "section": "¿Abren los lunes?"},
+            "Preguntas frecuentes\n¿Abren los lunes?\nNo, cerramos.",
+        ),
+    ]
+
+
 def test_markdown_drops_the_marks_of_bold_inside_a_line() -> None:
     data = b"# **Pagos**\nAceptamos **tarjetas** y efectivo.\n"
 
@@ -171,8 +213,7 @@ def test_markdown_keeps_a_last_line_with_nothing_below_in_its_section(ending: st
 
 def test_markdown_does_not_take_a_bold_line_above_a_heading_as_a_title() -> None:
     assert located("md", b"**Aviso**\n\n# Horarios\nDe 12 a 23.\n") == [
-        ({"kind": "document"}, "Aviso"),
-        ({"kind": "section", "section": "Horarios"}, "Horarios\nDe 12 a 23."),
+        ({"kind": "section", "section": "Horarios"}, "Aviso\nHorarios\nDe 12 a 23."),
     ]
 
 

@@ -1,18 +1,24 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Suspense, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { appIcons, Card, IconButton, SegmentedControl } from "@/components/ui";
-import { useTestChat } from "../hooks/use-test-chat";
-import { DESKTOP_MEDIA_QUERY } from "../test-bot.constants";
-import type { AnswerMode } from "../test-bot.types";
-import { ChatComposer } from "./ChatComposer";
-import { ChatSuggestions, ChatSuggestionsSkeleton } from "./ChatSuggestions";
-import { ChatTurnView } from "./ChatTurnView";
-import { SourcesAside } from "./SourcesAside";
-import { SourcesSheet } from "./SourcesSheet";
-import { TestBotColumns } from "./TestBotColumns";
+import { Suspense, useState } from "react";
+import { ChatColumns } from "@/components/chat/ChatColumns";
+import { ChatComposer } from "@/components/chat/ChatComposer";
+import { ChatSuggestions, ChatSuggestionsSkeleton } from "@/components/chat/ChatSuggestions";
+import { ChatTurnView } from "@/components/chat/ChatTurnView";
+import type { AnswerMode } from "@/components/chat/chat.types";
+import { SourcesAside } from "@/components/chat/SourcesAside";
+import { SourcesSheet } from "@/components/chat/SourcesSheet";
+import { useChat } from "@/components/chat/use-chat";
+import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { appIcons, buttonStyles, Card, IconButton, SegmentedControl } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
+import { askTestQuestionAction } from "../actions/ask-test-question.action";
+import { AnswerUsage } from "./AnswerUsage";
+import { SideBySide } from "./SideBySide";
+
+// The shared chat's texts for the owner.
+const NAMESPACE = "testBot";
 
 // Test my bot (design 2b): the owner asks the way a customer would, typing or
 // with a suggested question, and each source opens its passage beside the
@@ -27,45 +33,25 @@ export function TestChat({
   suggestions: Promise<string[]>;
 }) {
   const t = useTranslations("testBot.chat");
-  const chat = useTestChat();
+  const chat = useChat(askTestQuestionAction);
   const { turns, isPending } = chat;
-  const composer = useRef<HTMLInputElement>(null);
-  const panel = useRef<HTMLElement>(null);
-  const [isSheetOpen, setSheetOpen] = useState(false);
+  const { composerRef, panelRef, isSheetOpen, thenFocusComposer, openSources, closeSheet } =
+    useChatFocus(chat);
   // For the next questions: each answer keeps the mode it was asked in.
   const [mode, setMode] = useState<AnswerMode>("documents");
 
-  // Sending, trying again and starting over each disable or remove the button
-  // that had the focus, so it goes back to the question box instead of the page.
-  function thenFocusComposer<Args extends unknown[]>(action: (...args: Args) => void) {
-    return (...args: Args) => {
-      action(...args);
-      composer.current?.focus();
-    };
-  }
-
-  function openSources(turnId: string, open: number | null) {
-    if (!window.matchMedia(DESKTOP_MEDIA_QUERY).matches) {
-      chat.showSources(turnId, open);
-      setSheetOpen(true);
-      return;
-    }
-    // Rendered at once, so the focus can move to what just opened beside the chat.
-    flushSync(() => chat.showSources(turnId, open));
-    const opened = panel.current?.querySelector<HTMLElement>('[aria-expanded="true"]');
-    (opened ?? panel.current)?.focus();
-  }
-
-  function closeSheet() {
-    setSheetOpen(false);
-    chat.closeSources();
-  }
-
   const ask = thenFocusComposer((question: string) => chat.ask(question, mode));
+  // Under a "not in the documents" refusal: where to add what's missing.
+  const goToDocuments = (
+    <Link href="/documents" className={buttonStyles({ variant: "secondary" })}>
+      <appIcons.documents size={16} aria-hidden />
+      {t("goToDocuments")}
+    </Link>
+  );
 
   return (
     <>
-      <TestBotColumns
+      <ChatColumns
         chat={
           <Card aria-labelledby="test-chat-title" className="flex flex-col gap-5">
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
@@ -105,6 +91,7 @@ export function TestChat({
                 </p>
                 <Suspense fallback={<ChatSuggestionsSkeleton />}>
                   <ChatSuggestions
+                    namespace={NAMESPACE}
                     suggestions={suggestions}
                     turns={turns}
                     layout="wrap"
@@ -118,10 +105,24 @@ export function TestChat({
                 {turns.map((turn) => (
                   <ChatTurnView
                     key={turn.id}
+                    namespace={NAMESPACE}
                     turn={turn}
                     selection={chat.selection}
                     onShowSources={(open) => openSources(turn.id, open)}
                     onRetry={thenFocusComposer(() => chat.retry(turn.id))}
+                    renderAnswer={(answer, answerMode, withDocuments) =>
+                      answerMode === "documents" ? (
+                        withDocuments
+                      ) : (
+                        <SideBySide
+                          withDocuments={withDocuments}
+                          withoutDocuments={answer.without_documents}
+                        />
+                      )
+                    }
+                    renderUsage={(answer) => <AnswerUsage usage={answer.usage} />}
+                    gapAction={goToDocuments}
+                    offersPassagesWhenOffTopic
                   />
                 ))}
               </div>
@@ -130,6 +131,7 @@ export function TestChat({
               {turns.length > 0 && (
                 <Suspense fallback={null}>
                   <ChatSuggestions
+                    namespace={NAMESPACE}
                     suggestions={suggestions}
                     turns={turns}
                     layout="row"
@@ -138,15 +140,26 @@ export function TestChat({
                   />
                 </Suspense>
               )}
-              <ChatComposer inputRef={composer} isPending={isPending} onAsk={ask} />
+              <ChatComposer
+                namespace={NAMESPACE}
+                inputRef={composerRef}
+                isPending={isPending}
+                onAsk={ask}
+              />
             </div>
           </Card>
         }
         sources={
-          <SourcesAside view={chat.sources} onToggle={chat.togglePassage} panelRef={panel} />
+          <SourcesAside
+            namespace={NAMESPACE}
+            view={chat.sources}
+            onToggle={chat.togglePassage}
+            panelRef={panelRef}
+          />
         }
       />
       <SourcesSheet
+        namespace={NAMESPACE}
         open={isSheetOpen}
         view={chat.sources}
         onToggle={chat.togglePassage}

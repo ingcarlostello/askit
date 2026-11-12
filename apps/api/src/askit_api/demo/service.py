@@ -1,0 +1,143 @@
+import logging
+import math
+from datetime import datetime
+
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from askit_api.businesses.service import BusinessService
+from askit_api.chat.answering import AnswerService, DocumentsAnswer
+from askit_api.chat.service import new_message
+from askit_api.conversations.constants import DEMO_CHANNEL
+from askit_api.conversations.helpers import refusal_kind
+from askit_api.conversations.service import ConversationsService
+from askit_api.core.db import bind_business
+from askit_api.core.errors import RateLimitedError
+from askit_api.core.rate_limit import SlidingWindowRateLimiter
+from askit_api.demo import repository
+from askit_api.demo.constants import UNKNOWN_CLIENT, VISITOR_PASSAGE_FIELDS
+from askit_api.demo.exceptions import DemoBusinessNotFoundError, DemoLimitReachedError
+from askit_api.demo.helpers import demo_day, next_reset, questions_left
+from askit_api.demo.schemas import (
+    DemoAnswerOut,
+    DemoBusinessOut,
+    DemoOut,
+    DemoPassageOut,
+    DemoQuestionRequest,
+    DemoQuotaOut,
+)
+from askit_api.embeddings.base import EmbeddingError
+from askit_api.llm.base import LlmError
+
+logger = logging.getLogger(__name__)
+
+
+class DemoService:
+    """The public demo (plan, Phase 7): anyone signed in asks a demo business,
+    up to `questions_per_day` questions a day per account. A demo business is
+    public because of its mark, so nobody's ownership is checked (rules, 8)."""
+
+    def __init__(
+        self,
+        session: AsyncSession,
+        answers: AnswerService,
+        conversations: ConversationsService,
+        *,
+        rate_limiter: SlidingWindowRateLimiter,
+        questions_per_day: int,
+    ) -> None:
+        self._session = session
+        self._answers = answers
+        self._conversations = conversations
+        self._rate_limiter = rate_limiter
+        self._questions_per_day = questions_per_day
+
+    async def overview(self, user_id: str, now: datetime) -> DemoOut:
+        businesses = await BusinessService(self._session).list_demo()
+        used = await repository.count_questions(self._session, user_id, demo_day(now))
+        return DemoOut(
+            businesses=[
+                DemoBusinessOut(slug=business.demo_slug)
+                for business in businesses
+                if business.demo_slug is not None
+            ],
+            quota=self._quota(used, now),
+        )
+
+    async def ask(
+        self, user_id: str, client_ip: str | None, request: DemoQuestionRequest, now: datetime
+    ) -> DemoAnswerOut:
+        """Before the model, in the order of rules 17: the per-IP backup, then
+        the account's daily limit; the answer then applies the similarity
+        threshold. Raises RateLimitedError, DemoBusinessNotFoundError,
+        ConversationNotFoundError and DemoLimitReachedError, and EmbeddingError
+        or LlmError if a provider fails, after giving the question back."""
+        decision = self._rate_limiter.hit(client_ip or UNKNOWN_CLIENT, now)
+        if not decision.is_allowed:
+            raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
+        business = await BusinessService(self._session).find_demo(request.business)
+        if business is None:
+            raise DemoBusinessNotFoundError()
+        await bind_business(self._session, business.id)
+        if request.conversation_id is not None:
+            await self._conversations.check_conversation(
+                business.id, request.conversation_id, DEMO_CHANNEL
+            )
+
+        day = demo_day(now)
+        used = await repository.reserve_question(
+            self._session, user_id, day, self._questions_per_day
+        )
+        if used is None:
+            logger.info("demo_limit_reached")
+            raise DemoLimitReachedError(self._questions_per_day, next_reset(now), now)
+        # Committed before the answer, so a question asked at the same time
+        # already counts this one.
+        await self._session.commit()
+
+        try:
+            answer = await self._answers.answer(business.id, request.question, request.locale)
+        except (EmbeddingError, LlmError):
+            # A failure on Askit's side gives the question back.
+            await self._session.rollback()
+            await repository.give_back_question(self._session, user_id, day)
+            await self._session.commit()
+            raise
+
+        recorded = await self._conversations.record_message(
+            business.id,
+            request.conversation_id,
+            new_message(request.question, answer, None),
+            DEMO_CHANNEL,
+        )
+        _log_timings(recorded.message_id, answer)
+        return DemoAnswerOut(
+            conversation_id=recorded.conversation_id,
+            answerable=answer.answerable,
+            refusal_kind=refusal_kind(answer.refusal_reason),
+            answer=answer.answer,
+            language=answer.language,
+            passages=[
+                DemoPassageOut.model_validate(passage.model_dump(include=VISITOR_PASSAGE_FIELDS))
+                for passage in answer.passages
+            ],
+            quota=self._quota(used, now),
+        )
+
+    def _quota(self, used: int, now: datetime) -> DemoQuotaOut:
+        return DemoQuotaOut(
+            questions_per_day=self._questions_per_day,
+            questions_left=questions_left(used, self._questions_per_day),
+            resets_at=next_reset(now),
+        )
+
+
+def _log_timings(message_id: object, answer: DocumentsAnswer) -> None:
+    timings = answer.timings
+    logger.info(
+        "demo_answer_timings message_id=%s embedding_ms=%s search_ms=%s model_ms=%s total_ms=%s",
+        message_id,
+        timings.embedding_ms,
+        timings.search_ms,
+        timings.model_ms,
+        timings.total_ms,
+    )

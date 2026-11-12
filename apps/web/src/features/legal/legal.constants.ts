@@ -47,9 +47,9 @@ export type LegalDocumentId = keyof typeof LEGAL_SECTIONS;
 // its own date because the data policy's is the version people accept on the
 // waitlist: it must match DATA_POLICY_VERSION in the API.
 export const LEGAL_UPDATED_AT = {
-  terms: Date.UTC(2026, 10, 3),
-  privacy: Date.UTC(2026, 10, 10),
-  dataPolicy: Date.UTC(2026, 10, 3),
+  terms: Date.UTC(2026, 10, 12),
+  privacy: Date.UTC(2026, 10, 12),
+  dataPolicy: Date.UTC(2026, 10, 12),
   refunds: Date.UTC(2026, 10, 3),
 } as const satisfies Record<LegalDocumentId, number>;
 

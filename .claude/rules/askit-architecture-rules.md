@@ -339,11 +339,14 @@ class DocumentOut(BaseModel):
 
 - **Always** authenticate panel and demo requests by verifying the Clerk JWT against `CLERK_JWKS_URL`. The user id comes **only** from the verified token.
 - **Always** check, inside the service, that the business belongs to that user before reading or changing anything. Never trust a `user_id` or `business_id` sent by the client as proof of ownership.
+  - The one exception is a **demo business** (plan, Phase 7): anyone signed in may ask it, because the owner role marked it so (`businesses.demo_slug`, set only by `scripts/set_demo_business.py`). The demo finds it by that slug, never by an id, so a business that isn't marked can't be reached; it only asks, never reads or changes the business's data, and binds the business for Row-Level Security like any other request.
+  - **Until the Pro subscription (plan, Phase 8), the dashboard is only for the owners in `DASHBOARD_OWNER_IDS`** (plan, 7g). Every dashboard endpoint goes through `get_dashboard_owner`, before `get_current_business` creates or finds a business. Anyone else signed in gets 403 `DASHBOARD_NOT_AVAILABLE` and no business; the demo stays open to them.
 - **Always** authenticate widget and public-link requests with the business's **public key** plus the allowed-domains check (section 16). They never carry a Clerk token or a secret.
 - **Always** verify the signature of every webhook (Polar with `POLAR_WEBHOOK_SECRET`, Clerk if used) before parsing it, and process each event **idempotently** by its event id.
 - **Never** call the database from a router. Routers call services; services call repositories.
 - **Never** import an external SDK (OpenAI-compatible client for DeepSeek, Voyage, the S3 client for R2, Resend, Polar, Sentry) outside its own module (`llm/`, `embeddings/`, `storage/`, `email/`, `billing/`, `core/`). The rest of the code depends on the abstraction.
 - Endpoints that third parties call (webhooks) are the only ones without a user session; they still validate their input and log nothing of their content.
+- Two endpoints are called server to server with `INTERNAL_API_SECRET` instead of a session: the waitlist, which our web server calls, and the evaluation endpoint, which only exists in development (section 1). The evaluation endpoint takes the business it measures by id: the only place a `business_id` comes from the caller, which is why it never exists in production.
 
 ---
 
@@ -410,6 +413,7 @@ The app is bilingual: **everything a person sees exists in both languages** (pla
 
 - **Never** write user-facing text directly in a component, page, metadata, toast, email or endpoint. Web text lives in `messages/en.json` and `messages/es.json` and is read with next-intl.
 - **Always** add every new key to **both** files in the same commit. `check:i18n` fails if a key exists in one language and not the other, and it runs in the PR checklist.
+- **Always** add a namespace that a client component reads to its part's list in `src/i18n/client-namespaces.constants.ts`. Each layout sends the browser only the namespaces on its list (plan, 7i), so a missing one shows the key instead of the text; `client-namespaces.test.ts` checks the lists against the code.
 - **Always** use next-intl's formatters (or `Intl`) for dates, numbers, currency and plurals. Never concatenate translated fragments or build plurals by hand.
 - **Always** keep the locale in the URL for the landing and public pages (`/en`, `/es`, with `hreflang`). The panel uses the account's language; the widget and public link use the visitor's browser language.
 - **API texts that reach a person** (the bot's fixed messages from plan section 6, the contact-channel line, "chat not available", email templates) have an `en` and an `es` version and are chosen by an explicit `locale` parameter, never by guessing inside the function.
@@ -462,7 +466,10 @@ Askit is not a financial product, but it shows prices, costs per question and li
 - **Expected errors** (invalid format, scanned PDF without text, storage or question limit reached, spam block, unknown business, domain not allowed) are part of the contract, not crashes.
   - **Web:** server actions and services **return** them as values: `Result<T>`.
   - **API:** services raise a typed subclass of `AppError` with a stable `code`; one exception handler turns it into a 4xx JSON body `{ "error": { "code": "...", "params": {...} } }`.
-- **Unexpected errors** (bug, provider outage) are thrown, return a generic 500 without details, are caught by `error.tsx` on the web, and are reported to **Sentry** (web and API, set up before the public demo in Phase 7; until then, logged with ids only). Sentry is configured to send no request bodies, question text or document content.
+- **Unexpected errors** (bug, provider outage) are thrown, return a generic 500 without details, are caught by `error.tsx` on the web, and are reported to **Sentry** (web and API, since Phase 7h). Sentry is configured to send no request bodies, question text or document content.
+  - **What an event carries:** its type, stack, route and runtime. Never the exception's message, the request's headers, cookies, body or query string, the user, or local variables: the SDKs collect none of it, and a last filter in each app (`monitoring`) removes it if an integration adds it.
+  - **On Sentry's side**, the organization doesn't store IPs and drops the location it derives from them (`docs/DEPLOYMENT.md`, Sentry).
+  - **Only `core/monitoring.py` (API) and the web's Sentry setup** import the SDK.
 - **Never** leave an empty `except` / `catch`, a bare `except:`, or one that only prints.
 - **Always** tell the user what happened and what they can do, in plain language and in their language. Never a technical message or a stack trace. A rejected file names the file and lists the accepted formats (plan 10.3).
 
@@ -496,7 +503,7 @@ class StorageLimitReachedError(AppError):
   - The API sets that value per transaction with `SET LOCAL`, or `set_config(..., true)`, its form with bind parameters (never a plain `SET` or `set_config(..., false)`, which would leak to the next request through the connection pool). How it is wired: [ADR 0001](../../docs/adr/0001-business-scoped-sessions-for-rls.md).
   - The app connects with a database role that does **not** own the tables and cannot bypass RLS; migrations run with a separate owner role.
   - RLS never replaces the `business_id` filter in the query: both are required, and the isolation test checks each one on its own.
-  - Tables without `business_id` (accounts, waitlist, processed webhook events) are only reached by their own service.
+  - Tables without `business_id` (accounts, waitlist, processed webhook events, the demo's daily count per account) are only reached by their own service.
 
 ### Widget and public link
 
@@ -566,8 +573,10 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 - **Always**, when fixing a bug, first add the test that reproduces it.
 - Test names describe behavior: `test_question_to_restaurant_never_retrieves_clinic_chunks`, `it("shows the Spanish greeting when the browser is in Spanish")`.
 - **Never** call real DeepSeek or Voyage in unit tests; use fakes of `LlmProvider` / `EmbeddingProvider`. Real calls belong to `eval/`.
-- **Evals** (`eval/`, Phase 7): ~30 questions in English and Spanish (easy, ambiguous, unanswerable, off-topic, cross-business). Once there is a baseline, a PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
-  - The threshold is set from the **first measurement in Phase 7** and written here.
+- **Evals** (`eval/`, Phase 7): 36 questions in English and Spanish (easy, ambiguous, undocumented, off-topic, cross-business, follow-ups), judged by rules. A PR that changes prompts, chunking, top-k, threshold or models includes its eval result, and one that drops below the agreed threshold is not merged.
+  - **The threshold** (set from the first measurement, 2026-11-11): the run passes at least as many questions as the current baseline **minus one**, and all **8 suggested questions** of the demo pass. One question flipped between two identical runs, so a run that misses by one gets one more try before the PR is rejected.
+  - **The current baseline** is `eval/results/2026-11-11-answer-v3`: 35 of 36 (top-k 8, threshold 0.18, `deepseek-flash`, `answer.v3`). A PR that raises it updates this line. When the question set's rules change, `eval/rescore.py` scores the saved runs again, so the baseline and the new run are judged the same way.
+  - Rules don't catch everything: read the answers of the run, not only its score.
   - Evals run locally, and their result goes in the PR description.
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`) runs the checks of section 20 on every pull request and every push to `main`, with no secrets: the web with fake values, the API tests against the `apps/api/test-db` container. There a missing database fails the run instead of skipping its tests, and a third job checks that `schema.d.ts` matches the API's OpenAPI.
 
@@ -623,7 +632,7 @@ Rules from the Xtrakto version that depended on its stack were left open in v1. 
 | D11 | Limit boundaries | Daily limits reset at 00:00 UTC; monthly limit follows the Polar billing cycle | Same rule for everyone and simple to test; the monthly quota matches what was paid | 14 |
 | D12 | Package manager | The one already in the boilerplate (by its lockfile) | No churn on working setup | 20 |
 | D13 | Branch naming | `fase-1-design-system` stays; new branches `<type>/<phase>-<description>` | No renaming of in-flight work | 19 |
-| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement; CI once the repo has a remote (in place since Phase 6e, 2026-11-10) | No invented number; no CI without a remote | 18 |
+| D14 | Eval threshold and CI | Threshold from the first Phase 7 measurement (2026-11-11: the baseline minus one question, with the 8 suggested questions passing); CI once the repo has a remote (in place since Phase 6e, 2026-11-10) | No invented number; no CI without a remote; one question of margin for the noise measured between identical runs | 18 |
 | D15 | Global client state | No library | The four lower levels are enough | 11 |
 | D16 | How `eval/` runs configurations | Evaluation endpoint that exists only in development | Compares chunking, top-k and models through the real pipeline | 1 |
 | D17 | Ingestion library | Format libraries directly (pypdf, python-docx, python-pptx, openpyxl, stdlib csv), no LlamaIndex. PDF changed from pymupdf to pypdf on 2026-11-04 (ADR 0002) | Fewer dependencies, full control of chunk metadata and citations | 17 |

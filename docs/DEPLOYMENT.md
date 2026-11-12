@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI) and Phase 5 (DeepSeek). Polar, Resend and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek) and Phase 7 (Sentry, and Resend for the waitlist's launch email). Polar is added in the phase that uses it.
 
 ## Overview
 
@@ -13,6 +13,7 @@ This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudf
 | Railway | `apps/api` (FastAPI) | `https://api.askit.site` |
 | Neon | Postgres (project `askit`) | — |
 | Email forwarding | `hola@askit.site` → the owner's inbox | — |
+| Resend | Sending email from `hola@askit.site`: the waitlist's launch email | — |
 
 ```text
 browser ──► Vercel (askit.site) ──server action──► Railway (api.askit.site) ──► Neon
@@ -49,6 +50,22 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 
 **Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
 
+### The demo business (Phase 7)
+
+The public demo answers from a normal business of an account of Askit's own, marked as a demo business. Each branch has its own: in `dev`, the Clerk development account `la-terraza+clerk_test@example.com`; in `main`, a second account of the owner's, invited in Clerk's production instance.
+
+1. Sign in with that account, open the dashboard once (it creates the business) and upload La Terraza's documents from `eval/businesses/la-terraza/documents/`.
+2. Find the account's Clerk user id (Clerk dashboard → Users) and mark its business, as the owner role:
+
+```bash
+cd apps/api
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set_demo_business.py --owner-user-id user_xxx --slug la-terraza
+```
+
+`--clear` instead of `--slug` takes the mark off. The app role can't change it: only this script, as the owner.
+
+**Check:** `GET /demo` with any signed-in session lists `la-terraza`.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
@@ -76,9 +93,14 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 | `VOYAGE_API_KEY` | `pa-xxxxxxxx…` | Production key of the Voyage AI account, for embeddings (see Voyage AI below) | Yes |
 | `DEEPSEEK_API_KEY` | `sk-xxxxxxxx…` | Production key of the DeepSeek account, the LLM that writes the answers (see DeepSeek below) | Yes |
 | `DEEPSEEK_MODEL` | `deepseek-flash` | `deepseek-flash` or `deepseek-v4-pro`, the models whose price the API knows (plan, 10.3) | No |
-| `SIMILARITY_THRESHOLD` | `0.30` | How close a passage must be to the question (cosine similarity, between 0 and 1). If none reaches it, the fixed refusal goes out without calling the model (plan, section 6) | No |
+| `SIMILARITY_THRESHOLD` | `0.18` | How close a passage must be to the question (cosine similarity, between 0 and 1). If none reaches it, the fixed refusal goes out without calling the model (plan, section 6). Calibrated with the Phase 7 evaluation (`eval/results/`): it only stops what's clearly unrelated, so every question about the business reaches the model, which tells "not in the documents" from "off topic" | No |
+| `DEMO_QUESTIONS_PER_DAY` | `10` | Questions a signed-up account can ask the public demo per day; the count starts again at 00:00 UTC (plan, 10.3) | No |
+| `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and La Terraza's for the demo). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
+| `SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999379969` | DSN of Sentry's `askit-api` project (organization `carlos-a4`), where unexpected errors are reported without question text, document content or personal data (architecture rules, 15). Unset, nothing is sent | No |
+| `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
+| `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 
@@ -101,10 +123,23 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
 | `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
+| `NEXT_PUBLIC_SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999314432` | DSN of Sentry's `askit-web` project. A DSN is public by design. Unset, nothing is sent (see Sentry below) | Yes |
+| `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | `production` | What Sentry files the web's errors under (Preview: `preview`). `development` when unset | Yes |
+| `SENTRY_AUTH_TOKEN` | `sntrys_…` | Sentry organization token, used only while building to upload the source maps (then deleted from the deploy). Type **Secret**, Production only. Without it the build still works, with unreadable stack traces | No (secret) |
 
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
 **Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
+
+## Sentry (errors)
+
+- **Organization** `carlos-a4` (region US) with two projects: `askit-web` (Next.js) and `askit-api` (FastAPI), both of the team `carlos`. Created on 2026-11-11 (plan, 7h).
+- **What reaches it:** unexpected errors only, with their type, stack, route and runtime. Never an exception's message, a request's body, headers, cookies or query string, the user, or local variables: the SDKs are set to collect none of it (`src/lib/monitoring.ts` in the web, `askit_api/core/monitoring.py` in the API), and a last filter removes it if an integration adds it. No tracing, Replay or logs.
+- **Set once in Sentry's dashboard** (the SDKs can't do it), in Organization Settings > Security & Privacy, so it applies to both projects. Done on 2026-11-11:
+  - **Prevent Storing of IP Addresses** is on;
+  - the Advanced Data Scrubbing rule **`[Remove] [Anything] from [$user.geo.**]`** is in place: Sentry works out the city from the IP that sends the event, the visitor's for the web, even with IPs off.
+- **Source maps:** create an organization auth token (Settings > Auth Tokens) and set it as `SENTRY_AUTH_TOKEN` in Vercel (Production, Secret).
+- **Check after a deploy:** an error from each app shows in its project with environment `production`, and its event has no message, query string or `user.geo`.
 
 ## Clerk (dashboard sign-in)
 
@@ -112,8 +147,13 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 - **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
 - **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
 - **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
-  - **Invite-only** until Phase 8 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
-  - **Sign-in methods:** email, with a code or a password. Google is off: in production it needs the owner's own OAuth client from Google Cloud, so it comes back when the demo opens sign-ups (Phase 7).
+  - **Invite-only** until the close of Phase 7 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
+  - **Sign-in methods:** email, with a code or a password. Google stays off when sign-ups open (decided 2026-11-11, plan 7j): it needs the owner's own OAuth client from Google Cloud, and the privacy and data policies get a line about it before it's turned on.
+  - **When the demo opens sign-ups (close of Phase 7):**
+    - **Sign-up mode:** Public.
+    - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
+    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
+    - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
@@ -144,6 +184,7 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 - **Payment method:** required before production.
   - Without one, the account gets only 3 requests and 10,000 tokens a minute, too little for long documents.
   - With one (usage tier 1), `voyage-4` allows 2,000 requests and 8 million tokens a minute, and the free tokens still apply.
+- **Training opt-out** (before the demo opens, plan 7j): by default, Voyage may use what its API receives to train its models. Organization → Terms of Service → switch «Opted In» to «Opted Out» (it needs the payment method). Voyage then keeps no data, and the dashboard can't switch it back (legal@voyageai.com). The privacy and data policies say Askit asked for this. Done on 2026-11-12: the switch shows «Opted Out» and is locked.
 - **Keys** (Voyage dashboard → API keys), so each one can be revoked on its own:
   - one for development, in `apps/api/.env`;
   - one for production, in Railway, created at the close of Phase 4.
@@ -157,6 +198,7 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 The API writes each answer with DeepSeek, from the passages the search found (plan, Phase 5). Only the API calls DeepSeek; the web never holds its key.
 
 - **Account:** the owner's DeepSeek account (platform.deepseek.com). Prepaid: when the balance runs out, DeepSeek answers `402` and Test my bot shows its error until the balance is topped up. About USD 5 covers thousands of answers (plan, 10.3).
+- **Where and what for** (plan 7j): DeepSeek stores what it receives in China, and its privacy policy lists training its models among its purposes, with an opt-out. Before the demo opens, write to privacy@deepseek.com from the account's email asking it not to use the account's API data for training. The privacy and data policies say both things. Sent on 2026-11-12 from the account's email; DeepSeek's reply is pending.
 - **Model:** `DEEPSEEK_MODEL`, `deepseek-flash` by default. The API only accepts models whose price it knows (`askit_api.llm.pricing`); a price change means updating that table.
 - **Keys** (DeepSeek platform → API keys), so each one can be revoked on its own:
   - one for development, in `apps/api/.env`;
@@ -183,6 +225,10 @@ The API writes each answer with DeepSeek, from the passages the search found (pl
 | `CNAME` | `clkmail` | `mail.ghdm3w4uuhld.clerk.services` | Clerk's emails (codes, invitations) |
 | `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
+| `TXT` | `resend._domainkey` | The key Resend shows (`p=MIGfMA0…`) | Signature of the emails sent with Resend (DKIM) |
+| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure |
+| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path: the SPF of its emails |
+| `TXT` | `_dmarc` | `v=DMARC1; p=none;` | DMARC, in monitoring mode: it rejects nothing |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
 
@@ -192,7 +238,7 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 
 ## Email forwarding (`hola@askit.site`)
 
-`hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox, and nothing is sent from it yet. Sending (the launch email) is set up with Resend when the demo opens.
+`hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox. Sending from it goes through Resend (below), so replies to the launch email reach the owner here too.
 
 - **Service:** ImprovMX (free plan), account of the owner's Gmail. Domain `askit.site` with the catch-all alias `*@askit.site` → the owner's Gmail (covers `hola@`).
 - **Records in Hostinger:**
@@ -203,6 +249,35 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 | `MX` | `@` | 20 | `mx2.improvmx.com` |
 | `TXT` | `@` | — | `v=spf1 include:spf.improvmx.com ~all` |
 
-- The free plan only receives. Replying as `hola@askit.site` needs SMTP (ImprovMX Premium or Resend); when Resend is added for the launch email, its `include:` goes into this same SPF record (one SPF record per domain).
+- The free plan only receives. Replying by hand as `hola@askit.site` needs SMTP (ImprovMX Premium or Resend's).
+- Resend leaves these records alone: its emails use the return path `rsend.askit.site`, so the root keeps ImprovMX's MX and SPF. **Never add the MX on `@` that Resend offers under «Enable receiving»:** it would take `hola@askit.site` away from ImprovMX.
 
 **Check:** an email sent to `hola@askit.site` from another account arrives in the owner's inbox.
+
+## Resend (sending email)
+
+Askit sends one email for now: the waitlist's launch email, the day the demo opens (plan, 7k). Only the API's code sends it, through `scripts/send_launch_email.py`; the web never holds a Resend key.
+
+- **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
+- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `send`. Verified on 2026-11-12. Its DNS records are in the Hostinger table above.
+  - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
+  - **Receiving:** off. The root's MX stays ImprovMX's (above).
+- **Sender:** `Askit <hola@askit.site>` (`EMAIL_FROM`, the default). Replies reach the owner through the forwarding.
+- **Keys** (Resend → API Keys), permission «Sending access», domain `askit.site` only:
+  - `askit-dev`, in `apps/api/.env` (`RESEND_API_KEY`), for test sends;
+  - a production key, created at the close for the launch send and passed to that command only. The API's Railway service doesn't need one until it sends email itself (Phase 8's limit warnings).
+- **The launch send, at the close** (owner role, against Neon `main`, after `LANDING_MODE=live`):
+
+```bash
+cd apps/api
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" RESEND_API_KEY="re_…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --dry-run     # who is left, per language
+MIGRATIONS_DATABASE_URL="…" RESEND_API_KEY="…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --test-to <the owner's address>
+MIGRATIONS_DATABASE_URL="…" RESEND_API_KEY="…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --send        # up to 100; run again the next day for more
+```
+
+- **Deliverability:** the first test (2026-11-12) passed SPF and DKIM but landed in Gmail's spam: the domain had just started sending. It was marked as not spam in the owner's account. Before the real send, a new test shows where it lands.
+
+**Check:** `--test-to` reaches the inbox in Spanish and English, «firmado por: askit.site» in Gmail's details; after `--send`, Resend's Emails page shows them delivered and `--dry-run` says nobody is left.

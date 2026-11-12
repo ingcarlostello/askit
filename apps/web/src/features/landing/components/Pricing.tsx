@@ -3,7 +3,8 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { buttonStyles } from "@/components/ui/Button";
 import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
-import { CTA_HREF, SECTION_IDS } from "../landing.constants";
+import { SECTION_IDS } from "../landing.constants";
+import { ctaHref } from "../landing.helpers";
 import { SectionHeading } from "./SectionHeading";
 
 // Big number with the currency code small beside it, in each locale's order:
@@ -35,6 +36,7 @@ function Price() {
 
 export function Pricing({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.pricing");
+  const locale = useLocale();
   const format = useFormatter();
   const includes = [
     t("includes.documents", { mb: PRO_PLAN.storageMb, formats: PRO_PLAN.fileFormats }),
@@ -74,7 +76,7 @@ export function Pricing({ mode }: { mode: LandingMode }) {
               </li>
             ))}
           </ul>
-          <a href={CTA_HREF[mode]} className={buttonStyles({ ink: true, size: "lg" })}>
+          <a href={ctaHref(mode, locale)} className={buttonStyles({ ink: true, size: "lg" })}>
             {t(`cta.${mode}`)}
             <ArrowUpRight size={16} aria-hidden />
           </a>

@@ -2,8 +2,10 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import "../globals.css";
@@ -65,7 +67,8 @@ export default async function LocaleLayout({
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-canvas text-body text-fg">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* Each part's layout sends its own messages; this one, the error page's. */}
+        <ClientMessages namespaces={CLIENT_NAMESPACES.root}>{children}</ClientMessages>
         {/* Page views only: the Hobby plan doesn't record custom events. */}
         <Analytics />
       </body>

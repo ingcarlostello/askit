@@ -3,9 +3,9 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "@/i18n/navigation";
 import { SIGN_IN_PATH } from "./auth.constants";
 
-// The signed-in owner's Clerk id. Anyone else is sent to the sign-in page in
+// The signed-in person's Clerk id. Anyone else is sent to the sign-in page in
 // their language. Clerk treats a session with pending tasks as signed out.
-export async function requireOwner(locale: string): Promise<string> {
+export async function requireSignedIn(locale: string): Promise<string> {
   const { userId } = await auth();
   if (!userId) {
     return redirect({ href: SIGN_IN_PATH, locale });

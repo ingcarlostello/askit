@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { QUESTION_MAX_LENGTH } from "@/components/chat/chat.constants";
 import { routing } from "@/i18n/routing";
-import { ANSWER_MODES, QUESTION_MAX_LENGTH } from "./test-bot.constants";
+import { ANSWER_MODES } from "./test-bot.constants";
 
 // The same rules as the API's TestQuestionRequest, checked before calling it.
 export const askQuestionSchema = z.object({

@@ -32,3 +32,5 @@ class WaitlistEntry(Base):
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     policy_version: Mapped[str] = mapped_column(String(20))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # When the launch email went out (plan, 7k): empty until then. It goes once.
+    launch_email_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

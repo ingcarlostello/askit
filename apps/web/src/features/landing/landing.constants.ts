@@ -1,11 +1,5 @@
 import type { LandingMode } from "@/lib/env";
 
-// Where each call to action goes: the waitlist form before launch, the demo after.
-export const CTA_HREF: Record<LandingMode, string> = {
-  waitlist: "#waitlist",
-  live: "/demo",
-};
-
 export const SECTION_IDS = {
   top: "top",
   features: "features",
@@ -29,4 +23,9 @@ export const SAMPLE_STATS = {
 // The laptop mockup draws the app at this size and scales it to fit.
 export const APP_SCREEN = { width: 1280, height: 800 } as const;
 
-export const FAQ_ITEMS = ["notInDocs", "files", "privacy", "website", "cost", "data"] as const;
+// The waitlist's questions about cost and data give way to the demo's once
+// the landing goes live, when the waitlist form is gone.
+export const FAQ_ITEMS = {
+  waitlist: ["notInDocs", "files", "privacy", "website", "cost", "data"],
+  live: ["notInDocs", "files", "privacy", "website", "demoCost", "demoData"],
+} as const satisfies Record<LandingMode, readonly string[]>;

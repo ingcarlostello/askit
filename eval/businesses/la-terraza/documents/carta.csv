@@ -1,0 +1,24 @@
+Plato,Categoría,Descripción,Precio,Vegetariano,Vegano,Alérgenos
+Ensalada de la huerta,Entradas,Lechugas de la finca con tomate y queso campesino,24.000,Sí,No,lácteos
+Empanadas de pipián,Entradas,Tres empanadas de papa y maní con ají de la casa,14.000,Sí,Sí,maní
+Patacones con hogao,Entradas,Plátano verde frito con hogao de tomate y cebolla,16.000,Sí,Sí,ninguno
+Ceviche de camarón,Entradas,Camarón en limón con cebolla morada y cilantro,32.000,No,No,mariscos
+Trucha ahumada,Entradas,Trucha de la región ahumada en casa con tostadas,28.000,No,No,pescado / gluten
+Ajiaco santafereño,Sopas,Sopa de tres papas con pollo y mazorca. Alcaparras y crema de leche aparte,32.000,No,No,lácteos
+Crema de ahuyama,Sopas,Ahuyama asada con jengibre y crema de leche,18.000,Sí,No,lácteos
+Risotto de hongos,Platos fuertes,Arroz arborio con hongos de temporada y queso parmesano,36.000,Sí,No,lácteos
+Lasaña de berenjena,Platos fuertes,Berenjena con salsa de tomate y bechamel de almendras,34.000,Sí,Sí,gluten / almendras
+Bowl de vegetales asados,Platos fuertes,Quinua con vegetales asados y aguacate en salsa de ajonjolí,30.000,Sí,Sí,ajonjolí
+Bandeja de la casa,Platos fuertes,Frijoles y arroz con chicharrón y carne molida. Lleva huevo frito y arepa,42.000,No,No,huevo
+Salmón a la parrilla,Platos fuertes,Salmón con puré de papa criolla y espárragos,48.000,No,No,pescado / lácteos
+Lomo al trapo,Platos fuertes,Lomo de res asado en sal y envuelto en tela. Con papas rústicas,52.000,No,No,ninguno
+Pollo en salsa de coco,Platos fuertes,Pechuga en salsa de coco con arroz con coco,38.000,No,No,ninguno
+Torta de zanahoria,Postres,Con nueces y glaseado de queso crema,12.000,Sí,No,gluten / huevo / lácteos / nueces
+Flan de coco,Postres,Flan casero con caramelo,10.000,Sí,No,huevo / lácteos
+Brownie con helado,Postres,Brownie de chocolate tibio con helado de vainilla,14.000,Sí,No,gluten / huevo / lácteos
+Salpicón de frutas,Postres,Frutas de temporada picadas en jugo de sandía,9.000,Sí,Sí,ninguno
+Limonada de coco,Bebidas,Limón con leche de coco,10.000,Sí,Sí,ninguno
+Jugo natural,Bebidas,Mango o mora o lulo o maracuyá. En agua o en leche,7.000,Sí,No,lácteos si es en leche
+Café de origen,Bebidas,Taza de café de la región,5.000,Sí,Sí,ninguno
+Cerveza artesanal,Bebidas,Rubia o roja de una cervecería local,12.000,Sí,Sí,gluten
+Copa de vino de la casa,Bebidas,Tinto o blanco,18.000,Sí,Sí,sulfitos

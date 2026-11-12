@@ -9,6 +9,7 @@ from httpx import AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from askit_api.chat.constants import ANSWER_PROMPT
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 
@@ -78,7 +79,7 @@ async def test_a_test_question_is_stored_with_its_answer_and_usage(
     )
     assert (message["model"], message["prompt_version"], message["llm_calls"]) == (
         "deepseek-flash",
-        "answer.v2",
+        ANSWER_PROMPT,
         1,
     )
     assert (message["input_tokens"], message["output_tokens"]) == (1000, 100)

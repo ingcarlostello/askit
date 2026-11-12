@@ -1,10 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ChatColumns } from "@/components/chat/ChatColumns";
+import { SourcesAside } from "@/components/chat/SourcesAside";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { countReadyDocuments, listSuggestedQuestions } from "../test-bot.service";
-import { SourcesAside } from "./SourcesAside";
-import { TestBotColumns } from "./TestBotColumns";
 import { TestBotTitle } from "./TestBotTitle";
 import { TestChat } from "./TestChat";
 
@@ -20,7 +20,7 @@ export async function TestBotOverview() {
     content = <LoadError message={t("loadError")} retryLabel={t("retry")} />;
   } else if (result.value === 0) {
     content = (
-      <TestBotColumns
+      <ChatColumns
         chat={
           <Card aria-labelledby="test-chat-title" className="flex flex-col gap-5">
             <div className="flex flex-col gap-1">
@@ -41,7 +41,7 @@ export async function TestBotOverview() {
             />
           </Card>
         }
-        sources={<SourcesAside view={null} />}
+        sources={<SourcesAside namespace="testBot" view={null} />}
       />
     );
   } else {

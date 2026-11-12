@@ -1,13 +1,14 @@
 import "server-only";
 import { hasLocale } from "next-intl";
+import { askErrorKey } from "@/components/chat/chat.helpers";
+import type { AskError } from "@/components/chat/chat.types";
 import { routing } from "@/i18n/routing";
 import { apiGet, apiPostAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
 import { ANSWER_TIMEOUT_MS, SUGGESTIONS_TIMEOUT_MS } from "./test-bot.constants";
-import { askErrorKey } from "./test-bot.helpers";
 import type { AskQuestionInput } from "./test-bot.schemas";
-import type { AskError, TestAnswer } from "./test-bot.types";
+import type { TestAnswer } from "./test-bot.types";
 
 const SIGNED_OUT: ApiError = { code: "UNAUTHORIZED" };
 

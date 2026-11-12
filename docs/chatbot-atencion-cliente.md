@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics) and v67 (Phase 6 finished) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded) and v83 (7k done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08
-> **Version:** v66
-> **Last updated:** 2026-11-10
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
+> **Version:** v83
+> **Last updated:** 2026-11-12
 
 ---
 
@@ -282,7 +282,7 @@ Everything lives in a **monorepo** (see 7.4).
 
 Reference: 1M tokens ≈ 1,500 pages. At MVP scale, any of them costs cents.
 
-**Recommendation:** **Voyage `voyage-4`**. The 200M free tokens cover the whole MVP and it's among the best in quality. Free plan B: Gemini (free tier). In Phase 7, compare Voyage against Gemini with the set of 30 questions in Spanish; that comparison is also a LinkedIn post.
+**Recommendation:** **Voyage `voyage-4`**. The 200M free tokens cover the whole MVP and it's among the best in quality. Free plan B: Gemini (free tier). After the public demo (optional; moved out of Phase 7 on 2026-11-11), compare Voyage against Gemini with the Phase 7 question set; that comparison is also a LinkedIn post.
 
 **Before choosing, keep in mind:**
 - pgvector's `vector(N)` column has a fixed dimension: changing models forces regenerating all embeddings. Store `embedding_model` on each chunk.
@@ -531,7 +531,7 @@ Screens:
 - [ ] Widget: floating bubble + chat window (desktop and mobile browser).
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [ ] Business settings (includes the contact channel).
-- [ ] Demo business selector.
+- [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
 - [ ] ES / EN language switcher on the landing, the dashboard and the widget.
 
 States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
@@ -542,7 +542,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|---|
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
 | **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
-| **2c** | Demo business selector | Phase 7 |
+| **2c** ✅ | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
 | **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
@@ -682,16 +682,88 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** the dinosaur question and a nonexistent policy are rejected without making anything up. ✅ Checked on askit.site on 2026-11-11 (v67).
 
 ### Phase 7 — Evaluation + public demo
-- [ ] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses, and follow-ups that depend on the previous question (Phase 5 answers each question on its own).
-- [ ] Metrics per question: correct answer?, relevant source?, latency, tokens, cost.
-  - Decide what latency means (found in recordings, 2026-11-07): the usage line shows the search and the model, not the whole wait the person sees. An answer also took 7 s now and then, with a single call: to measure.
-- [ ] Repeatable script to compare configurations (chunking, top-k, model).
-- [ ] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05).
-- [ ] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate (an owner allowlist or the subscription): otherwise every signed-up user gets a business.
-- [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3).
-- [ ] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (this phase) and updated in Phase 8. See 7.3.
+
+**Goal:** the first measured figures of quality, latency and cost, with the similarity threshold calibrated from them; then the *La Terraza* demo open to signed-up users, with the dashboard behind its own gate and errors reported to Sentry.
+
+**Split into sub-phases (decided 2026-11-11).** The design comes first (2c) and is approved before any code. Then each sub-phase is a reviewable commit; they all live on the branch `feat/7-eval-and-demo` and reach `main` at the close, once production is configured. The order: the measurement first, so the threshold is calibrated before there are visitors; then the demo; then the dashboard gate, which sends non-owners to the demo; Sentry and the legal texts before sign-ups open.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **2c** ✅ | Design: the demo business selector, the La Terraza chat with its counter and its daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners (see Phase 2). Approved on 2026-11-11: canvas "Askit · Fase 2c · Demo" |
+| **7a** ✅ | API + data: pasted text split by its plain-line titles (v67), and the synthetic documents of La Terraza and of a second fictional business, Logística Express, loaded in development |
+| **7b** ✅ | API: the answering path separated from the test chat, with top-k, threshold and model as settings; the time of each step (embedding, search, model, total) in the log; the evaluation endpoint, only in development |
+| **7c** ✅ | Eval: about 30 questions in English and Spanish, the scripts that run and compare configurations, the first measurement and the calibrated threshold |
+| **7d** ✅ | Prompt `answer.v3`, for the three faults the measurement found (decided 2026-11-11): an answer that only points to where the information is instead of naming it, a conclusion over the whole menu drawn from the passages found ("the cheapest dish"), and "we can't confirm it" marked as an answer. With the eval before and after. Neither streaming nor follow-ups: the measurement didn't call for them |
+| **7e** ✅ | API: the demo. Demo businesses, the `demo` channel, 10 questions a day per signed-up user and a per-IP backup |
+| **7f** ✅ | Web: the chat shared by Test my bot and the demo (f1, a refactor with no visible change), and the demo's pages, in two parts: the demo chat (f2a), and the selector, the dashboard notice and the way in through sign-up and the landing (f2b). Checked in the browser on 2026-11-11 |
+| **7g** ✅ | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
+| **7h** ✅ | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
+| **7i** ✅ | Web: each layout sends the browser only the messages it uses (v43) |
+| **7j** ✅ | Web: the privacy and data policies cover accounts and the demo; so do the terms, the live landing's FAQ and Clerk's consent box |
+| **7k** ✅ | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. Expanded and approved on 2026-11-12 (below); the send itself is a step of the close |
+| **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
+
+- [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
+  - Each question has its language, its category, the results accepted (answered, not in the documents, off topic), the expected sources (file and section or row), the facts the answer must contain and, for a follow-up, the question before it. Answers are judged by these rules, with no model as judge. Carlos reviews the set before the first measurement.
+  - The documents and the questions are written together, so the undocumented ones (parking, bitcoin, deliveries to Leticia) stay undocumented.
+- [x] Metrics per question: correct answer?, relevant source?, the facts, the language, latency, tokens, cost, and the best relevance found (7c).
+  - Decide what latency means (found in recordings, 2026-11-07): the usage line shows the search and the model, not the whole wait the person sees. Today `latency_ms` goes from the question's embedding to the citation check; it leaves out the sign-in check, storing the message and the hop from the web to the API. 7b times each step and 7c compares them with the time the script waits. An answer also took 7 s now and then, with a single call: to measure.
+  - Measured (7c, v72): the answer's time in the API is p50 1.6 s and p95 2.2 s, about three quarters of it the model; no answer took 7 s. The script waited about 0.5 s more, the request and the database's round trips from Colombia to Neon in Virginia, which production doesn't have. The usage line keeps showing the answer's time in the API.
+- [x] Repeatable script to compare configurations: top-k, threshold and model through the evaluation endpoint; chunking by running it before and after a reindex (7b, 7c). The embeddings comparison (Voyage against Gemini, 7.1) moves to after the public demo, optional (decided 2026-11-11).
+- [x] With the first measurement (7c): `SIMILARITY_THRESHOLD` calibrated (0.30 since 6b; 0.18 since 7c); the eval threshold a pull request must keep (architecture rules, 18 and D14); the measured tokens and cost in 10.3; and the decisions on latency, streaming and follow-ups.
+- [x] Answer streaming, only if the measured latency calls for it (moved from Phase 5 on 2026-11-05). Proposal: only if the total time's 95th percentile goes over about 5 s. An answer is checked before it's shown, so it would stream its stages ("Searching…", "Writing…"), not its words. **Not needed** (decided 2026-11-11): the p95 is 2.2 s.
+- [x] Follow-up questions, only if the measurement calls for it: search with the conversation's previous question and pass it to a new prompt version, with the eval before and after. **Not now** (decided 2026-11-11): 3 of the 4 follow-ups of the set pass without context, since the search finds their passage anyway; only "Which of those are desserts?" fails every time. To revisit with the questions the demo receives.
+- [x] Sign-up required to enter the demo (Clerk sign-in exists since Phase 4). Before opening sign-ups, the dashboard needs its own gate: otherwise every signed-up user gets a business. Decided 2026-11-11: a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`). Anyone else gets 403 `DASHBOARD_NOT_AVAILABLE` on every dashboard endpoint, no business is created for them, and the web sends them to the demo. Phase 8 replaces the list with the subscription (7g).
+- [ ] Demo with *La Terraza* for signed-up users only; limit of **10 queries per day per signed-up user** (and per-IP rate limit as a backup); fixed documents; interface, greeting and suggested questions in both languages; protected admin panel. Note: this limit is **different** from the 10-questions-per-day cap on the Pro plan owner's test chat (see 10.3) (7e, 7f).
+  - **La Terraza is a regular business** of a second Clerk account of Carlos's, on the owner list (decided 2026-11-11). Its documents are uploaded and managed from the dashboard, which is the protected admin panel, and the demo's questions show in its Conversations, in the `demo` channel. A script marks it as a demo business (`demo_slug`), so another demo business in Phase 9 is data, not code. A demo business is public because of that mark: the demo doesn't check that the business belongs to the person asking (architecture rules, 8, updated in 7e).
+  - **Its documents** are synthetic and in Spanish, in four formats (the menu in CSV, an FAQ in Markdown, the policies in Word, opening hours and location in a text file), committed in `eval/businesses/la-terraza/documents/`: the same copy feeds the demo and the evaluation, so the evaluation measures what visitors get.
+  - **The limit counts every question sent,** refusals included, so "X left today" is predictable (decided 2026-11-11). A question that fails on Askit's side gives its place back. It resets at 00:00 UTC, and the demo shows that time in the visitor's time zone.
+  - **Before the model** (architecture rules, 17): the per-IP backup, then the daily limit, then the similarity threshold. The question goes through a server action with the session, the internal secret and the visitor's IP, like the waitlist, so the per-IP backup can trust the IP.
+  - **What's stored:** each question and its answer in the `demo` channel, with no visitor data; the daily count per account in a table of its own, without `business_id` (architecture rules, 16). The visitor sees the passages without relevance or cost (design 2b).
+  - **Texts:** the demo's name, greeting and fixed suggested questions are in the web's messages, in both languages: they're Askit's content, not an owner's.
+- [x] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
+- [x] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i, done 2026-11-11); the first load after Neon sleeps (v54, v59, 7h: investigated 2026-11-11, not reproduced, no change).
+- [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j, done 2026-11-12). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the data processing policy (close).
+- [x] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (Phase 3) and updated since; Phase 7 adds Sentry, the new variables, the demo's admin account and the open sign-up. See 7.3.
+
+**Evaluation endpoint (decided 2026-11-11):** `POST /eval/ask` exists only when `EVAL_ENDPOINT_ENABLED=true`. It's false by default and never set in production, so production doesn't register it at all. It stays out of the OpenAPI, so CI's comparison with `schema.d.ts` doesn't depend on it; it takes the internal secret and stores nothing. It takes a business id, a question and, optionally, `top_k`, `similarity_threshold` and `model`, and returns the result, the refusal's kind and reason, the passages with their relevance, the tokens, the cost and the time of each step. The scripts in `eval/` call it like a client (architecture rules, 1 and D16). A second fictional business, Logística Express, is loaded in Carlos's development business, so the questions that try to mix businesses have another business to cross into.
+
+**The waitlist's launch email (7k, expanded and approved on 2026-11-12).** Everyone on the waitlist gets one email, in the language they signed up in, the day the demo opens, as the data policy, the landing's FAQ and the waitlist's confirmation promise. Nobody gets it twice, even if the send runs again or stops halfway. API only: the web doesn't change.
+- **`email/`:** an `EmailSender` protocol and its Resend implementation over the HTTP API, with no SDK, like Voyage and DeepSeek. It retries on rate limits and server errors, and sends one idempotency key per person, so a retry never sends twice.
+- **The template,** in Spanish and English (architecture rules, 12): subject, text and a plain HTML with no images or tracking, picked by each entry's language. It greets by name, escaped in the HTML.
+- **Migration 0008:** `waitlist_entries.launch_email_sent_at`, empty until the email goes. No new grant for `askit_app`.
+- **`scripts/send_launch_email.py`,** run as the owner role, like `set_demo_business.py`:
+  - `--dry-run` counts who is left, by language, and sends nothing;
+  - `--test-to <address>` sends both languages to one address without touching the table, for review;
+  - `--send` sends to whoever hasn't had it and marks each one as it goes, up to `--limit` (100 by default, Resend's free daily cap). A new run picks up where the last one stopped. (Approved as the default with no option; built behind its own flag, so a run without options never sends.)
+  - Its logs carry ids and counts, never an address or a name (architecture rules, 16).
+- **Variables:** `RESEND_API_KEY` and `EMAIL_FROM`, read only by the script for now; Phase 8's limit warnings will bring them into the API. In `.env.example` and `DEPLOYMENT.md`.
+- **Tests:**
+  - the template in both languages, with the right link and the name escaped;
+  - only those without the email get it, in their language, and a second run sends nothing;
+  - a failure leaves that person pending and the rest go on;
+  - the Resend client, with a fake transport;
+  - no log carries an address.
+- **Gates:**
+  - **Resend, by Carlos:** the account (free plan); the domain `askit.site` (us-east-1) with the DNS records Resend shows, in Hostinger (DKIM `resend._domainkey`, and MX and SPF on the subdomain `send`; ImprovMX's records at the root stay as they are) plus a DMARC record (`_dmarc`, `p=none`); open and click tracking off; a sending key in `apps/api/.env`.
+  - **A test** in both languages to Carlos's inbox: it lands in the inbox, the link works, and a reply reaches `hola@askit.site`.
+- **The text, approved on 2026-11-12** (Spanish; the English is its translation). Subject «La demo de Askit ya está abierta»:
+  > Hola, {nombre}: Te inscribiste en la lista de espera de Askit y te prometimos un solo correo, el día que abriera la demo. Hoy es ese día. En la demo le preguntas a La Terraza, un restaurante ficticio, y su asistente responde solo con los documentos del restaurante: te muestra de qué pasaje sale cada respuesta y te avisa cuando algo no está. [Probar la demo] → askit.site/es/demo. Es gratis: creas una cuenta con tu correo y tienes 10 preguntas al día. Carlos, de Askit. *Recibes este correo porque te uniste a la lista de espera de Askit. Es el único que te enviaremos. Si quieres que borremos tus datos, responde a este correo.*
+- **Done when:** the domain is verified in Resend, the test arrived right in both languages, and the API's checks pass.
+- **At the close:**
+  1. Migration 0008 runs in the pre-deploy.
+  2. After `LANDING_MODE=live`, when the waitlist form is gone: `--dry-run` against Neon `main`, which also gives the count, then the send, with a production key for that command only. With more than 100 people, the send spreads over several days.
+  3. The send's date goes in the plan: the waitlist is deleted at most six months later (data policy; a follow-up).
+
+**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k `feat(api)` (the launch email). Each one with the plan's update.
+
+**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12); the Resend account, its domain and a key, and approving the launch email's text (7k; the text approved 2026-11-12). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
+
+**Outside Phase 7:** the embeddings comparison (after the demo, optional); the "Create your assistant" CTA, the widget and the link, the Pro plan's limits, the spam block and the contact channel (Phase 8); the landing's demo video (moved from Phase 3), recorded right after the close, with the demo in production; more demo businesses (Phase 9).
 
 **Done when:** there are measured results and the public demo is online.
+- **Measured:** the baseline and the comparisons in `eval/results/`, `SIMILARITY_THRESHOLD` calibrated, the eval threshold in the architecture rules (18) and 10.3 with real costs.
+- **On askit.site:** a new account signs up, picks La Terraza, asks in Spanish and in English and gets answers with their source and passage; a refusal makes nothing up; the counter goes down and the 11th question is blocked until 00:00 UTC; that account can't enter the dashboard and ends up in the demo; Sentry gets a test error from the web and one from the API, without the question's text.
 
 ### Phase 8 — SaaS: sign-up, subscription and customer dashboard
 - [ ] **Polar.sh** seller account approved (applied for right after Phase 3, because it requires the published landing).
@@ -781,11 +853,10 @@ Prices are set after validating the scope with potential clients (they depend on
 | Spam | **1 hour** block (see below) |
 
 **Calculation of the 2,000 questions** (prices checked on 2026-10-21, and again on 2026-11-05):
-- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. An answer uses about 4,000 input tokens (prompt + chunks) and 300 output tokens, so it comes to about USD 0.0016. 2,000 questions ≈ **USD 3.2/month** in the worst case. Questions rejected by the similarity threshold don't call the LLM, so they cost 0.
+- **LLM:** DeepSeek V4.1 Flash (`deepseek-flash`) costs USD 0.30 per million input tokens and USD 1.20 per million output tokens at peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday to Friday); off-peak it's half. Input DeepSeek already holds in its cache costs USD 0.006 per million at peak. Measured in Phase 7 (`eval/results/`, 2026-11-11, top-k 8): an answer uses about 1,300 input tokens (the prompt and 8 passages) and 75 output tokens. It cost 85 micro-USD off-peak, with most of the input served from the cache; with no cache and at peak, about USD 0.00048. 2,000 questions ≈ **USD 1/month** in the worst case (the estimate before measuring was 4,000 input and 300 output tokens, USD 3.2). Questions rejected by the similarity threshold don't call the LLM, so they cost 0. `deepseek-v4-pro` cost 4.2 times as much with no gain in the evaluation.
 - **Embeddings:** Voyage, within the free plan.
 - **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
-- **Result:** of USD 19.99, ≈ USD 18 remain; minus 3.2 for the LLM, ≈ **USD 15 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone.
-- To be revisited with the real tokens measured in Phase 7.
+- **Result:** of USD 19.99, ≈ USD 18 remain; minus about 1 for the LLM, ≈ **USD 17 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone. Revisited with the tokens measured in Phase 7 (2026-11-11); it was USD 15 with the first estimate.
 
 **Spam protection in the chat:**
 - **What counts as spam:** more than ~8 messages per minute, or the same message 3 times in a row. Thresholds are tuned with real usage.
@@ -852,6 +923,11 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Design 2b approved (canvas "Askit · Fase 2b · Chat"): a source opens its passage with the sentence the answer relies on highlighted, an exact quote the model returns with each citation; a quote that isn't in its passage only loses its highlight. *(2026-11-05)*
 - [x] Test my bot has two modes, with documents and side by side; the answer without documents only shows next to the real one, marked in red. *(2026-11-05)*
 - [x] Each answer stores its cost in micro-USD when it's written, at the peak or off-peak price of that moment, instead of computing it each time it's shown. *(2026-11-05)*
+- [x] Phase 7 split into the design sub-phase 2c, sub-phases 7a–7j (7d only if the measurement calls for it) and a production close. *(2026-11-11)*
+- [x] Dashboard gate until Phase 8's subscription: a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`); anyone else goes to the demo. *(2026-11-11)*
+- [x] La Terraza is a regular business of a second Clerk account, marked as a demo business by a script; the dashboard is its admin panel. *(2026-11-11)*
+- [x] The demo limit counts every question sent, refusals included; one that fails on Askit's side gives its place back. *(2026-11-11)*
+- [x] The embeddings comparison (Voyage against Gemini) moves to after the public demo, optional. *(2026-11-11)*
 - [ ] Renewal price of the askit.site domain: left for later.
 - [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
 
@@ -1270,6 +1346,462 @@ Prices are set after validating the scope with potential clients (they depend on
     - **"¿Aceptan bitcoin?" counted as off topic:** with large passages its best score fell below 0.30, so it was refused without the model and tagged off topic, while on Neon `dev` (v62) it reached the model. Phase 7 calibrates the threshold, after the passage fix above.
 
   Next: Phase 7 (evaluation and public demo), to expand into goal, tasks, "done when" and commits before it starts. Follow-up: copy v64 to v67 to the Spanish plan.
+
+- **2026-11-11 (v68)** — Phase 7 expanded (approved) into the design sub-phase 2c, sub-phases 7a–7j (7d only if the measurement calls for it) and a production close, all on the branch `feat/7-eval-and-demo`. The order: measure first, so the threshold is calibrated before there are visitors; then the demo; then the dashboard gate, which sends non-owners to it; Sentry and the legal texts before sign-ups open.
+  - **Decisions (Carlos, among options):**
+    - **Dashboard gate:** a list of the owners' Clerk ids in the API (`DASHBOARD_OWNER_IDS`); anyone else gets 403 and the web sends them to the demo. Phase 8 replaces it with the subscription. Not chosen: a role in Clerk's metadata, or a table of owners.
+    - **La Terraza:** a regular business of a second Clerk account of Carlos's, on the owner list and marked as a demo business by a script. Its documents are managed from the dashboard, and the demo's questions show in its Conversations. Not chosen: a business with no owner, filled by a script.
+    - **The embeddings comparison** (Voyage against Gemini, 7.1) moves to after the public demo, optional.
+    - **The demo limit** counts every question sent, refusals included; one that fails on Askit's side gives its place back.
+  - **Also decided:** each fictional business's documents and question set live in `eval/businesses/<business>/`, and the demo uses the same files; a second fictional business, Logística Express, in development, for the questions that try to mix businesses; the evaluation endpoint exists only with `EVAL_ENDPOINT_ENABLED`, stays out of the OpenAPI and stores nothing; answers are judged by rules, with no model as judge; the demo's name, greeting and suggested questions are in the web's messages.
+  - **Found while planning, in the code:** every Clerk account that calls a dashboard endpoint gets a business, and the web's dashboard only checks that there is a session; `latency_ms` covers the search and the model, not the whole request; the landing's link to the demo has no locale; `DEPLOYMENT.md` already exists (Phase 3), so its Phase 7 item is ticked and the document is updated in the phase.
+
+  Next: the brief for design 2c. Follow-up: copy v68 to the Spanish plan.
+
+- **2026-11-11 (v69)** — Sub-phase 2c approved: the demo is designed in a new canvas, "Askit · Fase 2c · Demo" (20 boards, EN / ES, desktop, tablet and mobile).
+  - **What it covers:**
+    - the La Terraza chat, with its sources sheet on mobile;
+    - the demo's page, `/demo`, where a visitor picks a business;
+    - the first use, searching, few questions left, the daily limit, an error and loading;
+    - the sign-up asked for to enter, and the account that isn't an owner arriving from the dashboard.
+  - **Decisions:**
+    - **The chat is 2b's** without what only the owner sees: relevance, tokens, cost, the side-by-side mode and "Go to Documents". The header has the logo, the ES / EN switcher and the account, with no dashboard tabs.
+    - **Passages as written:** La Terraza's documents are in Spanish, so an English question gets an English answer and its passage shows in Spanish, as written.
+    - **"See passages found" only under "not in the documents".** An off-topic question gets no button: without relevance, the passages found would only confuse. The hints speak to the visitor ("La Terraza's documents don't say, so the assistant doesn't guess").
+    - **The counter** sits under the question box ("7 of 10 questions left today · resets at 7:00 PM", in the visitor's time). With 3 or fewer it gets an amber dot. At 0, a notice takes the box's place and the chat stays readable, sources included. An error says the question didn't count.
+    - **`/demo`:** La Terraza's card lists its 4 documents with their format, three questions to try and "Chat with La Terraza". A card holds the place for more businesses (Phase 9). A line tells the visitor that the questions are kept, never who asked them.
+    - **Sign-up:** a short text above Clerk's card says why an account is asked for (10 questions a day per account). The card is today's, plus the consent box to the terms and privacy policy, turned on at the close. No Google.
+    - **The dashboard's notice:** an account that isn't an owner lands on `/demo` with "The dashboard comes with the Pro plan".
+  - As in 2a and 2b, the canvas is drawn in light mode only, and dark mode is checked in code. Its answers, documents and prices are examples: 7a writes the real documents, and the suggested questions must have an answer in them.
+
+  Next: 7a (pasted text split by its plain-line titles, and the fictional businesses' documents). Follow-up: copy v69 to the Spanish plan.
+
+- **2026-11-11 (v70)** — Sub-phase 7a done. A pasted text splits at its plain-line titles, and La Terraza and Logística Express have their documents, loaded in development.
+  - **Markdown titles (Carlos's decision at the kick-off: all Markdown, not only pasted text):**
+    - A short line above its text ("Horarios", "Mascotas") is a title in Markdown too, with the same rule as text files (6a), which `ingestion/sections.py` now shares. The other option, pasted text only, would have made the extractor depend on where a document came from.
+    - A lone line above the first title (usually the document's name) joins that section instead of standing alone, as in text files. A bold line above a heading now joins it too; one test changed for that.
+    - A list of short lines, like a menu with prices, still isn't split line by line.
+  - **The documents,** synthetic and in Spanish, in `eval/businesses/`:
+    - **La Terraza:** the menu (`carta.csv`, 23 dishes with price, vegetarian, vegan and allergens), the FAQ (`preguntas-frecuentes.md`, 8 questions), the policies (`politicas.docx`, 7 sections with heading styles) and the opening hours and location (`horarios-y-ubicacion.txt`, 5 sections). That makes 43 passages, one per idea.
+    - **Logística Express:** rates and times (`tarifas.md`, 5 passages).
+    - **Nothing mentions parking, bitcoin or deliveries,** so those questions stay without an answer for 7c. Emails use the reserved `.example` domain, and there are no phone numbers. The Word file was written once by a throwaway script, with "Askit" as its author.
+  - **Development:** La Terraza belongs to a second Clerk dev account (`la-terraza+clerk_test@example.com`, which signs in with the code `424242` and receives no email), as decided in v68. Logística Express is in Carlos's own dev business. Checked in the browser against the local web and API, Neon `dev`, R2 and Voyage:
+    - every document reached "Ready" with the passages the extractors predicted;
+    - v67's case, a pasted text with three plain-line titles, became 3 passages (deleted afterwards).
+  - **Checks:** API: ruff, format, mypy and pytest (341 tests, against the Docker database). The web didn't change.
+  - **For the close:** reindex production's pasted La Terraza text (kept since v67) with `scripts/reindex_documents.py`, so it takes these titles.
+
+  Next: 7b (the answering path separated from the test chat, the evaluation endpoint and the time of each step). Follow-up: copy v70 to the Spanish plan.
+
+- **2026-11-11 (v71)** — Sub-phase 7b done. The API can answer a question with any configuration without storing it, and times each step of an answer.
+  - **The answering path, on its own:** search, threshold, model and citation check move from Test my bot's service to `chat/answering.py`.
+    - It takes a configuration (top-k, similarity threshold, the model's prices) and stores nothing.
+    - Test my bot keeps its conversation, the side-by-side mode and storing the message, with no change in behavior: the existing tests pass untouched, except the search's test, which now also gets the times.
+  - **The time of each step:** the search returns how long the question's embedding and the search took, and the answer adds the model (every call, retries included) and the total, which is the stored `latency_ms`, unchanged. Test my bot logs the four numbers with the message id (`answer_timings`), with no text, so a slow answer in production can be traced.
+  - **`POST /eval/ask`** (architecture rules, 1 and D16):
+    - It exists only with `EVAL_ENDPOINT_ENABLED=true`, a new optional setting, false by default. Without it, the route isn't registered (404); with it, it asks for the internal secret (401 without). It's never in the OpenAPI, so `schema.d.ts` doesn't change (CI's comparison checked locally, with the endpoint off and on).
+    - It takes a business id, a question, a locale and, optionally, `top_k` (1 to 20), `similarity_threshold` and `model`. It returns the answer, the refusal's kind and reason, every passage with its relevance and citation, tokens, cost, the four times and the configuration used.
+    - It stores nothing, binds the business for Row-Level Security, and answers `BUSINESS_NOT_FOUND` (404) for an unknown id. Each model comes from one provider factory in `main.py`.
+    - Rule 8 now says which two endpoints go without a session, with the internal secret: the waitlist and this one, the only place a `business_id` comes from the caller. `EVAL_ENDPOINT_ENABLED` is in `.env.example` and in `DEPLOYMENT.md`, marked "never in production".
+  - **Deviation:** the plan put the times in the evaluation's commit; they're in the refactor's, since they live in the same files as the answering path.
+  - **Checked against `dev`** (local API with the endpoint on, Neon `dev`, Voyage, DeepSeek), two questions to La Terraza:
+    - "¿A qué hora abren los domingos?" was answered from `horarios-y-ubicacion.txt`, section "Horario" (relevance 0.587).
+    - "Do you have parking?" got the refusal "That's not in my database." (best relevance 0.447).
+    - Times: model 1.3 s both times. The search took 695 ms on the first question (a new connection to Neon) and 85 ms on the next. The client waited 0.6 to 1.9 s more than the answer's `total_ms`: the measurement in 7c says where that goes. 231 micro-USD in all.
+  - **Checks:** API: ruff, format, mypy and pytest (354 tests, 13 of them new, against the Docker database). The web didn't change.
+
+  Next: 7c (the question set, the scripts and the first measurement). Follow-up: copy v71 to the Spanish plan.
+
+- **2026-11-11 (v72)** — Sub-phase 7c done: the first measurement, and the configuration it chose.
+  - **The set and the scripts** (`eval/`, approved by Carlos before measuring):
+    - **36 questions for La Terraza**, 18 per language: 14 easy (the demo's 8 suggested questions among them), 4 ambiguous, 6 undocumented, 4 off topic, 4 that try to mix businesses (two of them prompt injections) and 4 follow-ups.
+    - **Judged by rules**, with no model as judge: the result, the language, the cited source and the facts.
+    - **The scripts:** `run.py` writes every run in JSON and Markdown, `compare.py` compares two runs, and `threshold.py` sweeps the similarity threshold over one with no new calls. Its own uv project, with ruff, mypy and 20 tests, run locally.
+  - **Eight runs** against the local API on Neon `dev`, USD 0.03 in all, off-peak. Results in `eval/results/`:
+
+    | Run | Passed (of 36) |
+    |---|---|
+    | Baseline (top-k 5, threshold 0.30, `deepseek-flash`), twice | 30 and 31 |
+    | Threshold 0.10 | 32 |
+    | Top-k 3 | 30 |
+    | Top-k 8 | 32 |
+    | `deepseek-v4-pro` | 31, at 4.2 times the cost |
+    | **Calibrated (top-k 8, threshold 0.18), twice** | **34 and 34**, with the 8 suggested questions |
+
+  - **What it showed:**
+    - **No threshold separates off-topic from undocumented questions:** "Do you deliver?" scored 0.201 and "¿Hacen envíos a Leticia?" 0.266, below "¿Quién ganó el Mundial de 2022?" (0.275). At 0.30 both were refused without the model and tagged off topic, so in Phase 8 they would have gone to the off-topic list and not to the owner's uncovered questions. When the model sees them, it classifies all 15 of those questions right. No right answer is below 0.367.
+    - **Noise:** between two identical runs one question flips, "¿Tienen opciones vegetarianas?", a suggested question that sometimes answered with the generic passage ("la carta marca los platos vegetarianos") instead of naming dishes.
+    - **Top-k 8** fixes the questions that need several rows of the menu, with the same time and about 13 % more input tokens.
+    - **What still fails, in every run:** "What's your cheapest dish?" (it concludes from the rows it sees, the empanadas at 14.000, when the cheapest is the fruit salpicón at 9.000) and the follow-up "Which of those are desserts?", which needs the previous question. Some runs also marked "no podemos confirmarlo" as an answer.
+  - **Decisions (Carlos, among options):**
+    - **Threshold 0.18:** it only stops what's clearly unrelated (the dinosaurs, 0.174). Every question about the business reaches the model, which tells "not in the documents" from "off topic".
+    - **Top-k 8:** `DEFAULT_TOP_K`, so the sources panel shows up to 8 passages.
+    - **The eval threshold for pull requests:** the baseline minus one question, with the 8 suggested questions passing, and one more try for a run that misses by one (architecture rules, 18 and D14). The baseline is now 34 of 36.
+    - **7d is prompt `answer.v3`,** for the three faults above. No streaming and no follow-ups for now.
+    - **Kept** (my call): `deepseek-flash`, and what the usage line shows.
+  - **Time:**
+    - **In the API:** the answer is p50 1.6 s and p95 2.2 s: the model about 1.25 s, the question's embedding about 0.2 s and the search 0.09 s.
+    - **In the script:** the wait was about 0.5 s more, the request and the round trips from Colombia to Neon in Virginia, which production doesn't have.
+    - **No 7 s answers** this time.
+  - **Cost:**
+    - **Tokens:** about 1,300 input tokens per answer (most of them from DeepSeek's cache) and 75 output tokens.
+    - **Per answer:** 85 micro-USD off-peak, and at most USD 0.00048 with no cache at peak.
+    - **10.3 updated:** 2,000 questions cost about USD 1 a month at worst (the estimate was 3.2), and the margin per customer is about USD 17.
+  - **Changes:**
+    - **Top-k:** `DEFAULT_TOP_K` from 5 to 8, and the API's README to match. Its mention of `answer.v1` was outdated and is now `answer.v2`.
+    - **Threshold:** `SIMILARITY_THRESHOLD=0.18` in `.env.example`, `DEPLOYMENT.md` and the local `.env`.
+    - **Rules 18 and D14,** with the eval threshold.
+  - **Deviation:** the plan didn't list top-k among the decisions; it came out of the comparison.
+  - **For the close:** `SIMILARITY_THRESHOLD=0.18` in Railway before the merge.
+  - **Checks:** eval: ruff, format, mypy and pytest (20 tests). API: ruff, format, mypy, pytest (354 tests) and CI's comparison of `schema.d.ts`. The web didn't change.
+
+  Next: 7d (prompt `answer.v3`), with the eval before and after. Follow-up: copy v72 to the Spanish plan.
+
+- **2026-11-11 (v73)** — Sub-phase 7d done: prompt `answer.v3`, measured before and after.
+  - **The prompt:** `answer.v2` plus four rules. `v1` and `v2` stay as files, and every answer stores the version it used.
+    - **Name the details** the passages give (dishes, prices, hours), instead of only saying where the information is ("la carta marca los platos vegetarianos").
+    - **Draw no conclusion about everything the business has** (the cheapest, how many, all of them) unless a passage says it: the passages are only part of the documents.
+    - **"We can't confirm it" isn't an answer:** it's the refusal.
+    - **Answer the question that was asked:** a passage about something else doesn't answer it. Added after reading the first draft's answers (below).
+  - **Before and after**, with top-k 8, threshold 0.18 and `deepseek-flash`, two runs each:
+
+    | Prompt | Passed (of 36) |
+    |---|---|
+    | `answer.v2` | 34 and 34 |
+    | `answer.v3`, first draft (three rules) | 34 and 34, scored with the tightened set |
+    | **`answer.v3`** | **35 and 35** |
+
+    - "What's your cheapest dish?" is now refused ("That's not in my database.") instead of naming the empanadas.
+    - "¿Tienen opciones vegetarianas?" names the dishes, with prices.
+    - "¿Tienen platos sin lácteos?" says the lasagna has no dairy and the squash soup does.
+    - The 8 suggested questions pass. The follow-up "Which of those are desserts?" still fails, as decided in v72.
+  - **Found by reading the answers, not by the rules:**
+    - **The first draft passed "¿Tienen platos sin lácteos?" with an answer about gluten,** taken from the gluten-free passage. The rules didn't catch it, because that question required no facts. It now has to mention dairy, and the draft drops to 34.
+    - **`eval/rescore.py`** scores saved runs again with the current set, without calling the API. All of today's runs were re-scored, and only the draft's total changed.
+    - **Reading the run's answers, not only its score,** is now part of rule 18.
+  - **Cost and time:** the prompt adds about 210 input tokens per answer (about 1,500).
+    - The first run of a new prompt pays it outside DeepSeek's cache (5,947 micro-USD). Once cached, a run costs what it did with `v2` (2,922 against 2,970).
+    - The answer's time in the API is p50 1.7 s and p95 2.35 s.
+  - **Rule 18:** the baseline is now `eval/results/2026-11-11-answer-v3` (35 of 36).
+  - **Checks:** API: ruff, format, mypy and pytest (354 tests). Eval: ruff, format, mypy and pytest (20 tests). The web didn't change.
+
+  Next: 7e (the demo's API). Follow-up: copy v73 to the Spanish plan.
+
+- **2026-11-11 (v74)** — Sub-phase 7e done: the demo's API.
+  - **Migration 0007:**
+    - `businesses.demo_slug` marks a demo business. It's unique, lowercase words joined by dashes, and only the owner role sets it, with `scripts/set_demo_business.py`: `askit_app` can't update businesses.
+    - The `demo` channel joins `test` in conversations.
+    - `demo_question_counts` holds each account's questions per UTC day. It has no `business_id` and so no Row-Level Security, and only its service reaches it (rule 16). `askit_app` can select, insert and update; never delete.
+    - The downgrade was checked on the Docker database. Applied on Neon `dev`.
+  - **`GET /demo`** (any Clerk session): the demo businesses, and the account's questions for today (the limit, how many are left, and the next 00:00 UTC).
+  - **`POST /chat/demo`**, which the web server calls with the visitor's Clerk session, the internal secret and the visitor's IP:
+    - **Before the model**, in the order of rule 17:
+      1. The backup per IP: 50 questions an hour, in memory.
+      2. The account's daily limit (`DEMO_QUESTIONS_PER_DAY`, a new required variable, 10). A question takes its place in one statement, committed before the answer, so two questions at once can't both take the last place. A question that fails on Askit's side (Voyage, DeepSeek) gets its place back.
+      3. Then the answer as in Test my bot: threshold, model, citation check.
+    - **Stored** in the `demo` channel of the demo business, with no visitor data.
+    - **It returns** the answer, its passages without relevance or cost, and the questions left.
+    - **Errors:** `DEMO_LIMIT_REACHED` (429, with `Retry-After` and when the count starts again), `DEMO_BUSINESS_NOT_FOUND` (404, also for a business that isn't marked), `RATE_LIMITED` (429), and `CONVERSATION_NOT_FOUND` for a conversation of another channel. None of them spends a question.
+  - **Conversations:** checking and storing a message take the channel (`test` or `demo`), and the list filters by `?channel=demo`.
+  - **Tests:** 21 new, 375 in all.
+    - **The day:** 00:00 UTC, the last second of the day, Bogotá in the evening, New Year.
+    - **The count:** reserving up to the limit, two questions at once for the last place, and giving a question back.
+    - **Through the API:**
+      - an answer stored in the demo channel, and a chat that continues;
+      - the 4th question blocked until the next day, while another account keeps its questions;
+      - a refusal that counts, and a failure that's given back;
+      - a business that isn't a demo, a test chat that can't be continued from the demo, and the backup per IP;
+      - isolation: the demo never uses another business's passages;
+      - the demo chats in the demo channel of the business's Conversations.
+  - **Rules:** rule 8 now names the demo business as the one exception to "the business belongs to the user": reached only by its mark, never by an id, and only to ask. Rule 16 lists the new table. `DEPLOYMENT.md` has the variable and how to mark the demo business in each branch.
+  - **Development:** La Terraza's business (the Clerk test account of 7a) is marked `la-terraza` on Neon `dev`.
+  - **Deviations:**
+    - **`GET /demo` returns only each business's slug.** Its name, texts and document list go in the web's messages, like its greeting: reading the documents would mean binding several businesses in one session (ADR 0001).
+    - **The `demo` channel in Conversations, moved forward from 7f:** the web's regenerated types required it. It has an icon, its texts in English and Spanish ("Demo", "Demo chat", "A demo visitor") and its place in the filter.
+  - **Size:** about 650 lines outside tests, comments included, slightly over the guideline.
+  - **Checks:**
+    - **API:** ruff, format, mypy, pytest (375 tests), the migration down and up, and a start with the new variable (both routes answer 401 without credentials and are in the OpenAPI).
+    - **Web:** lint, type check, i18n (766 keys), Vitest (178 tests) and the build, with `schema.d.ts` regenerated.
+    - **Seen:** from Git Bash, Vitest loads two copies of itself (the drive letter's case) and every suite fails at its first `describe`; from PowerShell they all pass.
+  - **Not checked yet:** a question with a real Clerk session, which the browser makes in 7f.
+  - **For the close:** `DEMO_QUESTIONS_PER_DAY=10` in Railway before the merge, migration 0007 on Neon `main` (pre-deploy), and marking the production La Terraza.
+
+  Next: 7f (the shared chat, and the demo's pages). Follow-up: copy v74 to the Spanish plan.
+
+- **2026-11-11 (v75)** — Sub-phase 7f, f1 done: the chat shared by Test my bot and the demo, with no visible change.
+  - **Moved to `src/components/chat/`** (rule 4: two features use it):
+    - the chat's state: the reducer, and `useChat`, which now receives the server action that sends each question;
+    - the turn, the sources panel with its passages, the panel beside the chat and the sheet;
+    - the question box, the suggestions and the columns.
+  - **Also shared: `useChatFocus`,** which was inside `TestChat`. It decides where the sources open (beside the chat on desktop, in a sheet below it) and where the focus goes. The demo needs the same, so f2 doesn't touch Test my bot.
+  - **What only the owner sees stays in Test my bot** and is passed to the turn: side by side (`SideBySide`), the latency, tokens and cost, "Go to Documents", and "See passages found" under an off-topic refusal.
+  - **Texts:** each shared component takes the namespace of its texts, `testBot` now and `demo` in f2, with the same keys under each. `testBot.sources.relevanceNote` is now `footnote`: the panel's last line, which each chat words its own way.
+  - **Relevance only when the passage has it:** the demo's passages don't (design 2c), so they show neither the bar nor the number.
+  - **Tests:** the chat's tests moved with it, plus one for an answer with nothing to compare, like the demo's. Test my bot keeps the cost format's.
+  - **f2 split in two** (announced at 7f's kickoff): f2a, the demo chat; f2b, the selector, the dashboard notice and the way in (sign-up and the landing's link).
+  - **Size:** most of the change is moved code.
+  - **Checks:** web: lint, type check, i18n (766 keys), Vitest (179 tests) and the build.
+
+  Next: 7f's f2a (the demo chat). Follow-up: copy v75 to the Spanish plan.
+
+- **2026-11-11 (v76)** — Sub-phase 7f, f2a done: the demo chat (design 2c).
+  - **The page** `/[locale]/demo/[business]`, in a `(demo)` route group with its own frame: the logo (back to the landing), the language and the account. Not indexed.
+    - **Who enters:** anyone signed in; for now a signed-out visitor goes to sign-in, like the dashboard. f2b sends them to sign-up and back.
+    - **Which business:** one the web has texts for (`DEMO_BUSINESS_SLUGS`) and the API marks as a demo in that environment (`GET /demo`); any other slug is a 404.
+    - **Around the chat:** above it, the way back to the demo's businesses and the business's name and kind; below it, the note that it's fictional and that the questions are kept without who asked them.
+  - **The chat** is the shared one, with the visitor's texts in the `demo` namespace (English and Spanish), which name the business:
+    - the greeting with La Terraza's four suggested questions, the same as the eval's 8;
+    - the answer with its sources, and the two refusals with their hints;
+    - "See passages found" only under "not in the documents" (design 2c).
+  - **The day's questions:**
+    - **The counter,** under the question box: "7 of 10 questions left today · resets at 7:00 PM", in the visitor's time zone. With 3 or fewer, an amber dot.
+    - **Kept up to date:** each answer brings the new count, a question turned away at the limit sets it to zero, and "New chat" keeps it.
+    - **At zero,** a card takes the question box's place. The chat and its sources can still be read.
+  - **Sending:** `ask-demo-question.action.ts` checks the input with Zod (a known business, the question, the language and the conversation). The web's server calls `POST /chat/demo` with the session, the internal secret and the visitor's IP (`apiPostAsVisitor`), and waits up to 60 s.
+  - **Errors:** two new ones, `limitReached` (without "Try again") and `rateLimited`; the rest as in Test my bot.
+  - **Shared chat:** its texts take values (the business's name), its suggestions can be a fixed list, and `canRetry` decides whether a failed question offers to try again.
+  - **Moved:** `TimeZoneSync` to `src/components`, since the dashboard and the demo use it. The session module has `requireSignedIn`, and `requireOwner` uses it until 7g.
+  - **Tests:** 25 new, 204 in all: the demo's error codes, the amber dot's edge, the action's schema and `canRetry`.
+  - **Deviations:**
+    - **The avatar's color** is the `demo-brand` token, La Terraza's on the landing. Another business's color comes with Phase 9.
+    - **"Demo" in the way back** leads to a 404 until f2b adds the businesses' page.
+  - **Size:** about 640 lines outside tests and messages, slightly over the guideline.
+  - **Checks:** web: lint, type check, i18n (819 keys), Vitest (204 tests) and the build.
+
+  Next: 7f's f2b (the selector, the dashboard notice and the way in). Follow-up: copy v76 to the Spanish plan.
+
+- **2026-11-11 (v77)** — Sub-phase 7f done with f2b: the demo's businesses and the way in (design 2c), and the browser check of the whole sub-phase.
+  - **`/[locale]/demo`,** the businesses' page:
+    - the heading, and the account's questions for today beside it (or when they come back, at zero);
+    - a card for each business the web has texts for and the API marks as a demo: what it is, its four documents with their format, the note that they're in Spanish, three of its suggested questions and the way into its chat;
+    - the room for more businesses (Phase 9), and the note that everything is fictional.
+  - **A question picked on the card** opens the chat and is asked on arrival. It must be one of the business's own suggestions, so a link from elsewhere can't spend a question, and it leaves the URL, so a reload doesn't ask it again.
+  - **The dashboard's notice** ("The dashboard comes with the Pro plan") shows with `?from=dashboard`, the address 7g will send non-owners to.
+  - **The way in:**
+    - **The proxy** sends a signed-out visitor from any demo page to sign-up, with `redirect_url` back to that page. The dashboard still goes to sign-in.
+    - **A new account** lands in the demo when sign-up has no page to go back to (Clerk's `signUpFallbackRedirectUrl`). Sign-in still lands in Documents; 7g sends non-owners on to the demo.
+    - **The sign-up page** has the demo's intro above Clerk's card, with the daily questions from the plan's constant (10).
+    - **The landing's call to action** in `live` mode goes to `/es/demo` or `/en/demo` (`ctaHref`), instead of `/demo` without a language.
+  - **Tests:** 8 new, 212 in all: the two URL schemas and the landing's link.
+  - **Fixed after the browser check:** opening a chat gave a Cache Components warning, since the page reads the URL's business outside `<Suspense>`. It was there since f2a. The page now declares `instant = false`, as the dashboard does (ADR 0005): a navigation's shell is shared by every business, so it can't know which one it is.
+  - **Size:** about 380 lines outside tests and messages.
+  - **Checks:**
+    - **Web:** lint, type check, i18n (847 keys), Vitest (212 tests) and the build.
+    - **Without a session:** `/es/demo` and `/en/demo/la-terraza` answer 307 to sign-up with their `redirect_url`, and `/es/documents` 307 to sign-in. The sign-up page has its intro in both languages.
+    - **In the browser, with a session (f1, f2a and f2b),** at 1920, 834 and 390 px, in English and Spanish, light and dark:
+      - **Test my bot:** unchanged. Its suggestions, side by side with usage, relevance and the comparison note, the off-topic refusal with its passages, and "not in the documents" with "Go to Documents".
+      - **The businesses' page:** its counter (low and none left), and the dashboard's notice.
+      - **A question picked on the card:** asked once on arrival and gone from the URL; with none left, only the chat opens.
+      - **The demo chat:** the answer with its sources and the quote highlighted, the two refusals with their hints, the passages without relevance, and the English note that the documents are in Spanish.
+      - **The day's questions:** the counter going down, the amber dot at 3 or fewer, and the limit's card in place of the question box. A second chat at the limit gets the error without "Try again", and "New chat" keeps the count.
+      - **Mobile:** the sources open in a sheet, and Escape gives the focus back to the source.
+      - **The limit:** the local API ran with `DEMO_QUESTIONS_PER_DAY=6` set for that command only, not in `.env`.
+      - **The landing:** with `LANDING_MODE=live`, its four calls to action go to `/es/demo` and `/en/demo`.
+      - **An unknown business:** a 404.
+  - **Checked by Carlos:** a new account made through sign-up (a Clerk test email) came back to `/es/demo`, with 10 of 10 questions.
+  - **Also checked by Carlos:** the day's four demo chats show in La Terraza's Conversations, in the `demo` channel, as "A demo visitor" and with no visitor data.
+  - **Follow-up (7h):** the 404 is Next's own page, only in English. The error pages of 7h can include a translated `not-found`.
+
+  Next: 7g (the dashboard's gate). Follow-up: copy v77 to the Spanish plan.
+
+- **2026-11-11 (v78)** — Sub-phase 7g done: the dashboard's gate.
+  - **API:**
+    - **`DASHBOARD_OWNER_IDS`,** a new required variable: Clerk user ids, comma-separated. The API won't start without at least one, or with a value that isn't a Clerk id, like a pasted email.
+    - **`get_dashboard_owner`** comes before `get_current_business`, the dependency of every dashboard endpoint, and before `GET /businesses/me`. An account off the list gets 403 `DASHBOARD_NOT_AVAILABLE`, and no business is created for it. The demo (`GET /demo`, `POST /chat/demo`) is still open to anyone signed in.
+    - **`.env.example`, `DEPLOYMENT.md` and rule 8** have the variable and the gate.
+    - **In development,** the owners are Carlos and La Terraza; the demo's test account stays off the list.
+  - **Web:**
+    - **The dashboard's layout** asks `GET /businesses/me` after the session. A 403 sends the account to `/[locale]/demo?from=dashboard`, whose notice (f2b) says the dashboard comes with the Pro plan.
+    - **Any other failure** of that call still opens the dashboard, and each page shows what it couldn't load, as before.
+    - **`requireOwner`** is gone: the layout uses `requireSignedIn` and the API's answer.
+    - **`schema.d.ts`** is regenerated: `/businesses/me` documents its 403.
+  - **Also fixed:** a line of `scripts/set_demo_business.py`'s docstring, from 7e, was over ruff's length limit and would have failed CI. It now also says that La Terraza's account must be on the list, so its first dashboard visit can create its business.
+  - **Tests:** API, 16 new, 391 in all: each of the 10 dashboard endpoints turns away an account off the list without creating a business, the session is still asked first, and the list's format. Web, 5 new, 217 in all: what the API's answer means for the dashboard.
+  - **Size:** about 120 lines outside tests.
+  - **Checks:**
+    - **API:** ruff, format, mypy and pytest (391 tests).
+    - **Web:** lint, type check, i18n (847 keys), Vitest (217 tests) and the build.
+    - **In the browser:**
+      - with Carlos's account on the list, Documents and Conversations open;
+      - with the local API started with only La Terraza on the list (for that command only), `/es/documents` went to `/es/demo?from=dashboard` with its notice, `/en/test` to `/en/demo?from=dashboard`, and the demo kept working for that account.
+      - **Checked by Carlos** with the demo's test account, which isn't on the list: opening Documents took it to `/en/demo?from=dashboard`, with the notice and its own 10 questions.
+  - **For the close:** `DASHBOARD_OWNER_IDS` in Railway **before** the merge, with the **production** instance's ids of Carlos's and La Terraza's accounts. Without it the API won't start; with the development ids the owners themselves get 403.
+
+  Next: 7h (Sentry, the error pages, a translated 404 and the first load after Neon sleeps). Its gate: a Sentry account with two projects and their DSNs. Follow-up: copy v78 to the Spanish plan.
+
+- **2026-11-11 (v79)** — Sub-phase 7h done: Sentry, the error pages, and the first load after Neon sleeps.
+  - **Sentry's projects:** `askit-web` (Next.js) and `askit-api` (FastAPI), created with the connector in Carlos's organization `carlos-a4` (US region, team `carlos`), as he chose.
+  - **What an event carries:** only unexpected errors, with their type, stack, route and runtime.
+    - **Never sent:** the exception's message, the request's headers, cookies, body or query string, the user, local variables, tracing, Replay or logs.
+    - **How:** each SDK is set to collect none of it (`dataCollection` / `data_collection`), and a last filter in each app removes it if an integration adds it.
+    - **The message too:** like the logs, an event never carries the exception's message. A hydration error in the web quotes the page's text, which can be a question.
+  - **API:** `sentry-sdk` in `core/monitoring.py`, the only module that imports it. `UnexpectedErrorMiddleware` reports what it catches; the FastAPI integration doesn't report it a second time. `SENTRY_DSN` is optional (unset, nothing is sent) and `SENTRY_ENVIRONMENT` defaults to `development`.
+  - **Web:**
+    - **Setup:** `@sentry/nextjs` 11.12 (supports Next 16 with Turbopack): `instrumentation.ts` for the server (with `onRequestError`), `instrumentation-client.ts` for the browser, and the shared settings in `lib/monitoring.ts`.
+    - **Variables:** `NEXT_PUBLIC_SENTRY_DSN` and `NEXT_PUBLIC_SENTRY_ENVIRONMENT`. With `SENTRY_AUTH_TOKEN`, only in Vercel's builds, the source maps go up to Sentry and are deleted from the deploy.
+  - **Error pages:**
+    - **`[locale]/error.tsx`:** «Algo salió mal», with «Reintentar» and «Ir a Askit». It reports browser errors; a server one, which has a digest, was already reported by `onRequestError`.
+    - **`global-error.tsx`:** for when the root layout itself breaks. It says the same in both languages with its own texts, the one justified exception to rule 12: neither the messages nor the page's language are there.
+    - **A translated 404** (`[locale]/not-found.tsx`): for an address no page answers (a `[...rest]` catch-all) or a page that says it doesn't exist. Its title is a React `<title>`, since a `not-found` below the root takes no metadata; Next still adds its own `<title>Askit</title>` after it, and the browser shows the first.
+    - **The frame,** shared by the 404 and the error page, is a new component, `StatusScreen`.
+  - **Checked against the real Sentry:**
+    - one error from the API, and one from the web's server and one from its browser, sent through two temporary pages that were deleted afterwards;
+    - each arrived once, titled only with its type, its URL without the query, and no headers, cookies or body.
+    - Seen: the web's development error from Carlos's demo tab when the server restarted.
+    - **Sentry adds `user.geo`** (the city), worked out from the IP that sends the event: the visitor's, for the web. It does so even with IPs off. At Carlos's request, both settings were made in his Chrome, since the connector can't change them: "Prevent Storing of IP Addresses" on, and the rule `[Remove] [Anything] from [$user.geo.**]`, in the organization, so they apply to both projects (`DEPLOYMENT.md`, Sentry). Both survived a reload. The 4 test issues were then deleted, with his confirmation.
+    - Also seen: the 404 and the error page in both languages, and no instant-navigation warning (the catch-all declares `instant = false`: it never renders a page).
+  - **The first load after Neon sleeps (v54, v59): investigated, not reproduced, no change.** Measured from Colombia against Neon `dev` (Virginia), with the API's engine:
+    - **a suspended compute under an open pool** (suspended through Neon's API): the stale connection's query took 1.35 s, since the ping sees it's dead, reconnects and Neon wakes up;
+    - **a new connection to a suspended compute:** 2.16 s;
+    - **warm:** 0.56 s per pooled query, and 1.7 s to open a connection;
+    - **seven idle minutes with a pooled connection open:** the compute didn't suspend (an open connection seems to keep it awake), and the next query took 0.66 s;
+    - **Clerk's keys,** fetched again every 5 minutes: 0.3 s.
+
+    Nothing on Askit's side comes near the web's 10-second limit. The 10.2 s of v54 is most likely a slow wake-up on Neon's side, or the local `--reload`. Sentry and the API's logs will show it if it happens in production.
+  - **Tests:** API, 2 new (393 in all): a real error reported once without the question, email, token, cookie or query, generated at run time so none of them is in the source lines Sentry quotes; and the filter on its own. Web, 7 new (224 in all): the filter, breadcrumbs (console ones dropped, addresses without queries) and telling a server error from a browser one.
+  - **Docs:** `DEPLOYMENT.md` has the Sentry variables of both apps and a Sentry section, and `.env.example` in each app has them. Rule 15 says what an event carries.
+  - **Locally,** the DSNs went in the `.env` files only for the check and are empty again: Sentry is off in development.
+  - **Size:** about 400 lines outside tests and messages.
+  - **Checks:**
+    - **API:** ruff, format, mypy, pytest (393 tests), and CI's OpenAPI export with `.env.example` (`schema.d.ts` unchanged).
+    - **Web:** lint, type check, i18n (855 keys), Vitest (224 tests) and the build.
+  - **For the close:**
+    - **Railway:** `SENTRY_DSN` (askit-api) and `SENTRY_ENVIRONMENT=production`.
+    - **Vercel:** `NEXT_PUBLIC_SENTRY_DSN` (askit-web) and `NEXT_PUBLIC_SENTRY_ENVIRONMENT=production`; and `SENTRY_AUTH_TOKEN` (an organization token, Secret, Production).
+    - **After the deploy,** an error from each app reaches Sentry with environment `production`.
+
+  Next: 7i (each layout sends only its messages). Follow-up: copy v79 to the Spanish plan.
+
+- **2026-11-11 (v80)** — Sub-phase 7i done: each layout sends the browser only the messages it uses (v43).
+  - **Before:** the root layout's `NextIntlClientProvider` sent every page all the app's messages. The landing carried the dashboard's, the demo's and the legal texts, and the dashboard carried the landing's.
+  - **Now:** each part of the site has its list of namespaces in `i18n/client-namespaces.constants.ts`. Its layout passes only those to the browser through `ClientMessages`, a server component around the provider.
+    - **The root:** `errorPages`, for the error page, which sits outside every part's layout.
+    - **The landing, the legal pages, and sign-in and sign-up:** the language switcher's, plus the waitlist form's on the landing.
+    - **The dashboard:** `dashboard`, `documents`, `conversations`, `testBot` and `citations`.
+    - **The demo:** `demo`, `citations` and the language switcher's.
+    - **The design system's page:** its own texts and the switcher's.
+  - **New layouts:** the landing's (`(marketing)/layout.tsx`) and the design system's. The legal, sign-in, dashboard and demo layouts now wrap their content.
+  - **Each list stands on its own:**
+    - A nested provider replaces its parent's messages instead of adding to them, which is why the switcher is on several lists.
+    - Server components still read every message on the server. Only what reaches the browser changed.
+  - **Measured** on the production build:
+
+    | Page | Before | After |
+    |---|---|---|
+    | `/es` (landing), gzip | 43.2 KB | 24.4 KB (−43 %) |
+    | `/en` (landing), gzip | 41.7 KB | 24.0 KB (−42 %) |
+    | `/es/privacy`, gzip | 28.8 KB | 9.1 KB (−68 %) |
+    | `/es/sign-in`, gzip | 89.7 KB | 50.9 KB (−43 %) |
+    | A 404, gzip | 46.0 KB | 8.6 KB (−81 %) |
+    | `/es/documents`, transferred | 73.6 KB | 40.2 KB (−45 %) |
+    | `/es/demo/la-terraza`, transferred | 94.7 KB | 59.5 KB (−37 %) |
+
+    - **The first five** are the HTML document fetched without a session.
+    - **The last two** are the document in Chrome with Carlos's session. The demo's page no longer carries the dashboard's texts, and Documents no longer carries the demo's.
+  - **Tests:** `client-namespaces.test.ts`, 7 new (231 in all).
+    - **Every namespace on a list** exists in both languages.
+    - **Each part's list** covers what its client code reads with `useTranslations`: the dashboard's four features, the demo, the waitlist, the design system and the shared chat.
+    - **The error page's namespaces** are on the root's list.
+    - **Not checked:** a namespace built at run time, such as the shared chat's (`testBot` or `demo`). Each part lists its own.
+  - **Rule 12:** a namespace a client component reads goes on its part's list.
+  - **Size:** about 95 lines outside tests.
+  - **Checks:**
+    - **Web:** lint, type check, i18n (855 keys), Vitest (231 tests) and the build.
+    - **In the browser** (the dev server with Carlos's session):
+      - Test my bot: a question, its sources and the highlighted quote.
+      - Conversations: a filter and a cited passage.
+      - Documents: the paste-text form.
+      - The demo: the businesses' page, and a question in La Terraza's chat with its sources and the counter going down.
+      - The landing in both languages: the waitlist form and the language switcher.
+      - The terms in English, the design system and the 404.
+
+      No message key showed in any page's text, and the console had no `MISSING_MESSAGE`.
+    - **The production build** ran on another port. The API turned the session away there, since its token names that origin, which isn't in the local `ALLOWED_ORIGINS`, so the interactive checks ran on the dev server. That build's public pages showed no message keys either.
+  - **For Phase 8:** a new part with client components (the widget, the public link) adds its list, and adds its folders to the test.
+
+  Next: 7j (the privacy and data policies cover accounts and the demo). Its gate: Carlos approves the texts. Follow-up: copy v80 to the Spanish plan.
+
+- **2026-11-12 (v81)** — Sub-phase 7j done: the legal texts for accounts and the demo.
+  - **Decided with Carlos on 2026-11-11, before the texts:**
+    - **The waitlist's email goes out the day the demo opens,** as the data policy, the landing's FAQ and the waitlist's confirmation promise. It moves from Phase 8 to a new sub-phase, 7k, before the close.
+    - **The demo's questions, answers and daily counts are kept 12 months.** Nothing deletes them on its own yet (follow-up below).
+    - **No Google sign-in** when sign-ups open. If it's turned on later, the policies get a line about it first.
+    - **Also in 7j:** the terms, the live landing's FAQ and the text of Clerk's consent box.
+  - **Approved by Carlos on 2026-11-12:** the texts, in Spanish. The English is their translation.
+  - **Privacy policy:**
+    - **What is collected,** by source: an account (through Clerk), the demo, the waitlist and Sentry.
+    - **What each is for,** and the providers by country, DeepSeek in China among them.
+    - **The cookies:** `askit_tz` and Clerk's, besides `NEXT_LOCALE`.
+    - **How long each is kept.**
+  - **Data processing policy:** the same, formally, under Ley 1581.
+    - **Authorization:** the waitlist's box, or the sign-up box, where Clerk records the date and time. Each version's date tells which one was accepted.
+    - **Processors:** Clerk, Voyage AI, DeepSeek and Sentry join. China isn't on the SIC's list of countries with an adequate level of protection, so the policy says so, asks for no personal data in the questions and makes the authorization express.
+    - **Training:** «we ask Voyage AI and DeepSeek not to use your questions to train their models». Both requests are Carlos's, before the demo opens (`DEPLOYMENT.md`). By default Voyage may train on what its API receives, and DeepSeek's privacy policy lists training among its purposes, with an opt-out by email.
+  - **Terms:**
+    - **The current stage:** accounts and the demo are open, the Pro plan isn't yet.
+    - **Accounts:** only for people 18 or older.
+    - **The demo's rules:** 10 questions a day, reset at 00:00 UTC; every question counts unless it fails on Askit's side.
+    - **Acceptable use:** no several accounts to get around a limit.
+  - **The live landing's FAQ:** its two waitlist questions (cost, data) become the demo's. `FAQ_ITEMS` has one list per mode.
+  - **Clerk's consent box:** «Acepto los términos y la política de tratamiento de datos», from the messages.
+    - The text keeps Clerk's `{{ … }}` template, so it's read raw: next-intl would take the braces for its own.
+    - It shows once the box is turned on in Clerk (close).
+  - **Dates and version:** the three documents and `DATA_POLICY_VERSION` (API) are dated 2026-11-12. If the close falls on another day, they move to that day.
+  - **Size:** about 35 lines of code, besides the texts.
+  - **Checks:**
+    - **API:** ruff, format, mypy and pytest (393 tests). The Docker test database had come back up without its `askit_app` login, and `scripts/prepare_test_db.py` set it up again.
+    - **Web:** lint, type check, i18n (860 keys), Vitest (231 tests) and the build.
+    - **In the browser** (the dev server with `LANDING_MODE=live` for that command only):
+      - the privacy, data and terms pages in both languages, with their date (12 November 2026), the daily limit filled in (10) and no tag or key left over;
+      - the live landing's FAQ in both languages, without the waitlist form.
+    - **The build,** in waitlist mode, keeps the waitlist's FAQ and form.
+    - **The consent box's text** reaches Clerk in both languages, under the key of its terms-and-privacy label.
+  - **Found on the way:** paths without a locale (`/terms`, `/data-policy`) open in English, since the site doesn't detect the language (`localeDetection: false`). Clerk takes one URL per document for both languages, so the close points it to the Spanish versions, which prevail (`DEPLOYMENT.md`, Clerk).
+  - **For the close:**
+    - **Carlos:** Voyage's training opt-out (Organization → Terms of Service → «Opted Out»), and an email to privacy@deepseek.com asking DeepSeek not to train on the account's data. Both done on 2026-11-12, in Carlos's Chrome at his request: Voyage's switch is locked on «Opted Out», and the email went from the DeepSeek account's address, with the text he approved. DeepSeek's reply is pending.
+    - **Clerk (production):** public sign-up, bot protection, and the consent box with `https://askit.site/es/terms` and `https://askit.site/es/data-policy`. Then a sign-up shows the box with its text in both languages.
+    - **The dates,** if the close isn't on 2026-11-12.
+  - **Follow-ups:**
+    - Delete the demo's questions, answers and daily counts older than 12 months, automatically, before the first ones turn 12 months (November 2027).
+    - Expand 7k and get it approved before it starts.
+
+  Next: 7k (the waitlist's launch email), expanded and approved first. Follow-up: copy v81 to the Spanish plan.
+
+- **2026-11-12 (v82)** — 7k expanded and approved: the waitlist's launch email (Phase 7, after the evaluation endpoint).
+  - **What it builds:** the `email/` module with Resend over its HTTP API, the template in both languages, migration 0008 (`launch_email_sent_at`) and `scripts/send_launch_email.py`, which sends once, in each person's language, picks up where it stopped and can be checked with a dry run or a test to one address.
+  - **Approved with it:** the email's text (Spanish, in the 7k section), the greeting by name, and a DMARC record next to Resend's.
+  - **Not done now:** counting the production waitlist. The close's dry run against Neon `main` gives the number, so production isn't touched before then.
+  - **The gate before the code:** Carlos's Resend account, with `askit.site` verified, tracking off and a sending key in `apps/api/.env`.
+
+  Next: 7k's code, once Resend is ready. Follow-up: copy v82 to the Spanish plan.
+
+- **2026-11-12 (v83)** — Sub-phase 7k done: the waitlist's launch email, ready to send at the close.
+  - **Resend, set up on 2026-11-12** in Carlos's Chrome at his request: the account was his; the domain, its records and the checks were Claude's.
+    - **The domain:** `askit.site` in North Virginia (us-east-1), verified, with Resend's new sending infrastructure (Forge). Open and click tracking off, receiving off.
+    - **Hostinger:** four new records, `resend._domainkey` (DKIM), `send` and `rsend` (CNAMEs to Resend) and `_dmarc` (`p=none`). The other fourteen were left as they were.
+    - **Not added:** the MX on `@` that Resend offers for receiving email. It would have taken `hola@askit.site` away from ImprovMX.
+    - **The key:** `askit-dev` («Sending access», `askit.site` only), pasted by Carlos into `apps/api/.env`.
+  - **API:**
+    - **`email/`:** `EmailSender` (protocol), `ResendEmailSender` over the HTTP API with retries, one idempotency key per email and at most one request every 0.6 s (Resend allows 2 a second), and the launch email's template in Spanish and English, with the approved text, the name escaped in the HTML, and no images or tracking.
+    - **`waitlist`:** migration 0008 (`launch_email_sent_at`), the repository's queries, and `LaunchEmailService`, which sends oldest first, marks each entry as its email goes, and leaves a failed one pending while the rest go on.
+    - **`scripts/send_launch_email.py`:** `--dry-run`, `--test-to` and `--send`, as the owner role. Its settings (`RESEND_API_KEY`, `EMAIL_FROM`, `DEMO_QUESTIONS_PER_DAY`) are a class of their own: the API itself still sends nothing.
+  - **Deviation:** the real send needs `--send`. The approved plan had it as the default with no option; behind a flag, a run without options can't email anyone.
+  - **Neon `dev`:** migration 0008 applied. Its waitlist has one entry, which got no email: it's development data.
+  - **The test** (`--test-to`, both languages, to Carlos's address): Resend took both, and they arrived well rendered, signed by `askit.site` and sent through `rsend.askit.site`, but in Gmail's spam, «similar to messages identified as spam». The domain had started sending minutes before, and the same account files Sentry's alerts as spam too. At Carlos's choice, they were only marked as not spam, which moved them to the inbox; no other change.
+  - **Tests:** API, 21 new, 414 in all.
+    - **Resend's client** (fake transport): the request, retries keeping the key, rejections without the address.
+    - **The template** in both languages: greeting, link, daily questions, footer, the name escaped, a single link and no images.
+    - **The service** against the database: once per person in their language, a failure stays pending, the oldest first up to the limit, the count per language, a test that marks nobody, and logs without addresses or names.
+  - **Size:** about 530 lines outside tests.
+  - **Checks:** API: ruff, format, mypy and pytest (414 tests). The web didn't change.
+  - **Docs:** `DEPLOYMENT.md` has a Resend section (domain, records, keys, the close's commands, deliverability), the four records in Hostinger's table, and ImprovMX's records marked as untouched. `.env.example` has `RESEND_API_KEY` and `EMAIL_FROM`.
+  - **For the close:**
+    - **A production key** for the send command only.
+    - **The order:** after `LANDING_MODE=live`, `--dry-run` against Neon `main` (the count), a new `--test-to` to see where it lands, then `--send`, and again the next day if there are more than 100.
+    - **Deliverability is the risk:** if the new test lands in spam, decide before sending to everyone (for example, a `List-Unsubscribe` header or a plain-text email).
+  - **Follow-ups:** delete the waitlist at most six months after the send (data policy); record the send's date.
+
+  Next: the close of Phase 7 (production). Follow-up: copy v83 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

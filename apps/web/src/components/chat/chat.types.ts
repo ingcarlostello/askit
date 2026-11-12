@@ -1,0 +1,69 @@
+import type { components } from "@/lib/api/schema";
+
+// From the API's OpenAPI schema, never described by hand (rules, 7).
+export type AnswerMode = components["schemas"]["AnswerMode"];
+type RefusalKind = components["schemas"]["RefusalKind"];
+
+// A passage the search found, as every chat gets it. Only Test my bot's
+// passages have their relevance; the demo's don't (design 2c).
+export type ChatPassage = components["schemas"]["DemoPassageOut"] & { relevance?: number };
+export type PassageLocation = ChatPassage["location"];
+
+// What every chat's answer has: Test my bot's and the demo's.
+export type ChatAnswer = {
+  conversation_id: string;
+  answerable: boolean;
+  refusal_kind: RefusalKind | null;
+  answer: string;
+  passages: ChatPassage[];
+  // Test my bot only: the same question answered without documents.
+  without_documents?: unknown;
+};
+
+// The messages namespace of a chat's texts: the same keys under each.
+export type ChatNamespace = "testBot" | "demo";
+
+// Values a chat's texts may use: the demo's name its business.
+export type ChatTextValues = Record<string, string>;
+
+// Why a question got no answer: a key under <namespace>.errors. Only the demo
+// has a daily limit and a per-IP backup so far.
+export type AskError =
+  | "signedOut"
+  | "conversationLost"
+  | "network"
+  | "failed"
+  | "limitReached"
+  | "rateLimited";
+
+// One question of a chat, asked in one mode (the demo always asks with
+// documents), and what became of it.
+type AskedQuestion = { id: string; question: string; mode: AnswerMode };
+
+export type ChatTurn<A extends ChatAnswer = ChatAnswer> =
+  | (AskedQuestion & { status: "pending" })
+  | (AskedQuestion & { status: "answered"; answer: A })
+  | (AskedQuestion & { status: "failed"; error: AskError });
+
+// What the sources panel shows: the passages of one answered question, with
+// one of them open, or none ("See passages found").
+export type SourcesSelection = { turnId: string; open: number | null };
+
+// The panel's content, read from the question it shows.
+export type SourcesView = {
+  question: string;
+  answerable: boolean;
+  // Also answered without documents, which used none of these passages.
+  isCompared: boolean;
+  passages: ChatPassage[];
+  open: number | null;
+};
+
+export type ChatState<A extends ChatAnswer = ChatAnswer> = {
+  // The stored conversation the next question continues; none before the
+  // first answer, or after "New chat".
+  conversationId: string | null;
+  turns: ChatTurn<A>[];
+  // Nothing until a source is clicked, and again when the sheet is closed.
+  sources: SourcesSelection | null;
+};

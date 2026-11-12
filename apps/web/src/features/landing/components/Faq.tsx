@@ -1,11 +1,13 @@
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
 import { FAQ_ITEMS, SECTION_IDS } from "../landing.constants";
 import { SectionHeading } from "./SectionHeading";
 
-export function Faq() {
+export function Faq({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.faq");
+  const values = { mb: PRO_PLAN.storageMb, perDay: PRO_PLAN.demoQuestionsPerDay };
 
   return (
     <section
@@ -17,7 +19,7 @@ export function Faq() {
         <SectionHeading id="faq-title" eyebrow={t("eyebrow")} title={t("title")} />
       </div>
       <div className="flex flex-col gap-2.5">
-        {FAQ_ITEMS.map((item, i) => (
+        {FAQ_ITEMS[mode].map((item, i) => (
           <details key={item} open={i === 0} className="smooth-details group reveal rounded-xl bg-card px-6 py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md text-[17px] leading-6 [&::-webkit-details-marker]:hidden">
               {t(`items.${item}.question`)}
@@ -29,7 +31,7 @@ export function Faq() {
               </span>
             </summary>
             <p className="pt-3.5 text-body text-fg-muted">
-              {t(`items.${item}.answer`, { mb: PRO_PLAN.storageMb })}
+              {t(`items.${item}.answer`, values)}
             </p>
           </details>
         ))}

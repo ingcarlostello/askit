@@ -1,7 +1,9 @@
 from dataclasses import asdict, dataclass
 from datetime import datetime
+from typing import cast
 from uuid import UUID
 
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -34,3 +36,48 @@ async def insert_unless_listed(session: AsyncSession, entry: NewWaitlistEntry) -
     )
     result = await session.execute(statement)
     return result.scalar_one_or_none()
+
+
+@dataclass(frozen=True)
+class LaunchEmailRecipient:
+    id: UUID
+    name: str
+    email: str
+    locale: Locale
+
+
+async def recipients_without_launch_email(
+    session: AsyncSession, limit: int
+) -> list[LaunchEmailRecipient]:
+    """The oldest entries that haven't had the launch email, up to limit."""
+    rows = await session.execute(
+        select(WaitlistEntry.id, WaitlistEntry.name, WaitlistEntry.email, WaitlistEntry.locale)
+        .where(WaitlistEntry.launch_email_sent_at.is_(None))
+        .order_by(WaitlistEntry.created_at, WaitlistEntry.id)
+        .limit(limit)
+    )
+    return [
+        # Safe: the table's check constraint only allows 'en' and 'es'.
+        LaunchEmailRecipient(
+            id=row.id, name=row.name, email=row.email, locale=cast(Locale, row.locale)
+        )
+        for row in rows
+    ]
+
+
+async def count_without_launch_email(session: AsyncSession) -> dict[str, int]:
+    """How many entries haven't had the launch email, per language."""
+    rows = await session.execute(
+        select(WaitlistEntry.locale, func.count())
+        .where(WaitlistEntry.launch_email_sent_at.is_(None))
+        .group_by(WaitlistEntry.locale)
+    )
+    return {locale: count for locale, count in rows}
+
+
+async def mark_launch_email_sent(session: AsyncSession, entry_id: UUID, sent_at: datetime) -> None:
+    await session.execute(
+        update(WaitlistEntry)
+        .where(WaitlistEntry.id == entry_id)
+        .values(launch_email_sent_at=sent_at)
+    )

@@ -14,12 +14,17 @@ from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_handlers
 from askit_api.core.logging import configure_logging
+from askit_api.core.monitoring import init_monitoring
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.core.request_limits import RequestSizeLimitMiddleware
+from askit_api.demo.constants import IP_WINDOW, QUESTIONS_PER_IP
+from askit_api.demo.router import router as demo_router
 from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
 from askit_api.embeddings.voyage import VoyageEmbeddings
+from askit_api.eval.router import router as eval_router
 from askit_api.llm.deepseek import DeepSeekLlm
+from askit_api.llm.pricing import DeepSeekModel
 from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
@@ -33,6 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """App factory. Run it with `uvicorn askit_api.main:create_app --factory`."""
     settings = settings or Settings()
     configure_logging()
+    init_monitoring(settings.sentry_dsn, settings.sentry_environment)
     # The engine connects lazily, on the first query.
     engine = create_engine(settings.database_url)
     # One HTTP client for the external APIs; it also opens connections lazily.
@@ -48,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.session_factory = create_session_factory(engine)
     app.state.waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
+    app.state.demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
     app.state.file_storage = R2Storage(
@@ -61,11 +68,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         api_key=settings.voyage_api_key.get_secret_value(),
         dimensions=EMBEDDING_DIMENSIONS,
     )
-    app.state.llm_provider = DeepSeekLlm(
-        http_client,
-        api_key=settings.deepseek_api_key.get_secret_value(),
-        model=settings.deepseek_model,
-    )
+
+    def llm_for(model: DeepSeekModel) -> DeepSeekLlm:
+        return DeepSeekLlm(
+            http_client, api_key=settings.deepseek_api_key.get_secret_value(), model=model
+        )
+
+    app.state.llm_provider = llm_for(settings.deepseek_model)
 
     register_exception_handlers(app)
     # No request may be bigger than the whole storage allowance of an account.
@@ -93,4 +102,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(chat_router)
     app.include_router(conversations_router)
     app.include_router(suggestions_router)
+    app.include_router(demo_router)
+    if settings.eval_endpoint_enabled:
+        # Development only: compares models, so it needs a provider for each.
+        app.state.llm_for_model = llm_for
+        app.include_router(eval_router)
     return app

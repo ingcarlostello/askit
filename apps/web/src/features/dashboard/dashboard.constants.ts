@@ -1,4 +1,9 @@
 import type { AppIconName } from "@/components/ui";
+import { DEMO_PATH, FROM_DASHBOARD } from "@/lib/site.constants";
+
+// Where the dashboard sends an account that isn't on its owner list (plan,
+// 7g): the demo's businesses, which say the dashboard comes with Pro.
+export const NOT_OWNER_HREF = { pathname: DEMO_PATH, query: { from: FROM_DASHBOARD } };
 
 type DashboardLink = {
   // Message key under dashboard.sections or dashboard.tools.

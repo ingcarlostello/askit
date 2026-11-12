@@ -85,7 +85,8 @@ class ModelCitation(BaseModel):
 
 
 class ModelAnswer(BaseModel):
-    """What prompt answer.v2 asks the model to write, validated (rules, 7 and 17)."""
+    """What the answer prompt (answer.v2 and later) asks the model to write,
+    validated (rules, 7 and 17)."""
 
     language: Locale
     answerable: bool

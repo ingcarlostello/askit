@@ -5,7 +5,7 @@ from askit_api.core.i18n import Locale
 QUESTION_MAX_CHARS: Final = 1000
 
 # Versioned prompts (rules, 17), in askit_api/prompts.
-ANSWER_PROMPT: Final = "answer.v2"
+ANSWER_PROMPT: Final = "answer.v3"
 ANSWER_WITHOUT_DOCUMENTS_PROMPT: Final = "answer_without_documents.v1"
 
 # Room for a few sentences and their citations; more is a runaway answer.

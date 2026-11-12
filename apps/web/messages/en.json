@@ -585,6 +585,14 @@
         "data": {
           "question": "What do you do with my data?",
           "answer": "We only use your name and email to tell you when we launch, under our data processing policy (Colombian Law 1581 of 2012). You can ask us to delete them at any time."
+        },
+        "demoCost": {
+          "question": "Does the demo cost anything?",
+          "answer": "No. It’s free and we don’t ask for a card: you just create an account with your email. You get {perDay} questions a day."
+        },
+        "demoData": {
+          "question": "What do you do with my data?",
+          "answer": "Clerk manages your account, and we only store its ID. Your questions are kept for 12 months, without knowing who asked them, to improve Askit, under our data processing policy (Colombian Law 1581 of 2012). You can ask us to delete your data at any time."
         }
       }
     },
@@ -655,7 +663,7 @@
       "metaTitle": "Terms of service · Askit",
       "metaDescription": "The terms for using askit.site and the Askit service: waitlist, demo, Pro plan, payments through Polar and responsibilities.",
       "title": "Terms of service",
-      "intro": "<p>These terms govern the use of askit.site and the Askit service. By using the site, joining the waitlist or, once available, creating an account, you accept them.</p>",
+      "intro": "<p>These terms govern the use of askit.site and the Askit service. By using the site, joining the waitlist or creating an account, you accept them.</p>",
       "sections": {
         "operator": {
           "title": "Who provides the service",
@@ -667,15 +675,15 @@
         },
         "stage": {
           "title": "Current stage",
-          "body": "<p>Askit hasn’t launched yet. The site has a free waitlist, with no card required, and we’ll only email you once, the day the demo opens. Joining the waitlist doesn’t commit you to buy anything.</p><p>The sections about accounts, the demo and the Pro plan apply once those services are available.</p>"
+          "body": "<p>Askit is opening in stages. Today you can create a free account and try the demo. The Pro plan, to build your business’s assistant, isn’t open yet, so there are no payments.</p><p>The sections about the Pro plan and your documents apply once the plan is available.</p>"
         },
         "accounts": {
           "title": "Accounts",
-          "body": "<p>You’ll need an account to use the demo and the Pro plan. You agree to give accurate information, to keep access to your account safe and to tell us if someone uses it without your permission. You are responsible for what is done from your account.</p>"
+          "body": "<p>You need an account to use the demo, with your email and a password; the Pro plan will need one too. You must be 18 or older. You agree to give accurate information, to keep access to your account safe and to tell us if someone uses it without your permission. You are responsible for what is done from your account.</p><p>Today an account only gives access to the demo: the dashboard to build your assistant will come with the Pro plan.</p>"
         },
         "demo": {
           "title": "Free demo",
-          "body": "<p>The demo lets you chat with La Terraza, a fictional restaurant, up to {perDay} questions a day per signed-up user. It is free and needs no card.</p>"
+          "body": "<p>The demo lets you chat for free with fictional businesses, today La Terraza, a restaurant. Each account has {perDay} questions a day, which reset at 00:00 UTC. Every question sent counts, including those the assistant can’t answer; if one fails because of an error on our side, it doesn’t count. It needs no card.</p><p>The answers come from fictional documents: they don’t describe a real business. Don’t write personal data in your questions. We may change the demo and its limit, or close it, at any time.</p>"
         },
         "plan": {
           "title": "Pro plan and payments",
@@ -691,7 +699,7 @@
         },
         "acceptableUse": {
           "title": "Acceptable use",
-          "body": "<p>You may not use Askit to:</p><ul><li>Carry out illegal or fraudulent activities.</li><li>Publish content that infringes other people’s rights or that is misleading, offensive or harmful.</li><li>Try to access other businesses’ data or disrupt the service.</li><li>Send automated or bulk questions, for example to use up another business’s quota or to get around the plan limits.</li></ul>"
+          "body": "<p>You may not use Askit to:</p><ul><li>Carry out illegal or fraudulent activities.</li><li>Publish content that infringes other people’s rights or that is misleading, offensive or harmful.</li><li>Try to access other businesses’ data or disrupt the service.</li><li>Send automated or bulk questions, or use several accounts, for example to use up another business’s quota or to get around the limits of the plan or the demo.</li></ul>"
         },
         "privacy": {
           "title": "Personal data",
@@ -735,35 +743,35 @@
         },
         "collect": {
           "title": "What we collect",
-          "body": "<p>Today the only personal data we collect is what you type in the waitlist form: your name, your email and, if you want, your type of business. We also store the language you signed up in and the date, time and version of the policy you accepted.</p><p>We don’t store your IP address in our database. We only use it in memory, for a short time, to prevent repeated sign-ups.</p><p>We also count visits to the site with Vercel Web Analytics: which pages are viewed, and the country, device, browser and website visitors come from. It doesn’t use cookies or keep your IP address, and it only shows us aggregated figures that don’t identify you.</p>"
+          "body": "<p>It depends on what you do on askit.site:</p><ul><li><strong>If you create an account</strong> to try the demo: your email and your password. They are kept by Clerk, our account provider, which verifies your email with a code and stores your password in a way nobody can read. Clerk also records the IP address and browser of your sessions, to protect them. We only store the ID Clerk gives your account.</li><li><strong>If you use the demo:</strong> your questions and their answers, without your email, your IP or your account: we don’t know who asked each question. Separately, we count how many questions your account asks each day, to apply the limit of {perDay}.</li><li><strong>If you joined the waitlist:</strong> your name, your email and, if you gave it, your type of business. We also store the language you signed up in and the date, time and version of the policy you accepted.</li></ul><p>We don’t store your IP address in our database. Our API only uses it in memory, for a short time, to stop repeated sign-ups or questions from the same connection.</p><p>We also count visits to the site with Vercel Web Analytics: which pages are viewed, and the country, device, browser and website visitors come from. It doesn’t use cookies or keep your IP address, and it only shows us aggregated figures that don’t identify you.</p><p>If something fails on the site or in the API, Sentry receives an error report: its type, the part of the code where it happened, the page without its parameters, and your browser and operating system. It doesn’t receive your questions or your contact details, and it doesn’t store your IP address.</p>"
         },
         "use": {
           "title": "What we use it for",
-          "body": "<p>To send you a single email the day the demo opens, in the language you signed up in, and to count, anonymously, how many businesses of each type signed up. We don’t sell your data and we won’t send you advertising.</p>"
+          "body": "<ul><li><strong>Your account:</strong> to let you into the demo and to apply its daily limit.</li><li><strong>Your questions in the demo:</strong> to answer them and, afterwards, to see what people ask and improve Askit.</li><li><strong>The waitlist:</strong> to send you a single email, the day the demo opens, in the language you signed up in, and to count, anonymously, how many businesses of each type signed up.</li><li><strong>Error reports:</strong> to find and fix failures.</li></ul><p>We don’t sell your data or use it for advertising. Apart from the waitlist email, you’ll only get the emails your account needs, such as the code to verify your email, which Clerk sends.</p>"
         },
         "share": {
           "title": "Who we share it with",
-          "body": "<p>Only with the providers we need to run the service, all in the United States: Vercel (website), Railway (API), Neon (database) and Resend (sending the email). They process the data on our behalf and only to provide their service to us.</p>"
+          "body": "<p>Only with the providers we need to run the service. They process the data on our behalf and only to provide their service to us:</p><ul><li><strong>In the United States:</strong> Vercel (website and visits), Railway (API), Neon (database), Clerk (accounts), Voyage AI (prepares your demo questions to find the passages that answer them), Sentry (error reports) and Resend (the waitlist email).</li><li><strong>In China:</strong> DeepSeek, the model that writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models. Even so, don’t write personal data in your questions: the demo doesn’t need it.</p>"
         },
         "cookies": {
           "title": "Cookies",
-          "body": "<p>We don’t use analytics or advertising cookies. We only use one technical cookie, <code>NEXT_LOCALE</code>, which stores the site’s language when it differs from your browser’s language or when you change it. It is a session cookie: it is deleted when you close your browser.</p>"
+          "body": "<p>We don’t use analytics or advertising cookies. We only use technical cookies, needed for the site to work:</p><ul><li><code>NEXT_LOCALE</code> stores the site’s language when it differs from your browser’s language or when you change it. It is a session cookie: it is deleted when you close your browser.</li><li><code>askit_tz</code> stores your browser’s time zone, to show you in your local time when your demo questions reset. It lasts a year.</li><li>Clerk’s cookies, such as <code>__session</code> and <code>__client_uat</code>, keep you signed in and protect your session. Clerk creates them when you sign in.</li></ul>"
         },
         "retention": {
           "title": "How long we keep it",
-          "body": "<p>Until we send the launch email and, after that, for at most six months. Then we delete it. If you ask us to, we delete it sooner.</p>"
+          "body": "<ul><li><strong>Your account:</strong> while you have it. If you ask us to delete it, we delete it together with the count of your questions.</li><li><strong>Your demo questions, their answers and the daily count:</strong> 12 months. Then we delete them.</li><li><strong>The waitlist:</strong> until we send the launch email and, after that, for at most six months. Then we delete it.</li><li><strong>Error reports:</strong> Sentry deletes them after 90 days at most.</li></ul><p>If you ask us to delete your data, we do it sooner.</p>"
         },
         "rights": {
           "title": "Your rights",
-          "body": "<p>You can ask us at any time to see, correct or delete your data, or to withdraw your authorization. Write to us at <mail>{email}</mail>. The deadlines and the procedure are in the <dataPolicy>data processing policy</dataPolicy>.</p>"
+          "body": "<p>You can ask us at any time to see, correct or delete your data, to delete your account or to withdraw your authorization. Write to us at <mail>{email}</mail>. The deadlines and the procedure are in the <dataPolicy>data processing policy</dataPolicy>.</p>"
         },
         "minors": {
           "title": "Minors",
-          "body": "<p>Askit is not intended for people under 18.</p>"
+          "body": "<p>Askit is not intended for people under 18, and they can’t create an account.</p>"
         },
         "changes": {
           "title": "Changes",
-          "body": "<p>Before the demo and the Pro plan open, we’ll publish a new version of this policy that covers account, payment, document and conversation data. The date of the last update always appears at the top of this page.</p>"
+          "body": "<p>Before the Pro plan opens, we’ll publish a new version of this policy that covers payments, each business’s documents and its customers’ conversations. The date of the last update always appears at the top of this page.</p>"
         }
       }
     },
@@ -779,27 +787,27 @@
         },
         "scope": {
           "title": "Scope",
-          "body": "<p>This policy applies to the personal data we collect on askit.site. Askit hasn’t launched yet: the site only has a free waitlist, with no accounts, payments or chat open to the public.</p>"
+          "body": "<p>This policy applies to the personal data we collect on askit.site: from the waitlist, from accounts and from the demo. The Pro plan, with payments and real businesses’ assistants, isn’t open yet: it will come with a new version of this policy.</p>"
         },
         "data": {
           "title": "Data we process",
-          "body": "<p>When you join the waitlist we store:</p><ul><li>Your name.</li><li>Your email address, in lowercase. If you sign up twice with the same email, we keep a single entry.</li><li>Your type of business, if you choose to give it: restaurant or café, online store, services or other.</li><li>The language you signed up in: Spanish or English.</li><li>The date and time you accepted this policy and the version you accepted.</li></ul><p>We don’t ask for sensitive data.</p><p>Your IP address is not stored in our database. Our API only uses it in memory, for a short time, to limit repeated sign-ups from the same connection. Our hosting providers may record it in their technical logs for security.</p>"
+          "body": "<p><strong>Waitlist.</strong> When you join it we store:</p><ul><li>Your name.</li><li>Your email address, in lowercase. If you sign up twice with the same email, we keep a single entry.</li><li>Your type of business, if you choose to give it: restaurant or café, online store, services or other.</li><li>The language you signed up in: Spanish or English.</li><li>The date and time you accepted this policy and the version you accepted.</li></ul><p><strong>Accounts.</strong> So you can try the demo, Clerk, our account provider, stores:</p><ul><li>Your email address, which it verifies with a code.</li><li>Your password, stored in a way nobody can read, neither Clerk nor us.</li><li>The date and time you accepted this policy.</li><li>Technical data about your sessions, such as the IP address and the browser, to keep them open and protect them.</li></ul><p>We only store the ID Clerk gives your account.</p><p><strong>Demo.</strong> When you ask a demo business a question we store:</p><ul><li>Your question and its answer, with its sources, the language and the date. We don’t store who asked it: not your account, your email or your IP. We see them in the demo business’s dashboard.</li><li>How many questions your account asked each day, in UTC, to apply the limit of {perDay} a day.</li></ul><p><strong>Error reports.</strong> If something fails on the site or in the API, Sentry receives the type of error, the part of the code where it happened, the page without its parameters, and your browser and operating system. It doesn’t receive the text of your questions, your email or your account’s data, and we set it up not to store your IP address or the location it works out from it.</p><p>We don’t ask for sensitive data, and we ask you not to write personal data in your demo questions.</p><p>Your IP address is not stored in our database. Our API only uses it in memory, for a short time, to limit repeated sign-ups and questions from the same connection. Our hosting providers may record it in their technical logs for security.</p>"
         },
         "authorization": {
           "title": "Authorization",
-          "body": "<p>By ticking the box in the form, you give us your prior, express and informed authorization to process your data under this policy. We store the date, time and version of the policy you accepted as proof of that authorization.</p>"
+          "body": "<p>You give us your prior, express and informed authorization to process your data under this policy:</p><ul><li><strong>On the waitlist</strong>, by ticking the box in the form. We store the date, time and version of the policy you accepted as proof of that authorization.</li><li><strong>When you create your account</strong>, by ticking the box where you accept the terms and this policy. Clerk stores the date and time, and since each version of this policy carries its date, they tell us which one you accepted.</li></ul><p>Your authorization includes sending your demo questions to the processors in the next section, DeepSeek in China among them.</p>"
         },
         "purposes": {
           "title": "Processing and purposes",
-          "body": "<p>We collect, store, consult, use and, in the end, delete your data only to:</p><ul><li>Manage the waitlist.</li><li>Send you <strong>a single email</strong> the day the Askit demo opens, in the language you signed up in.</li><li>Produce aggregated, anonymous statistics on the types of business that signed up.</li><li>Answer your queries, claims and requests about your data.</li></ul><p>We don’t sell your data, we don’t share it with third parties for advertising and we won’t send you any other emails.</p>"
+          "body": "<p>We collect, store, consult, use and, in the end, delete your data only to:</p><ul><li>Manage the waitlist and send you <strong>a single email</strong> the day the Askit demo opens, in the language you signed up in.</li><li>Produce aggregated, anonymous statistics on the types of business that signed up.</li><li>Create and keep your account, verify your email and protect your access.</li><li>Answer your questions in the demo and apply its daily limit and its anti-abuse controls.</li><li>Review the demo’s questions, without knowing who asked them, to improve Askit.</li><li>Find and fix errors on the site and in the API.</li><li>Answer your queries, claims and requests about your data.</li></ul><p>We don’t sell your data or share it with third parties for advertising. We won’t send you marketing emails: only the waitlist email, if you signed up, and the ones your account needs, such as the verification code, which Clerk sends.</p>"
         },
         "processors": {
           "title": "Processors and international transfer",
-          "body": "<p>These providers process your data on our behalf, as data processors (Encargados del Tratamiento), and only to provide their service to us:</p><ul><li><strong>Vercel</strong>, in the United States: hosts the website.</li><li><strong>Railway</strong>, in the United States: hosts the API that receives the form.</li><li><strong>Neon</strong>, in the United States: hosts the waitlist database.</li><li><strong>Resend</strong>, in the United States: sends the launch email.</li></ul><p>This means your data is sent outside Colombia. By accepting this policy you authorize that transfer to the United States, a country that the Superintendence of Industry and Commerce (SIC) considers to have an adequate level of data protection (External Circular 005 of 2017).</p>"
+          "body": "<p>These providers process your data on our behalf, as data processors (Encargados del Tratamiento), and only to provide their service to us:</p><ul><li><strong>Vercel</strong>, in the United States: hosts the website and counts visits.</li><li><strong>Railway</strong>, in the United States: hosts the API.</li><li><strong>Neon</strong>, in the United States: hosts the database.</li><li><strong>Clerk</strong>, in the United States: manages accounts and sign-in, and sends the account’s emails. When you sign up, it checks with Cloudflare that you aren’t a bot.</li><li><strong>Voyage AI</strong>, in the United States: processes your demo questions to find the passages that answer them.</li><li><strong>DeepSeek</strong>, in China: writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li><li><strong>Sentry</strong>, in the United States: receives error reports.</li><li><strong>Resend</strong>, in the United States: sends the waitlist email.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models.</p><p>This means your data is sent outside Colombia. The United States is a country that the Superintendence of Industry and Commerce (SIC) considers to have an adequate level of data protection (External Circular 005 of 2017). China is not on that list: that’s why we tell you here, ask you not to write personal data in your questions and only send DeepSeek the text of the question. By accepting this policy you expressly authorize these transfers.</p>"
         },
         "retention": {
           "title": "Retention",
-          "body": "<p>We keep your data until we send the launch email and, after that, for at most six months to handle replies and requests. Then we delete it. If you ask us to delete it sooner, we do.</p><p>The waitlist database will remain in force while the waitlist exists and for that same period.</p>"
+          "body": "<ul><li><strong>Waitlist:</strong> until we send the launch email and, after that, for at most six months to handle replies and requests. Then we delete it.</li><li><strong>Accounts:</strong> while you have your account. If you ask us to delete it, we delete it in Clerk together with your daily demo counts.</li><li><strong>Demo questions and answers, and daily counts:</strong> 12 months. Then we delete them.</li><li><strong>Error reports:</strong> Sentry deletes them after 90 days at most.</li></ul><p>If you ask us to delete your data sooner, we do, unless the law requires us to keep it. Since we don’t store who asked each demo question, to delete one that contains your data, tell us what you wrote and roughly when.</p><p>Each database will remain in force while its purpose exists and for these same periods.</p>"
         },
         "rights": {
           "title": "Your rights as a data subject",
@@ -807,7 +815,7 @@
         },
         "requests": {
           "title": "Queries and claims",
-          "body": "<p>Queries and claims are handled by Carlos Tello, as data controller, at <mail>{email}</mail>. They can be made by you, your successors in title or your representative, who must prove that capacity.</p><p>In your message, include your name, the email you signed up with and what you are asking for. If it is a claim, describe the facts behind it and attach any documents you want to rely on. We may ask for more information to verify your identity.</p>"
+          "body": "<p>Queries and claims are handled by Carlos Tello, as data controller, at <mail>{email}</mail>. They can be made by you, your successors in title or your representative, who must prove that capacity.</p><p>In your message, include your name, your account’s email or the one you signed up with and what you are asking for. If it is a claim, describe the facts behind it and attach any documents you want to rely on. We may ask for more information to verify your identity.</p>"
         },
         "procedure": {
           "title": "Procedure and deadlines",
@@ -815,15 +823,15 @@
         },
         "security": {
           "title": "Security",
-          "body": "<p>We use encrypted connections (HTTPS/TLS). Only the data controller has access to the database, and its credentials are kept secret. The website never connects to the database directly: only our API does.</p>"
+          "body": "<p>We use encrypted connections (HTTPS/TLS). Only the data controller has access to the database, and its credentials are kept secret. The website never connects to the database directly: only our API does. The API’s technical logs and the error reports don’t carry the text of your questions or your contact details.</p>"
         },
         "minors": {
           "title": "Minors",
-          "body": "<p>Askit is not intended for people under 18, and we don’t knowingly collect their data. If you think a minor has signed up, write to us and we’ll delete their data.</p>"
+          "body": "<p>Askit is not intended for people under 18: they can’t create an account, and we don’t knowingly collect their data. If you think a minor has signed up or created an account, write to us and we’ll delete their data.</p>"
         },
         "changes": {
           "title": "Changes to this policy",
-          "body": "<p>When the demo and the Pro plan open, we’ll publish a new version of this policy <strong>before</strong> collecting any new data, such as account (Clerk), payment (Polar), document and conversation data.</p><p>We’ll publish any substantial change on this page before applying it. If the change affects the purpose you gave us your data for, we’ll ask for a new authorization.</p>"
+          "body": "<p>When the Pro plan opens, we’ll publish a new version of this policy <strong>before</strong> collecting any new data, such as payment data (Polar), each business’s documents and its customers’ conversations.</p><p>We’ll publish any substantial change on this page before applying it. If the change affects the purpose you gave us your data for, we’ll ask for a new authorization.</p>"
         },
         "validity": {
           "title": "Effective date",
@@ -871,7 +879,13 @@
       "emailPlaceholder": "Enter your email address",
       "passwordPlaceholder": "Enter your password",
       "newPasswordPlaceholder": "Create a password",
-      "signUpLink": "Sign up"
+      "signUpLink": "Sign up",
+      "legalConsent": "I agree to the {{ termsOfServiceLink || link(\"terms\") }} and the {{ privacyPolicyLink || link(\"data processing policy\") }}"
+    },
+    "signUpIntro": {
+      "eyebrow": "Demo",
+      "title": "Create your account to try the demo",
+      "detail": "It’s free and takes a minute. Each account gets {perDay} questions a day with La Terraza, a fictional restaurant."
     }
   },
   "dashboard": {
@@ -1126,7 +1140,7 @@
       "cited": "Cited",
       "close": "Close sources",
       "relevance": "Relevance",
-      "relevanceNote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
+      "footnote": "Relevance goes from 0 to 1: how close a passage is to the question. Your assistant can only cite these passages.",
       "compareNote": "The answer without documents didn’t use any of these passages."
     }
   },
@@ -1160,7 +1174,8 @@
       "channel": "Channel",
       "channels": {
         "all": "All channels",
-        "test": "Test chats"
+        "test": "Test chats",
+        "demo": "Demo chats"
       },
       "answer": "Answer",
       "answers": {
@@ -1175,7 +1190,8 @@
       "yesterday": "Yesterday"
     },
     "channel": {
-      "test": "Test"
+      "test": "Test",
+      "demo": "Demo"
     },
     "languages": {
       "en": "English",
@@ -1199,10 +1215,12 @@
       "loadError": "We couldn’t load this conversation. Try again in a moment.",
       "notFound": "This conversation isn’t available anymore.",
       "title": {
-        "test": "Test chat"
+        "test": "Test chat",
+        "demo": "Demo chat"
       },
       "who": {
-        "test": "You"
+        "test": "You",
+        "demo": "A demo visitor"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",
@@ -1213,6 +1231,130 @@
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
       "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
+    }
+  },
+  "demo": {
+    "metaTitle": "{business} · Askit demo",
+    "title": "Demo",
+    "breadcrumb": "Breadcrumb",
+    "loading": "Loading the chat",
+    "loadError": "We couldn’t load the demo. Try again in a moment.",
+    "retry": "Try again",
+    "footnote": "Fictional business. We keep the questions asked here, never who asked them.",
+    "businesses": {
+      "la-terraza": {
+        "name": "La Terraza",
+        "initials": "LT",
+        "kind": "Fictional restaurant",
+        "description": "Answers only from its 4 documents",
+        "greeting": "Hi! I’m La Terraza’s assistant",
+        "welcome": "Ask me about the menu, opening hours, bookings or house policies. I only answer from the restaurant’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "Spanish",
+        "suggestions": [
+          "Do you have vegetarian options?",
+          "What time do you open on Sundays?",
+          "Can I book for a group of 10?",
+          "Can I bring my dog?"
+        ],
+        "about": "A seasonal restaurant with a terrace in the old town. Its assistant knows the menu and prices, opening hours, bookings and house policies.",
+        "documentsNote": "Its documents are in Spanish. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "CSV",
+            "name": "carta.csv",
+            "about": "Menu with prices and allergens"
+          },
+          {
+            "format": "MD",
+            "name": "preguntas-frecuentes.md",
+            "about": "Frequently asked questions"
+          },
+          {
+            "format": "DOCX",
+            "name": "politicas.docx",
+            "about": "Bookings, cancellations and house rules"
+          },
+          {
+            "format": "TXT",
+            "name": "horarios-y-ubicacion.txt",
+            "about": "Opening hours and how to get there"
+          }
+        ]
+      }
+    },
+    "chat": {
+      "title": "Chat with {business}",
+      "log": "Chat with {business}",
+      "newChat": "New chat",
+      "searching": "Searching {business}’s documents…",
+      "sources": "Sources",
+      "refusalHint": "{business}’s documents don’t say, so the assistant doesn’t guess.",
+      "offTopicHint": "Off topic. This assistant only answers about {business}.",
+      "seePassages": "See passages found"
+    },
+    "quota": {
+      "left": "{left} of {total} questions left today · resets at {time}",
+      "low": "{left, plural, one {Only # question left today} other {Only # questions left today}} · resets at {time}",
+      "limitTitle": "You’ve used today’s {total} questions",
+      "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
+      "limitAction": "Back to Askit",
+      "none": "No questions left today · they come back at {time}"
+    },
+    "composer": {
+      "label": "Your question",
+      "placeholder": "Ask {business} something…",
+      "send": "Send"
+    },
+    "suggestions": {
+      "from": "Try asking",
+      "label": "Suggested questions"
+    },
+    "errors": {
+      "title": "The assistant couldn’t answer",
+      "failed": "Something went wrong on our side, and this question didn’t count. Try again in a moment.",
+      "network": "It couldn’t be sent. Check your connection and try again.",
+      "conversationLost": "This chat is no longer available. Try again to start a new one.",
+      "signedOut": "Your session has ended. Reload the page and sign in again.",
+      "limitReached": "You’ve used all of today’s questions, so this one wasn’t answered.",
+      "rateLimited": "Too many questions from your connection in the last hour. Try again later: this one didn’t count.",
+      "retry": "Try again"
+    },
+    "sources": {
+      "title": "Sources",
+      "subtitle": "Where each answer comes from",
+      "for": "For “{question}”",
+      "found": "{found, plural, one {# passage found} other {# passages found}} · {cited, plural, =0 {none cited} other {# cited}}",
+      "empty": "Ask a question, then click a source to see the passage it comes from.",
+      "refusalNote": "None of these passages answers the question, so the assistant said so instead of guessing.",
+      "cited": "Cited",
+      "close": "Close sources",
+      "footnote": "The assistant can only cite these passages. They show as written in {business}’s documents, which are in {documentsLanguage}."
+    },
+    "selector": {
+      "metaTitle": "Demo · Askit",
+      "eyebrow": "Demo",
+      "title": "Chat with a fictional business",
+      "detail": "Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
+      "knows": "What it knows",
+      "soonTitle": "More businesses soon",
+      "soonDetail": "More fictional businesses are on the way, each with its own documents. None of them sees another’s.",
+      "noticeTitle": "The dashboard comes with the Pro plan",
+      "noticeDetail": "It isn’t open yet. Meanwhile, try Askit with La Terraza.",
+      "footnote": "All the data here is fictional. We keep the questions asked, never who asked them."
+    }
+  },
+  "errorPages": {
+    "error": {
+      "title": "Something went wrong",
+      "detail": "It’s on our side, and we’ve been notified. Try again, or start over from Askit’s home page.",
+      "retry": "Try again",
+      "home": "Go to Askit"
+    },
+    "notFound": {
+      "metaTitle": "Page not found · Askit",
+      "title": "This page doesn’t exist",
+      "detail": "Check the address, or start from Askit’s home page.",
+      "home": "Go to Askit"
     }
   }
 }
