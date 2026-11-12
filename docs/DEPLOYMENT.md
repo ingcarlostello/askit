@@ -146,8 +146,13 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 - **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
 - **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
 - **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
-  - **Invite-only** until Phase 8 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
-  - **Sign-in methods:** email, with a code or a password. Google is off: in production it needs the owner's own OAuth client from Google Cloud, so it comes back when the demo opens sign-ups (Phase 7).
+  - **Invite-only** until the close of Phase 7 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
+  - **Sign-in methods:** email, with a code or a password. Google stays off when sign-ups open (decided 2026-11-11, plan 7j): it needs the owner's own OAuth client from Google Cloud, and the privacy and data policies get a line about it before it's turned on.
+  - **When the demo opens sign-ups (close of Phase 7):**
+    - **Sign-up mode:** Public.
+    - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
+    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
+    - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
@@ -178,6 +183,7 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 - **Payment method:** required before production.
   - Without one, the account gets only 3 requests and 10,000 tokens a minute, too little for long documents.
   - With one (usage tier 1), `voyage-4` allows 2,000 requests and 8 million tokens a minute, and the free tokens still apply.
+- **Training opt-out** (before the demo opens, plan 7j): by default, Voyage may use what its API receives to train its models. Organization → Terms of Service → switch «Opted In» to «Opted Out» (it needs the payment method). Voyage then keeps no data, and the dashboard can't switch it back (legal@voyageai.com). The privacy and data policies say Askit asked for this. Done on 2026-11-12: the switch shows «Opted Out» and is locked.
 - **Keys** (Voyage dashboard → API keys), so each one can be revoked on its own:
   - one for development, in `apps/api/.env`;
   - one for production, in Railway, created at the close of Phase 4.
@@ -191,6 +197,7 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
 The API writes each answer with DeepSeek, from the passages the search found (plan, Phase 5). Only the API calls DeepSeek; the web never holds its key.
 
 - **Account:** the owner's DeepSeek account (platform.deepseek.com). Prepaid: when the balance runs out, DeepSeek answers `402` and Test my bot shows its error until the balance is topped up. About USD 5 covers thousands of answers (plan, 10.3).
+- **Where and what for** (plan 7j): DeepSeek stores what it receives in China, and its privacy policy lists training its models among its purposes, with an opt-out. Before the demo opens, write to privacy@deepseek.com from the account's email asking it not to use the account's API data for training. The privacy and data policies say both things. Sent on 2026-11-12 from the account's email; DeepSeek's reply is pending.
 - **Model:** `DEEPSEEK_MODEL`, `deepseek-flash` by default. The API only accepts models whose price it knows (`askit_api.llm.pricing`); a price change means updating that table.
 - **Keys** (DeepSeek platform → API keys), so each one can be revoked on its own:
   - one for development, in `apps/api/.env`;

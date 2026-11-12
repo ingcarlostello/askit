@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done) and v80 (7i done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done) and v81 (7j done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v80
-> **Last updated:** 2026-11-11
+> **Version:** v81
+> **Last updated:** 2026-11-12
 
 ---
 
@@ -699,7 +699,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7g** ✅ | API + web: the dashboard gate, a list of owners (`DASHBOARD_OWNER_IDS`); everyone else goes to the demo |
 | **7h** ✅ | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** ✅ | Web: each layout sends the browser only the messages it uses (v43) |
-| **7j** | Web: the privacy and data policies cover accounts and the demo |
+| **7j** ✅ | Web: the privacy and data policies cover accounts and the demo; so do the terms, the live landing's FAQ and Clerk's consent box |
+| **7k** | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. To expand and approve before it starts |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
 - [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
@@ -722,16 +723,16 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **Texts:** the demo's name, greeting and fixed suggested questions are in the web's messages, in both languages: they're Askit's content, not an owner's.
 - [x] **Sentry** for the web and the API, before the public demo (architecture rules, 15): no request bodies, question text, document content or local variables in the reports; the web's error pages (`error.tsx`, `global-error.tsx`; v53) (7h).
 - [x] Earlier follow-ups due before the public demo: pasted text split by its plain-line titles (v67, 7a, done 2026-11-11); each layout sends only its messages (v43, 7i, done 2026-11-11); the first load after Neon sleeps (v54, v59, 7h: investigated 2026-11-11, not reproduced, no change).
-- [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the privacy policy (close).
+- [ ] The privacy and data policies cover sign-ups (the account's email, through Clerk), the demo's questions, the daily count and Sentry (7j, done 2026-11-12). In Clerk's production instance: public sign-up, bot protection and consent to the terms and the data processing policy (close).
 - [x] **Production deployment document** (`DEPLOYMENT.md`, separate from this plan). Created at the first production deploy (Phase 3) and updated since; Phase 7 adds Sentry, the new variables, the demo's admin account and the open sign-up. See 7.3.
 
 **Evaluation endpoint (decided 2026-11-11):** `POST /eval/ask` exists only when `EVAL_ENDPOINT_ENABLED=true`. It's false by default and never set in production, so production doesn't register it at all. It stays out of the OpenAPI, so CI's comparison with `schema.d.ts` doesn't depend on it; it takes the internal secret and stores nothing. It takes a business id, a question and, optionally, `top_k`, `similarity_threshold` and `model`, and returns the result, the refusal's kind and reason, the passages with their relevance, the tokens, the cost and the time of each step. The scripts in `eval/` call it like a client (architecture rules, 1 and D16). A second fictional business, Logística Express, is loaded in Carlos's development business, so the questions that try to mix businesses have another business to cross into.
 
-**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `feat(legal)`. Each one with the plan's update.
+**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k when it's expanded. Each one with the plan's update.
 
-**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk; `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in is optional: it needs Carlos's own OAuth client from Google Cloud.
+**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
 
-**Outside Phase 7:** the embeddings comparison (after the demo, optional); the "Create your assistant" CTA, the widget and the link, the Pro plan's limits, the spam block and the contact channel (Phase 8); the waitlist's launch notice (Phase 8, unless decided otherwise at the close); the landing's demo video (moved from Phase 3), recorded right after the close, with the demo in production; more demo businesses (Phase 9).
+**Outside Phase 7:** the embeddings comparison (after the demo, optional); the "Create your assistant" CTA, the widget and the link, the Pro plan's limits, the spam block and the contact channel (Phase 8); the landing's demo video (moved from Phase 3), recorded right after the close, with the demo in production; more demo businesses (Phase 9).
 
 **Done when:** there are measured results and the public demo is online.
 - **Measured:** the baseline and the comparisons in `eval/results/`, `SIMILARITY_THRESHOLD` calibrated, the eval threshold in the architecture rules (18) and 10.3 with real costs.
@@ -1692,6 +1693,52 @@ Prices are set after validating the scope with potential clients (they depend on
   - **For Phase 8:** a new part with client components (the widget, the public link) adds its list, and adds its folders to the test.
 
   Next: 7j (the privacy and data policies cover accounts and the demo). Its gate: Carlos approves the texts. Follow-up: copy v80 to the Spanish plan.
+
+- **2026-11-12 (v81)** — Sub-phase 7j done: the legal texts for accounts and the demo.
+  - **Decided with Carlos on 2026-11-11, before the texts:**
+    - **The waitlist's email goes out the day the demo opens,** as the data policy, the landing's FAQ and the waitlist's confirmation promise. It moves from Phase 8 to a new sub-phase, 7k, before the close.
+    - **The demo's questions, answers and daily counts are kept 12 months.** Nothing deletes them on its own yet (follow-up below).
+    - **No Google sign-in** when sign-ups open. If it's turned on later, the policies get a line about it first.
+    - **Also in 7j:** the terms, the live landing's FAQ and the text of Clerk's consent box.
+  - **Approved by Carlos on 2026-11-12:** the texts, in Spanish. The English is their translation.
+  - **Privacy policy:**
+    - **What is collected,** by source: an account (through Clerk), the demo, the waitlist and Sentry.
+    - **What each is for,** and the providers by country, DeepSeek in China among them.
+    - **The cookies:** `askit_tz` and Clerk's, besides `NEXT_LOCALE`.
+    - **How long each is kept.**
+  - **Data processing policy:** the same, formally, under Ley 1581.
+    - **Authorization:** the waitlist's box, or the sign-up box, where Clerk records the date and time. Each version's date tells which one was accepted.
+    - **Processors:** Clerk, Voyage AI, DeepSeek and Sentry join. China isn't on the SIC's list of countries with an adequate level of protection, so the policy says so, asks for no personal data in the questions and makes the authorization express.
+    - **Training:** «we ask Voyage AI and DeepSeek not to use your questions to train their models». Both requests are Carlos's, before the demo opens (`DEPLOYMENT.md`). By default Voyage may train on what its API receives, and DeepSeek's privacy policy lists training among its purposes, with an opt-out by email.
+  - **Terms:**
+    - **The current stage:** accounts and the demo are open, the Pro plan isn't yet.
+    - **Accounts:** only for people 18 or older.
+    - **The demo's rules:** 10 questions a day, reset at 00:00 UTC; every question counts unless it fails on Askit's side.
+    - **Acceptable use:** no several accounts to get around a limit.
+  - **The live landing's FAQ:** its two waitlist questions (cost, data) become the demo's. `FAQ_ITEMS` has one list per mode.
+  - **Clerk's consent box:** «Acepto los términos y la política de tratamiento de datos», from the messages.
+    - The text keeps Clerk's `{{ … }}` template, so it's read raw: next-intl would take the braces for its own.
+    - It shows once the box is turned on in Clerk (close).
+  - **Dates and version:** the three documents and `DATA_POLICY_VERSION` (API) are dated 2026-11-12. If the close falls on another day, they move to that day.
+  - **Size:** about 35 lines of code, besides the texts.
+  - **Checks:**
+    - **API:** ruff, format, mypy and pytest (393 tests). The Docker test database had come back up without its `askit_app` login, and `scripts/prepare_test_db.py` set it up again.
+    - **Web:** lint, type check, i18n (860 keys), Vitest (231 tests) and the build.
+    - **In the browser** (the dev server with `LANDING_MODE=live` for that command only):
+      - the privacy, data and terms pages in both languages, with their date (12 November 2026), the daily limit filled in (10) and no tag or key left over;
+      - the live landing's FAQ in both languages, without the waitlist form.
+    - **The build,** in waitlist mode, keeps the waitlist's FAQ and form.
+    - **The consent box's text** reaches Clerk in both languages, under the key of its terms-and-privacy label.
+  - **Found on the way:** paths without a locale (`/terms`, `/data-policy`) open in English, since the site doesn't detect the language (`localeDetection: false`). Clerk takes one URL per document for both languages, so the close points it to the Spanish versions, which prevail (`DEPLOYMENT.md`, Clerk).
+  - **For the close:**
+    - **Carlos:** Voyage's training opt-out (Organization → Terms of Service → «Opted Out»), and an email to privacy@deepseek.com asking DeepSeek not to train on the account's data. Both done on 2026-11-12, in Carlos's Chrome at his request: Voyage's switch is locked on «Opted Out», and the email went from the DeepSeek account's address, with the text he approved. DeepSeek's reply is pending.
+    - **Clerk (production):** public sign-up, bot protection, and the consent box with `https://askit.site/es/terms` and `https://askit.site/es/data-policy`. Then a sign-up shows the box with its text in both languages.
+    - **The dates,** if the close isn't on 2026-11-12.
+  - **Follow-ups:**
+    - Delete the demo's questions, answers and daily counts older than 12 months, automatically, before the first ones turn 12 months (November 2027).
+    - Expand 7k and get it approved before it starts.
+
+  Next: 7k (the waitlist's launch email), expanded and approved first. Follow-up: copy v81 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
