@@ -15,6 +15,9 @@ const envSchema = z.object({
   // here so the app refuses to start without them.
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().regex(/^pk_(test|live)_\S+$/),
   CLERK_SECRET_KEY: z.string().regex(/^sk_(test|live)_\S+$/),
+  // Read through src/lib/public-env.ts, which the browser loads; checked here.
+  NEXT_PUBLIC_SENTRY_DSN: z.preprocess((value) => value || undefined, z.url().optional()),
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: z.string().min(1).default("development"),
 });
 
 export const env = envSchema.parse({
@@ -24,6 +27,8 @@ export const env = envSchema.parse({
   LANDING_MODE: process.env.LANDING_MODE,
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
+  NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT,
 });
 
 export type LandingMode = typeof env.LANDING_MODE;
