@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done) and v86 (7m done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done) and v87 (7n done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v86
+> **Version:** v87
 > **Last updated:** 2026-11-12
 
 ---
@@ -703,7 +703,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7k** ✅ | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. Expanded and approved on 2026-11-12 (below); the send itself is a step of the close |
 | **7l** ✅ | API: fixes from the production test (below). The demo gives a question back on any failure on Askit's side; IPs leave memory once their window has passed and stay out of the logs; document processing failures and the release reach Sentry; security headers; the OpenAPI as the API answers |
 | **7m** ✅ | Web: the chat scrolls to each new answer; the limit card goes away at the reset; the language switcher keeps the query and warns before clearing a demo chat; small fixes on mobile and in Conversations |
-| **7n** | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
+| **7n** ✅ | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
 | **7o** | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
 | **7p** | API + web: texts Carlos approves. ImprovMX and Gmail in the policies, Bucaramanga, and the live pricing |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
@@ -1901,6 +1901,42 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (865 keys), Vitest (245 tests) and the build. The API didn't change.
 
   Next: 7n (privacy, security and weight on the web). Follow-up: copy v86 to the Spanish plan.
+
+- **2026-11-12 (v87)** — Sub-phase 7n done: privacy, security and weight on the web.
+  - **Sentry:**
+    - `scrubBreadcrumb` drops click and typing breadcrumbs (`ui.*`): their message quotes the element's label, and Documents' buttons are labeled with the file's name.
+    - `scrubEvent` removes `message` and `logentry`, where Sentry puts the text of something thrown that isn't an `Error`.
+    - `global-error.tsx` reports only browser errors, as `[locale]/error.tsx` does: a server error was already reported by `onRequestError`.
+    - The API needs no change: nothing there sets an event's message.
+  - **Headers** (`next.config.ts`, every response): `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` with the camera, microphone and location off.
+  - **Deviation:** the plan said `DENY` and `'none'`. Framing by the site itself stays allowed: it's how pages are checked at phone and tablet width in a maximized browser, and it doesn't open them to other sites.
+  - **Weight:**
+    - `public-env.ts` without Zod; `env.ts` checks the two Sentry variables on the server.
+    - Sentry's `bundleSizeOptimizations`: no debug, tracing or Replay code.
+    - Clerk's translation is put together in the browser (`ClerkLocalizedProvider`, a client component), and the server sends only Askit's texts. English is Clerk's own, so only `esES` ships.
+  - **Measured** (local production build, brotli):
+
+    | Page | Before | After |
+    |---|---|---|
+    | `/es`, JavaScript | 259.1 KB | 213.9 KB |
+    | `/es/privacy`, JavaScript | 257.0 KB | 211.7 KB |
+    | `/es/sign-in`, HTML | 21.4 KB (219 KB raw, Clerk's translation twice) | 6.1 KB (45 KB raw, none) |
+    | `/es/sign-in`, JavaScript | 370.2 KB | 360.0 KB, the translation included and cached |
+    | `/en/sign-up`, HTML | 26.7 KB (259 KB raw) | 6.5 KB (48 KB raw) |
+
+    Neither Zod nor Sentry's tracing code is left in these pages' scripts.
+  - **Tests:** web, 2 new, 247 in all: a click's breadcrumb is dropped, and a thrown text's message removed.
+  - **Checked in the browser** (local production build, in Carlos's Chrome):
+    - Sign-in and sign-up without a session (at `127.0.0.1`, which the session cookie doesn't reach): Clerk in Spanish and in English, with Askit's texts on top.
+    - With the session: the demo, Test my bot and the account menu, in Spanish.
+    - A page of the site in a frame of the site loads; from another origin (`127.0.0.1` inside `localhost`) the browser refuses it.
+    - The five headers on `/es`; no errors in the console or in the server's output.
+  - **Not seen:** a Sentry event with the new settings, since the local build sends none. The close's test errors check it.
+  - **Docs:** `DEPLOYMENT.md`'s check after a Vercel deploy includes the headers.
+  - **Size:** about 150 lines outside tests.
+  - **Checks:** web: lint, type check, i18n (865 keys), Vitest (247 tests) and the build. The API didn't change.
+
+  Next: 7o (Clerk in «tú», the 404, SEO and docs). Follow-up: copy v87 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
