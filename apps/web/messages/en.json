@@ -1230,7 +1230,7 @@
       "passageFrom": "{file} · {location}",
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
-      "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
+      "testNote": "Test chats don’t count toward your monthly questions."
     }
   },
   "demo": {
@@ -1297,8 +1297,15 @@
       "low": "{left, plural, one {Only # question left today} other {Only # questions left today}} · resets at {time}",
       "limitTitle": "You’ve used today’s {total} questions",
       "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
+      "limitDetailNoAnswers": "They come back at {time} your time (00:00 UTC).",
       "limitAction": "Back to Askit",
       "none": "No questions left today · they come back at {time}"
+    },
+    "languageWarning": {
+      "title": "Change the language?",
+      "detail": "The conversation on this page will be cleared. The questions you have left today stay the same.",
+      "confirm": "Change language",
+      "cancel": "Stay here"
     },
     "composer": {
       "label": "Your question",

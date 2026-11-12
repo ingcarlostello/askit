@@ -11,9 +11,12 @@ import { SourcesAside } from "@/components/chat/SourcesAside";
 import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
+import { useGuardLocaleSwitch } from "@/components/LocaleSwitchGuard";
 import { appIcons, Card, IconButton } from "@/components/ui";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { askDemoQuestionAction } from "../actions/ask-demo-question.action";
+import { quotaAfterReset } from "../demo.helpers";
 import type { DemoBusiness, DemoQuota } from "../demo.types";
 import { BusinessAvatar } from "./BusinessAvatar";
 import { LimitReached, QuestionsLeft } from "./DemoQuota";
@@ -49,6 +52,10 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
   const { turns, isPending } = chat;
   const { composerRef, panelRef, isSheetOpen, thenFocusComposer, openSources, closeSheet } =
     useChatFocus(chat);
+  const logRef = useFollowLatestTurn(turns);
+  const hasAnswers = turns.length > 0;
+  // A new language starts the page again, without this chat: the switcher warns first.
+  useGuardLocaleSwitch(hasAnswers);
   const values: ChatTextValues = {
     business: business.name,
     documentsLanguage: business.documentsLanguage,
@@ -71,6 +78,14 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
     if (canAsk) ask(initialQuestion);
   }, [initialQuestion, canAsk, ask, router, pathname]);
 
+  // At 00:00 UTC the day's questions come back, the limit's card goes, without
+  // a reload. An effect: only the browser knows when that moment comes.
+  useEffect(() => {
+    const wait = Math.max(Date.parse(quota.resets_at) - Date.now(), 0);
+    const timer = window.setTimeout(() => setQuota(quotaAfterReset), wait);
+    return () => window.clearTimeout(timer);
+  }, [quota.resets_at]);
+
   return (
     <>
       <ChatColumns
@@ -83,7 +98,7 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                 </h2>
                 <p className="text-caption text-fg-muted">{business.description}</p>
               </div>
-              {turns.length > 0 && (
+              {hasAnswers && (
                 <IconButton
                   icon={appIcons.newChat}
                   label={t("newChat")}
@@ -93,7 +108,7 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                 />
               )}
             </div>
-            {turns.length === 0 ? (
+            {!hasAnswers ? (
               <div className="flex flex-col items-center gap-3 rounded-lg bg-control px-5 py-7 text-center">
                 <BusinessAvatar initials={business.initials} className="size-12 text-body-sm" />
                 <p className="text-card-title">{business.greeting}</p>
@@ -110,7 +125,12 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                 )}
               </div>
             ) : (
-              <div role="log" aria-label={t("log", values)} className="flex flex-col gap-6">
+              <div
+                ref={logRef}
+                role="log"
+                aria-label={t("log", values)}
+                className="flex flex-col gap-6 *:scroll-mt-4 *:scroll-mb-56"
+              >
                 {turns.map((turn) => (
                   <ChatTurnView
                     key={turn.id}
@@ -127,7 +147,7 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
             <div className="flex flex-col gap-2.5 border-t border-separator pt-4">
               {canAsk ? (
                 <>
-                  {turns.length > 0 && (
+                  {hasAnswers && (
                     <ChatSuggestions
                       namespace={NAMESPACE}
                       suggestions={business.suggestions}
@@ -147,7 +167,7 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                   <QuestionsLeft quota={quota} resetTime={resetTime} />
                 </>
               ) : (
-                <LimitReached quota={quota} resetTime={resetTime} />
+                <LimitReached quota={quota} resetTime={resetTime} hasAnswers={hasAnswers} />
               )}
             </div>
           </Card>

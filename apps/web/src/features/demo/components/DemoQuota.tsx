@@ -26,8 +26,9 @@ export function QuestionsLeft({ quota, resetTime }: QuotaProps) {
 }
 
 // In place of the question box once the day's questions are used (design 2c).
-// The chat can still be read, sources included.
-export function LimitReached({ quota, resetTime }: QuotaProps) {
+// The chat can still be read, sources included; a page opened at the limit has
+// no answers, so it doesn't offer them.
+export function LimitReached({ quota, resetTime, hasAnswers }: QuotaProps & { hasAnswers: boolean }) {
   const t = useTranslations("demo.quota");
 
   return (
@@ -37,7 +38,9 @@ export function LimitReached({ quota, resetTime }: QuotaProps) {
     >
       <div className="flex min-w-0 flex-1 basis-65 flex-col gap-1">
         <p className="font-medium">{t("limitTitle", { total: quota.questions_per_day })}</p>
-        <p className="text-body-sm text-fg-muted">{t("limitDetail", { time: resetTime })}</p>
+        <p className="text-body-sm text-fg-muted">
+          {t(hasAnswers ? "limitDetail" : "limitDetailNoAnswers", { time: resetTime })}
+        </p>
       </div>
       <Link href="/" className={buttonStyles({ variant: "secondary", on: "inset" })}>
         {t("limitAction")}

@@ -11,6 +11,7 @@ import { SourcesAside } from "@/components/chat/SourcesAside";
 import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { appIcons, buttonStyles, Card, IconButton, SegmentedControl } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { askTestQuestionAction } from "../actions/ask-test-question.action";
@@ -37,6 +38,7 @@ export function TestChat({
   const { turns, isPending } = chat;
   const { composerRef, panelRef, isSheetOpen, thenFocusComposer, openSources, closeSheet } =
     useChatFocus(chat);
+  const logRef = useFollowLatestTurn(turns);
   // For the next questions: each answer keeps the mode it was asked in.
   const [mode, setMode] = useState<AnswerMode>("documents");
 
@@ -101,7 +103,13 @@ export function TestChat({
                 </Suspense>
               </div>
             ) : (
-              <div role="log" aria-label={t("log")} className="flex flex-col gap-6">
+              <div
+                ref={logRef}
+                role="log"
+                aria-label={t("log")}
+                // Taller bottom margin below desktop: the menu bar sits over the page's foot.
+                className="flex flex-col gap-6 *:scroll-mt-4 *:scroll-mb-72 lg:*:scroll-mb-52"
+              >
                 {turns.map((turn) => (
                   <ChatTurnView
                     key={turn.id}

@@ -1230,7 +1230,7 @@
       "passageFrom": "{file} · {location}",
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
-      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes ni llegan a Preguntas sin responder."
+      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes."
     }
   },
   "demo": {
@@ -1297,8 +1297,15 @@
       "low": "{left, plural, one {Solo te queda # pregunta hoy} other {Solo te quedan # preguntas hoy}} · se reinician a las {time}",
       "limitTitle": "Ya usaste las {total} preguntas de hoy",
       "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
+      "limitDetailNoAnswers": "Vuelven a las {time}, tu hora (00:00 UTC).",
       "limitAction": "Volver a Askit",
       "none": "No te quedan preguntas hoy · vuelven a las {time}"
+    },
+    "languageWarning": {
+      "title": "¿Cambiar el idioma?",
+      "detail": "La conversación de esta página se borra. Las preguntas que te quedan hoy siguen igual.",
+      "confirm": "Cambiar idioma",
+      "cancel": "Quedarme aquí"
     },
     "composer": {
       "label": "Tu pregunta",
