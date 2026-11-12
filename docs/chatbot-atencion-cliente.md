@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done) and v81 (7j done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded) and v83 (7k done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v81
+> **Version:** v83
 > **Last updated:** 2026-11-12
 
 ---
@@ -700,7 +700,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7h** ✅ | API + web: Sentry, the web's error pages, and the first load after Neon sleeps (v54, v59) |
 | **7i** ✅ | Web: each layout sends the browser only the messages it uses (v43) |
 | **7j** ✅ | Web: the privacy and data policies cover accounts and the demo; so do the terms, the live landing's FAQ and Clerk's consent box |
-| **7k** | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. To expand and approve before it starts |
+| **7k** ✅ | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. Expanded and approved on 2026-11-12 (below); the send itself is a step of the close |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
 - [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
@@ -728,9 +728,36 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 **Evaluation endpoint (decided 2026-11-11):** `POST /eval/ask` exists only when `EVAL_ENDPOINT_ENABLED=true`. It's false by default and never set in production, so production doesn't register it at all. It stays out of the OpenAPI, so CI's comparison with `schema.d.ts` doesn't depend on it; it takes the internal secret and stores nothing. It takes a business id, a question and, optionally, `top_k`, `similarity_threshold` and `model`, and returns the result, the refusal's kind and reason, the passages with their relevance, the tokens, the cost and the time of each step. The scripts in `eval/` call it like a client (architecture rules, 1 and D16). A second fictional business, Logística Express, is loaded in Carlos's development business, so the questions that try to mix businesses have another business to cross into.
 
-**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k when it's expanded. Each one with the plan's update.
+**The waitlist's launch email (7k, expanded and approved on 2026-11-12).** Everyone on the waitlist gets one email, in the language they signed up in, the day the demo opens, as the data policy, the landing's FAQ and the waitlist's confirmation promise. Nobody gets it twice, even if the send runs again or stops halfway. API only: the web doesn't change.
+- **`email/`:** an `EmailSender` protocol and its Resend implementation over the HTTP API, with no SDK, like Voyage and DeepSeek. It retries on rate limits and server errors, and sends one idempotency key per person, so a retry never sends twice.
+- **The template,** in Spanish and English (architecture rules, 12): subject, text and a plain HTML with no images or tracking, picked by each entry's language. It greets by name, escaped in the HTML.
+- **Migration 0008:** `waitlist_entries.launch_email_sent_at`, empty until the email goes. No new grant for `askit_app`.
+- **`scripts/send_launch_email.py`,** run as the owner role, like `set_demo_business.py`:
+  - `--dry-run` counts who is left, by language, and sends nothing;
+  - `--test-to <address>` sends both languages to one address without touching the table, for review;
+  - `--send` sends to whoever hasn't had it and marks each one as it goes, up to `--limit` (100 by default, Resend's free daily cap). A new run picks up where the last one stopped. (Approved as the default with no option; built behind its own flag, so a run without options never sends.)
+  - Its logs carry ids and counts, never an address or a name (architecture rules, 16).
+- **Variables:** `RESEND_API_KEY` and `EMAIL_FROM`, read only by the script for now; Phase 8's limit warnings will bring them into the API. In `.env.example` and `DEPLOYMENT.md`.
+- **Tests:**
+  - the template in both languages, with the right link and the name escaped;
+  - only those without the email get it, in their language, and a second run sends nothing;
+  - a failure leaves that person pending and the rest go on;
+  - the Resend client, with a fake transport;
+  - no log carries an address.
+- **Gates:**
+  - **Resend, by Carlos:** the account (free plan); the domain `askit.site` (us-east-1) with the DNS records Resend shows, in Hostinger (DKIM `resend._domainkey`, and MX and SPF on the subdomain `send`; ImprovMX's records at the root stay as they are) plus a DMARC record (`_dmarc`, `p=none`); open and click tracking off; a sending key in `apps/api/.env`.
+  - **A test** in both languages to Carlos's inbox: it lands in the inbox, the link works, and a reply reaches `hola@askit.site`.
+- **The text, approved on 2026-11-12** (Spanish; the English is its translation). Subject «La demo de Askit ya está abierta»:
+  > Hola, {nombre}: Te inscribiste en la lista de espera de Askit y te prometimos un solo correo, el día que abriera la demo. Hoy es ese día. En la demo le preguntas a La Terraza, un restaurante ficticio, y su asistente responde solo con los documentos del restaurante: te muestra de qué pasaje sale cada respuesta y te avisa cuando algo no está. [Probar la demo] → askit.site/es/demo. Es gratis: creas una cuenta con tu correo y tienes 10 preguntas al día. Carlos, de Askit. *Recibes este correo porque te uniste a la lista de espera de Askit. Es el único que te enviaremos. Si quieres que borremos tus datos, responde a este correo.*
+- **Done when:** the domain is verified in Resend, the test arrived right in both languages, and the API's checks pass.
+- **At the close:**
+  1. Migration 0008 runs in the pre-deploy.
+  2. After `LANDING_MODE=live`, when the waitlist form is gone: `--dry-run` against Neon `main`, which also gives the count, then the send, with a production key for that command only. With more than 100 people, the send spreads over several days.
+  3. The send's date goes in the plan: the waitlist is deleted at most six months later (data policy; a follow-up).
 
-**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
+**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k `feat(api)` (the launch email). Each one with the plan's update.
+
+**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12); the Resend account, its domain and a key, and approving the launch email's text (7k; the text approved 2026-11-12). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
 
 **Outside Phase 7:** the embeddings comparison (after the demo, optional); the "Create your assistant" CTA, the widget and the link, the Pro plan's limits, the spam block and the contact channel (Phase 8); the landing's demo video (moved from Phase 3), recorded right after the close, with the demo in production; more demo businesses (Phase 9).
 
@@ -1739,6 +1766,42 @@ Prices are set after validating the scope with potential clients (they depend on
     - Expand 7k and get it approved before it starts.
 
   Next: 7k (the waitlist's launch email), expanded and approved first. Follow-up: copy v81 to the Spanish plan.
+
+- **2026-11-12 (v82)** — 7k expanded and approved: the waitlist's launch email (Phase 7, after the evaluation endpoint).
+  - **What it builds:** the `email/` module with Resend over its HTTP API, the template in both languages, migration 0008 (`launch_email_sent_at`) and `scripts/send_launch_email.py`, which sends once, in each person's language, picks up where it stopped and can be checked with a dry run or a test to one address.
+  - **Approved with it:** the email's text (Spanish, in the 7k section), the greeting by name, and a DMARC record next to Resend's.
+  - **Not done now:** counting the production waitlist. The close's dry run against Neon `main` gives the number, so production isn't touched before then.
+  - **The gate before the code:** Carlos's Resend account, with `askit.site` verified, tracking off and a sending key in `apps/api/.env`.
+
+  Next: 7k's code, once Resend is ready. Follow-up: copy v82 to the Spanish plan.
+
+- **2026-11-12 (v83)** — Sub-phase 7k done: the waitlist's launch email, ready to send at the close.
+  - **Resend, set up on 2026-11-12** in Carlos's Chrome at his request: the account was his; the domain, its records and the checks were Claude's.
+    - **The domain:** `askit.site` in North Virginia (us-east-1), verified, with Resend's new sending infrastructure (Forge). Open and click tracking off, receiving off.
+    - **Hostinger:** four new records, `resend._domainkey` (DKIM), `send` and `rsend` (CNAMEs to Resend) and `_dmarc` (`p=none`). The other fourteen were left as they were.
+    - **Not added:** the MX on `@` that Resend offers for receiving email. It would have taken `hola@askit.site` away from ImprovMX.
+    - **The key:** `askit-dev` («Sending access», `askit.site` only), pasted by Carlos into `apps/api/.env`.
+  - **API:**
+    - **`email/`:** `EmailSender` (protocol), `ResendEmailSender` over the HTTP API with retries, one idempotency key per email and at most one request every 0.6 s (Resend allows 2 a second), and the launch email's template in Spanish and English, with the approved text, the name escaped in the HTML, and no images or tracking.
+    - **`waitlist`:** migration 0008 (`launch_email_sent_at`), the repository's queries, and `LaunchEmailService`, which sends oldest first, marks each entry as its email goes, and leaves a failed one pending while the rest go on.
+    - **`scripts/send_launch_email.py`:** `--dry-run`, `--test-to` and `--send`, as the owner role. Its settings (`RESEND_API_KEY`, `EMAIL_FROM`, `DEMO_QUESTIONS_PER_DAY`) are a class of their own: the API itself still sends nothing.
+  - **Deviation:** the real send needs `--send`. The approved plan had it as the default with no option; behind a flag, a run without options can't email anyone.
+  - **Neon `dev`:** migration 0008 applied. Its waitlist has one entry, which got no email: it's development data.
+  - **The test** (`--test-to`, both languages, to Carlos's address): Resend took both, and they arrived well rendered, signed by `askit.site` and sent through `rsend.askit.site`, but in Gmail's spam, «similar to messages identified as spam». The domain had started sending minutes before, and the same account files Sentry's alerts as spam too. At Carlos's choice, they were only marked as not spam, which moved them to the inbox; no other change.
+  - **Tests:** API, 21 new, 414 in all.
+    - **Resend's client** (fake transport): the request, retries keeping the key, rejections without the address.
+    - **The template** in both languages: greeting, link, daily questions, footer, the name escaped, a single link and no images.
+    - **The service** against the database: once per person in their language, a failure stays pending, the oldest first up to the limit, the count per language, a test that marks nobody, and logs without addresses or names.
+  - **Size:** about 530 lines outside tests.
+  - **Checks:** API: ruff, format, mypy and pytest (414 tests). The web didn't change.
+  - **Docs:** `DEPLOYMENT.md` has a Resend section (domain, records, keys, the close's commands, deliverability), the four records in Hostinger's table, and ImprovMX's records marked as untouched. `.env.example` has `RESEND_API_KEY` and `EMAIL_FROM`.
+  - **For the close:**
+    - **A production key** for the send command only.
+    - **The order:** after `LANDING_MODE=live`, `--dry-run` against Neon `main` (the count), a new `--test-to` to see where it lands, then `--send`, and again the next day if there are more than 100.
+    - **Deliverability is the risk:** if the new test lands in spam, decide before sending to everyone (for example, a `List-Unsubscribe` header or a plain-text email).
+  - **Follow-ups:** delete the waitlist at most six months after the send (data policy); record the send's date.
+
+  Next: the close of Phase 7 (production). Follow-up: copy v83 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

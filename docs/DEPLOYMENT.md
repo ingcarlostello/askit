@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI) and Phase 5 (DeepSeek). Polar, Resend and Sentry are added in the phases that use them.
+This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek) and Phase 7 (Sentry, and Resend for the waitlist's launch email). Polar is added in the phase that uses it.
 
 ## Overview
 
@@ -13,6 +13,7 @@ This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudf
 | Railway | `apps/api` (FastAPI) | `https://api.askit.site` |
 | Neon | Postgres (project `askit`) | — |
 | Email forwarding | `hola@askit.site` → the owner's inbox | — |
+| Resend | Sending email from `hola@askit.site`: the waitlist's launch email | — |
 
 ```text
 browser ──► Vercel (askit.site) ──server action──► Railway (api.askit.site) ──► Neon
@@ -224,6 +225,10 @@ The API writes each answer with DeepSeek, from the passages the search found (pl
 | `CNAME` | `clkmail` | `mail.ghdm3w4uuhld.clerk.services` | Clerk's emails (codes, invitations) |
 | `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
+| `TXT` | `resend._domainkey` | The key Resend shows (`p=MIGfMA0…`) | Signature of the emails sent with Resend (DKIM) |
+| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure |
+| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path: the SPF of its emails |
+| `TXT` | `_dmarc` | `v=DMARC1; p=none;` | DMARC, in monitoring mode: it rejects nothing |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
 
@@ -233,7 +238,7 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 
 ## Email forwarding (`hola@askit.site`)
 
-`hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox, and nothing is sent from it yet. Sending (the launch email) is set up with Resend when the demo opens.
+`hola@askit.site` is the public contact address and the channel for data requests (Ley 1581), so it must always reach the owner. It only forwards: it is not a mailbox. Sending from it goes through Resend (below), so replies to the launch email reach the owner here too.
 
 - **Service:** ImprovMX (free plan), account of the owner's Gmail. Domain `askit.site` with the catch-all alias `*@askit.site` → the owner's Gmail (covers `hola@`).
 - **Records in Hostinger:**
@@ -244,6 +249,35 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 | `MX` | `@` | 20 | `mx2.improvmx.com` |
 | `TXT` | `@` | — | `v=spf1 include:spf.improvmx.com ~all` |
 
-- The free plan only receives. Replying as `hola@askit.site` needs SMTP (ImprovMX Premium or Resend); when Resend is added for the launch email, its `include:` goes into this same SPF record (one SPF record per domain).
+- The free plan only receives. Replying by hand as `hola@askit.site` needs SMTP (ImprovMX Premium or Resend's).
+- Resend leaves these records alone: its emails use the return path `rsend.askit.site`, so the root keeps ImprovMX's MX and SPF. **Never add the MX on `@` that Resend offers under «Enable receiving»:** it would take `hola@askit.site` away from ImprovMX.
 
 **Check:** an email sent to `hola@askit.site` from another account arrives in the owner's inbox.
+
+## Resend (sending email)
+
+Askit sends one email for now: the waitlist's launch email, the day the demo opens (plan, 7k). Only the API's code sends it, through `scripts/send_launch_email.py`; the web never holds a Resend key.
+
+- **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
+- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `send`. Verified on 2026-11-12. Its DNS records are in the Hostinger table above.
+  - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
+  - **Receiving:** off. The root's MX stays ImprovMX's (above).
+- **Sender:** `Askit <hola@askit.site>` (`EMAIL_FROM`, the default). Replies reach the owner through the forwarding.
+- **Keys** (Resend → API Keys), permission «Sending access», domain `askit.site` only:
+  - `askit-dev`, in `apps/api/.env` (`RESEND_API_KEY`), for test sends;
+  - a production key, created at the close for the launch send and passed to that command only. The API's Railway service doesn't need one until it sends email itself (Phase 8's limit warnings).
+- **The launch send, at the close** (owner role, against Neon `main`, after `LANDING_MODE=live`):
+
+```bash
+cd apps/api
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" RESEND_API_KEY="re_…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --dry-run     # who is left, per language
+MIGRATIONS_DATABASE_URL="…" RESEND_API_KEY="…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --test-to <the owner's address>
+MIGRATIONS_DATABASE_URL="…" RESEND_API_KEY="…" DEMO_QUESTIONS_PER_DAY=10 \
+  uv run python scripts/send_launch_email.py --send        # up to 100; run again the next day for more
+```
+
+- **Deliverability:** the first test (2026-11-12) passed SPF and DKIM but landed in Gmail's spam: the domain had just started sending. It was marked as not spam in the owner's account. Before the real send, a new test shows where it lands.
+
+**Check:** `--test-to` reaches the inbox in Spanish and English, «firmado por: askit.site» in Gmail's details; after `--send`, Resend's Emails page shows them delivered and `--dry-run` says nobody is left.
