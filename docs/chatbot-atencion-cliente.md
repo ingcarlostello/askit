@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned) and v85 (7l done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done) and v86 (7m done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v85
+> **Version:** v86
 > **Last updated:** 2026-11-12
 
 ---
@@ -702,7 +702,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7j** ✅ | Web: the privacy and data policies cover accounts and the demo; so do the terms, the live landing's FAQ and Clerk's consent box |
 | **7k** ✅ | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. Expanded and approved on 2026-11-12 (below); the send itself is a step of the close |
 | **7l** ✅ | API: fixes from the production test (below). The demo gives a question back on any failure on Askit's side; IPs leave memory once their window has passed and stay out of the logs; document processing failures and the release reach Sentry; security headers; the OpenAPI as the API answers |
-| **7m** | Web: the chat scrolls to each new answer; the limit card goes away at the reset; the language switcher keeps the query and warns before clearing a demo chat; small fixes on mobile and in Conversations |
+| **7m** ✅ | Web: the chat scrolls to each new answer; the limit card goes away at the reset; the language switcher keeps the query and warns before clearing a demo chat; small fixes on mobile and in Conversations |
 | **7n** | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
 | **7o** | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
 | **7p** | API + web: texts Carlos approves. ImprovMX and Gmail in the policies, Bucaramanga, and the live pricing |
@@ -1873,6 +1873,34 @@ Prices are set after validating the scope with potential clients (they depend on
   - **After the merge:** the headers with `curl`, and the release on the API's first event in Sentry.
 
   Next: 7m (the chat and the demo). Follow-up: copy v85 to the Spanish plan.
+
+- **2026-11-12 (v86)** — Sub-phase 7m done: the chat and the demo.
+  - **The chat follows its latest question** (`useFollowLatestTurn`, in Test my bot and the demo). The question comes into view when it's asked and again when its answer arrives (`block: "nearest"`, with no motion under reduced motion).
+    - The scroll margins on the log's children leave room for the box to ask below the question: 224 px in the demo; in Test my bot, 288 px below desktop, where the menu bar sits at the foot of the page, and 208 px on desktop.
+    - An answer taller than the screen lines up by its start.
+  - **The daily limit:**
+    - A timer gives the questions back at 00:00 UTC (`quotaAfterReset`); the next answer brings the API's own count.
+    - A page that opens at the limit says when they come back, without offering sources that aren't on screen (`limitDetailNoAnswers`).
+  - **The language switcher:**
+    - `LocaleSwitcherKeepingQuery`, on sign-in, sign-up and the demo, keeps the address's query, and `queryInLocale` moves a `redirect_url` to the new language.
+    - The landing, the legal pages and the design system page keep `LocaleSwitcher`, with the path only: reading the query would leave it out of their prerendered HTML.
+    - **The warning** (`LocaleSwitchGuard`, a context in the demo's frame): while the chat has questions, the other language opens a dialog that says the conversation is cleared and the questions left stay the same. A click that opens a new tab doesn't ask. Its texts come from the server (`demo.languageWarning`).
+  - **Small ones:**
+    - `SegmentedControl`: 44 px below desktop, 32 px inside its 40 px group on desktop.
+    - `SuggestedQuestions` moves to a file of its own, a client component: the row fades at the ends with more to see (`fade-x`, `fade-x-start` and `fade-x-end` in `globals.css`, a mask, so it works in both themes).
+    - Conversations' note no longer names «Unanswered questions».
+  - **Tests:** web, 14 new, 245 in all: `queryInLocale` and `urlInLocale` (the redirect in the new language, paths, and URLs left as they are), and `quotaAfterReset` (the next day, the next month).
+  - **Checked in the browser** (local API and web, Neon `dev`, Carlos's development account, in his Chrome):
+    - **Test my bot:** on desktop, after the third question the page scrolled on its own (55 px), with the whole answer and the box to ask on screen; before, it stayed at 0. At 390 px, the same after the second question (277 px), above the menu bar.
+    - **The demo's warning:** «¿Cambiar el idioma?» in Spanish. «Quedarme aquí» keeps the chat; «Cambiar idioma» opens the English page empty, with 9 of 10 questions left. Without questions, the language changes at once. `?from=dashboard` stays.
+    - **Sign-up without a session** (curl): the English link carries the `redirect_url` to `/en/demo/la-terraza`.
+    - **The limit:** with the chat on screen, the card keeps its line about the sources; after a reload, it doesn't. With the page's clock moved to 10 s before 00:00 UTC, the card went away on its own at 00:00 and the box came back with 10 of 10. A page opened after the reset gives them back at once.
+    - **Sizes and looks:** the segmented buttons 44 px at 390 and 834 px; the suggestion row fades at the end, at both ends and at the start as it scrolls; light and dark; no errors in the console.
+    - **Spent in development:** the 10 demo questions of the day, and 4 test questions.
+  - **Size:** about 380 lines outside tests, the moved `SuggestedQuestions` included.
+  - **Checks:** web: lint, type check, i18n (865 keys), Vitest (245 tests) and the build. The API didn't change.
+
+  Next: 7n (privacy, security and weight on the web). Follow-up: copy v86 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
