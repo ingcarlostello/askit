@@ -19,11 +19,14 @@ function withoutQuery(url: string): string {
 // request's method and address without its query (the demo's ?q= is a
 // question), and no user. The settings already collect none of it. Like the
 // API, it never sends an exception's message: a hydration error, say, quotes
-// the page's text, and in the dashboard that can be a question.
+// the page's text, and in the dashboard that can be a question. Something
+// thrown that isn't an Error brings its text in the event's message instead.
 export function scrubEvent(event: ErrorEvent): ErrorEvent {
   for (const exception of event.exception?.values ?? []) {
     exception.value = "";
   }
+  delete event.message;
+  delete event.logentry;
   const { request } = event;
   if (request) {
     const kept: ErrorEvent["request"] = {};
@@ -38,10 +41,11 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
   return event;
 }
 
-// Console breadcrumbs can quote anything the page logged, so they are dropped;
-// the rest keep their kind and addresses, without queries.
+// Console breadcrumbs can quote anything the page logged, and clicks and typing
+// (ui.*) quote the element's label, which can hold a file's name: they are
+// dropped. The rest keep their kind and addresses, without queries.
 export function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
-  if (breadcrumb.category === "console") return null;
+  if (breadcrumb.category === "console" || breadcrumb.category?.startsWith("ui.")) return null;
   const { data } = breadcrumb;
   if (!data) return breadcrumb;
   const kept: Record<string, unknown> = {};

@@ -2,6 +2,7 @@
 
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
+import { isFromServer } from "@/lib/monitoring.helpers";
 import "./globals.css";
 
 // The one exception to keeping texts in messages/*.json (rules, 12): this page
@@ -21,9 +22,10 @@ const TEXTS = {
 } as const;
 
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
-  // An effect: reporting is a side effect, and only the browser has this error.
+  // An effect: reporting is a side effect. A server error was already reported
+  // there (instrumentation.ts), as in [locale]/error.tsx.
   useEffect(() => {
-    Sentry.captureException(error);
+    if (!isFromServer(error)) Sentry.captureException(error);
   }, [error]);
 
   return (
