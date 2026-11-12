@@ -12,6 +12,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askit_api.core.db import bind_business
+from askit_api.core.monitoring import report_unexpected
 from askit_api.documents import repository
 from askit_api.documents.constants import MAX_PROCESSING_ATTEMPTS, PROCESSING_FAILED
 from askit_api.documents.helpers import storage_key
@@ -53,7 +54,9 @@ class DocumentProcessor:
             await self._end(claim, "error", error_code=error.code)
             return
         except Exception as error:
+            # An outage or a bug: caught here, so nothing above reports it (rules, 15).
             _log_failure(claim, error)
+            report_unexpected(error)
             await self._end_after_failure(claim)
             return
         await self._save(claim, chunks, started)

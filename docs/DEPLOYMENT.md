@@ -74,7 +74,7 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 - **Plan:** the account is on Railway's trial (on 2026-11-04 it showed 29 days or USD 4.97 left). Move to a paid plan before it ends, or the API goes offline.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
-- **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
+- **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`), without uvicorn's access log: its lines hold the caller's IP and the path with its query (architecture rules, 16). Railway's HTTP logs still show each request.
 - **Health check:** `/health`.
 - **Domain:** custom domain `api.askit.site` (Railway gives the CNAME target and a TXT record for Hostinger).
 
@@ -98,13 +98,14 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 | `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and La Terraza's for the demo). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
 | `SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999379969` | DSN of Sentry's `askit-api` project (organization `carlos-a4`), where unexpected errors are reported without question text, document content or personal data (architecture rules, 15). Unset, nothing is sent | No |
 | `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
+| `RAILWAY_GIT_COMMIT_SHA` | *(set by Railway)* | The deployed commit, which Sentry files the API's errors under as their release. Railway sets it on every deploy from GitHub: nothing to add | No |
 | `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
 
 The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 
-**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
+**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`, with `Strict-Transport-Security` and `X-Content-Type-Options: nosniff`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}` and `WWW-Authenticate: Bearer`.
 
 ## Vercel (web)
 

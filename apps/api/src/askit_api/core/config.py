@@ -62,8 +62,11 @@ class Settings(BaseSettings):
     sentry_dsn: str | None = Field(default=None, pattern=r"^https://\S+$")
     # What Sentry files the errors under: "production" in Railway.
     sentry_environment: str = Field(default="development", min_length=1)
+    # The deployed commit, which Railway sets on every deploy from GitHub: the
+    # release Sentry files the errors under. Unset locally.
+    railway_git_commit_sha: str | None = None
 
-    @field_validator("sentry_dsn", mode="before")
+    @field_validator("sentry_dsn", "railway_git_commit_sha", mode="before")
     @classmethod
     def empty_as_unset(cls, value: object) -> object:
         return value or None
