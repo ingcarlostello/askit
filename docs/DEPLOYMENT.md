@@ -83,7 +83,7 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 | `DATABASE_URL` | `postgresql://askit_app:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, role `askit_app`, direct connection | Yes |
 | `MIGRATIONS_DATABASE_URL` | `postgresql://askit_owner:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, owner role. Only the pre-deploy migration uses it | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
-| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`) | No |
+| `ALLOWED_ORIGINS` | `https://askit.site,https://www.askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`). Production lists `www` too, though it only redirects to the apex | No |
 | `CLERK_JWKS_URL` | `https://clerk.askit.site/.well-known/jwks.json` | Public keys of the Clerk instance that signs dashboard session tokens (see Clerk below) | No |
 | `R2_ACCOUNT_ID` | `0123abcd…` (32 hex characters) | Cloudflare account that holds the bucket (see Cloudflare R2 below) | No |
 | `R2_ACCESS_KEY_ID` | `xxxxxxxx…` (32 characters) | Access key of the production R2 token | Yes |
@@ -153,7 +153,7 @@ Set them for **Production** and **Preview**. The app validates them at startup (
   - **When the demo opens sign-ups (close of Phase 7):**
     - **Sign-up mode:** Public.
     - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
-    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
+    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.signUp.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
     - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
@@ -227,8 +227,8 @@ The API writes each answer with DeepSeek, from the passages the search found (pl
 | `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `TXT` | `resend._domainkey` | The key Resend shows (`p=MIGfMA0…`) | Signature of the emails sent with Resend (DKIM) |
-| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure |
-| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path: the SPF of its emails |
+| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure. Needed: don't remove it |
+| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path (`rsend.askit.site`): the SPF of its emails. Needed too |
 | `TXT` | `_dmarc` | `v=DMARC1; p=none;` | DMARC, in monitoring mode: it rejects nothing |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
@@ -260,7 +260,7 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 Askit sends one email for now: the waitlist's launch email, the day the demo opens (plan, 7k). Only the API's code sends it, through `scripts/send_launch_email.py`; the web never holds a Resend key.
 
 - **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
-- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `send`. Verified on 2026-11-12. Its DNS records are in the Hostinger table above.
+- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `rsend.askit.site` (7k's test emails went through it), with `send` as its sending infrastructure. Verified on 2026-11-12. Its DNS records are in the Hostinger table above, and both CNAMEs are needed.
   - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
   - **Receiving:** off. The root's MX stays ImprovMX's (above).
 - **Sender:** `Askit <hola@askit.site>` (`EMAIL_FROM`, the default). Replies reach the owner through the forwarding.
