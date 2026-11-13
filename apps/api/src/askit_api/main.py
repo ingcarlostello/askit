@@ -1,5 +1,6 @@
+import asyncio
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Final
 
 import httpx
@@ -15,8 +16,13 @@ from askit_api.core.db import create_engine, create_session_factory
 from askit_api.core.errors import UnexpectedErrorMiddleware, register_exception_handlers
 from askit_api.core.logging import configure_logging
 from askit_api.core.monitoring import init_monitoring
-from askit_api.core.rate_limit import SlidingWindowRateLimiter
+from askit_api.core.rate_limit import (
+    IDLE_KEYS_SWEEP_INTERVAL,
+    SlidingWindowRateLimiter,
+    forget_idle_keys_every,
+)
 from askit_api.core.request_limits import RequestSizeLimitMiddleware
+from askit_api.core.security_headers import SecurityHeadersMiddleware
 from askit_api.demo.constants import IP_WINDOW, QUESTIONS_PER_IP
 from askit_api.demo.router import router as demo_router
 from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
@@ -38,23 +44,36 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """App factory. Run it with `uvicorn askit_api.main:create_app --factory`."""
     settings = settings or Settings()
     configure_logging()
-    init_monitoring(settings.sentry_dsn, settings.sentry_environment)
+    init_monitoring(
+        settings.sentry_dsn, settings.sentry_environment, release=settings.railway_git_commit_sha
+    )
     # The engine connects lazily, on the first query.
     engine = create_engine(settings.database_url)
     # One HTTP client for the external APIs; it also opens connections lazily.
     http_client = httpx.AsyncClient()
+    # Keyed by the visitor's IP, which the policies say is kept for a short time.
+    waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
+    demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        sweep = asyncio.create_task(
+            forget_idle_keys_every(
+                IDLE_KEYS_SWEEP_INTERVAL, [waitlist_rate_limiter, demo_rate_limiter]
+            )
+        )
         yield
+        sweep.cancel()
+        with suppress(asyncio.CancelledError):
+            await sweep
         await http_client.aclose()
         await engine.dispose()
 
     app = FastAPI(title="Askit API", lifespan=lifespan)
     app.state.settings = settings
     app.state.session_factory = create_session_factory(engine)
-    app.state.waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
-    app.state.demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
+    app.state.waitlist_rate_limiter = waitlist_rate_limiter
+    app.state.demo_rate_limiter = demo_rate_limiter
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
     app.state.file_storage = R2Storage(
@@ -91,6 +110,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    # Outermost, so every response gets them, the CORS preflights too.
+    app.add_middleware(SecurityHeadersMiddleware)
 
     @app.get("/health")
     def health() -> dict[str, str]:

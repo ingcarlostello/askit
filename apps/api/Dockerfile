@@ -23,5 +23,7 @@ RUN uv sync --locked
 ENV PATH="/app/.venv/bin:$PATH"
 
 # Railway sets PORT. Migrations run before each deploy (the pre-deploy command
-# in Railway's service settings, docs/DEPLOYMENT.md).
-CMD ["sh", "-c", "uvicorn askit_api.main:create_app --factory --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]
+# in Railway's service settings, docs/DEPLOYMENT.md). No access log: its lines
+# hold the caller's IP and the path with its query (rules, 16); Railway's own
+# HTTP logs keep the requests.
+CMD ["sh", "-c", "uvicorn askit_api.main:create_app --factory --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*' --no-access-log"]

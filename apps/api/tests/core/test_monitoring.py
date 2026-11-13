@@ -9,9 +9,12 @@ from sentry_sdk.envelope import Envelope
 from sentry_sdk.transport import Transport
 from sentry_sdk.types import Event
 
-from askit_api.core.monitoring import init_monitoring, scrub_event
+from askit_api.core.monitoring import init_monitoring, report_unexpected, scrub_event
 from askit_api.main import create_app
 from tests.conftest import make_settings
+
+# The deployed commit, as Railway passes it.
+TEST_RELEASE = "4f2a9c1e7b3d5a60c8e1f2b3a4d5c6e7f8091a2b"
 
 
 class RecordingTransport(Transport):
@@ -30,7 +33,9 @@ class RecordingTransport(Transport):
 @pytest.fixture
 def sent() -> Iterator[RecordingTransport]:
     transport = RecordingTransport()
-    init_monitoring("https://public@o0.ingest.sentry.io/0", "test", transport=transport)
+    init_monitoring(
+        "https://public@o0.ingest.sentry.io/0", "test", release=TEST_RELEASE, transport=transport
+    )
     yield transport
     sentry_sdk.get_client().close()
     sentry_sdk.get_global_scope().set_client(None)
@@ -107,3 +112,33 @@ def test_keeps_where_the_error_happened_and_drops_what_was_sent() -> None:
         "url": "https://api.deepseek.com/chat",
         "status_code": 500,
     }
+
+
+def test_an_event_is_filed_under_the_deployed_release(sent: RecordingTransport) -> None:
+    report_unexpected(RuntimeError("boom"))
+
+    assert [event.get("release") for event in sent.events] == [TEST_RELEASE]
+
+
+def test_a_log_line_from_outside_the_api_loses_its_text() -> None:
+    # What uvicorn's access log writes: the caller's IP and the path with its query.
+    access_line = '203.0.113.7:51234 - "POST /chat/demo?q=hola HTTP/1.1" 200'
+    event: Event = {
+        "breadcrumbs": {
+            "values": [
+                {"type": "log", "category": "uvicorn.access", "message": access_line},
+                {
+                    "type": "log",
+                    "category": "askit_api.demo.service",
+                    "message": "demo_limit_reached",
+                },
+            ]
+        }
+    }
+
+    scrubbed = scrub_event(event, {})
+
+    breadcrumbs = scrubbed["breadcrumbs"]
+    assert isinstance(breadcrumbs, dict)
+    # The API's own lines carry ids and codes only (rules, 16), so they stay.
+    assert [crumb["message"] for crumb in breadcrumbs["values"]] == ["", "demo_limit_reached"]

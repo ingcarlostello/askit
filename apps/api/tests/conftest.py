@@ -1,3 +1,4 @@
+import asyncio
 import os
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
@@ -163,9 +164,13 @@ class FakeLlm:
         self.without_documents_replies: list[str] = []
         # Set by a test: raised by every call, as if DeepSeek couldn't be reached.
         self.error: LlmError | None = None
+        # Set by a test: how long every call takes, as with a slow DeepSeek.
+        self.delay_seconds = 0.0
 
     async def complete_json(self, *, system: str, user: str, max_tokens: int) -> LlmCompletion:
         self.calls.append((system, user))
+        if self.delay_seconds:
+            await asyncio.sleep(self.delay_seconds)
         if self.error is not None:
             raise self.error
         replies = (

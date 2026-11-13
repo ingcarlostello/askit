@@ -4,11 +4,11 @@ from uuid import UUID
 from fastapi import APIRouter, BackgroundTasks, Depends, Request, Response, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from askit_api.businesses.dependencies import get_current_business
+from askit_api.businesses.dependencies import DASHBOARD_ERRORS, get_current_business
 from askit_api.businesses.models import Business
 from askit_api.core.config import Settings, get_settings
 from askit_api.core.db import get_session
-from askit_api.core.errors import ErrorResponse
+from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
 from askit_api.documents.constants import BYTES_PER_MB
 from askit_api.documents.processing import DocumentProcessor
 from askit_api.documents.schemas import DocumentListOut, DocumentOut, PasteTextRequest
@@ -19,9 +19,6 @@ from askit_api.storage.base import FileStorage
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 # Any: FastAPI's `responses` mapping is untyped.
-_UNAUTHORIZED: dict[int | str, dict[str, Any]] = {
-    401: {"model": ErrorResponse, "description": "Missing or invalid session token"}
-}
 _NOT_FOUND: dict[int | str, dict[str, Any]] = {
     404: {"model": ErrorResponse, "description": "No such document in this business"}
 }
@@ -86,7 +83,7 @@ Service = Annotated[DocumentsService, Depends(get_documents_service)]
 Queue = Annotated[ProcessingQueue, Depends(get_processing_queue)]
 
 
-@router.get("", responses=_UNAUTHORIZED)
+@router.get("", responses=DASHBOARD_ERRORS)
 async def list_documents(
     business: CurrentBusiness, service: Service, queue: Queue
 ) -> DocumentListOut:
@@ -103,7 +100,7 @@ async def list_documents(
     )
 
 
-@router.post("", status_code=status.HTTP_201_CREATED, responses=_UNAUTHORIZED | _REJECTED)
+@router.post("", status_code=status.HTTP_201_CREATED, responses=DASHBOARD_ERRORS | _REJECTED)
 async def upload_document(
     file: UploadFile, business: CurrentBusiness, service: Service, queue: Queue
 ) -> DocumentOut:
@@ -115,7 +112,7 @@ async def upload_document(
     return DocumentOut.model_validate(document)
 
 
-@router.post("/text", status_code=status.HTTP_201_CREATED, responses=_UNAUTHORIZED | _REJECTED)
+@router.post("/text", status_code=status.HTTP_201_CREATED, responses=DASHBOARD_ERRORS | _REJECTED)
 async def paste_text(
     body: PasteTextRequest, business: CurrentBusiness, service: Service, queue: Queue
 ) -> DocumentOut:
@@ -125,7 +122,7 @@ async def paste_text(
     return DocumentOut.model_validate(document)
 
 
-@router.put("/{document_id}/file", responses=_UNAUTHORIZED | _NOT_FOUND | _REJECTED)
+@router.put("/{document_id}/file", responses=DASHBOARD_ERRORS | _NOT_FOUND | _REJECTED)
 async def replace_document(
     document_id: UUID, file: UploadFile, business: CurrentBusiness, service: Service, queue: Queue
 ) -> DocumentOut:
@@ -141,7 +138,7 @@ async def replace_document(
     "/{document_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     response_class=Response,
-    responses=_UNAUTHORIZED | _NOT_FOUND,
+    responses=DASHBOARD_ERRORS | _NOT_FOUND | INVALID_REQUEST,
 )
 async def delete_document(
     document_id: UUID, business: CurrentBusiness, service: Service

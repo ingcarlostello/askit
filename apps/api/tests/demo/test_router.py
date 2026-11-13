@@ -4,6 +4,7 @@ daily limit; refusals count, failures on Askit's side don't."""
 
 import json
 from datetime import UTC, datetime, timedelta
+from typing import NoReturn
 from uuid import UUID
 
 import pytest
@@ -12,6 +13,7 @@ from httpx import AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from askit_api.conversations.service import ConversationsService
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.demo.router import get_demo_rate_limiter, get_now
 from askit_api.llm.base import LlmError
@@ -199,6 +201,41 @@ async def test_a_failure_on_askits_side_gives_the_question_back(
     overview = (await client.get("/demo", headers=session_of("user_visitor"))).json()
     assert overview["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY
     assert await stored(db_engine, "SELECT count(*) FROM messages") == [(0,)]
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_an_answer_past_the_time_cap_gives_the_question_back(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The web stops waiting at 60 s and tells the visitor the question didn't
+    # count: the API gives up first, so that's true.
+    monkeypatch.setattr("askit_api.demo.service.ANSWER_TIME_CAP_SECONDS", 0.01)
+    llm.delay_seconds = 1
+    llm.with_documents_replies = [reply_citing_first_passage()]
+
+    response = await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert response.status_code == 500
+    overview = (await client.get("/demo", headers=session_of("user_visitor"))).json()
+    assert overview["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY
+    assert await stored(db_engine, "SELECT count(*) FROM messages") == [(0,)]
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_a_failure_storing_the_answer_gives_the_question_back(
+    client: AsyncClient, llm: FakeLlm, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def fail(*_args: object, **_kwargs: object) -> NoReturn:
+        raise RuntimeError("the database went away")
+
+    monkeypatch.setattr(ConversationsService, "record_message", fail)
+    llm.with_documents_replies = [reply_citing_first_passage()]
+
+    response = await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert response.status_code == 500
+    overview = (await client.get("/demo", headers=session_of("user_visitor"))).json()
+    assert overview["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY
 
 
 @pytest.mark.usefixtures("terraza", "clock")

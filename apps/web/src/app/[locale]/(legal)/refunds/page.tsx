@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { LegalDocument } from "@/features/legal/components/LegalDocument";
-import { legalAlternates } from "@/features/legal/legal.helpers";
 import { LEGAL_PATHS } from "@/lib/site.constants";
+import { publicPageMetadata } from "@/utils/page-metadata.helpers";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/refunds">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal.refunds" });
+  const preview = await getTranslations({ locale, namespace: "landing.metadata" });
 
-  return {
+  return publicPageMetadata({
+    locale,
+    path: LEGAL_PATHS.refunds,
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: legalAlternates(locale, LEGAL_PATHS.refunds),
-  };
+    imageAlt: preview("ogAlt"),
+  });
 }
 
 export default function RefundsPage({ params }: PageProps<"/[locale]/refunds">) {

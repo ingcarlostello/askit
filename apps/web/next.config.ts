@@ -2,9 +2,24 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+// On every response (plan, 7n). Only this site may show a page in a frame, so
+// nobody can lay the dashboard or the demo under a page of theirs; the
+// widget's page (Phase 8) will allow its businesses' domains. Files keep their
+// declared type, links send other sites only the origin, and the camera,
+// microphone and location stay off.
+const SECURITY_HEADERS = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  // An address no page answers gets app/global-not-found.tsx, rendered on the
+  // server; a catch-all under [locale] only drew its 404 in the browser.
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
   // In development Next.js logs every server action with its arguments: the
   // test chat's questions and the waitlist's emails would end up in the
@@ -18,13 +33,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
 };
 
 const withNextIntl = createNextIntlPlugin();
 
 // Sentry's build step: with SENTRY_AUTH_TOKEN (Vercel's builds only, never in
 // the app), it uploads the source maps so errors show readable code, then
-// deletes them from the deploy. Without it, the build only warns.
+// deletes them from the deploy. Without it, the build only warns. The SDK's
+// tracing, debug and Replay code is left out: Askit reports errors only
+// (src/lib/monitoring.ts), and every page loaded it (plan, 7n).
 export default withSentryConfig(withNextIntl(nextConfig), {
   org: "carlos-a4",
   project: "askit-web",
@@ -33,4 +53,11 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   telemetry: false,
   widenClientFileUpload: true,
   sourcemaps: { deleteSourcemapsAfterUpload: true },
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    excludeTracing: true,
+    excludeReplayIframe: true,
+    excludeReplayShadowDom: true,
+    excludeReplayWorker: true,
+  },
 });

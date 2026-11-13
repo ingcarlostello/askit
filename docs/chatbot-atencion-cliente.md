@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded) and v83 (7k done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done) and v89 (7p done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v83
+> **Version:** v89
 > **Last updated:** 2026-11-12
 
 ---
@@ -701,6 +701,11 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7i** ✅ | Web: each layout sends the browser only the messages it uses (v43) |
 | **7j** ✅ | Web: the privacy and data policies cover accounts and the demo; so do the terms, the live landing's FAQ and Clerk's consent box |
 | **7k** ✅ | API: the waitlist's launch email, sent once, the day the demo opens. Moved from Phase 8 on 2026-11-11, so the promise of the waitlist, the landing and the data policy holds. Expanded and approved on 2026-11-12 (below); the send itself is a step of the close |
+| **7l** ✅ | API: fixes from the production test (below). The demo gives a question back on any failure on Askit's side; IPs leave memory once their window has passed and stay out of the logs; document processing failures and the release reach Sentry; security headers; the OpenAPI as the API answers |
+| **7m** ✅ | Web: the chat scrolls to each new answer; the limit card goes away at the reset; the language switcher keeps the query and warns before clearing a demo chat; small fixes on mobile and in Conversations |
+| **7n** ✅ | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
+| **7o** ✅ | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
+| **7p** ✅ | API + web: texts Carlos approves. ImprovMX and Gmail in the policies, Bucaramanga, and the live pricing |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
 - [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
@@ -755,9 +760,41 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   2. After `LANDING_MODE=live`, when the waitlist form is gone: `--dry-run` against Neon `main`, which also gives the count, then the send, with a production key for that command only. With more than 100 people, the send spreads over several days.
   3. The send's date goes in the plan: the waitlist is deleted at most six months later (data policy; a follow-up).
 
-**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k `feat(api)` (the launch email). Each one with the plan's update.
+**Fixes from the production test (7l–7p, planned 2026-11-12).** The end-to-end test in production on 2026-11-12 (changelog, v84) found 20 bugs, 2 of them medium and none critical. They're fixed before the merge that publishes the live landing.
+- **One branch,** `fix/7-production-findings`, created from `main` (Carlos's choice), with one pull request at the end. Its merge deploys the API and the web, and the web goes out in `live` mode (`LANDING_MODE=live` is already set in Vercel), so it waits for 7p.
+- **7l, API:**
+  - **The demo's question back:** the answer gets a time cap under the web's 60 s wait (50 s), and any failure after the question is reserved gives it back: the cap, a database error while storing the message, not only Voyage's or DeepSeek's errors. Until now, a question the web gave up on was announced as not counted, but the API counted it.
+  - **IPs:** the rate limiters forget an IP once its window has passed (10 minutes for the waitlist, 1 hour for the demo), checked every minute, not only beyond 10,000 keys, so an IP stays in memory "for a short time", as the policies say. uvicorn's access log goes off: it wrote the caller's IP and the path with its query, and its lines could ride along in a Sentry report.
+  - **Sentry:** an unexpected failure while processing a document is reported (its type and stack, never the document), and the API's events carry the deployed commit as their release, from `RAILWAY_GIT_COMMIT_SHA`, which Railway sets on deploys from GitHub.
+  - **Headers:** `Strict-Transport-Security` (two years, without subdomains) and `X-Content-Type-Options: nosniff` on every response.
+  - **The OpenAPI as the API answers:** the 403 `DASHBOARD_NOT_AVAILABLE` on every dashboard operation, not only `/businesses/me`; the API's 422 body on the three operations that showed FastAPI's; malformed JSON reported as `body`, not as a character's position; `WWW-Authenticate: Bearer` on a 401. `schema.d.ts` is regenerated.
+- **7m, web, the chat and the demo:**
+  - **The chat:** a new question scrolls into view, so its answer reads from its start and the box to ask stays at hand, in Test my bot and the demo; without the motion when reduced motion is on.
+  - **The daily limit:** its card goes away by itself at the reset, and a page that opens at the limit doesn't offer to open sources that aren't on screen.
+  - **The language switcher:** it keeps the address's query, and a `redirect_url` follows the new language. In the demo chat with answers on screen, it first warns that changing the language clears the conversation; the questions left don't change. Keeping the conversation was ruled out (decided 2026-11-12): the browser may not store it (architecture rules, 11), and fetching it from the server would tie it to the account, while the demo's conversations are stored without visitor data.
+  - **Small ones:** the segmented buttons 44 px tall on mobile (architecture rules, 13); a fade at the edge of the suggestion row that scrolls sideways; the Conversations footnote without «Unanswered questions», which Phase 8 builds.
+- **7n, web, privacy, security and weight:**
+  - **Sentry:** click breadcrumbs without the button's label, which can hold a file name; the text of a thrown non-`Error` removed; `global-error.tsx` doesn't report a server error a second time.
+  - **Headers:** no framing (`X-Frame-Options: DENY` and `frame-ancestors 'none'`; the widget's page allows its domains in Phase 8), `nosniff`, `Referrer-Policy` and `Permissions-Policy`.
+  - **Weight:** the public variables checked without Zod; Sentry's tracing, debug and Replay code left out of the bundle; Clerk's texts sent once per page instead of twice. Measured before and after.
+- **7o, web, SEO, the 404, Clerk and docs:**
+  - **Clerk:** the sign-in and sign-up screens in «tú», with no English left (a follow-up since v39).
+  - **The 404:** the translated page rendered on the server, with its language, title and text without JavaScript, also for an address with a dot.
+  - **SEO:** a canonical link on the landing; hreflang only in the HTML; Open Graph tags on the legal pages; `og:locale` as `en_US` and `es_CO`.
+  - **Docs:** `DEPLOYMENT.md` names `rsend` as Resend's return path (7k's test emails went through `rsend.askit.site`), says both `send` and `rsend` are needed, and lists `www` in `ALLOWED_ORIGINS`, as production has it; `/es/design-system` in Spanish.
+- **7p, API + web, the texts Carlos approves before the code:**
+  - **ImprovMX and Gmail:** named in the privacy and data policies. `hola@askit.site`, the channel for Ley 1581 requests and the address the launch email's replies reach, goes through ImprovMX to a Gmail inbox.
+  - **Bucaramanga** (decided 2026-11-12): the domicile and the courts in the terms, the domicile in the data policy, and where Askit is run from in the privacy policy. The footer already says it.
+  - **The live pricing** (decided 2026-11-12, replacing v60's choice): the Pro plan is coming soon, and the billing line speaks of when it opens.
+  - **Dates and version:** the three documents and `DATA_POLICY_VERSION` move to the day of the change, the API first. The launch email goes after this merge.
+- **Not now** (decided 2026-11-12): a full Content-Security-Policy, to plan in report-only mode first; `includeSubDomains` in HSTS, which binds every subdomain for two years.
+- **Still open:** `/docs` and `/redoc` public in production; a DMARC report address (`rua`); list answers cut short by top-k (a quality matter, with the eval); the pasted text's reindex in Carlos's business.
+- **Checks:** each sub-phase runs the checks of the apps it touches; 7m–7o are also checked in the browser in both languages, light and dark, at 390, 834 and 1440 px.
+- **Done when:** every fix above is in `main`, CI passes, and the live landing is checked in production.
 
-**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12); the Resend account, its domain and a key, and approving the launch email's text (7k; the text approved 2026-11-12). At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
+**Commits:** one per sub-phase, two where a refactor or an API change goes first: 7a `fix(ingestion)` and `feat(eval)` (the documents); 7b `refactor(chat)` and `feat(eval)` (the endpoint); 7c `feat(eval)` (questions and scripts), `docs(eval)` (the measurement) and `docs(rules)` (the eval threshold); 7e `feat(api)`; 7f `refactor(web)` (f1) and `feat(web)` (f2a and f2b, one each); 7g `feat(api)` and `feat(web)`; 7h `feat(api)` and `feat(web)`; 7i `perf(web)`; 7j `chore(api)` (the data policy's version) and `feat(legal)`; 7k `feat(api)` (the launch email); 7l–7p `fix`, one commit per logical change where the files allow it. Each one with the plan's update.
+
+**Needs from Carlos:** approving 2c; reviewing the documents (7a) and the question set (7c); a second Clerk account in development (7a) and in production (close); the decisions after the first measurement (7c); a Sentry account with two projects and their DSNs (7h); approving the legal texts (7j, done 2026-11-12); the Resend account, its domain and a key, and approving the launch email's text (7k; the text approved 2026-11-12); approving 7p's texts, the policies and the live pricing. At the close: Railway on a paid plan (its trial ends around 2026-12-04); the new variables in Railway and Vercel **before** the merge (`DASHBOARD_OWNER_IDS`, `DEMO_QUESTIONS_PER_DAY`, the calibrated `SIMILARITY_THRESHOLD`, the Sentry DSNs; without a required variable the API won't start, v67); opening sign-ups in Clerk, with bot protection and the consent box (`DEPLOYMENT.md`, Clerk); Voyage's training opt-out and the opt-out request to DeepSeek, before the demo opens (7j; both done 2026-11-12, DeepSeek's reply pending); `LANDING_MODE=live`; DeepSeek's balance and spending alert. Google sign-in stays off (decided 2026-11-11): turning it on later needs Carlos's own OAuth client from Google Cloud and a line in the policies first.
 
 **Outside Phase 7:** the embeddings comparison (after the demo, optional); the "Create your assistant" CTA, the widget and the link, the Pro plan's limits, the spam block and the contact channel (Phase 8); the landing's demo video (moved from Phase 3), recorded right after the close, with the demo in production; more demo businesses (Phase 9).
 
@@ -1802,6 +1839,144 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Follow-ups:** delete the waitlist at most six months after the send (data policy); record the send's date.
 
   Next: the close of Phase 7 (production). Follow-up: copy v83 to the Spanish plan.
+
+- **2026-11-12 (v84)** — The end-to-end test in production, and its fixes planned as 7l–7p.
+  - **The test,** on 2026-11-12: Claude in Carlos's Chrome, with his account and at his request, plus six probes that only read (routes, security, the API, performance, Sentry and the code). Each finding was checked twice: by reproducing it, and against the plan, the rules and the ADRs.
+    - **What passed:** the demo's answers with their exact source in 1.1–2.0 s; both refusals; a prompt injection refused; each answer in its question's language; the counter, and the 11th question blocked on the page and in the API; upload, rejection, search and delete in Documents; Test my bot with and without documents; Conversations with the demo channel; mobile and tablet; the redirects; real 404s; the legal pages' dates; no secrets in the JavaScript; CORS; `/eval/ask` absent; 401 on the 13 protected operations; cached pages in about 0.3 s and the API in 0.23 s.
+    - **What it found:** 20 bugs, 2 medium (the policies don't name ImprovMX and Gmail; the chat doesn't scroll to a new answer), the rest low, none critical.
+    - **Not a bug:** Clerk's bot protection, reported as off, is on («Challenge suspicious sign-ups»): the probe read the deprecated `captcha_enabled` field.
+    - **Left in production:** 10 questions in La Terraza's demo channel, 3 Test my bot conversations in Carlos's business, and a test document, uploaded and deleted.
+  - **Decided by Carlos:** one branch, `fix/7-production-findings`, with one pull request; the demo chat still clears when the language changes, with a warning first; Bucaramanga for everything; the live pricing says the Pro plan is coming soon (replacing v60's choice).
+  - **Gate:** 7p's texts, approved before its code.
+
+  Next: 7l. Follow-up: copy v84 to the Spanish plan.
+
+- **2026-11-12 (v85)** — Sub-phase 7l done: the API's fixes from the production test.
+  - **The demo's question back:** an answer has 50 s (`ANSWER_TIME_CAP_SECONDS`), under the web's 60. Past them, or on any failure once the question is counted (a provider, storing the message), the question goes back before the 500.
+  - **IPs:** both rate limiters drop an IP once its window has passed, checked every minute by a task the app starts with itself, so an IP stays in memory at most its window and a minute. The Dockerfile runs uvicorn with `--no-access-log`. Sentry ignores `uvicorn.access`, and an event's breadcrumbs lose the text of any log line that isn't the API's own.
+  - **Sentry:** an unexpected failure while processing a document is reported; an unreadable file isn't, since it's the owner's to fix and the document shows its reason. The events carry `RAILWAY_GIT_COMMIT_SHA` as their release.
+  - **Headers:** `Strict-Transport-Security: max-age=63072000` and `X-Content-Type-Options: nosniff` on every response, from the outermost middleware.
+  - **The OpenAPI:** `DASHBOARD_ERRORS` (401 and 403) on the ten dashboard operations; `INVALID_REQUEST` (422 with the API's body) where FastAPI showed its own; malformed JSON reported as `body`; `WWW-Authenticate: Bearer` on every 401. `schema.d.ts` regenerated: the 403s added, FastAPI's validation types gone (the web didn't use them).
+  - **Deviation:** the internal secret's 401s also say `Bearer`; only our web server meets them.
+  - **Tests:** API, 14 new, 428 in all.
+    - The time cap and a failure while storing give the question back.
+    - An IP is forgotten after its window, also with no new requests.
+    - A library's log line loses its text; events carry the release.
+    - An outage while processing is reported, an unreadable file isn't.
+    - The headers on a 200, a 401 and a 404; malformed JSON; the 401's challenge.
+    - Every dashboard operation documents its 403, and no operation shows FastAPI's 422 body.
+  - **Size:** about 200 lines outside tests and the generated types.
+  - **Checks:**
+    - **API:** ruff, format, mypy and pytest (428 tests, against the Docker database).
+    - **Web,** for `schema.d.ts`: lint, type check, i18n (860 keys), Vitest (231 tests) and the build. The types match a fresh export of the OpenAPI, as CI checks.
+  - **Docs:** `DEPLOYMENT.md` has the start without the access log, `RAILWAY_GIT_COMMIT_SHA` in Railway's table (Railway sets it), and the new headers in the check after a deploy. `.env.example` has `RAILWAY_GIT_COMMIT_SHA`, empty.
+  - **After the merge:** the headers with `curl`, and the release on the API's first event in Sentry.
+
+  Next: 7m (the chat and the demo). Follow-up: copy v85 to the Spanish plan.
+
+- **2026-11-12 (v86)** — Sub-phase 7m done: the chat and the demo.
+  - **The chat follows its latest question** (`useFollowLatestTurn`, in Test my bot and the demo). The question comes into view when it's asked and again when its answer arrives (`block: "nearest"`, with no motion under reduced motion).
+    - The scroll margins on the log's children leave room for the box to ask below the question: 224 px in the demo; in Test my bot, 288 px below desktop, where the menu bar sits at the foot of the page, and 208 px on desktop.
+    - An answer taller than the screen lines up by its start.
+  - **The daily limit:**
+    - A timer gives the questions back at 00:00 UTC (`quotaAfterReset`); the next answer brings the API's own count.
+    - A page that opens at the limit says when they come back, without offering sources that aren't on screen (`limitDetailNoAnswers`).
+  - **The language switcher:**
+    - `LocaleSwitcherKeepingQuery`, on sign-in, sign-up and the demo, keeps the address's query, and `queryInLocale` moves a `redirect_url` to the new language.
+    - The landing, the legal pages and the design system page keep `LocaleSwitcher`, with the path only: reading the query would leave it out of their prerendered HTML.
+    - **The warning** (`LocaleSwitchGuard`, a context in the demo's frame): while the chat has questions, the other language opens a dialog that says the conversation is cleared and the questions left stay the same. A click that opens a new tab doesn't ask. Its texts come from the server (`demo.languageWarning`).
+  - **Small ones:**
+    - `SegmentedControl`: 44 px below desktop, 32 px inside its 40 px group on desktop.
+    - `SuggestedQuestions` moves to a file of its own, a client component: the row fades at the ends with more to see (`fade-x`, `fade-x-start` and `fade-x-end` in `globals.css`, a mask, so it works in both themes).
+    - Conversations' note no longer names «Unanswered questions».
+  - **Tests:** web, 14 new, 245 in all: `queryInLocale` and `urlInLocale` (the redirect in the new language, paths, and URLs left as they are), and `quotaAfterReset` (the next day, the next month).
+  - **Checked in the browser** (local API and web, Neon `dev`, Carlos's development account, in his Chrome):
+    - **Test my bot:** on desktop, after the third question the page scrolled on its own (55 px), with the whole answer and the box to ask on screen; before, it stayed at 0. At 390 px, the same after the second question (277 px), above the menu bar.
+    - **The demo's warning:** «¿Cambiar el idioma?» in Spanish. «Quedarme aquí» keeps the chat; «Cambiar idioma» opens the English page empty, with 9 of 10 questions left. Without questions, the language changes at once. `?from=dashboard` stays.
+    - **Sign-up without a session** (curl): the English link carries the `redirect_url` to `/en/demo/la-terraza`.
+    - **The limit:** with the chat on screen, the card keeps its line about the sources; after a reload, it doesn't. With the page's clock moved to 10 s before 00:00 UTC, the card went away on its own at 00:00 and the box came back with 10 of 10. A page opened after the reset gives them back at once.
+    - **Sizes and looks:** the segmented buttons 44 px at 390 and 834 px; the suggestion row fades at the end, at both ends and at the start as it scrolls; light and dark; no errors in the console.
+    - **Spent in development:** the 10 demo questions of the day, and 4 test questions.
+  - **Size:** about 380 lines outside tests, the moved `SuggestedQuestions` included.
+  - **Checks:** web: lint, type check, i18n (865 keys), Vitest (245 tests) and the build. The API didn't change.
+
+  Next: 7n (privacy, security and weight on the web). Follow-up: copy v86 to the Spanish plan.
+
+- **2026-11-12 (v87)** — Sub-phase 7n done: privacy, security and weight on the web.
+  - **Sentry:**
+    - `scrubBreadcrumb` drops click and typing breadcrumbs (`ui.*`): their message quotes the element's label, and Documents' buttons are labeled with the file's name.
+    - `scrubEvent` removes `message` and `logentry`, where Sentry puts the text of something thrown that isn't an `Error`.
+    - `global-error.tsx` reports only browser errors, as `[locale]/error.tsx` does: a server error was already reported by `onRequestError`.
+    - The API needs no change: nothing there sets an event's message.
+  - **Headers** (`next.config.ts`, every response): `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` with the camera, microphone and location off.
+  - **Deviation:** the plan said `DENY` and `'none'`. Framing by the site itself stays allowed: it's how pages are checked at phone and tablet width in a maximized browser, and it doesn't open them to other sites.
+  - **Weight:**
+    - `public-env.ts` without Zod; `env.ts` checks the two Sentry variables on the server.
+    - Sentry's `bundleSizeOptimizations`: no debug, tracing or Replay code.
+    - Clerk's translation is put together in the browser (`ClerkLocalizedProvider`, a client component), and the server sends only Askit's texts. English is Clerk's own, so only `esES` ships.
+  - **Measured** (local production build, brotli):
+
+    | Page | Before | After |
+    |---|---|---|
+    | `/es`, JavaScript | 259.1 KB | 213.9 KB |
+    | `/es/privacy`, JavaScript | 257.0 KB | 211.7 KB |
+    | `/es/sign-in`, HTML | 21.4 KB (219 KB raw, Clerk's translation twice) | 6.1 KB (45 KB raw, none) |
+    | `/es/sign-in`, JavaScript | 370.2 KB | 360.0 KB, the translation included and cached |
+    | `/en/sign-up`, HTML | 26.7 KB (259 KB raw) | 6.5 KB (48 KB raw) |
+
+    Neither Zod nor Sentry's tracing code is left in these pages' scripts.
+  - **Tests:** web, 2 new, 247 in all: a click's breadcrumb is dropped, and a thrown text's message removed.
+  - **Checked in the browser** (local production build, in Carlos's Chrome):
+    - Sign-in and sign-up without a session (at `127.0.0.1`, which the session cookie doesn't reach): Clerk in Spanish and in English, with Askit's texts on top.
+    - With the session: the demo, Test my bot and the account menu, in Spanish.
+    - A page of the site in a frame of the site loads; from another origin (`127.0.0.1` inside `localhost`) the browser refuses it.
+    - The five headers on `/es`; no errors in the console or in the server's output.
+  - **Not seen:** a Sentry event with the new settings, since the local build sends none. The close's test errors check it.
+  - **Docs:** `DEPLOYMENT.md`'s check after a Vercel deploy includes the headers.
+  - **Size:** about 150 lines outside tests.
+  - **Checks:** web: lint, type check, i18n (865 keys), Vitest (247 tests) and the build. The API didn't change.
+
+  Next: 7o (Clerk in «tú», the 404, SEO and docs). Follow-up: copy v87 to the Spanish plan.
+
+- **2026-11-12 (v88)** — Sub-phase 7o done: Clerk in «tú», the 404, SEO and docs.
+  - **Clerk** (closes v39's follow-up):
+    - `auth.clerk` in the messages now uses Clerk's own keys, and `ClerkLocalizedProvider` lays it over Clerk's translation (`deepMerge`).
+    - It covers the screens a visitor can reach: sign-up and its email code, sign-in with a password or a code, the password reset, Protect's check, the password-strength hints and their errors. Spanish says «tú» where Clerk's said «usted», and fills what it left in English. English keeps Clerk's own texts.
+    - The screens of features Askit doesn't use (phone, SSO, passkeys, organizations) and the account menu's are left as Clerk has them.
+  - **The 404** ([ADR 0007](adr/0007-global-not-found.md)): `app/global-not-found.tsx` with Next's `experimental.globalNotFound`, and no catch-all under `[locale]`. An unknown address gets a 404 whose HTML has its language, title and text. The `[locale]/not-found.tsx` stays for a page that calls `notFound()` itself.
+  - **Deviations:**
+    - **The 404 is bilingual,** like `global-error.tsx`: it renders before any layout, so the page's language isn't known. The plan asked for the page's own language; with the catch-all, that page only showed with JavaScript.
+    - **An address with a dot at the root** (`/site.webmanifest`, a bot's `/wp-login.php`) still gets Next's English 404, with a 404 status. `[locale]` takes it as a language, and Cache Components don't allow limiting it (ADR 0007).
+  - **SEO:**
+    - `publicPageMetadata` (`utils/page-metadata.helpers.ts`) gives the landing and the four legal pages their canonical address, hreflang with `x-default`, and Open Graph and Twitter tags, with `og:locale` as `en_US` or `es_CO` and the other language as an alternate. The landing's `ogAlt` describes the image on every page.
+    - The locale layout no longer sets hreflang, so the noindex pages don't inherit the landing's.
+    - next-intl's `Link` header is off (`alternateLinks: false`): its x-default pointed to an address that redirects.
+    - The sitemap has `x-default`.
+  - **Docs:**
+    - `DEPLOYMENT.md`: Resend's return path is `rsend.askit.site`, and both `send` and `rsend` are needed; `ALLOWED_ORIGINS` lists `www`, as production has it; the consent box's key moved.
+    - `apps/web/README.md`: how Clerk's texts are put together.
+    - `/es/design-system`: its title, the card shadows («Típica», «Optimizada») and «Cuenta → Apariencia» in Spanish. Component names (Toast, Toggle) stay.
+  - **Tests:** web, 11 new, 258 in all: `publicPageMetadata` (the alternates, the home page, `og:locale` and a language it doesn't know) and `deepMerge`.
+  - **Checked** (local production build):
+    - **With curl:** canonical, hreflang, `og:locale` and the preview on `/en`, `/es`, `/es/privacy` and `/en/terms`; none on `/es/sign-in` and `/es/design-system`; no `Link` header with alternates; 10 `x-default` in the sitemap. `/en/does-not-exist` and `/es/no-existe` answer 404 with `lang`, title and text in the HTML. `/es/sign-up` carries «Verifica tu correo», «Estamos verificando tu solicitud» and the password hints in Spanish; `/en/sign-up`, Clerk's English.
+    - **In Carlos's Chrome:** the 404 in both languages, at 1440 and 390 px.
+  - **Not seen:** Clerk's Spanish screens drawn without a session. The extension no longer allows `127.0.0.1`, where the session cookie doesn't reach. The close's new-account sign-up shows them.
+  - **Cost:** sign-up's HTML goes from 45 to 59 KB raw with Askit's texts for Clerk (about 7 KB, twice with Cache Components); about 1 KB with brotli.
+  - **Size:** about 250 lines of code outside tests, plus the Clerk texts in both messages files.
+  - **Checks:** web: lint, type check, i18n (933 keys), Vitest (258 tests) and the build. The API didn't change.
+
+  Next: 7p (the texts Carlos approves: the policies and the live pricing). Follow-up: copy v88 to the Spanish plan.
+
+- **2026-11-12 (v89)** — Sub-phase 7p done: the texts Carlos approved, as proposed, on 2026-11-12.
+  - **ImprovMX and Google (Gmail):** named among the providers of the privacy policy, and as processors in the data policy, both in the United States (ImprovMX Incorporated, by its own imprint). `hola@askit.site`, the channel for Ley 1581 requests and the address the launch email's replies reach, goes through them. The paragraph on transfers doesn't change: the SIC considers the United States adequate.
+  - **Bucaramanga, Santander:** the domicile in the terms and in the data policy, where Askit is run from in the privacy policy, and the courts in the terms. No mention of Bogotá is left.
+  - **The live pricing:** «pronto podrás activar el plan Pro»; the billing line, in both modes, «Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar».
+  - **Dates:** the three documents and `DATA_POLICY_VERSION` stay on 2026-11-12, and the API doesn't change. If the merge falls on another day, the close moves them (v81).
+  - **Checked** on the dev server with `LANDING_MODE=live` for that command only: the new texts on the terms, privacy and data policy pages and on the landing, in both languages, with none of the old ones left; the pricing card at 1440 and 390 px.
+  - **Checks:** web: lint, type check, i18n (933 keys), Vitest (258 tests) and the build.
+  - **The fixes are done (7l–7p).** Next: the pull request of `fix/7-production-findings` and its merge, which publishes the live landing. Then the close goes on: the checks of `DEPLOYMENT.md` and the release in Sentry, Sentry's test errors, a new account's sign-up (with Clerk's Spanish screens), the launch email, and DeepSeek's balance and alert.
+
+  Follow-up: copy v89 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

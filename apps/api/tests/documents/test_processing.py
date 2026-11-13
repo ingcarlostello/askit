@@ -256,6 +256,27 @@ async def test_a_failure_on_the_last_attempt_ends_in_error(
     )
 
 
+async def test_an_outage_is_reported_to_sentry_and_an_unreadable_file_is_not(
+    db_engine: AsyncEngine,
+    storage: InMemoryStorage,
+    embeddings: FakeEmbeddings,
+    processor: DocumentProcessor,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reported: list[BaseException] = []
+    monkeypatch.setattr("askit_api.documents.processing.report_unexpected", reported.append)
+    unreadable = await store_document(db_engine, storage, b"%PDF-1.4 broken")
+    await processor.process(unreadable.business_id, unreadable.document_id)
+    passing = await store_document(db_engine, storage)
+    embeddings.error = EmbeddingError("status 503")
+
+    await processor.process(passing.business_id, passing.document_id)
+
+    # An unreadable file is the owner's to fix, with its reason on the
+    # document; an outage or a bug is ours (rules, 15).
+    assert [type(error) for error in reported] == [EmbeddingError]
+
+
 async def test_a_document_replaced_while_processing_keeps_the_new_version(
     db_engine: AsyncEngine,
     storage: InMemoryStorage,

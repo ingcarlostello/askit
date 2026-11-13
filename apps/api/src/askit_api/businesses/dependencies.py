@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Any, Final
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +9,14 @@ from askit_api.businesses.service import BusinessService
 from askit_api.core.auth import AuthenticatedUser, get_current_user
 from askit_api.core.config import Settings, get_settings
 from askit_api.core.db import bind_business, get_session
+from askit_api.core.errors import ErrorResponse
+
+# Any: FastAPI's `responses` mapping is untyped. What every dashboard endpoint
+# can answer before its own work, for its OpenAPI.
+DASHBOARD_ERRORS: Final[dict[int | str, dict[str, Any]]] = {
+    401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
+    403: {"model": ErrorResponse, "description": "DASHBOARD_NOT_AVAILABLE"},
+}
 
 
 async def get_dashboard_owner(

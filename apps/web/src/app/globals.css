@@ -285,6 +285,24 @@
   background-image: radial-gradient(closest-side, --theme(--color-glow-soft), transparent);
 }
 
+/* A row that scrolls sideways fades out at the ends with more to see. A mask,
+   so it works on any background, in both themes. */
+@utility fade-x-start {
+  mask-image: linear-gradient(to left, black calc(100% - --spacing(10)), transparent);
+}
+@utility fade-x-end {
+  mask-image: linear-gradient(to right, black calc(100% - --spacing(10)), transparent);
+}
+@utility fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black --spacing(10),
+    black calc(100% - --spacing(10)),
+    transparent
+  );
+}
+
 /* Unit prefix or suffix next to a big number ($, m, MB) */
 @utility text-unit {
   font-size: 0.45em;

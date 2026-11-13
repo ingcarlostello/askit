@@ -9,9 +9,9 @@
     "es": "ES"
   },
   "DesignSystem": {
-    "metaTitle": "Design system · Askit",
+    "metaTitle": "Sistema de diseño · Askit",
     "eyebrow": "Askit · Lime / Neutral",
-    "title": "Design system",
+    "title": "Sistema de diseño",
     "intro": "Tokens y componentes base de la app Askit: superficies neutras, un único acento lima, Inter e iconos Lucide. Todo lo que ves en esta página es el código real.",
     "theme": {
       "label": "Tema",
@@ -25,8 +25,8 @@
     "cardShadow": {
       "label": "Sombra de las tarjetas",
       "none": "Sin sombra",
-      "typical": "Typical",
-      "optimized": "Optimized",
+      "typical": "Típica",
+      "optimized": "Optimizada",
       "hint": "Se aplica al instante a todas las tarjetas de esta página."
     },
     "sections": {
@@ -48,7 +48,7 @@
       },
       "shadows": {
         "title": "Sombras",
-        "description": "El usuario elige la sombra de las tarjetas en Account → Apariencia. La predeterminada es sin sombra. Las sombras de la interfaz son fijas."
+        "description": "El usuario elige la sombra de las tarjetas en Cuenta → Apariencia. La predeterminada es sin sombra. Las sombras de la interfaz son fijas."
       },
       "icons": {
         "title": "Iconos",
@@ -541,7 +541,7 @@
       },
       "text": {
         "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
-        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio."
+        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio."
       },
       "single": "Plan único",
       "perMonth": "/ mes",
@@ -556,7 +556,7 @@
         "waitlist": "Únete a la lista de espera",
         "live": "Empieza con la demo gratis"
       },
-      "billing": "Cobro mensual en dólares. Los pagos los procesa Polar."
+      "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar."
     },
     "faq": {
       "eyebrow": "Preguntas",
@@ -667,7 +667,7 @@
       "sections": {
         "operator": {
           "title": "Quién presta el servicio",
-          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bogotá D.C., Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bucaramanga, Santander, Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
         },
         "service": {
           "title": "Qué es Askit",
@@ -723,7 +723,7 @@
         },
         "law": {
           "title": "Ley aplicable",
-          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bogotá D.C., salvo que la ley te permita acudir a otro juez.</p>"
+          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bucaramanga, salvo que la ley te permita acudir a otro juez.</p>"
         },
         "contact": {
           "title": "Contacto",
@@ -739,7 +739,7 @@
       "sections": {
         "who": {
           "title": "Quiénes somos",
-          "body": "<p>Askit es operado por Carlos Tello desde Bogotá D.C., Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello desde Bucaramanga, Santander, Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
         },
         "collect": {
           "title": "Qué datos recogemos",
@@ -751,7 +751,7 @@
         },
         "share": {
           "title": "Con quién los compartimos",
-          "body": "<p>Solo con los proveedores que necesitamos para funcionar. Tratan los datos por cuenta nuestra y solo para prestarnos su servicio:</p><ul><li><strong>En Estados Unidos:</strong> Vercel (sitio web y visitas), Railway (API), Neon (base de datos), Clerk (cuentas), Voyage AI (prepara tus preguntas de la demo para encontrar los pasajes que las responden), Sentry (reportes de errores) y Resend (el correo de la lista de espera).</li><li><strong>En China:</strong> DeepSeek, el modelo que escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos. Aun así, no escribas datos personales en tus preguntas: la demo no los necesita.</p>"
+          "body": "<p>Solo con los proveedores que necesitamos para funcionar. Tratan los datos por cuenta nuestra y solo para prestarnos su servicio:</p><ul><li><strong>En Estados Unidos:</strong> Vercel (sitio web y visitas), Railway (API), Neon (base de datos), Clerk (cuentas), Voyage AI (prepara tus preguntas de la demo para encontrar los pasajes que las responden), Sentry (reportes de errores), Resend (el correo de la lista de espera), ImprovMX (reenvía a nuestro buzón los correos que nos escribes) y Google (Gmail, el buzón donde los recibimos).</li><li><strong>En China:</strong> DeepSeek, el modelo que escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos. Aun así, no escribas datos personales en tus preguntas: la demo no los necesita.</p>"
         },
         "cookies": {
           "title": "Cookies",
@@ -783,7 +783,7 @@
       "sections": {
         "controller": {
           "title": "Responsable del Tratamiento",
-          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bogotá D.C., Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
+          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
         },
         "scope": {
           "title": "Alcance",
@@ -803,7 +803,7 @@
         },
         "processors": {
           "title": "Encargados y transmisión internacional",
-          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones.</p>"
+          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li><li><strong>ImprovMX</strong>, en Estados Unidos: reenvía a nuestro buzón los correos que nos escribes a <mail>{email}</mail>, incluidas tus solicitudes sobre tus datos.</li><li><strong>Google</strong>, en Estados Unidos: Gmail, el buzón donde recibimos y guardamos esos correos.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones.</p>"
         },
         "retention": {
           "title": "Tiempo de conservación",
@@ -876,11 +876,119 @@
     "signInTitle": "Iniciar sesión · Askit",
     "signUpTitle": "Crea tu cuenta · Askit",
     "clerk": {
-      "emailPlaceholder": "Escribe tu correo electrónico",
-      "passwordPlaceholder": "Escribe tu contraseña",
-      "newPasswordPlaceholder": "Crea una contraseña",
-      "signUpLink": "Regístrate",
-      "legalConsent": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
+      "formFieldInputPlaceholder__emailAddress": "Escribe tu correo electrónico",
+      "formFieldInputPlaceholder__password": "Escribe tu contraseña",
+      "formFieldInputPlaceholder__signUpPassword": "Crea una contraseña",
+      "formFieldInput__emailAddress_format": "Formato de ejemplo: nombre@ejemplo.com",
+      "formFieldLabel__confirmPassword": "Confirma la contraseña",
+      "formFieldAction__forgotPassword": "¿Olvidaste tu contraseña?",
+      "signIn": {
+        "start": {
+          "actionLink": "Regístrate",
+          "titleCombined": "Continúa en {{applicationName}}"
+        },
+        "password": {
+          "title": "Escribe tu contraseña"
+        },
+        "emailCode": {
+          "title": "Revisa tu correo"
+        },
+        "resetPassword": {
+          "requiredMessage": "Por seguridad, debes restablecer tu contraseña."
+        },
+        "passwordCompromised": {
+          "title": "Contraseña comprometida"
+        },
+        "passwordUntrusted": {
+          "title": "Contraseña no confiable"
+        },
+        "alternativeMethods": {
+          "getHelp": {
+            "content": "Si tienes problemas para entrar a tu cuenta, escríbenos y te ayudaremos a recuperar el acceso lo antes posible."
+          }
+        },
+        "protectCheck": {
+          "title": "Estamos verificando tu solicitud",
+          "subtitle": "Espera un momento mientras la verificamos.",
+          "loading": "Cargando…",
+          "retryButton": "Reintentar"
+        }
+      },
+      "signUp": {
+        "emailCode": {
+          "title": "Verifica tu correo",
+          "formSubtitle": "Escribe el código que enviamos a tu correo",
+          "resendButton": "¿No te llegó el código? Reenviar"
+        },
+        "continue": {
+          "title": "Completa los datos que faltan",
+          "actionText": "¿Ya tienes una cuenta?"
+        },
+        "protectCheck": {
+          "title": "Estamos verificando tu solicitud",
+          "subtitle": "Espera un momento mientras la verificamos.",
+          "loading": "Cargando…",
+          "retryButton": "Reintentar"
+        },
+        "legalConsent": {
+          "checkbox": {
+            "label__termsOfServiceAndPrivacyPolicy": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
+          }
+        }
+      },
+      "unstable__errors": {
+        "action_blocked": "No se pudo completar esta acción. Inténtalo más tarde, o escríbenos si sigue pasando.",
+        "captcha_unavailable": "No pudimos completar el registro porque falló la verificación contra bots. Recarga la página para intentarlo de nuevo, o escríbenos si necesitas ayuda.",
+        "form_password_matches_identifier": "La contraseña no puede ser igual a tu correo, tu teléfono ni tu nombre de usuario. Por seguridad, usa otra.",
+        "form_password_pwned__sign_in": "Esta contraseña apareció en una filtración de datos y no se puede usar. Restablece tu contraseña.",
+        "form_password_untrusted__sign_in": "Puede que tu contraseña esté expuesta. Para proteger tu cuenta, entra con otro método; después tendrás que restablecer tu contraseña.",
+        "protect_check_execution_failed": "La verificación no terminó. Inténtalo de nuevo.",
+        "protect_check_invalid_script": "No pudimos cargar la verificación. Escríbenos si sigue pasando.",
+        "protect_check_invalid_sdk_url": "La verificación no pudo empezar. Escríbenos.",
+        "protect_check_required": "Este inicio de sesión necesita un paso más de verificación que no se puede mostrar aquí. Inténtalo de nuevo o entra con otro método.",
+        "protect_check_script_load_failed": "No pudimos cargar la verificación. Puede ser un problema de red o algo que bloquea su script. Inténtalo de nuevo o escríbenos.",
+        "protect_check_timed_out": "La verificación tardó demasiado. Inténtalo de nuevo.",
+        "protect_check_unsupported_environment": "La verificación no funciona en este entorno. Sigue en un navegador común o escríbenos.",
+        "zxcvbn": {
+          "couldBeStronger": "Tu contraseña sirve, pero podría ser más segura. Prueba con más caracteres.",
+          "goodPassword": "Tu contraseña cumple todos los requisitos.",
+          "notEnough": "Tu contraseña no es lo bastante segura.",
+          "suggestions": {
+            "allUppercase": "Pon en mayúscula algunas letras, no todas.",
+            "anotherWord": "Agrega más palabras poco comunes.",
+            "associatedYears": "Evita años relacionados contigo.",
+            "capitalization": "Pon en mayúscula algo más que la primera letra.",
+            "dates": "Evita fechas y años relacionados contigo.",
+            "l33t": "Evita cambios de letras predecibles, como «@» por «a».",
+            "longerKeyboardPattern": "Usa patrones de teclado más largos y cambia de dirección varias veces.",
+            "noNeed": "Puedes crear contraseñas seguras sin símbolos, números ni mayúsculas.",
+            "pwned": "Si usas esta contraseña en otro sitio, deberías cambiarla.",
+            "recentYears": "Evita los años recientes.",
+            "repeated": "Evita repetir palabras y caracteres.",
+            "reverseWords": "Evita palabras comunes escritas al revés.",
+            "sequences": "Evita secuencias de caracteres comunes.",
+            "useWords": "Usa varias palabras, pero evita frases comunes."
+          },
+          "warnings": {
+            "common": "Esta contraseña es muy común.",
+            "commonNames": "Los nombres y apellidos comunes son fáciles de adivinar.",
+            "dates": "Las fechas son fáciles de adivinar.",
+            "extendedRepeat": "Los patrones repetidos, como «abcabcabc», son fáciles de adivinar.",
+            "keyPattern": "Los patrones cortos de teclado son fáciles de adivinar.",
+            "namesByThemselves": "Un nombre o un apellido solo es fácil de adivinar.",
+            "pwned": "Tu contraseña quedó expuesta en una filtración de datos en internet.",
+            "recentYears": "Los años recientes son fáciles de adivinar.",
+            "sequences": "Las secuencias comunes, como «abc», son fáciles de adivinar.",
+            "similarToCommon": "Se parece a una contraseña muy usada.",
+            "simpleRepeat": "Los caracteres repetidos, como «aaa», son fáciles de adivinar.",
+            "straightRow": "Las filas seguidas de teclas son fáciles de adivinar.",
+            "topHundred": "Esta contraseña se usa con mucha frecuencia.",
+            "topTen": "Esta contraseña es de las más usadas.",
+            "userInputs": "No debe tener datos personales ni de la página.",
+            "wordByItself": "Una sola palabra es fácil de adivinar."
+          }
+        }
+      }
     },
     "signUpIntro": {
       "eyebrow": "Demo",
@@ -1230,7 +1338,7 @@
       "passageFrom": "{file} · {location}",
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
-      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes ni llegan a Preguntas sin responder."
+      "testNote": "Los chats de prueba no cuentan para tus preguntas del mes."
     }
   },
   "demo": {
@@ -1297,8 +1405,15 @@
       "low": "{left, plural, one {Solo te queda # pregunta hoy} other {Solo te quedan # preguntas hoy}} · se reinician a las {time}",
       "limitTitle": "Ya usaste las {total} preguntas de hoy",
       "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
+      "limitDetailNoAnswers": "Vuelven a las {time}, tu hora (00:00 UTC).",
       "limitAction": "Volver a Askit",
       "none": "No te quedan preguntas hoy · vuelven a las {time}"
+    },
+    "languageWarning": {
+      "title": "¿Cambiar el idioma?",
+      "detail": "La conversación de esta página se borra. Las preguntas que te quedan hoy siguen igual.",
+      "confirm": "Cambiar idioma",
+      "cancel": "Quedarme aquí"
     },
     "composer": {
       "label": "Tu pregunta",

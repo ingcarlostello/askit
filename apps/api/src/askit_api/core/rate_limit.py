@@ -1,10 +1,14 @@
+import asyncio
 from collections import deque
+from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Final
 
 # Past this many keys, keys with no recent hits are dropped so memory stays small.
 MAX_TRACKED_KEYS: Final = 10_000
+# How often the API drops the keys whose window has passed, even with no new hits.
+IDLE_KEYS_SWEEP_INTERVAL: Final = timedelta(minutes=1)
 
 
 @dataclass(frozen=True)
@@ -18,7 +22,9 @@ class SlidingWindowRateLimiter:
 
     Hits live only in this process's memory: nothing is stored or logged, the
     counts reset when the API restarts and are not shared between replicas.
-    That is enough while the API runs as a single process.
+    That is enough while the API runs as a single process. A key, usually an
+    IP, is kept only while it can still be limited: the policies say the API
+    holds an IP in memory for a short time.
     """
 
     def __init__(self, max_hits: int, window: timedelta) -> None:
@@ -26,9 +32,13 @@ class SlidingWindowRateLimiter:
         self._window = window
         self._hits: dict[str, deque[datetime]] = {}
 
+    def __len__(self) -> int:
+        """How many keys are in memory."""
+        return len(self._hits)
+
     def hit(self, key: str, now: datetime) -> RateLimitDecision:
         if len(self._hits) > MAX_TRACKED_KEYS:
-            self._forget_idle_keys(now)
+            self.forget_idle_keys(now)
 
         hits = self._hits.setdefault(key, deque())
         while hits and now - hits[0] >= self._window:
@@ -40,9 +50,22 @@ class SlidingWindowRateLimiter:
         hits.append(now)
         return RateLimitDecision(is_allowed=True, retry_after=timedelta(0))
 
-    def _forget_idle_keys(self, now: datetime) -> None:
+    def forget_idle_keys(self, now: datetime) -> None:
+        """Drops every key whose last hit has left the window."""
         idle = [
             key for key, hits in self._hits.items() if not hits or now - hits[-1] >= self._window
         ]
         for key in idle:
             del self._hits[key]
+
+
+async def forget_idle_keys_every(
+    interval: timedelta, limiters: Sequence[SlidingWindowRateLimiter]
+) -> None:
+    """Runs for the life of the app: without it, an IP would stay until it
+    came back or the API restarted."""
+    while True:
+        await asyncio.sleep(interval.total_seconds())
+        now = datetime.now(UTC)
+        for limiter in limiters:
+            limiter.forget_idle_keys(now)

@@ -3,13 +3,7 @@
 export { Button, buttonStyles } from "./Button";
 export { Card } from "./Card";
 export { ConfirmDialog } from "./ConfirmDialog";
-export {
-  BotBubble,
-  CitedPassage,
-  CustomerBubble,
-  SourceChip,
-  SuggestedQuestions,
-} from "./Chat";
+export { BotBubble, CitedPassage, CustomerBubble, SourceChip } from "./Chat";
 export { EmptyState } from "./EmptyState";
 export { IconButton } from "./IconButton";
 export { appIcons, type AppIconName } from "./icons";
@@ -18,6 +12,7 @@ export { Select } from "./Select";
 export { SideMenu, type SideMenuItem } from "./SideMenu";
 export { Skeleton } from "./Skeleton";
 export { StatusBadge, type Status } from "./StatusBadge";
+export { SuggestedQuestions } from "./SuggestedQuestions";
 export { Textarea } from "./Textarea";
 export { TextInput } from "./TextInput";
 export { Toast } from "./Toast";

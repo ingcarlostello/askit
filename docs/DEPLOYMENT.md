@@ -74,7 +74,7 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 - **Plan:** the account is on Railway's trial (on 2026-11-04 it showed 29 days or USD 4.97 left). Move to a paid plan before it ends, or the API goes offline.
 - **Build:** the `Dockerfile` in `apps/api` (Python 3.14 and uv 0.13.7, same as local).
 - **Pre-deploy:** `alembic upgrade head`, so a deploy never runs code ahead of its schema. A failed migration stops the deploy.
-- **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`).
+- **Start:** the Dockerfile's `CMD` (`uvicorn askit_api.main:create_app --factory` on `$PORT`), without uvicorn's access log: its lines hold the caller's IP and the path with its query (architecture rules, 16). Railway's HTTP logs still show each request.
 - **Health check:** `/health`.
 - **Domain:** custom domain `api.askit.site` (Railway gives the CNAME target and a TXT record for Hostinger).
 
@@ -83,7 +83,7 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 | `DATABASE_URL` | `postgresql://askit_app:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, role `askit_app`, direct connection | Yes |
 | `MIGRATIONS_DATABASE_URL` | `postgresql://askit_owner:xxxxxxxx@ep-xxxxxxxx.us-east-1.aws.neon.tech/askit?sslmode=require` | Neon `main`, owner role. Only the pre-deploy migration uses it | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` (64 hex characters, `openssl rand -hex 32`) | Proves that a server-to-server call comes from the web. Same value as in Vercel | Yes |
-| `ALLOWED_ORIGINS` | `https://askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`) | No |
+| `ALLOWED_ORIGINS` | `https://askit.site,https://www.askit.site` | Comma-separated origins allowed to call the API from a browser. A Clerk session token must also come from one of them (`azp`). Production lists `www` too, though it only redirects to the apex | No |
 | `CLERK_JWKS_URL` | `https://clerk.askit.site/.well-known/jwks.json` | Public keys of the Clerk instance that signs dashboard session tokens (see Clerk below) | No |
 | `R2_ACCOUNT_ID` | `0123abcd…` (32 hex characters) | Cloudflare account that holds the bucket (see Cloudflare R2 below) | No |
 | `R2_ACCESS_KEY_ID` | `xxxxxxxx…` (32 characters) | Access key of the production R2 token | Yes |
@@ -98,13 +98,14 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 | `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and La Terraza's for the demo). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
 | `SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999379969` | DSN of Sentry's `askit-api` project (organization `carlos-a4`), where unexpected errors are reported without question text, document content or personal data (architecture rules, 15). Unset, nothing is sent | No |
 | `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
+| `RAILWAY_GIT_COMMIT_SHA` | *(set by Railway)* | The deployed commit, which Sentry files the API's errors under as their release. Railway sets it on every deploy from GitHub: nothing to add | No |
 | `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
 
 The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 
-**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}`.
+**Check:** `curl https://api.askit.site/health` returns `{"status":"ok"}`, with `Strict-Transport-Security` and `X-Content-Type-Options: nosniff`; `curl -X POST https://api.askit.site/waitlist` without the secret and `curl https://api.askit.site/businesses/me` without a token both return `401` with `{"error":{"code":"UNAUTHORIZED",…}}` and `WWW-Authenticate: Bearer`.
 
 ## Vercel (web)
 
@@ -129,7 +130,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 
 Set them for **Production** and **Preview**. The app validates them at startup (`src/lib/env.ts`) and refuses to build or start if one is missing. The two Clerk keys are new in Phase 4: set them **before** Phase 4 reaches `main`, or the whole site, the landing included, won't start.
 
-**Check:** `https://askit.site` redirects to `/en` or `/es`; `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
+**Check:** `https://askit.site` redirects to `/en` or `/es`; `curl -I https://askit.site/es` shows `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `Permissions-Policy` (set in `apps/web/next.config.ts`); `https://askit.site/sitemap.xml` lists the home and the four legal pages in both languages; joining the waitlist shows the confirmation and adds one row to `waitlist_entries` in Neon `main`; the HTML of `https://askit.site/en` loads the Web Analytics script, which answers 200, and a visit appears in the project's Analytics tab.
 
 ## Sentry (errors)
 
@@ -152,7 +153,7 @@ Set them for **Production** and **Preview**. The app validates them at startup (
   - **When the demo opens sign-ups (close of Phase 7):**
     - **Sign-up mode:** Public.
     - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
-    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
+    - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.signUp.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
     - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
@@ -226,8 +227,8 @@ The API writes each answer with DeepSeek, from the passages the search found (pl
 | `CNAME` | `clk._domainkey` | `dkim1.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `CNAME` | `clk2._domainkey` | `dkim2.ghdm3w4uuhld.clerk.services` | Signature of Clerk's emails (DKIM) |
 | `TXT` | `resend._domainkey` | The key Resend shows (`p=MIGfMA0…`) | Signature of the emails sent with Resend (DKIM) |
-| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure |
-| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path: the SPF of its emails |
+| `CNAME` | `send` | `send.forge.rmta.net` (TTL 3600) | Resend's sending infrastructure. Needed: don't remove it |
+| `CNAME` | `rsend` | `rsend.forge.rmta.net` (TTL 3600) | Resend's return path (`rsend.askit.site`): the SPF of its emails. Needed too |
 | `TXT` | `_dmarc` | `v=DMARC1; p=none;` | DMARC, in monitoring mode: it rejects nothing |
 
 Nameservers stay Hostinger's (`artemis`/`hermes.dns-parking.com`). The default parking `A` record for `@` was replaced with Vercel's. Use TTL 300 while changing records.
@@ -259,7 +260,7 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 Askit sends one email for now: the waitlist's launch email, the day the demo opens (plan, 7k). Only the API's code sends it, through `scripts/send_launch_email.py`; the web never holds a Resend key.
 
 - **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
-- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `send`. Verified on 2026-11-12. Its DNS records are in the Hostinger table above.
+- **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `rsend.askit.site` (7k's test emails went through it), with `send` as its sending infrastructure. Verified on 2026-11-12. Its DNS records are in the Hostinger table above, and both CNAMEs are needed.
   - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
   - **Receiving:** off. The root's MX stays ImprovMX's (above).
 - **Sender:** `Askit <hola@askit.site>` (`EMAIL_FROM`, the default). Replies reach the owner through the forwarding.

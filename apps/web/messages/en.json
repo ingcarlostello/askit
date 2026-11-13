@@ -541,7 +541,7 @@
       },
       "text": {
         "waitlist": "Once we open, you can chat for free with La Terraza, our fictional restaurant, for up to {perDay} questions a day. If you like it, turn on the Pro plan and create your business’s assistant.",
-        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, upgrade to Pro and build the assistant for your own business."
+        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, you’ll soon be able to upgrade to Pro and build the assistant for your own business."
       },
       "single": "Single plan",
       "perMonth": "/ month",
@@ -556,7 +556,7 @@
         "waitlist": "Join the waitlist",
         "live": "Start with the free demo"
       },
-      "billing": "Billed monthly in US dollars. Payments are processed by Polar."
+      "billing": "When the Pro plan opens: billed monthly in US dollars, with payments processed by Polar."
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -667,7 +667,7 @@
       "sections": {
         "operator": {
           "title": "Who provides the service",
-          "body": "<p>Askit is operated by Carlos Tello, an individual domiciled in Bogotá D.C., Colombia. You can write to us at <mail>{email}</mail>.</p>"
+          "body": "<p>Askit is operated by Carlos Tello, an individual domiciled in Bucaramanga, Santander, Colombia. You can write to us at <mail>{email}</mail>.</p>"
         },
         "service": {
           "title": "What Askit is",
@@ -723,7 +723,7 @@
         },
         "law": {
           "title": "Governing law",
-          "body": "<p>These terms are governed by the laws of Colombia. Any dispute will be settled by the courts of Bogotá D.C., unless the law allows you to go to another court.</p>"
+          "body": "<p>These terms are governed by the laws of Colombia. Any dispute will be settled by the courts of Bucaramanga, unless the law allows you to go to another court.</p>"
         },
         "contact": {
           "title": "Contact",
@@ -739,7 +739,7 @@
       "sections": {
         "who": {
           "title": "Who we are",
-          "body": "<p>Askit is operated by Carlos Tello from Bogotá D.C., Colombia. For anything about privacy, write to us at <mail>{email}</mail>.</p>"
+          "body": "<p>Askit is operated by Carlos Tello from Bucaramanga, Santander, Colombia. For anything about privacy, write to us at <mail>{email}</mail>.</p>"
         },
         "collect": {
           "title": "What we collect",
@@ -751,7 +751,7 @@
         },
         "share": {
           "title": "Who we share it with",
-          "body": "<p>Only with the providers we need to run the service. They process the data on our behalf and only to provide their service to us:</p><ul><li><strong>In the United States:</strong> Vercel (website and visits), Railway (API), Neon (database), Clerk (accounts), Voyage AI (prepares your demo questions to find the passages that answer them), Sentry (error reports) and Resend (the waitlist email).</li><li><strong>In China:</strong> DeepSeek, the model that writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models. Even so, don’t write personal data in your questions: the demo doesn’t need it.</p>"
+          "body": "<p>Only with the providers we need to run the service. They process the data on our behalf and only to provide their service to us:</p><ul><li><strong>In the United States:</strong> Vercel (website and visits), Railway (API), Neon (database), Clerk (accounts), Voyage AI (prepares your demo questions to find the passages that answer them), Sentry (error reports), Resend (the waitlist email), ImprovMX (forwards the emails you send us to our inbox) and Google (Gmail, the inbox where we receive them).</li><li><strong>In China:</strong> DeepSeek, the model that writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models. Even so, don’t write personal data in your questions: the demo doesn’t need it.</p>"
         },
         "cookies": {
           "title": "Cookies",
@@ -783,7 +783,7 @@
       "sections": {
         "controller": {
           "title": "Data controller",
-          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual domiciled in Bogotá D.C., Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>.</p>"
+          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual domiciled in Bucaramanga, Santander, Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>.</p>"
         },
         "scope": {
           "title": "Scope",
@@ -803,7 +803,7 @@
         },
         "processors": {
           "title": "Processors and international transfer",
-          "body": "<p>These providers process your data on our behalf, as data processors (Encargados del Tratamiento), and only to provide their service to us:</p><ul><li><strong>Vercel</strong>, in the United States: hosts the website and counts visits.</li><li><strong>Railway</strong>, in the United States: hosts the API.</li><li><strong>Neon</strong>, in the United States: hosts the database.</li><li><strong>Clerk</strong>, in the United States: manages accounts and sign-in, and sends the account’s emails. When you sign up, it checks with Cloudflare that you aren’t a bot.</li><li><strong>Voyage AI</strong>, in the United States: processes your demo questions to find the passages that answer them.</li><li><strong>DeepSeek</strong>, in China: writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li><li><strong>Sentry</strong>, in the United States: receives error reports.</li><li><strong>Resend</strong>, in the United States: sends the waitlist email.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models.</p><p>This means your data is sent outside Colombia. The United States is a country that the Superintendence of Industry and Commerce (SIC) considers to have an adequate level of data protection (External Circular 005 of 2017). China is not on that list: that’s why we tell you here, ask you not to write personal data in your questions and only send DeepSeek the text of the question. By accepting this policy you expressly authorize these transfers.</p>"
+          "body": "<p>These providers process your data on our behalf, as data processors (Encargados del Tratamiento), and only to provide their service to us:</p><ul><li><strong>Vercel</strong>, in the United States: hosts the website and counts visits.</li><li><strong>Railway</strong>, in the United States: hosts the API.</li><li><strong>Neon</strong>, in the United States: hosts the database.</li><li><strong>Clerk</strong>, in the United States: manages accounts and sign-in, and sends the account’s emails. When you sign up, it checks with Cloudflare that you aren’t a bot.</li><li><strong>Voyage AI</strong>, in the United States: processes your demo questions to find the passages that answer them.</li><li><strong>DeepSeek</strong>, in China: writes the demo’s answers. It receives your question and the passages found, never your account, your email or your IP.</li><li><strong>Sentry</strong>, in the United States: receives error reports.</li><li><strong>Resend</strong>, in the United States: sends the waitlist email.</li><li><strong>ImprovMX</strong>, in the United States: forwards to our inbox the emails you send to <mail>{email}</mail>, including your requests about your data.</li><li><strong>Google</strong>, in the United States: Gmail, the inbox where we receive and keep those emails.</li></ul><p>We ask Voyage AI and DeepSeek not to use your questions to train their models.</p><p>This means your data is sent outside Colombia. The United States is a country that the Superintendence of Industry and Commerce (SIC) considers to have an adequate level of data protection (External Circular 005 of 2017). China is not on that list: that’s why we tell you here, ask you not to write personal data in your questions and only send DeepSeek the text of the question. By accepting this policy you expressly authorize these transfers.</p>"
         },
         "retention": {
           "title": "Retention",
@@ -876,11 +876,119 @@
     "signInTitle": "Sign in · Askit",
     "signUpTitle": "Create your account · Askit",
     "clerk": {
-      "emailPlaceholder": "Enter your email address",
-      "passwordPlaceholder": "Enter your password",
-      "newPasswordPlaceholder": "Create a password",
-      "signUpLink": "Sign up",
-      "legalConsent": "I agree to the {{ termsOfServiceLink || link(\"terms\") }} and the {{ privacyPolicyLink || link(\"data processing policy\") }}"
+      "formFieldInputPlaceholder__emailAddress": "Enter your email address",
+      "formFieldInputPlaceholder__password": "Enter your password",
+      "formFieldInputPlaceholder__signUpPassword": "Create a password",
+      "formFieldInput__emailAddress_format": "Example format: name@example.com",
+      "formFieldLabel__confirmPassword": "Confirm password",
+      "formFieldAction__forgotPassword": "Forgot password?",
+      "signIn": {
+        "start": {
+          "actionLink": "Sign up",
+          "titleCombined": "Continue to {{applicationName}}"
+        },
+        "password": {
+          "title": "Enter your password"
+        },
+        "emailCode": {
+          "title": "Check your email"
+        },
+        "resetPassword": {
+          "requiredMessage": "For security reasons, it is required to reset your password."
+        },
+        "passwordCompromised": {
+          "title": "Password compromised"
+        },
+        "passwordUntrusted": {
+          "title": "Password untrusted"
+        },
+        "alternativeMethods": {
+          "getHelp": {
+            "content": "If you have trouble signing into your account, email us and we will work with you to restore access as soon as possible."
+          }
+        },
+        "protectCheck": {
+          "title": "Verifying your request",
+          "subtitle": "Please wait while we verify your request.",
+          "loading": "Loading…",
+          "retryButton": "Try again"
+        }
+      },
+      "signUp": {
+        "emailCode": {
+          "title": "Verify your email",
+          "formSubtitle": "Enter the verification code sent to your email address",
+          "resendButton": "Didn't receive a code? Resend"
+        },
+        "continue": {
+          "title": "Fill in missing fields",
+          "actionText": "Already have an account?"
+        },
+        "protectCheck": {
+          "title": "Verifying your request",
+          "subtitle": "Please wait while we verify your request.",
+          "loading": "Loading…",
+          "retryButton": "Try again"
+        },
+        "legalConsent": {
+          "checkbox": {
+            "label__termsOfServiceAndPrivacyPolicy": "I agree to the {{ termsOfServiceLink || link(\"terms\") }} and the {{ privacyPolicyLink || link(\"data processing policy\") }}"
+          }
+        }
+      },
+      "unstable__errors": {
+        "action_blocked": "This action couldn't be completed. Please try again later or contact support if this persists.",
+        "captcha_unavailable": "Sign up unsuccessful due to failed bot validation. Please refresh the page to try again or reach out to support for more assistance.",
+        "form_password_matches_identifier": "Password cannot match your email address, phone number or username. For account safety, please use a different password.",
+        "form_password_pwned__sign_in": "This password has been found as part of a breach and can not be used, please reset your password.",
+        "form_password_untrusted__sign_in": "Your password may be compromised. To protect your account, please continue with an alternative sign-in method. You will be required to reset your password after signing in.",
+        "protect_check_execution_failed": "Verification didn't complete. Please try again.",
+        "protect_check_invalid_script": "Couldn't load verification. Please contact support if this persists.",
+        "protect_check_invalid_sdk_url": "Verification couldn't start. Please contact support.",
+        "protect_check_required": "This sign-in needs an extra verification step that can't be shown here. Please try again or use a different sign-in method.",
+        "protect_check_script_load_failed": "Couldn't load verification. This may be caused by a network issue or a Content Security Policy that blocks the verification script. Please try again or contact support.",
+        "protect_check_timed_out": "Verification didn't complete in time. Please try again.",
+        "protect_check_unsupported_environment": "Verification isn't supported in this environment. Please continue in a standard browser or contact support.",
+        "zxcvbn": {
+          "couldBeStronger": "Your password works, but could be stronger. Try adding more characters.",
+          "goodPassword": "Your password meets all the necessary requirements.",
+          "notEnough": "Your password is not strong enough.",
+          "suggestions": {
+            "allUppercase": "Capitalize some, but not all letters.",
+            "anotherWord": "Add more words that are less common.",
+            "associatedYears": "Avoid years that are associated with you.",
+            "capitalization": "Capitalize more than the first letter.",
+            "dates": "Avoid dates and years that are associated with you.",
+            "l33t": "Avoid predictable letter substitutions like '@' for 'a'.",
+            "longerKeyboardPattern": "Use longer keyboard patterns and change typing direction multiple times.",
+            "noNeed": "You can create strong passwords without using symbols, numbers, or uppercase letters.",
+            "pwned": "If you use this password elsewhere, you should change it.",
+            "recentYears": "Avoid recent years.",
+            "repeated": "Avoid repeated words and characters.",
+            "reverseWords": "Avoid reversed spellings of common words.",
+            "sequences": "Avoid common character sequences.",
+            "useWords": "Use multiple words, but avoid common phrases."
+          },
+          "warnings": {
+            "common": "This is a commonly used password.",
+            "commonNames": "Common names and surnames are easy to guess.",
+            "dates": "Dates are easy to guess.",
+            "extendedRepeat": "Repeated character patterns like \"abcabcabc\" are easy to guess.",
+            "keyPattern": "Short keyboard patterns are easy to guess.",
+            "namesByThemselves": "Single names or surnames are easy to guess.",
+            "pwned": "Your password was exposed by a data breach on the Internet.",
+            "recentYears": "Recent years are easy to guess.",
+            "sequences": "Common character sequences like \"abc\" are easy to guess.",
+            "similarToCommon": "This is similar to a commonly used password.",
+            "simpleRepeat": "Repeated characters like \"aaa\" are easy to guess.",
+            "straightRow": "Straight rows of keys on your keyboard are easy to guess.",
+            "topHundred": "This is a frequently used password.",
+            "topTen": "This is a heavily used password.",
+            "userInputs": "There should not be any personal or page related data.",
+            "wordByItself": "Single words are easy to guess."
+          }
+        }
+      }
     },
     "signUpIntro": {
       "eyebrow": "Demo",
@@ -1230,7 +1338,7 @@
       "passageFrom": "{file} · {location}",
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
-      "testNote": "Test chats don’t count toward your monthly questions and don’t reach Uncovered questions."
+      "testNote": "Test chats don’t count toward your monthly questions."
     }
   },
   "demo": {
@@ -1297,8 +1405,15 @@
       "low": "{left, plural, one {Only # question left today} other {Only # questions left today}} · resets at {time}",
       "limitTitle": "You’ve used today’s {total} questions",
       "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
+      "limitDetailNoAnswers": "They come back at {time} your time (00:00 UTC).",
       "limitAction": "Back to Askit",
       "none": "No questions left today · they come back at {time}"
+    },
+    "languageWarning": {
+      "title": "Change the language?",
+      "detail": "The conversation on this page will be cleared. The questions you have left today stay the same.",
+      "confirm": "Change language",
+      "cancel": "Stay here"
     },
     "composer": {
       "label": "Your question",

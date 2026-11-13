@@ -28,11 +28,33 @@ describe("scrubEvent", () => {
     expect(scrubbed.extra).toBeUndefined();
     expect(scrubbed.exception?.values).toEqual([{ type: "Error", value: "" }]);
   });
+
+  it("drops the text of something thrown that isn't an Error", () => {
+    // Sentry copies a thrown string into the event's message, not its exception.
+    const event: ErrorEvent = {
+      type: undefined,
+      message: QUESTION,
+      logentry: { message: QUESTION, params: [] },
+    };
+
+    const scrubbed = scrubEvent(event);
+
+    expect(scrubbed.message).toBeUndefined();
+    expect(scrubbed.logentry).toBeUndefined();
+  });
 });
 
 describe("scrubBreadcrumb", () => {
   it("drops what the page logged to the console", () => {
     expect(scrubBreadcrumb({ category: "console", message: QUESTION })).toBeNull();
+  });
+
+  it("drops a click, which quotes the element's label", () => {
+    // Documents' buttons are labeled with the file's name.
+    const click = { category: "ui.click", message: 'button[aria-label="Delete contract.pdf"]' };
+
+    expect(scrubBreadcrumb(click)).toBeNull();
+    expect(scrubBreadcrumb({ category: "ui.input", message: "input.text-body" })).toBeNull();
   });
 
   it("keeps a navigation's addresses without their queries", () => {

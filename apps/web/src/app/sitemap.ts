@@ -16,7 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routing.locales.map((locale) => ({
       url: pageUrl(locale, path),
       alternates: {
-        languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)])),
+        languages: {
+          ...Object.fromEntries(routing.locales.map((l) => [l, pageUrl(l, path)])),
+          "x-default": pageUrl(routing.defaultLocale, path),
+        },
       },
     })),
   );

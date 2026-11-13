@@ -3,7 +3,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.businesses.dependencies import get_current_business
+from askit_api.businesses.dependencies import DASHBOARD_ERRORS, get_current_business
 from askit_api.businesses.models import Business
 from askit_api.chat.answering import AnswerService, answer_config_from
 from askit_api.chat.schemas import TestAnswerOut, TestQuestionRequest
@@ -11,7 +11,7 @@ from askit_api.chat.service import TestChatService
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.config import Settings, get_settings
 from askit_api.core.db import get_session
-from askit_api.core.errors import ErrorResponse
+from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
 from askit_api.llm.base import LlmProvider
@@ -19,11 +19,11 @@ from askit_api.llm.base import LlmProvider
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 # Any: FastAPI's `responses` mapping is untyped.
-_RESPONSES: dict[int | str, dict[str, Any]] = {
-    401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
-    404: {"model": ErrorResponse, "description": "CONVERSATION_NOT_FOUND"},
-    422: {"model": ErrorResponse, "description": "VALIDATION_ERROR"},
-}
+_RESPONSES: dict[int | str, dict[str, Any]] = (
+    DASHBOARD_ERRORS
+    | {404: {"model": ErrorResponse, "description": "CONVERSATION_NOT_FOUND"}}
+    | INVALID_REQUEST
+)
 
 
 def get_llm_provider(request: Request) -> LlmProvider:

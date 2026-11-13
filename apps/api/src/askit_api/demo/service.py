@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import math
 from datetime import datetime
@@ -14,7 +15,11 @@ from askit_api.core.db import bind_business
 from askit_api.core.errors import RateLimitedError
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.demo import repository
-from askit_api.demo.constants import UNKNOWN_CLIENT, VISITOR_PASSAGE_FIELDS
+from askit_api.demo.constants import (
+    ANSWER_TIME_CAP_SECONDS,
+    UNKNOWN_CLIENT,
+    VISITOR_PASSAGE_FIELDS,
+)
 from askit_api.demo.exceptions import DemoBusinessNotFoundError, DemoLimitReachedError
 from askit_api.demo.helpers import demo_day, next_reset, questions_left
 from askit_api.demo.schemas import (
@@ -25,8 +30,6 @@ from askit_api.demo.schemas import (
     DemoQuestionRequest,
     DemoQuotaOut,
 )
-from askit_api.embeddings.base import EmbeddingError
-from askit_api.llm.base import LlmError
 
 logger = logging.getLogger(__name__)
 
@@ -69,8 +72,9 @@ class DemoService:
         """Before the model, in the order of rules 17: the per-IP backup, then
         the account's daily limit; the answer then applies the similarity
         threshold. Raises RateLimitedError, DemoBusinessNotFoundError,
-        ConversationNotFoundError and DemoLimitReachedError, and EmbeddingError
-        or LlmError if a provider fails, after giving the question back."""
+        ConversationNotFoundError and DemoLimitReachedError. Any other failure
+        once the question is counted (a provider, the time cap, the database)
+        gives the question back before it's raised."""
         decision = self._rate_limiter.hit(client_ip or UNKNOWN_CLIENT, now)
         if not decision.is_allowed:
             raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
@@ -95,20 +99,20 @@ class DemoService:
         await self._session.commit()
 
         try:
-            answer = await self._answers.answer(business.id, request.question, request.locale)
-        except (EmbeddingError, LlmError):
-            # A failure on Askit's side gives the question back.
+            async with asyncio.timeout(ANSWER_TIME_CAP_SECONDS):
+                answer = await self._answers.answer(business.id, request.question, request.locale)
+            recorded = await self._conversations.record_message(
+                business.id,
+                request.conversation_id,
+                new_message(request.question, answer, None),
+                DEMO_CHANNEL,
+            )
+        except Exception:
+            # A failure on Askit's side gives the question back (plan, 7e).
             await self._session.rollback()
             await repository.give_back_question(self._session, user_id, day)
             await self._session.commit()
             raise
-
-        recorded = await self._conversations.record_message(
-            business.id,
-            request.conversation_id,
-            new_message(request.question, answer, None),
-            DEMO_CHANNEL,
-        )
         _log_timings(recorded.message_id, answer)
         return DemoAnswerOut(
             conversation_id=recorded.conversation_id,

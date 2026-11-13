@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
-import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { LocaleSwitcherKeepingQuery } from "@/components/LocaleSwitcher";
 import { Skeleton } from "@/components/ui";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
@@ -25,9 +25,9 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[lo
             <Link href="/" className="rounded-full">
               <AskitLogo title="Askit" className="h-8" />
             </Link>
-            {/* It reads the URL too; the placeholder keeps its size. */}
+            {/* It reads the URL, redirect_url included; the placeholder keeps its size. */}
             <Suspense fallback={<Skeleton className="h-12 w-27" />}>
-              <LocaleSwitcher />
+              <LocaleSwitcherKeepingQuery />
             </Suspense>
           </header>
           <main className="flex flex-1 justify-center px-4 pt-6 pb-12 sm:items-center">
