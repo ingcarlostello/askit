@@ -541,7 +541,7 @@
       },
       "text": {
         "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
-        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activa el plan Pro y crea el asistente de tu negocio."
+        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio."
       },
       "single": "Plan único",
       "perMonth": "/ mes",
@@ -556,7 +556,7 @@
         "waitlist": "Únete a la lista de espera",
         "live": "Empieza con la demo gratis"
       },
-      "billing": "Cobro mensual en dólares. Los pagos los procesa Polar."
+      "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar."
     },
     "faq": {
       "eyebrow": "Preguntas",
@@ -667,7 +667,7 @@
       "sections": {
         "operator": {
           "title": "Quién presta el servicio",
-          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bogotá D.C., Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello, persona natural con domicilio en Bucaramanga, Santander, Colombia. Puedes escribirnos a <mail>{email}</mail>.</p>"
         },
         "service": {
           "title": "Qué es Askit",
@@ -723,7 +723,7 @@
         },
         "law": {
           "title": "Ley aplicable",
-          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bogotá D.C., salvo que la ley te permita acudir a otro juez.</p>"
+          "body": "<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante los jueces de Bucaramanga, salvo que la ley te permita acudir a otro juez.</p>"
         },
         "contact": {
           "title": "Contacto",
@@ -739,7 +739,7 @@
       "sections": {
         "who": {
           "title": "Quiénes somos",
-          "body": "<p>Askit es operado por Carlos Tello desde Bogotá D.C., Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
+          "body": "<p>Askit es operado por Carlos Tello desde Bucaramanga, Santander, Colombia. Para cualquier tema de privacidad, escríbenos a <mail>{email}</mail>.</p>"
         },
         "collect": {
           "title": "Qué datos recogemos",
@@ -751,7 +751,7 @@
         },
         "share": {
           "title": "Con quién los compartimos",
-          "body": "<p>Solo con los proveedores que necesitamos para funcionar. Tratan los datos por cuenta nuestra y solo para prestarnos su servicio:</p><ul><li><strong>En Estados Unidos:</strong> Vercel (sitio web y visitas), Railway (API), Neon (base de datos), Clerk (cuentas), Voyage AI (prepara tus preguntas de la demo para encontrar los pasajes que las responden), Sentry (reportes de errores) y Resend (el correo de la lista de espera).</li><li><strong>En China:</strong> DeepSeek, el modelo que escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos. Aun así, no escribas datos personales en tus preguntas: la demo no los necesita.</p>"
+          "body": "<p>Solo con los proveedores que necesitamos para funcionar. Tratan los datos por cuenta nuestra y solo para prestarnos su servicio:</p><ul><li><strong>En Estados Unidos:</strong> Vercel (sitio web y visitas), Railway (API), Neon (base de datos), Clerk (cuentas), Voyage AI (prepara tus preguntas de la demo para encontrar los pasajes que las responden), Sentry (reportes de errores), Resend (el correo de la lista de espera), ImprovMX (reenvía a nuestro buzón los correos que nos escribes) y Google (Gmail, el buzón donde los recibimos).</li><li><strong>En China:</strong> DeepSeek, el modelo que escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos. Aun así, no escribas datos personales en tus preguntas: la demo no los necesita.</p>"
         },
         "cookies": {
           "title": "Cookies",
@@ -783,7 +783,7 @@
       "sections": {
         "controller": {
           "title": "Responsable del Tratamiento",
-          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bogotá D.C., Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
+          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>.</p>"
         },
         "scope": {
           "title": "Alcance",
@@ -803,7 +803,7 @@
         },
         "processors": {
           "title": "Encargados y transmisión internacional",
-          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones.</p>"
+          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li><li><strong>ImprovMX</strong>, en Estados Unidos: reenvía a nuestro buzón los correos que nos escribes a <mail>{email}</mail>, incluidas tus solicitudes sobre tus datos.</li><li><strong>Google</strong>, en Estados Unidos: Gmail, el buzón donde recibimos y guardamos esos correos.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones.</p>"
         },
         "retention": {
           "title": "Tiempo de conservación",
