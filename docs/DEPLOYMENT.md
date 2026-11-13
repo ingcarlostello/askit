@@ -279,6 +279,7 @@ MIGRATIONS_DATABASE_URL="…" RESEND_API_KEY="…" DEMO_QUESTIONS_PER_DAY=10 \
   uv run python scripts/send_launch_email.py --send        # up to 100; run again the next day for more
 ```
 
-- **Deliverability:** the first test (2026-11-12) passed SPF and DKIM but landed in Gmail's spam: the domain had just started sending. It was marked as not spam in the owner's account. Before the real send, a new test shows where it lands.
+- **Deliverability:** the first test (2026-11-12) passed SPF and DKIM but landed in Gmail's spam: the domain had just started sending. It was marked as not spam in the owner's account. The close's test, the same day, reached the inbox in both languages.
+- **The close (2026-11-12):** production's waitlist held only two test entries at `example.com`, which Resend refuses (422). They were deleted, so no launch email was sent. The production key `askit-prod-launch` can be deleted.
 
 **Check:** `--test-to` reaches the inbox in Spanish and English, «firmado por: askit.site» in Gmail's details; after `--send`, Resend's Emails page shows them delivered and `--dry-run` says nobody is left.
