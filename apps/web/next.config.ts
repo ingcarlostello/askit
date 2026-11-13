@@ -17,6 +17,9 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // An address no page answers gets app/global-not-found.tsx, rendered on the
+  // server; a catch-all under [locale] only drew its 404 in the browser.
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
   // In development Next.js logs every server action with its arguments: the
   // test chat's questions and the waitlist's emails would end up in the
