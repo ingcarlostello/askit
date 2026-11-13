@@ -31,12 +31,8 @@ export async function generateMetadata({
     metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
     title: t("title"),
     description: t("description"),
-    alternates: {
-      languages: {
-        ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-        "x-default": `/${routing.defaultLocale}`,
-      },
-    },
+    // No alternates here: every page would inherit the landing's. The public
+    // pages set their own (utils/page-metadata.helpers.ts).
     // Brand kit v1 (plan 1.4). app/favicon.ico is added by Next on its own.
     icons: {
       icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],

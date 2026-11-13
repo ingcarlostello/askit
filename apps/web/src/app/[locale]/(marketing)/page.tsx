@@ -13,26 +13,19 @@ import { WaitlistSection } from "@/features/landing/components/WaitlistSection";
 import { WhyAskit } from "@/features/landing/components/WhyAskit";
 import { SECTION_IDS } from "@/features/landing/landing.constants";
 import { env } from "@/lib/env";
+import { publicPageMetadata } from "@/utils/page-metadata.helpers";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "landing.metadata" });
 
-  return {
+  return publicPageMetadata({
+    locale,
+    path: "",
     title: t("title"),
     description: t("description"),
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      url: `/${locale}`,
-      siteName: "Askit",
-      locale,
-      type: "website",
-      // Brand kit v1 (plan 1.4): public/og-es.png and public/og-en.png.
-      images: [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: t("ogAlt") }],
-    },
-    twitter: { card: "summary_large_image" },
-  };
+    imageAlt: t("ogAlt"),
+  });
 }
 
 export default function LandingPage({ params }: PageProps<"/[locale]">) {
