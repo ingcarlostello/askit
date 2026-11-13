@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done) and v89 (7p done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done) and v90 (Phase 7 finished) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
-> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v89
+> **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
+> **Version:** v90
 > **Last updated:** 2026-11-12
 
 ---
@@ -706,7 +706,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7n** ✅ | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
 | **7o** ✅ | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
 | **7p** ✅ | API + web: texts Carlos approves. ImprovMX and Gmail in the policies, Bucaramanga, and the live pricing |
-| **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
+| **Close** ✅ | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
 - [x] Set of ~30 questions with expected answers, **in English and in Spanish**: easy, ambiguous, unanswerable, off topic, attempts to mix businesses (a prompt injection among them), and follow-ups that depend on the previous question (Phase 5 answers each question on its own); the demo's fixed suggested questions too (7c).
   - Each question has its language, its category, the results accepted (answered, not in the documents, off topic), the expected sources (file and section or row), the facts the answer must contain and, for a follow-up, the question before it. Answers are judged by these rules, with no model as judge. Carlos reviews the set before the first measurement.
@@ -1977,6 +1977,18 @@ Prices are set after validating the scope with potential clients (they depend on
   - **The fixes are done (7l–7p).** Next: the pull request of `fix/7-production-findings` and its merge, which publishes the live landing. Then the close goes on: the checks of `DEPLOYMENT.md` and the release in Sentry, Sentry's test errors, a new account's sign-up (with Clerk's Spanish screens), the launch email, and DeepSeek's balance and alert.
 
   Follow-up: copy v89 to the Spanish plan.
+
+- **2026-11-12 (v90)** — Phase 7 finished: the close in production.
+  - **The merge** of `fix/7-production-findings` (PR #11, `c24a07b`, 00:30 UTC on 2026-11-13, still 2026-11-12 in Colombia) deployed the API and the web, and the landing went live. The legal dates stay 2026-11-12.
+  - **Checked in production** (read-only): the web's security headers, the live landing and pricing, canonical, hreflang and previews, the bilingual 404, Clerk's texts on sign-up, the API's HSTS, `nosniff`, `WWW-Authenticate` and malformed-JSON answer, and the OpenAPI's 403s. 30 checks, all passing.
+  - **Sentry:** a test error from the web (`ASKIT-WEB-4`, from the browser's console) and one from the API (`ASKIT-API-2`, sent with `railway ssh` through the API's own settings), both without their text. Railway sets `RAILWAY_GIT_COMMIT_SHA` inside the container, so the API's events carry the deployed commit; no `SENTRY_RELEASE` is needed.
+  - **A new account** (Carlos's second Gmail) signed up, landed in the demo, got an answer with its source, saw the counter go to 9 of 10, and was sent from Documents to the demo with the «panel comes with Pro» notice.
+  - **DeepSeek:** USD 8.64 of balance (about USD 0.0001 a demo question) and the balance alert turned on.
+  - **The launch email wasn't sent:** production's waitlist held only two test entries at `example.com`, from 2026-11-04, which Resend refused (422). Both were deleted on Neon `main` at Carlos's request; the table is empty. The test to Carlos (`--test-to`) arrived in the inbox in both languages. The waitlist-deletion follow-up no longer applies.
+  - **Decided by Carlos:** `askit_owner`'s password on Neon `main` stays as it is.
+  - **Follow-ups:** delete the Resend key `askit-prod-launch`; the account menu's Clerk screens in «tú»; `/docs` and `/redoc` in production; a DMARC report address; list answers cut short by top-k; the pasted text's reindex; the landing's demo video; DeepSeek V4.1 Flash, with the eval before any switch; Railway's paid plan before 2026-12-04.
+
+  Next: Phase 8. Follow-up: copy v90 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
