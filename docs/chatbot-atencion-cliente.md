@@ -856,7 +856,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **8.7** Account | Dashboard language, time zone, appearance (card shadow and theme), export and account deletion | 2j | 7 | 0015 |
 
 **How each delivery runs (decided 2026-11-13):**
-1. **Kick-off** on its branch, `feat/8.N-<name>`, created from `main` (CLAUDE.md): the goal, the files, the open questions. Plus one check: do the published policies cover this delivery? If not, its legal texts change in the delivery, Spanish first.
+1. **Kick-off** on its branch, `feat/8.N-<name>`, which Carlos creates from `main` (Claude runs no git; CLAUDE.md): the goal, the files, the open questions. Plus one check: do the published policies cover this delivery? If not, its legal texts change in the delivery, Spanish first.
 2. **Design** (2d–2j): a brief, a canvas and Carlos's approval, before any code; in both languages, at 390, 834 and 1440 px.
 3. **Sub-phases.** Each one is a reviewable commit of at most ~600 changed lines outside tests, fixtures, lockfiles and generated files. Each one:
    - runs the checks of the architecture rules (20) for each app it touches;
@@ -1214,7 +1214,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **A static preview:** the owner asks questions in Test my bot.
   - **The same path as the link:** widget questions go through 8.2's visitor path in the `widget` channel, with the same spam block, the same 2,000, DeepSeek, and 12 months of retention.
   - **No Web Analytics** on `/embed`.
-  - **Nothing answers in production** until DeepSeek's written confirmation (8.2's gate).
+  - **No widget stays on for visitors** until DeepSeek's written confirmation (8.2's gate). Carlos's own checks are the exception.
 - **Data (0011):**
   - `businesses.public_key`: unique, filled for existing rows, never updated by `askit_app`.
   - **Row-Level Security on `businesses`:**
@@ -1422,7 +1422,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - asking Polar's support whether the chatbot passes its restricted categories, and whether a production checkout works before approval;
   - a third Clerk account, in both instances, for the tester;
   - an accountant's answer on Polar's payouts and reverse invoices;
-  - until 8.7, every month: `delete_business.py --list-ended` and the tombstone purge.
+  - every week: `delete_business.py --list-ended`, which deletes ended businesses only, never with `--with-account`, so the account and subscription stay and a returning customer can pay again; plus the tombstone purge. It runs weekly so data goes within 7 days after the 30 that the policies promise (decided 2026-11-13).
 
 **Done when:** on askit.site.
 - **After the merge:**
@@ -1726,7 +1726,7 @@ The limited dashboard and Polar's side are checked once billing opens, or in Pol
 **Needs from Carlos, by when:**
 - **Before 8.1's merge:** Railway on a paid plan (the trial ends around 2026-12-04).
 - **During 8.1:** apply for Polar's seller account, and open a sandbox organization for 8.4.
-- **Before any link or widget answers in production (8.2):**
+- **Before any link or widget stays on for visitors (8.2).** Carlos's own checks after each deploy are the exception: he is the only one asking. The gates:
   - approve the visitors' texts, Spanish first;
   - DeepSeek's written answer that it doesn't train on API inputs.
 - **Before 8.4's merge:**
@@ -1748,7 +1748,8 @@ The limited dashboard and Polar's side are checked once billing opens, or in Pol
   - merge it.
 
 **Outside Phase 8:**
-- **Conversations paging** (the list shows the latest 50): `fix/conversations-paging`, a small fix released after 8.4's merge and before billing opens.
+- **Conversations paging** (the list shows the latest 50): `fix/conversations-paging`, a small fix built right after 8.4's close and before 8.5's kick-off, so it never collides with 8.5's changes to Conversations. Billing doesn't open without it.
+- **If the lawyer requires an express act,** the "Accept and chat" button is built in whichever delivery is current, before billing opens. **If DeepSeek or the lawyer says no,** the model change is its own small phase, with an eval run, new costs in 10.3 and rules 17. Neither is planned until it's needed.
 - **Deleting old visitor questions:** one owner-role script deletes link, widget and demo questions older than 12 months. It's due by 2027-10-01; the demo's first questions turn 12 months old on 2027-11-12.
 - **Polar's API version** 2026-10 is deprecated in January 2027 and removed in April 2027: move to the next version by 2027-03-31.
 - **Playwright** for the four critical flows of rules 18: not set up since Phase 4. To decide after Phase 8: add it, or reword the rule.
@@ -1834,7 +1835,7 @@ Prices are set after validating the scope with potential clients (they depend on
 | When limits reset | Daily ones (10 demo queries, 10 test chat questions) at **00:00 UTC**, the same for everyone; the dashboard shows that time in the user's time zone. The monthly one (2,000) follows the subscription's **Polar billing cycle**, not the calendar month (decided 2026-11-03). Without a subscription (before 8.4, and Carlos's comp accounts afterwards), it follows the calendar month in UTC (decided 2026-11-13) |
 | On reaching the limit | The chat is blocked until the next billing cycle. The visitor sees "Chat isn't available right now", without the contact channel. The owner gets an email and a dashboard notice at **80%** and **100%** |
 | A renewal payment fails | The link and the widget keep answering for **7 days**, with a notice in the dashboard; then only Billing and Account stay open (decided 2026-11-13) |
-| When the plan ends | The data is kept **30 days**: resubscribing restores it, and the owner can export it. Then it's deleted with the original files (decided 2026-11-13) |
+| When the plan ends | The data is kept **30 days**: resubscribing restores it, and the owner can export it. Within the next 7 days the business's data is deleted with the original files: documents, conversations and originals in R2. The account and its subscription stay as billing records, so the customer can pay again and get a new dashboard (decided 2026-11-13) |
 | Withdrawal | The first payment is refunded in full if asked within **5 business days** (decided 2026-11-13) |
 | Price shown | USD 19.99 is the **final price, taxes included**, everywhere (decided 2026-11-13; ask Polar first whether it charges Colombian IVA) |
 | Spam | **1 hour** block (see below) |
