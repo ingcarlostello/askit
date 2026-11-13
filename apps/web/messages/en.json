@@ -876,11 +876,119 @@
     "signInTitle": "Sign in · Askit",
     "signUpTitle": "Create your account · Askit",
     "clerk": {
-      "emailPlaceholder": "Enter your email address",
-      "passwordPlaceholder": "Enter your password",
-      "newPasswordPlaceholder": "Create a password",
-      "signUpLink": "Sign up",
-      "legalConsent": "I agree to the {{ termsOfServiceLink || link(\"terms\") }} and the {{ privacyPolicyLink || link(\"data processing policy\") }}"
+      "formFieldInputPlaceholder__emailAddress": "Enter your email address",
+      "formFieldInputPlaceholder__password": "Enter your password",
+      "formFieldInputPlaceholder__signUpPassword": "Create a password",
+      "formFieldInput__emailAddress_format": "Example format: name@example.com",
+      "formFieldLabel__confirmPassword": "Confirm password",
+      "formFieldAction__forgotPassword": "Forgot password?",
+      "signIn": {
+        "start": {
+          "actionLink": "Sign up",
+          "titleCombined": "Continue to {{applicationName}}"
+        },
+        "password": {
+          "title": "Enter your password"
+        },
+        "emailCode": {
+          "title": "Check your email"
+        },
+        "resetPassword": {
+          "requiredMessage": "For security reasons, it is required to reset your password."
+        },
+        "passwordCompromised": {
+          "title": "Password compromised"
+        },
+        "passwordUntrusted": {
+          "title": "Password untrusted"
+        },
+        "alternativeMethods": {
+          "getHelp": {
+            "content": "If you have trouble signing into your account, email us and we will work with you to restore access as soon as possible."
+          }
+        },
+        "protectCheck": {
+          "title": "Verifying your request",
+          "subtitle": "Please wait while we verify your request.",
+          "loading": "Loading…",
+          "retryButton": "Try again"
+        }
+      },
+      "signUp": {
+        "emailCode": {
+          "title": "Verify your email",
+          "formSubtitle": "Enter the verification code sent to your email address",
+          "resendButton": "Didn't receive a code? Resend"
+        },
+        "continue": {
+          "title": "Fill in missing fields",
+          "actionText": "Already have an account?"
+        },
+        "protectCheck": {
+          "title": "Verifying your request",
+          "subtitle": "Please wait while we verify your request.",
+          "loading": "Loading…",
+          "retryButton": "Try again"
+        },
+        "legalConsent": {
+          "checkbox": {
+            "label__termsOfServiceAndPrivacyPolicy": "I agree to the {{ termsOfServiceLink || link(\"terms\") }} and the {{ privacyPolicyLink || link(\"data processing policy\") }}"
+          }
+        }
+      },
+      "unstable__errors": {
+        "action_blocked": "This action couldn't be completed. Please try again later or contact support if this persists.",
+        "captcha_unavailable": "Sign up unsuccessful due to failed bot validation. Please refresh the page to try again or reach out to support for more assistance.",
+        "form_password_matches_identifier": "Password cannot match your email address, phone number or username. For account safety, please use a different password.",
+        "form_password_pwned__sign_in": "This password has been found as part of a breach and can not be used, please reset your password.",
+        "form_password_untrusted__sign_in": "Your password may be compromised. To protect your account, please continue with an alternative sign-in method. You will be required to reset your password after signing in.",
+        "protect_check_execution_failed": "Verification didn't complete. Please try again.",
+        "protect_check_invalid_script": "Couldn't load verification. Please contact support if this persists.",
+        "protect_check_invalid_sdk_url": "Verification couldn't start. Please contact support.",
+        "protect_check_required": "This sign-in needs an extra verification step that can't be shown here. Please try again or use a different sign-in method.",
+        "protect_check_script_load_failed": "Couldn't load verification. This may be caused by a network issue or a Content Security Policy that blocks the verification script. Please try again or contact support.",
+        "protect_check_timed_out": "Verification didn't complete in time. Please try again.",
+        "protect_check_unsupported_environment": "Verification isn't supported in this environment. Please continue in a standard browser or contact support.",
+        "zxcvbn": {
+          "couldBeStronger": "Your password works, but could be stronger. Try adding more characters.",
+          "goodPassword": "Your password meets all the necessary requirements.",
+          "notEnough": "Your password is not strong enough.",
+          "suggestions": {
+            "allUppercase": "Capitalize some, but not all letters.",
+            "anotherWord": "Add more words that are less common.",
+            "associatedYears": "Avoid years that are associated with you.",
+            "capitalization": "Capitalize more than the first letter.",
+            "dates": "Avoid dates and years that are associated with you.",
+            "l33t": "Avoid predictable letter substitutions like '@' for 'a'.",
+            "longerKeyboardPattern": "Use longer keyboard patterns and change typing direction multiple times.",
+            "noNeed": "You can create strong passwords without using symbols, numbers, or uppercase letters.",
+            "pwned": "If you use this password elsewhere, you should change it.",
+            "recentYears": "Avoid recent years.",
+            "repeated": "Avoid repeated words and characters.",
+            "reverseWords": "Avoid reversed spellings of common words.",
+            "sequences": "Avoid common character sequences.",
+            "useWords": "Use multiple words, but avoid common phrases."
+          },
+          "warnings": {
+            "common": "This is a commonly used password.",
+            "commonNames": "Common names and surnames are easy to guess.",
+            "dates": "Dates are easy to guess.",
+            "extendedRepeat": "Repeated character patterns like \"abcabcabc\" are easy to guess.",
+            "keyPattern": "Short keyboard patterns are easy to guess.",
+            "namesByThemselves": "Single names or surnames are easy to guess.",
+            "pwned": "Your password was exposed by a data breach on the Internet.",
+            "recentYears": "Recent years are easy to guess.",
+            "sequences": "Common character sequences like \"abc\" are easy to guess.",
+            "similarToCommon": "This is similar to a commonly used password.",
+            "simpleRepeat": "Repeated characters like \"aaa\" are easy to guess.",
+            "straightRow": "Straight rows of keys on your keyboard are easy to guess.",
+            "topHundred": "This is a frequently used password.",
+            "topTen": "This is a heavily used password.",
+            "userInputs": "There should not be any personal or page related data.",
+            "wordByItself": "Single words are easy to guess."
+          }
+        }
+      }
     },
     "signUpIntro": {
       "eyebrow": "Demo",

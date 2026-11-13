@@ -9,9 +9,9 @@
     "es": "ES"
   },
   "DesignSystem": {
-    "metaTitle": "Design system · Askit",
+    "metaTitle": "Sistema de diseño · Askit",
     "eyebrow": "Askit · Lime / Neutral",
-    "title": "Design system",
+    "title": "Sistema de diseño",
     "intro": "Tokens y componentes base de la app Askit: superficies neutras, un único acento lima, Inter e iconos Lucide. Todo lo que ves en esta página es el código real.",
     "theme": {
       "label": "Tema",
@@ -25,8 +25,8 @@
     "cardShadow": {
       "label": "Sombra de las tarjetas",
       "none": "Sin sombra",
-      "typical": "Typical",
-      "optimized": "Optimized",
+      "typical": "Típica",
+      "optimized": "Optimizada",
       "hint": "Se aplica al instante a todas las tarjetas de esta página."
     },
     "sections": {
@@ -48,7 +48,7 @@
       },
       "shadows": {
         "title": "Sombras",
-        "description": "El usuario elige la sombra de las tarjetas en Account → Apariencia. La predeterminada es sin sombra. Las sombras de la interfaz son fijas."
+        "description": "El usuario elige la sombra de las tarjetas en Cuenta → Apariencia. La predeterminada es sin sombra. Las sombras de la interfaz son fijas."
       },
       "icons": {
         "title": "Iconos",
@@ -876,11 +876,119 @@
     "signInTitle": "Iniciar sesión · Askit",
     "signUpTitle": "Crea tu cuenta · Askit",
     "clerk": {
-      "emailPlaceholder": "Escribe tu correo electrónico",
-      "passwordPlaceholder": "Escribe tu contraseña",
-      "newPasswordPlaceholder": "Crea una contraseña",
-      "signUpLink": "Regístrate",
-      "legalConsent": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
+      "formFieldInputPlaceholder__emailAddress": "Escribe tu correo electrónico",
+      "formFieldInputPlaceholder__password": "Escribe tu contraseña",
+      "formFieldInputPlaceholder__signUpPassword": "Crea una contraseña",
+      "formFieldInput__emailAddress_format": "Formato de ejemplo: nombre@ejemplo.com",
+      "formFieldLabel__confirmPassword": "Confirma la contraseña",
+      "formFieldAction__forgotPassword": "¿Olvidaste tu contraseña?",
+      "signIn": {
+        "start": {
+          "actionLink": "Regístrate",
+          "titleCombined": "Continúa en {{applicationName}}"
+        },
+        "password": {
+          "title": "Escribe tu contraseña"
+        },
+        "emailCode": {
+          "title": "Revisa tu correo"
+        },
+        "resetPassword": {
+          "requiredMessage": "Por seguridad, debes restablecer tu contraseña."
+        },
+        "passwordCompromised": {
+          "title": "Contraseña comprometida"
+        },
+        "passwordUntrusted": {
+          "title": "Contraseña no confiable"
+        },
+        "alternativeMethods": {
+          "getHelp": {
+            "content": "Si tienes problemas para entrar a tu cuenta, escríbenos y te ayudaremos a recuperar el acceso lo antes posible."
+          }
+        },
+        "protectCheck": {
+          "title": "Estamos verificando tu solicitud",
+          "subtitle": "Espera un momento mientras la verificamos.",
+          "loading": "Cargando…",
+          "retryButton": "Reintentar"
+        }
+      },
+      "signUp": {
+        "emailCode": {
+          "title": "Verifica tu correo",
+          "formSubtitle": "Escribe el código que enviamos a tu correo",
+          "resendButton": "¿No te llegó el código? Reenviar"
+        },
+        "continue": {
+          "title": "Completa los datos que faltan",
+          "actionText": "¿Ya tienes una cuenta?"
+        },
+        "protectCheck": {
+          "title": "Estamos verificando tu solicitud",
+          "subtitle": "Espera un momento mientras la verificamos.",
+          "loading": "Cargando…",
+          "retryButton": "Reintentar"
+        },
+        "legalConsent": {
+          "checkbox": {
+            "label__termsOfServiceAndPrivacyPolicy": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
+          }
+        }
+      },
+      "unstable__errors": {
+        "action_blocked": "No se pudo completar esta acción. Inténtalo más tarde, o escríbenos si sigue pasando.",
+        "captcha_unavailable": "No pudimos completar el registro porque falló la verificación contra bots. Recarga la página para intentarlo de nuevo, o escríbenos si necesitas ayuda.",
+        "form_password_matches_identifier": "La contraseña no puede ser igual a tu correo, tu teléfono ni tu nombre de usuario. Por seguridad, usa otra.",
+        "form_password_pwned__sign_in": "Esta contraseña apareció en una filtración de datos y no se puede usar. Restablece tu contraseña.",
+        "form_password_untrusted__sign_in": "Puede que tu contraseña esté expuesta. Para proteger tu cuenta, entra con otro método; después tendrás que restablecer tu contraseña.",
+        "protect_check_execution_failed": "La verificación no terminó. Inténtalo de nuevo.",
+        "protect_check_invalid_script": "No pudimos cargar la verificación. Escríbenos si sigue pasando.",
+        "protect_check_invalid_sdk_url": "La verificación no pudo empezar. Escríbenos.",
+        "protect_check_required": "Este inicio de sesión necesita un paso más de verificación que no se puede mostrar aquí. Inténtalo de nuevo o entra con otro método.",
+        "protect_check_script_load_failed": "No pudimos cargar la verificación. Puede ser un problema de red o algo que bloquea su script. Inténtalo de nuevo o escríbenos.",
+        "protect_check_timed_out": "La verificación tardó demasiado. Inténtalo de nuevo.",
+        "protect_check_unsupported_environment": "La verificación no funciona en este entorno. Sigue en un navegador común o escríbenos.",
+        "zxcvbn": {
+          "couldBeStronger": "Tu contraseña sirve, pero podría ser más segura. Prueba con más caracteres.",
+          "goodPassword": "Tu contraseña cumple todos los requisitos.",
+          "notEnough": "Tu contraseña no es lo bastante segura.",
+          "suggestions": {
+            "allUppercase": "Pon en mayúscula algunas letras, no todas.",
+            "anotherWord": "Agrega más palabras poco comunes.",
+            "associatedYears": "Evita años relacionados contigo.",
+            "capitalization": "Pon en mayúscula algo más que la primera letra.",
+            "dates": "Evita fechas y años relacionados contigo.",
+            "l33t": "Evita cambios de letras predecibles, como «@» por «a».",
+            "longerKeyboardPattern": "Usa patrones de teclado más largos y cambia de dirección varias veces.",
+            "noNeed": "Puedes crear contraseñas seguras sin símbolos, números ni mayúsculas.",
+            "pwned": "Si usas esta contraseña en otro sitio, deberías cambiarla.",
+            "recentYears": "Evita los años recientes.",
+            "repeated": "Evita repetir palabras y caracteres.",
+            "reverseWords": "Evita palabras comunes escritas al revés.",
+            "sequences": "Evita secuencias de caracteres comunes.",
+            "useWords": "Usa varias palabras, pero evita frases comunes."
+          },
+          "warnings": {
+            "common": "Esta contraseña es muy común.",
+            "commonNames": "Los nombres y apellidos comunes son fáciles de adivinar.",
+            "dates": "Las fechas son fáciles de adivinar.",
+            "extendedRepeat": "Los patrones repetidos, como «abcabcabc», son fáciles de adivinar.",
+            "keyPattern": "Los patrones cortos de teclado son fáciles de adivinar.",
+            "namesByThemselves": "Un nombre o un apellido solo es fácil de adivinar.",
+            "pwned": "Tu contraseña quedó expuesta en una filtración de datos en internet.",
+            "recentYears": "Los años recientes son fáciles de adivinar.",
+            "sequences": "Las secuencias comunes, como «abc», son fáciles de adivinar.",
+            "similarToCommon": "Se parece a una contraseña muy usada.",
+            "simpleRepeat": "Los caracteres repetidos, como «aaa», son fáciles de adivinar.",
+            "straightRow": "Las filas seguidas de teclas son fáciles de adivinar.",
+            "topHundred": "Esta contraseña se usa con mucha frecuencia.",
+            "topTen": "Esta contraseña es de las más usadas.",
+            "userInputs": "No debe tener datos personales ni de la página.",
+            "wordByItself": "Una sola palabra es fácil de adivinar."
+          }
+        }
+      }
     },
     "signUpIntro": {
       "eyebrow": "Demo",
