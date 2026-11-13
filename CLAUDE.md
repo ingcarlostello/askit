@@ -67,7 +67,7 @@ Work follows the phases of the living plan (`docs/chatbot-atencion-cliente.md`, 
    - API (`apps/api`): `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run --env-file .env.test pytest` (with the test database of "Run locally": the database tests must run, not be skipped).
    - CI runs the same checks on every pull request (`.github/workflows/ci.yml`).
 5. **Plan update.** Mark the phase as done in the plan and add an entry to its changelog (section 12) with what was done, deviations and follow-ups.
-6. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push.
+6. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push. When the work completes a delivery that goes to production on its own (Phase 8's 8.1–8.7), also say plainly that it is ready to merge into `main` and deploy, with its release notes (new variables, migration, scripts, platform settings), and stop.
 7. **Stop.** Wait for the human to say "continue" before starting the next phase.
 
 **Phase size.** A phase must fit in one reviewable commit. If its code outside tests grows beyond roughly 600 changed lines (fixtures, lockfiles and generated files such as `schema.d.ts` don't count), split it into sub-phases (`4a`, `4b`…), update the plan and ask for approval.

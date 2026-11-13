@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done) and v90 (Phase 7 finished) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished) and v91 (Phase 8 expanded) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v90
-> **Last updated:** 2026-11-12
+> **Version:** v91
+> **Last updated:** 2026-11-13
 
 ---
 
@@ -46,7 +46,7 @@
 | Sector | Typical questions | Note |
 |---|---|---|
 | **Restaurant *La Terraza*** | Vegetarian options? Opening hours? Reservations? Cancellation? Menu prices? | **Decided for v1.** Easy to understand in a video |
-| Retail / online store | Products, prices, warranties, returns, shipping, payment methods | Next candidate (Phase 8) |
+| Retail / online store | Products, prices, warranties, returns, shipping, payment methods | Next candidate (Phase 9) |
 | Clinic *Clínica Vida* | Hours, how to book an appointment, documents to bring | No medical diagnoses. Higher risk → leave for later |
 | Logistics *Logística Express* | Coverage, estimated times, returns, claims | Fictional policies, no real package tracking |
 
@@ -116,6 +116,12 @@ A chat page hosted at `askit.site/embed/<business>`:
 - Widget questions count toward the Pro plan quota.
 - Responsive: the window works in mobile browsers (websites viewed on a phone).
 
+**Decided 2026-11-13 (built in Phase 8: the link in 8.2, the widget in 8.3):**
+- **The link's address** is readable (`askit.site/c/la-terraza` style) and set once; changes go through support, and a deleted business's address stays retired for 12 months. The snippet carries a random public key instead, so an installed widget never breaks.
+- **No allowed domains, no widget:** until the owner adds their site, the widget shows nowhere, and the dashboard says so.
+- **Each page load starts a new chat:** a conversation isn't carried across the pages of the customer's site.
+- Neither the link nor the widget loads Vercel Web Analytics.
+
 **Outside the MVP:** integration into mobile apps (WebView or native SDK).
 
 ### 5.4 Supported document formats
@@ -169,7 +175,12 @@ The guide is also written in English and Spanish (5.6).
 - **Widget and public link:** fixed texts and the greeting follow the visitor's browser language; the bot answers in the language of each question.
 - **Waitlist:** the subscriber's language is stored so the launch email goes out in their language.
 
-**Content the business owner writes:** greeting, rejection message, suggested questions and contact channel are configured in **both languages** (Assistant). If one is left empty, the other language's version is used and the dashboard points it out.
+**Content the business owner writes** (Assistant; the fields decided on 2026-11-13):
+- **The business name:** written once, the same in both languages.
+- **The greeting and the suggested questions:** in **both languages**. If one is left empty, the other language's version is used and the dashboard points it out.
+- **The contact channel:** a kind (WhatsApp, phone, email or web page) and its value, which read the same in both languages, inside Askit's own sentence in each language.
+- **No owner-written rejection message:** the refusals stay Askit's fixed replies (section 6).
+- **No "answer language" setting:** the bot answers in each question's language.
 
 **Documents:** the owner uploads them in whatever language they have; there's no need to duplicate them. Voyage is multilingual, so an English question finds a Spanish document: the bot answers in English and the citation shows the original passage. *La Terraza*'s documents are in Spanish and the demo is tested in both languages (which also demonstrates multilingual RAG).
 
@@ -202,7 +213,7 @@ The guide is also written in English and Spanish (5.6).
 | "Do you ship to Leticia?" (not in the policies) | On topic, but not documented |
 | "What is a warranty?" (no definition in the documents) | General knowledge: not answered either |
 
-**Contact channel** (decided 2026-11-02, no longer optional): in the "on topic, but not documented" case, the bot adds "Te recomiendo contactar a [negocio] en [canal]" / "I recommend contacting [business] at [channel]" if the business configured a channel (Assistant → contact channel). If no channel is configured, it only gives the rejection reply. Off-topic questions don't get the channel.
+**Contact channel** (decided 2026-11-02, no longer optional): in the "on topic, but not documented" case, the bot adds "Te recomiendo contactar a [negocio] en [canal]" / "I recommend contacting [business] at [channel]" if the business configured a channel (Assistant → contact channel). If no channel is configured, it only gives the rejection reply. Off-topic questions don't get the channel. The channel is a kind (WhatsApp, phone, email or web page) and its value, and the sentence comes from Askit's texts for each kind. In the link and the widget it's a button that opens the channel. (Decided 2026-11-13; built in 8.1, the button in 8.2.)
 
 When the monthly question limit is reached (10.3), the chat is blocked and the visitor only sees "El chat no está disponible en este momento" / "Chat isn't available right now", **without showing the contact channel**.
 
@@ -218,7 +229,14 @@ When the monthly question limit is reached (10.3), the chat is blocked and the v
 
 Every question the bot couldn't answer is saved and shown to the business owner. If they find it useful, they add it to their documents and the bot can answer it from then on.
 
-1. **Logging:** each rejection stores the question, the date, the channel (widget / link), the language and the rejection type (*on topic, but not documented* or *off topic*), always with `business_id`.
+Built in Phase 8 (8.5). It was planned for Phase 6 but wasn't built there.
+
+**Decided 2026-11-13:**
+- **The demo's refusals feed La Terraza's list too:** refusals only, with no hits or resolution counted from demo answers.
+- **Refusals by the similarity threshold** can't tell the two types apart, so a group can move between the lists: "not documented" wins, and the owner can move a group.
+- **"Answer it"** creates one FAQ document per answer.
+
+1. **Logging:** each rejection stores the question, the date, the channel (widget / link, and the demo for La Terraza), the language and the rejection type (*on topic, but not documented* or *off topic*), always with `business_id`.
 2. **Grouping:** similar questions are grouped into one, with a counter (e.g. "Do you deliver to the airport? · 6 times"). They are compared by embeddings, which are already computed for search.
 3. **Where the owner sees them:**
    - In the dashboard's **Uncovered questions** section: a list sorted by frequency, filterable by type and date.
@@ -337,8 +355,8 @@ A separate document, in the repository (`docs/`, see 7.4), that lists **every pl
 | **Vercel** (Next.js) | Project with Root Directory `apps/web`, domain `askit.site`, variables per environment (Production / Preview) | `NEXT_PUBLIC_API_URL=https://api.askit.site` · `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_xxxxxxxx` · `CLERK_SECRET_KEY=sk_live_xxxxxxxx` · `NEXT_PUBLIC_APP_URL=https://askit.site` |
 | **Railway** (FastAPI) | Service with Root Directory `apps/api`, domain `api.askit.site`, start command, health check (`/health`) | `DATABASE_URL=postgresql://user:pass@host/db?sslmode=require` · `DEEPSEEK_API_KEY=sk-xxxxxxxx` · `DEEPSEEK_MODEL=deepseek-flash` · `VOYAGE_API_KEY=pa-xxxxxxxx` · `CLERK_JWKS_URL=https://xxxx.clerk.accounts.dev/.well-known/jwks.json` · `POLAR_ACCESS_TOKEN=polar_oat_xxxxxxxx` · `POLAR_WEBHOOK_SECRET=whsec_xxxxxxxx` · `R2_ACCOUNT_ID=xxxxxxxx` · `R2_ACCESS_KEY_ID=xxxxxxxx` · `R2_SECRET_ACCESS_KEY=xxxxxxxx` · `R2_BUCKET=askit-documents` · `RESEND_API_KEY=re_xxxxxxxx` · `EMAIL_FROM=hola@askit.site` · `ALLOWED_ORIGINS=https://askit.site` · `SIMILARITY_THRESHOLD=0.xx` · `MAX_STORAGE_MB=10` · `MONTHLY_QUESTION_LIMIT=2000` · `TEST_QUESTIONS_PER_DAY=10` · `DEMO_QUESTIONS_PER_DAY=10` · `SPAM_BLOCK_MINUTES=60` |
 | **Neon** (Postgres) | Project and database, `pgvector` extension (created by the API's migrations), direct connection string (see `DEPLOYMENT.md`), production branch separate from the development one | (Railway's `DATABASE_URL`) |
-| **Clerk** | Development instance for local work (Phase 4). Production instance at the close of Phase 4: domain `askit.site`, sign-in and redirect URLs, login providers, Spanish and English localization, invite-only access until Phase 8 | (keys in Vercel and Railway) |
-| **Polar.sh** | "Pro" product at USD 19.99/month with a description in English and Spanish, checkout success URL (check whether the checkout can be shown in Spanish; if not, note it as an exception), webhook endpoint and subscribed events | (token and secret in Railway) |
+| **Clerk** | Development instance for local work (Phase 4). Production instance at the close of Phase 4: domain `askit.site`, sign-in and redirect URLs, login providers, Spanish and English localization. Public sign-up since Phase 7's close; the API gates the dashboard (the owner list, then the subscription from 8.4). From 8.4: the owner's email in the session token (a custom claim) and Clerk's own account self-deletion turned off, in both instances | (keys in Vercel and Railway) |
+| **Polar.sh** | A sandbox organization for development and the production one. "Pro" product at USD 19.99/month, taxes included, with a description in English and Spanish; checkout success URL; webhook endpoint and subscribed events; the customer portal. Receipts in English: an accepted exception (decided 2026-11-13). Payouts through Stripe Connect Express to a bank account in pesos | (token and secret in Railway) |
 | **DeepSeek** | API key, balance and spending alerts | (key in Railway) |
 | **Voyage AI** | API key, free plan usage | (key in Railway) |
 | **Resend** (email: waitlist and limit warnings, templates in ES and EN) | Domain `askit.site` verified (SPF / DKIM records in Hostinger), sender `hola@askit.site` | `RESEND_API_KEY=re_xxxxxxxx` · `EMAIL_FROM=hola@askit.site` (only in Railway: the API sends all emails) |
@@ -477,7 +495,7 @@ The design system has a dark version. **Light stays the default.** The theme is 
 
 - Usage rules don't change: lime never as text, max. ~10% of the view, max. 1 featured card and 1 lime card per view.
 - Semantic colors (amber and red) stay the same.
-- **Undecided:** where the user picks the theme (proposal: Account → Appearance, next to the card shadow), and whether the landing and the widget offer it too.
+- **Where the theme is picked** (decided 2026-11-13): Account → Appearance, next to the card shadow, for the dashboard only (8.7). The landing and the demo stay light, and the widget follows the business's color.
 
 **Deliverable:** tokens (CSS variables / Tailwind config) in light and dark + reference page + brand kit v1. ✅ All delivered.
 
@@ -492,13 +510,13 @@ The design system has a dark version. **Light stays the default.** The theme is 
 | 1 | Overview | Month metrics, questions per day, setup checklist, uncovered questions and latest questions |
 | 2 | Documents | Upload 7 formats, "How to prepare your documents" guide next to the upload area (5.4), paste FAQ, list with status (ready / processing / error) and filter |
 | 3 | Conversations | History with filter (with source / not in documents / off topic), detail with citation and passage |
-| 4 | Assistant | Name, greeting, answer language, rejection message, contact channel (greeting, rejection, channel and suggested questions in ES and EN), show sources, suggested questions, live preview |
+| 4 | Assistant | Name (one, the same in both languages), greeting in ES and EN, contact channel (a kind and its value), suggested questions in ES and EN, live preview. No answer language, rejection message or show-sources switch (decided 2026-11-13, 5.6) |
 | 5 | Widget & link | Snippet, allowed domains, appearance (color, position, logo), preview and public link with QR |
 | 6 | Test my bot | Private chat with with / without documents mode, retrieved passages with their relevance, latency / tokens / cost |
 | 7 | Uncovered questions | On-topic questions the bot rejected, map by day, editor to answer them once |
 | 8 | Usage | Consumption against plan limits, cumulative curve for the month, by channel / language / result |
 | 9 | Billing | Pro plan, payment method, billing details, invoices and cancellation (via Polar) |
-| 10 | Account | Profile (Clerk), dashboard language, time zone, **appearance (card shadow: no shadow / typical / optimized; the light / dark / system theme switcher is still to be decided, see 1.5)**, notifications, export and delete data (Law 1581) |
+| 10 | Account | Profile (Clerk), dashboard language, time zone, **appearance (card shadow: no shadow / typical / optimized; light / dark / system theme, see 1.5)**, notifications (a text card), export and delete data (Law 1581) |
 
 Section names appear in English in the canvas; in the app they are in the chosen language (5.6).
 
@@ -528,11 +546,11 @@ Screens:
 - [x] Chat with the sources panel. *(2b, approved 2026-11-05: canvas "Askit · Fase 2b · Chat"; the demo and the widget reuse the panel without relevance or cost)*
 - [x] With / without RAG comparison view. *(2b, 2026-11-05)*
 - [x] Conversations, list and detail. *(2b, 2026-11-05)*
-- [ ] Widget: floating bubble + chat window (desktop and mobile browser).
+- [ ] Widget: floating bubble + chat window (desktop and mobile browser). *(2f)*
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
-- [ ] Business settings (includes the contact channel).
+- [ ] Business settings (includes the contact channel). *(2d)*
 - [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
-- [ ] ES / EN language switcher on the landing, the dashboard and the widget.
+- [ ] ES / EN language switcher on the landing, the dashboard and the widget. *(The landing's since Phase 3; the link's in 2e, the widget's in 2f, the dashboard's in Account in 2j)*
 
 States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
 
@@ -543,9 +561,15 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
 | **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
 | **2c** ✅ | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
-| **2d** | Widget (bubble + window), business settings with the contact channel, ES / EN switcher in the dashboard and the widget, Test my bot's daily cap | Phase 8 |
+| **2d** | Assistant (name, greeting, contact channel, suggested-question editor, live preview); the refusals with the business's name and the contact line; Test my bot's daily cap; the business chip in the header (re-scoped 2026-11-13: the widget and the switchers moved to 2e, 2f and 2j) | 8.1 |
+| **2e** | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
+| **2f** | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
+| **2g** | The payment flow, which has no design yet: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing | 8.4 |
+| **2h** | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet | 8.5 |
+| **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
+| **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
 
-**The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Uncovered questions in Phase 6; Overview, Assistant, Widget & link, Usage, Billing and Account in Phase 8. This keeps each phase within the reviewable size.
+**The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Assistant, Widget & link, Billing, Uncovered questions, Usage with Overview, and Account in Phase 8, one delivery each (Uncovered questions was planned for Phase 6 and moved to 8.5). This keeps each phase within the reviewable size.
 
 **Done when:** all screens and states are designed and approved (each sub-phase closes when its screens are approved).
 
@@ -575,8 +599,13 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 **Done when:** the landing is published on the domain and stores sign-ups.
 
 **Right after Phase 3 — Polar.sh account:** Polar asks for the published landing to approve the seller account, so the application is made as soon as the landing is live.
-- [ ] Apply for the seller account on Polar.sh with the published landing; confirm that it approves it from Colombia and how it pays out (bank transfer or PayPal).
-- Runs in parallel with Phase 4; it must be approved before building the checkout (Phase 8).
+- [ ] Apply for the seller account on Polar.sh with the published landing. When: during 8.1 (decided 2026-11-13).
+- **Checked in Polar's docs on 2026-11-13:**
+  - Colombia is supported.
+  - Payouts go only through Stripe Connect Express, to a bank account in pesos in the seller's name, after an identity check. There is no PayPal.
+  - The review can take up to 14 days.
+  - "Chatbot generators" are a restricted category that may get a closer review.
+- **What needs the approval:** the checkout is built on Polar's sandbox, which needs no approval. The approval is needed only to open billing (8.4).
 
 ### Phase 4 — Document ingestion
 
@@ -607,7 +636,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [x] Isolation: the `business_id` filter in every query plus Row-Level Security, each one tested on its own (4a, 4c). *(2026-11-04)*
 - [x] Dashboard shell (top tabs, side rail, side menu, mobile bottom bar) with only the Documents section active (4e). *(2026-11-04)*
 - [x] Documents screen as designed in 2a, in English and Spanish, light and dark, from mobile to desktop (4f, 4g, 4h). *(2026-11-04)*
-- [x] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close). *(2026-11-04)*
+- [x] Production configured; the dashboard stays **invite-only** in Clerk until Phase 8 (close). *(2026-11-04; since Phase 7 sign-up is public and the API's owner list gates the dashboard, v68)*
 
 **Done when:** an owner signs in, uploads a document in each format (and pastes a text) and sees it go from "Queued" to "Ready" on the Documents screen; its chunks are stored with `business_id`, location and embedding, and tests show that another business can't read them, through the query filter or through Row-Level Security on its own.
 
@@ -803,18 +832,935 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - **On askit.site:** a new account signs up, picks La Terraza, asks in Spanish and in English and gets answers with their source and passage; a refusal makes nothing up; the counter goes down and the 11th question is blocked until 00:00 UTC; that account can't enter the dashboard and ends up in the demo; Sentry gets a test error from the web and one from the API, without the question's text.
 
 ### Phase 8 — SaaS: sign-up, subscription and customer dashboard
-- [ ] **Polar.sh** seller account approved (applied for right after Phase 3, because it requires the published landing).
-- [ ] **Pro** plan checkout via Polar from the same Clerk account + webhooks that turn access on/off.
-- [ ] CTA in the demo: "Create your assistant" → sign-up → payment.
-- [ ] Customer dashboard: create their business after payment (until then it's created on the first dashboard visit, Phase 4), upload documents, configure name and greeting (in both languages), test their bot.
-- [ ] Contact channel in Assistant, added to the "on topic, but not documented" reply and never to the off-topic one (section 6; moved from Phase 6 on 2026-11-09). The off-topic reply and hint name the business once it has a name (design 2b).
-- [ ] Channel for the business's customers: **public link** (`askit.site/c/<business>`) + **embeddable widget** for websites (`<script>`). See 5.5.
-- [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance.
-- [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized). Saved to the user's account, applied with a CSS variable (`--card-shadow`) and changes instantly, without reloading.
-- [ ] Plan limits enforced in the backend (2,000 questions/month, 10 test questions, spam block; the 10 MB storage limit is enforced since Phase 4). See 10.3.
-- [ ] Terms of service and privacy policy, in English and Spanish.
 
-**Done when:** a new user can sign up, pay, upload their documents and share their bot with a link.
+**Goal:** a business owner signs up, pays for Pro, sets up their assistant and shares it with their customers through a link or a widget on their site, within the plan's limits. The dashboard gets the sections still missing: Assistant, Widget & link, Billing, Uncovered questions, Overview, Usage and Account.
+
+**Split into seven deliveries (decided 2026-11-13).** Each delivery ships one working feature and **reaches production before the next one starts**.
+- **Why this order:**
+  - the assistant gets its name, greeting and contact before strangers see it;
+  - then the customers' channels, the link first because it's simpler and lives on askit.site;
+  - then billing, once there is something to sell;
+  - then what the owner learns from their customers;
+  - and the account last.
+- **Until 8.4,** the dashboard stays behind `DASHBOARD_OWNER_IDS`, so only Carlos's accounts can use 8.1–8.3.
+- **Planning:** the expansion was planned on 2026-11-13 from a reading of the code, research (Polar, embeddable widgets, Colombian law), a design per delivery reviewed twice, and a critique across deliveries. The decisions are in 5.5, 5.6, 6, 6.1, 10.3 and 11, and in each delivery below.
+
+| Delivery | What reaches production | Design | Sub-phases | Migration |
+|---|---|---|---|---|
+| **8.1** Assistant | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
+| **8.2** Public link | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
+| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 9 | 0011 |
+| **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
+| **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
+| **8.6** Usage and Overview | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
+| **8.7** Account | Dashboard language, time zone, appearance (card shadow and theme), export and account deletion | 2j | 7 | 0015 |
+
+**How each delivery runs (decided 2026-11-13):**
+1. **Kick-off** on its branch, `feat/8.N-<name>`, created from `main` (CLAUDE.md): the goal, the files, the open questions. Plus one check: do the published policies cover this delivery? If not, its legal texts change in the delivery, Spanish first.
+2. **Design** (2d–2j): a brief, a canvas and Carlos's approval, before any code; in both languages, at 390, 834 and 1440 px.
+3. **Sub-phases.** Each one is a reviewable commit of at most ~600 changed lines outside tests, fixtures, lockfiles and generated files. Each one:
+   - runs the checks of the architecture rules (20) for each app it touches;
+   - regenerates `schema.d.ts` when an API schema changes;
+   - updates the plan;
+   - hands over the commit commands. Claude never runs git.
+4. **Release notes** for Carlos: new variables (name, example, secret or not, Railway or Vercel), the migration, owner-role scripts, platform settings and legal dates. `DEPLOYMENT.md` and `.env.example` are updated in the branch.
+5. **Carlos sets the variables and platform settings first.** Without a required variable the new API doesn't start, and the old one keeps serving behind a green `/health`.
+6. **Claude says the delivery is ready to merge into `main` and deploy** (Carlos's rule, 2026-11-13; also in CLAUDE.md's hand-over), with the release notes, and stops.
+7. **Carlos merges** the pull request once CI passes. Railway's pre-deploy runs the migration on Neon `main`, and Vercel builds `main`.
+8. **Claude checks production, read-only:**
+   - the deploy is live;
+   - the delivery's "done when";
+   - both languages, light and dark, at 390, 834 and 1440 px;
+   - Sentry clean.
+
+   Nothing in production (Neon `main`, Railway, Vercel, Clerk's production instance) changes without asking.
+9. **The close entry** goes in the plan (vN: what was released, found and checked, and the follow-ups), in a small `docs/8.N-close` pull request, as #12 did for Phase 7. Then Claude waits for "continue".
+
+**Shared design:**
+- **One migration per delivery,** in delivery order: 0009 (8.1) to 0015 (8.7).
+  - A migration that has run on Neon is never edited or renumbered. If the order ever changes, the next delivery takes the next free number.
+  - Every new table with `business_id` gets Row-Level Security and its policy, least-privilege grants, its place in the tests' cleanup, an RLS test as `askit_app`, and a downgrade checked on the test database (rules 16).
+  - `businesses` itself gets Row-Level Security in 0011 (8.3).
+- **Who is who:**
+  - **The owner:** the Clerk id from the verified session token, as today. From 8.4 the token also carries the email.
+  - **The link:** named by `businesses.public_slug` (8.2). It has 3–40 characters (`a-z`, `0-9` and single hyphens). It is never a demo's slug, and never a reserved word, except for Askit's own business through the script. A demo business never gets a link or a widget.
+  - **The widget:** named by `businesses.public_key` (8.3), `pk_` plus 32 hex characters. It isn't secret: the allowed domains and the limits do the protecting.
+  - **The visitor:** a token the API signs (`VISITOR_TOKEN_SECRET`). It travels in a partitioned `__Host-askit_vid` cookie and comes back with each answer. It's only a spam key held in memory: never stored, never logged (8.2).
+  - **The widget's embed token:** the API also signs one on each widget load, with the business's key and the host site's origin (8.3).
+  - **Comp accounts:** `DASHBOARD_OWNER_IDS` keeps Carlos's two accounts. From 8.4 it means "dashboard without a subscription", with the calendar-month limit.
+- **The public ask path** (link and widget), in order, all before the model (rules 17):
+  1. resolve the business (an unknown one gets a 404);
+  2. the spam block;
+  3. the IP backup and the monthly limit;
+  4. the similarity threshold;
+  5. the model;
+  6. the citation check.
+
+  Visitor endpoints live under `/visitor/…`. Only askit.site's server calls them, with the internal secret and the visitor's IP, never with a Clerk token (ADR 0008).
+- **Counting:** a new `limits/` package holds:
+  - pure period helpers that take "now" as a parameter (rules 9 and 14);
+  - the counters' atomic reserve and give-back, as the demo's;
+  - the spam guard;
+  - every limit constant.
+- **One API process and one replica in Phase 8:** the spam guard and the rate limiters keep their state in memory. A second process or replica would need that state in Postgres, through an ADR and a policy change.
+- **Access from 8.4:** one pure helper turns an account's state into `open`, `pending`, `limited` or `none`; comp is always open.
+  - Dashboard content keeps `get_current_business`.
+  - Billing answers any signed-in account, so a lapsed one can still pay. Account (8.7) answers any account that has or had the dashboard, so a lapsed one can still export or delete.
+  - The business is created by the first dashboard request with access, never by the webhook (ADR 0010).
+- **ADRs:** 0008 the visitor path (8.2), 0009 the widget (8.3), 0010 billing (8.4), 0011 account deletion (8.7).
+- **Architecture rules that change, each in the delivery that needs it:**
+  - 8.1: 12.
+  - 8.2: 5, 8, 11, 14, 16 and 17.
+  - 8.3: 8 and 16.
+  - 8.4: 8, 14 and 16.
+  - 8.5: 8.
+  - 8.6: 4 and 17.
+- **Deletion,** from 8.4 on, always in one order (ADR 0010, kept by 0011): the R2 originals first, under the business's storage lock; then the rows, in one commit. A retry repeats both.
+
+**What the outline asked for, and where it's built:**
+- [ ] **Polar.sh** seller account approved: Carlos applies during 8.1; the approval gates only opening billing (8.4).
+- [ ] **Pro** plan checkout via Polar from the same Clerk account + webhooks that turn access on and off (8.4).
+- [ ] CTA in the demo: "Create your assistant" → sign-up → payment (8.4).
+- [ ] Customer dashboard:
+  - the business created after payment (8.4);
+  - name and greeting in both languages (8.1);
+  - upload documents and test the bot (since Phases 4 and 5; Test my bot's cap in 8.1).
+- [ ] Contact channel in Assistant, added only to the "on topic, but not documented" reply; the off-topic reply and hint name the business (8.1; the button in the visitor's chat in 8.2).
+- [ ] Channel for the business's customers: **public link** (8.2) + **embeddable widget** (8.3). See 5.5.
+- [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance (8.3).
+- [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized), saved to the account and applied with `--card-shadow` without reloading (8.7).
+- [ ] Plan limits in the backend (see 10.3):
+  - 2,000 questions a month (8.2; Polar's cycle in 8.4);
+  - 10 test questions a day (8.1);
+  - the spam block (8.2).
+- [ ] Terms of service and privacy policy, in English and Spanish:
+  - the visitors' texts (8.2);
+  - the Pro terms and the processing agreement (8.4);
+  - export and deletion (8.7).
+- [ ] Added 2026-11-13, Phase 2 sections no phase had built: Uncovered questions (8.5), Overview and Usage with the 80% / 100% notices (8.6), Account (8.7).
+
+#### 8.1 — Assistant
+
+**Branch:** `feat/8.1-assistant` · **Design:** 2d · **Migration:** 0009 · **ADR:** none
+
+**Goal:** owners get the Assistant section: the business's name, a greeting in EN and ES, a contact channel and their own suggested questions, with a live preview.
+- **The fixed replies** are built from these settings after the model runs, so `answer.v3` stays. Off-topic replies name the business, and only "not documented" replies add the channel (section 6).
+- **Test my bot** gets its cap of 10 questions a day (10.3).
+
+**Design 2d (approved before any code):** in light mode, with boards as in 2a.
+- **Assistant:**
+  - filled, at the three sizes and in both languages;
+  - first visit, with Askit's greeting and suggestions;
+  - a missing language, and the preview's fallback;
+  - the contact kinds and their hints;
+  - errors, saving, no documents, loading.
+- **Test my bot and the header:**
+  - the counter, few left, and the limit card;
+  - the replies and the hint, naming the business;
+  - the business chip.
+- **It settles:**
+  - where the preview sits on tablet and mobile;
+  - one Save;
+  - EN and ES stacked, or side by side;
+  - four suggestion slots;
+  - the limit card's action;
+  - character counters.
+- **Texts for approval, in EN and ES:**
+  - the replies and the hint, with `{business}`;
+  - the four contact sentences;
+  - the default greeting;
+  - the cap's texts and the section's own texts.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.1a** | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
+| **8.1b** | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
+| **8.1c** | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
+| **8.1d** | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
+
+- **Decided (2026-11-13):**
+  - **The fields of 5.6:**
+    - one name;
+    - the greeting and suggestions in EN and ES;
+    - one contact channel;
+    - no owner-written refusal, answer language or show-sources switch.
+  - **The contact channel** is a kind and its value, inside Askit's sentence for each kind. It's plain text in 8.1, and a button from 8.2.
+  - **The owner's suggestions** replace Askit's and stay when the documents change, until "Use Askit's suggestions". NULL is Askit's set; `[]` is none.
+  - **Size:** four sub-phases in six commits.
+- **Data (0009):**
+  - `assistant_settings`, one row per business: `name` ≤ 60; `greeting_en` and `greeting_es` ≤ 300; `contact_kind` and `contact_value` ≤ 200, both or neither; `suggested_questions` as jsonb, at most 4.
+  - `test_question_counts`: `business_id`, `day`, `questions`.
+  - Both cascade with their business, have RLS, and grant SELECT, INSERT and UPDATE to `askit_app`.
+- **Release:**
+  - **Railway:** `TEST_QUESTIONS_PER_DAY=10`. Without it the new API won't start.
+  - **The migration:** 0009.
+  - **No script and no legal change:** until 8.4, only owner-list accounts reach the Assistant.
+  - **Before the merge:** Railway on a paid plan (its trial ends around 2026-12-04), and the variable set.
+  - Claude says 8.1 is ready to merge into `main` and deploy.
+  - **After the deploy:**
+    - `openapi.json` lists `/assistant` (a green `/health` alone doesn't prove the new API is live);
+    - `GET /assistant` without a session gives 401;
+    - a non-owner lands in the demo;
+    - La Terraza's admin saves its name, and the demo's off-topic reply names it.
+- **Relies on / builds for later:**
+  - **7g's owner list:** until 8.4, only Carlos's accounts reach the Assistant.
+  - **8.2:**
+    - shows visitors the greeting and suggestions;
+    - turns the contact line into a button;
+    - needs a name before a link goes public;
+    - builds its limits on `limits/`.
+  - **8.4's policies** cover what owners write here.
+  - **8.7** exports and deletes both tables.
+- **Commits:**
+  - 8.1a, 8.1b and 8.1c `feat(assistant)`, with 8.1c's API before its web;
+  - 8.1d `feat(limits)`, then `feat(test-bot)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2d and its texts;
+  - Railway's paid plan;
+  - during 8.1, applying for Polar's production seller account and opening a sandbox organization for 8.4;
+  - after the deploy, for the checks: La Terraza's name, with no contact channel (the demo would show it to visitors), and one ready document in his own business.
+
+**Done when:** on askit.site, with Carlos's own business and one ready document:
+- **The Assistant** works in EN and ES, light and dark, at 390, 834 and 1440 px.
+- **Saving** a name, a Spanish-only greeting and a WhatsApp number updates the preview, flags the missing English, and puts the name in the header chip.
+- **In Test my bot and Conversations,** off-topic questions name the business without the channel, and undocumented ones end with the WhatsApp sentence.
+- **The owner's suggestions** replace the pills until "Use Askit's suggestions".
+- **With La Terraza's admin:**
+  - the counter starts at 10;
+  - a side-by-side question uses one;
+  - the 11th gets the limit card, with the reset in the owner's time zone;
+  - the demo's off-topic reply names La Terraza.
+- **The rest:**
+  - a non-owner lands in the demo;
+  - the API without a session gives 401;
+  - Sentry is clean.
+
+#### 8.2 — Public link
+
+**Branch:** `feat/8.2-public-link` · **Design:** 2e · **Migration:** 0010 · **ADR:** 0008 the visitor path (the visitor token and cookie, the spam guard, the order of checks)
+
+**Goal:** anyone can chat with a business's assistant at `askit.site/c/<business>`, without an account and on a phone.
+- The page follows the browser's language, and each answer comes in its question's language, with its sources.
+- Before any search or model call, the API applies the spam block and the business's 2,000 questions a month.
+- The chats reach the owner's Conversations in a new "Link" channel, with no visitor data.
+- The privacy and data policies cover these visitors.
+
+**Design 2e (approved before any code):** 2b and 2c's chat and sources, in light mode, with the longer texts drawn in Spanish.
+- **The page:**
+  - first use: the greeting, the suggested questions, the visitor notice and "Powered by askit";
+  - searching;
+  - an answer with its passage, in the aside and in the sheet;
+  - both refusals: off topic, naming the business; and not documented, with the contact button or without a channel.
+- **Its other states:**
+  - spam-blocked, with the reopening time in the visitor's time;
+  - rate-limited;
+  - "Chat isn't available right now", on load and mid-chat;
+  - an error with Try again, and the page's load error;
+  - an unknown address;
+  - the language-switch warning.
+- **Elsewhere:** Conversations' "Link" filter and a link chat's detail ("A visitor"); the demo's spam-blocked turn.
+- **In the brief only:**
+  - the look until 8.3: Askit's tokens and the name's initials;
+  - the WhatsApp link preview;
+  - the notice's draft, approved with the legal texts.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.2a** | API + web: the spam guard of 10.3, in the API's memory, in front of the demo first. More than ~8 messages a minute, or the same one 3 times in a row, blocks the visitor for `SPAM_BLOCK_MINUTES` and bars new visitors from that IP on that business. An IP alone is blocked above 30 a minute. Questions are compared only as keyed fingerprints |
+| **8.2b** | API + web: migration 0010; the monthly counter, reserved in one statement and given back on a failure; `scripts/set_public_link.py`, which sets a business's address and turns its link on or off (off by default); the `link` channel in Conversations |
+| **8.2c** | API: `GET /visitor/link/{slug}` and `POST /visitor/link/{slug}/questions`, with a per-IP backup of 60 an hour per business. A link answers while it's on and its business has a name; until 8.4, its owner must also be on `DASHBOARD_OWNER_IDS`. `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, never set in production. ADR 0008 and the rules it changes. Near the cap (~560 lines); fallback: the GET apart from the POST |
+| **8.2d** | Web: the proxy rewrites `/c/<slug>` to the browser's language before Clerk and next-intl, so the address stays as shared. `apiGetAsServer` and `apiPostAsServer` (secret and IP, no session), next to the demo's `apiPostAsVisitor`. The question's server action, which sets the visitor cookie |
+| **8.2e** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first. They cover: link chats kept 12 months without visitor data; the cookie; the IP in memory for about an hour; DeepSeek in China and the authorization; and refused questions grouped for the business (8.5), so 8.5 may not need new texts. Plus a `chats` section in the privacy policy for the notice to link to, and the notice's text |
+| **8.2f** | Web: the page as approved in 2e, in a `(visitor)` route group without Clerk or the time-zone cookie. `ContactAction`, the contact button, builds only `wa.me`, `tel:`, `mailto:` or `https` links. Web Analytics moves from the root layout to the other groups' layouts, so `/c` loads none. Near the cap (~550 lines); fallback: the Analytics move as its own commit |
+
+- **Decided (2026-11-13):**
+  - **The kick-off's legal check is already answered: no.** The published policies promise a new version before customers' conversations are collected, so 8.2e ships one.
+  - **The visitors' basis:** a one-line notice in the chat names AI, DeepSeek in China and the policy, and sending a message after it is the authorization.
+    - A lawyer reviews the texts before billing opens (8.4).
+    - If the lawyer requires an express act, the notice becomes an "Accept and chat" button.
+  - **DeepSeek stays,** but no link stays on in production until DeepSeek confirms in writing that API inputs aren't used for training. A model hosted in an adequate country is the fallback if DeepSeek or the lawyer says no.
+  - **The first production link** is Askit's own help assistant: Carlos's business, with Askit's FAQ as its documents.
+    - Claude drafts the FAQ from the landing's FAQ and the policies, and Carlos approves it.
+    - Its address may be a reserved word (`/c/help`), through the script's `--allow-reserved`.
+  - **Unknown addresses** count under one spam scope, `link:unknown`. The page is a soft 404 (200 + noindex) until 8.3 makes it a real one.
+  - **The visitor token** expires after 24 h, like its cookie.
+    - Only the question's server action sets the cookie, never the page's load.
+    - The page keeps the token in memory, never in browser storage.
+  - **Retention:** link chats are kept 12 months. The deletion script is outside Phase 8.
+- **Data (0010):**
+  - `businesses.public_slug`: unique, with CHECKs on its format and against demo businesses; no new grant.
+  - `channel_settings`: `business_id`, `link_enabled` off by default; `askit_app` may only SELECT.
+  - `monthly_question_counts`: `business_id`, `period_start`, `period_end`, `questions`; SELECT, INSERT and UPDATE, never DELETE.
+  - Both new tables get Row-Level Security, and `conversations.channel` gains `link`.
+- **Release:**
+  - **Railway:** `MONTHLY_QUESTION_LIMIT=2000`, `SPAM_BLOCK_MINUTES=60`, and `VISITOR_TOKEN_SECRET` as a secret (`openssl rand -hex 32`, never the internal secret's value). Nothing new in Vercel.
+  - **The migration:** 0010.
+  - **Legal dates:** `DATA_POLICY_VERSION` (still in `waitlist/constants.py`, API first) and the web's `LEGAL_UPDATED_AT` move together to the merge day.
+  - **Gates before the merge:**
+    - the texts approved, Spanish first, before 8.2e;
+    - the three variables set;
+    - DeepSeek's balance topped up with its alert on, since anonymous visitors now spend it.
+
+    The merge turns no link on, so it doesn't wait for DeepSeek's answer.
+  - Claude says 8.2 is ready to merge into `main` and deploy.
+  - **After the deploy:**
+    1. Carlos's business gets its name, greeting, contact channel, suggested questions and the approved FAQ.
+    2. `scripts/set_public_link.py --owner-user-id user_… --slug <address> --enable` turns the link on, for the checks only.
+    3. The checks:
+       - `curl -I` on `/c/<address>` gives 200, with no redirect and no `Set-Cookie`;
+       - a visitor `POST` without the secret gives 401;
+       - `api.askit.site/docs` gives 404;
+       - `/c` sends no Web Analytics request, while the landing does;
+       - the spam check runs last, from a fixed home connection: on mobile data, a shared IP would bar strangers for an hour.
+    4. `--disable` until DeepSeek confirms in writing; then `--enable` for good.
+- **Relies on / builds for later:**
+  - **8.1:**
+    - the name, greeting, contact and suggestions (NULL is Askit's stored set, which a visit never generates; `[]` is none);
+    - `limits/`;
+    - the composed refusals.
+  - **8.3:**
+    - reuses the token, the spam guard and `channel_settings`;
+    - lets the owner set the address;
+    - makes the 404 real.
+  - **8.4:**
+    - replaces the owner-list check with the account's access;
+    - retires deleted addresses;
+    - moves `DATA_POLICY_VERSION` to `core/legal.py`.
+  - **8.5–8.7:**
+    - refusals feed Uncovered questions;
+    - the notices read `monthly_question_counts`;
+    - export and deletion include link chats.
+- **Commits:**
+  - 8.2a `feat(limits)`;
+  - 8.2b and 8.2c `feat(api)`, 8.2c with ADR 0008 and the rules;
+  - 8.2d and 8.2f `feat(web)`;
+  - 8.2e `chore(api)` (the policy's version) and `feat(legal)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2e, the visitors' texts and notice (Spanish first), and Askit's FAQ;
+  - DeepSeek's written answer (asked on 2026-11-12);
+  - the variables and DeepSeek's balance, before the merge;
+  - after it, his business set up in production, and the script.
+
+**Done when:** on askit.site, with Carlos's business turned on by the script:
+- **The page:**
+  - `askit.site/c/<address>` opens without an account and keeps its address;
+  - it opens in Spanish for a Spanish browser and in English otherwise;
+  - `/es/c/…` and `/en/c/…` switch the language, warning first when answers are on screen.
+- **Answers:**
+  - a Spanish and an English question get answers in their own language, with sources;
+  - an off-topic question gets a reply naming the business, without the channel;
+  - an undocumented one offers the channel as a button;
+  - Conversations lists these chats under "Link", as "A visitor".
+- **Cookie and Analytics:** the first answer sets `__Host-askit_vid` (Secure, HttpOnly, SameSite=None, Partitioned, 24 h). The page's load sets no cookie and loads no Web Analytics.
+- **Blocks:**
+  - the ninth quick message, or the third identical one, is blocked, not stored and not counted;
+  - an unknown address shows the not-found state with noindex;
+  - after `--disable`, the page says "Chat isn't available right now", without the channel.
+- **Policies:** the privacy policy shows its `chats` section, which the notice links to, and both policies show their new date in both languages.
+
+The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
+
+#### 8.3 — Widget and the Widget & link section
+
+**Branch:** `feat/8.3-widget` · **Design:** 2f · **Migration:** 0011 · **ADR:** 0009 the widget (per-business `frame-ancestors`, the embed token, the loader)
+
+**Goal:** a business's customers chat with its assistant on the business's own website.
+- The owner pastes one line: `<script src="https://askit.site/widget.js" data-key="pk_…" async></script>`.
+- It draws a bubble in the business's color. The bubble opens the chat in an iframe to `askit.site/{en|es}/embed/<public_key>`, in the visitor's browser language, and only on the domains the owner allowed.
+- The owner sets it up in the dashboard's Widget & link section, and `/c` gets the business's logo and color too.
+
+**Design 2f (approved before any code):** in EN and ES, light mode (dark checked in code).
+- **The bubble** on a sample customer page, at 1440 and 390 px: lime and custom colors, left and right, its states and the unread dot.
+- **The window:**
+  - about 380 px wide on desktop and tablet, and full screen on a phone with the keyboard open;
+  - the header: logo or initials, name, ES / EN switcher, close;
+  - the first open: the greeting, the suggestions, the visitor notice and "Powered by askit";
+  - 2b and 2e's states, plus "reload the page" when the domain isn't allowed or the token expired;
+  - the loader's own "Couldn't open the chat".
+- **The Widget & link section,** at 1440, 834 and 390 px, with the link first on mobile:
+  - first visits: no address, no name, no ready documents, no domains, a demo business;
+  - editing and saving;
+  - loading and error.
+
+  The static preview stays light in dark mode, because the widget is light only.
+- `/c` with the logo and color, and Conversations' widget channel.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.3a** | API + web: migration 0011. `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header. Conversations' widget channel on the web, with `schema.d.ts`. Near the cap (~560 lines) |
+| **8.3b** | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. An unknown widget key is counted as `widget:unknown`. 8.2's tests pass unchanged |
+| **8.3c** | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and a public `GET /logos/{public_key}?v=`, at 120 a minute per IP and cached a year at the current version |
+| **8.3d** | API: the embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
+| **8.3e** | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the business up, with a short timeout measured in the spike (at most 8 s). On `/embed` it sets the business's own `frame-ancestors`, fails closed, and answers 403 to a top-level visit or a host off the list. On `/c`, an unknown address gets a real 404; if the lookup fails, 8.2's page answers as before. The embed page's shell, `noindex` |
+| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color |
+| **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
+| **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
+| **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
+
+- **Kick-off, before any code:**
+  - **A spike:** can Next 16's `proxy.ts` import the server-only API client and make a short fetch on each `/embed` and `/c` navigation, in a production build with Turbopack and on Vercel? If not, the kick-off proposes another home for the per-business `frame-ancestors` before any code.
+  - **The legal check:** do 8.2's policies cover widget visitors, the visitor cookie inside a customer's site, and the site's address (used for the check, never stored)? If not, new versions ship here, Spanish first. Whether owners need a paragraph for their own sites' privacy notices goes to the lawyer (8.4).
+- **Allowed domains, checked twice** (rules 16, reworded in 8.3d):
+  - **In the browser:** the proxy's `frame-ancestors`, which is `'none'` for an empty list or a failed lookup.
+  - **On the server:** the embed token, checked against the current list on every question, so removing a domain stops windows already open.
+  - The rule's Origin/Referer check can't work from inside the iframe, so the token replaces it.
+  - Only askit.site's server can call the visitor endpoints. A script with forged headers can still spend a quota, but only up to the spam block, the per-IP backup and the 2,000.
+- **Decided (2026-11-13):**
+  - **Addresses:** the snippet's key never changes. The link's address is set once, by 8.2's script or in the Public link card; changes go through support.
+  - **No domains, no widget.**
+  - **A new chat on each page load.**
+  - **A static preview:** the owner asks questions in Test my bot.
+  - **The same path as the link:** widget questions go through 8.2's visitor path in the `widget` channel, with the same spam block, the same 2,000, DeepSeek, and 12 months of retention.
+  - **No Web Analytics** on `/embed`.
+  - **Nothing answers in production** until DeepSeek's written confirmation (8.2's gate).
+- **Data (0011):**
+  - `businesses.public_key`: unique, filled for existing rows, never updated by `askit_app`.
+  - **Row-Level Security on `businesses`:**
+    - SELECT and INSERT stay open to `askit_app`, so the dashboard, the demo and the link still find a business before binding it;
+    - UPDATE works only on the bound business, and only on `public_slug`, which is set once.
+  - `channel_settings` gains `widget_enabled`, `widget_color`, `widget_position` and `allowed_origins` (at most 20), with INSERT and UPDATE.
+  - `widget_logos`: one row per business, with RLS, outside the 10 MB, and included in 8.7's export.
+  - `ck_conversations_channel` adds `widget`.
+  - Hosts, tokens and IPs are never stored.
+- **The two riskiest changes, and how they're tested:**
+  - **RLS on `businesses`,** with tests as `askit_app`:
+    - a bound session sets its own `public_slug` but not another business's;
+    - it can't change `demo_slug`, `public_key` or `owner_user_id`;
+    - the unbound lookups still work: `ensure_for_owner`, `find_demo`, 8.2's link lookup, and the scripts that list businesses;
+    - 0011 goes down and up on Docker.
+  - **The headers:**
+    - unit tests of the proxy's policy and matcher;
+    - curl against a production build, before the merge and after the deploy;
+    - a local cross-origin check with a host page on `127.0.0.1:5500` (`WIDGET_LOCAL_ORIGINS=true`, development only): the bubble shows only on a listed origin, and a tampered token or a removed origin is refused without counting.
+- **Release:**
+  - **Variables:** none new in production; the embed token uses 8.2's secret.
+  - **The migration:** 0011. No script and no platform setting.
+  - **Legal dates:** only if the kick-off changed the texts.
+  - **Before the merge:** 8.2 in production, with Carlos's business named and its address set, and Carlos's two test origins ready.
+  - Claude says 8.3 is ready to merge into `main` and deploy.
+  - **After the deploy:**
+    - curl:
+      - `/es` keeps its framing headers;
+      - `/embed` has the business's `frame-ancestors` and no `X-Frame-Options`;
+      - a top-level `/embed` visit gets 403, and an unknown `/c` address gets 404;
+      - `/widget.js` is cached for 5 minutes;
+      - `/logos` is immutable at its version.
+    - A replayed question with an altered token, and one asked after its origin is removed: both refused and not counted.
+    - The browser matrix, recorded in the plan: Chrome (normal and Incognito), Edge, Firefox (standard and strict), Safari 26 on macOS and iOS, an iPhone on iOS 18, and Brave. Where the visitor cookie is dropped, the chat still answers.
+    - If DeepSeek hasn't confirmed by then, Carlos's business is turned off again.
+- **Relies on / builds for later:**
+  - **8.1:** the name (required to publish), the greeting, the suggestions and the contact.
+  - **8.2:** the visitor path and its secret, the spam guard, the counter, `channel_settings`, `public_slug`, the server helpers, `ContactAction` and the policies.
+  - **8.4:** paying owners publish through the Public link card; access replaces the owner list; a deleted business's address is retired.
+  - **8.5** records the widget's refusals, **8.6** shows its questions per channel, and **8.7** exports the logo and adds only the DELETE policy on `businesses`.
+- **Commits:** API first.
+  - 8.3a `feat(widget)`, with both apps' checks;
+  - 8.3b `refactor(api)`;
+  - 8.3c `feat(widget)`;
+  - 8.3d `feat(api)`;
+  - 8.3e–8.3g `feat(widget)`;
+  - 8.3h and 8.3i `feat(web)`;
+  - plus `chore(api)` and `feat(legal)` if the legal check changes the texts.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2f;
+  - the legal check's answer;
+  - an https test page with the snippet on an origin he controls, plus a second origin that isn't on the list;
+  - the browsers and devices for the matrix, or which ones to skip.
+
+**Done when:** on askit.site, with Carlos's business:
+- **On the test site:**
+  - the owner copies the snippet and adds the test origin;
+  - the bubble shows there, in the business's color and on its side;
+  - the chat opens in the browser's language with the logo, greeting and suggestions;
+  - it answers with sources, and shows the contact under a not-documented refusal;
+  - it fills a phone's screen without the keyboard hiding the box;
+  - the conversation shows under Widget in Conversations.
+- **Refusals:**
+  - an origin that isn't on the list shows no bubble;
+  - a hand-made iframe and a direct `/embed` visit are refused;
+  - an altered token or a removed origin is refused and not counted;
+  - an unknown `/c` address gets a 404.
+- **The dashboard and Sentry:**
+  - the section works in EN and ES, light and dark, at 390, 834 and 1440 px, including copy, the QR and the link's switch;
+  - `/c` shows the logo and color;
+  - changes to the domains, color, side and logo reach the widget;
+  - Sentry is clean.
+
+#### 8.4 — Polar billing
+
+**Branch:** `feat/8.4-billing` · **Design:** 2g · **Migration:** 0012 · **ADR:** 0010 billing (Polar as the source of truth, the webhook mirror, the access states, the deletion order)
+
+**Goal:** any signed-up account can buy Pro (USD 19.99 a month) in Polar's hosted checkout, with the same Clerk account, and land in its own new dashboard.
+- **Polar is the source of truth.** Askit keeps a copy of each subscription from Polar's signed webhooks, and that copy opens and closes the dashboard, the link and the widget.
+- **Two steps:** 8.4 is merged with billing off, and billing opens once Polar approves.
+
+**Design 2g (approved before any code):** the payment flow, which had no design.
+- **The way in:**
+  - the demo's "Create your assistant" card, in place of the lock notice;
+  - its header button ("Create your assistant" or "Your dashboard") and its limit card;
+  - the sign-up with the Pro intent.
+- **`/pro`:**
+  - the price, and what's included, with uncovered questions "coming soon";
+  - one consent box for the terms, the data policy and the processing agreement, with their date;
+  - the refund and tax lines, and "Continue to payment";
+  - its states: box not ticked, opening, couldn't open, Pro opens soon.
+- **`/pro/setup`:** waiting, taking longer, payment not completed.
+- **The dashboard:** the payment-failed banner, and the limited dashboard with only Billing open.
+- **Billing:**
+  - active;
+  - ends on, with "Keep my plan";
+  - payment failed;
+  - ended, with the date the data is kept until and Resubscribe;
+  - included (comp);
+  - loading, error, and the portal couldn't open.
+- **The landing:** the pricing in `pro` mode, and two new FAQ items.
+- **Not drawn:** Polar's checkout and portal get no board; the brief attaches sandbox screenshots. The legal texts are approved apart, as text, Spanish first.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.4a** | API: migration 0012 and Askit's copy of Polar's subscriptions. `POST /billing/webhooks/polar` checks the signature by hand on the raw body, skips a repeated `webhook-id`, and keeps each subscription's newest state. An event for another product or without a Clerk id is only recorded. Out of the OpenAPI, capped at 1 MiB. Settings: `POLAR_*` (all or none), `BILLING_ENABLED`, `BILLING_TESTER_IDS`. At the cap (~600 lines); fallback: its `DEPLOYMENT.md` draft moves to 8.4c |
+| **8.4b** | API: access from the subscription. Without access, dashboard endpoints answer `SUBSCRIPTION_PENDING`, `SUBSCRIPTION_ENDED` or `DASHBOARD_NOT_AVAILABLE`; comp passes. `GET /billing/status` also stores the owner's email and language. The link and the widget answer only while the owner has access, and count by Polar's period. `DATA_POLICY_VERSION` moves to `core/legal.py`. Rules 8 (the subscription replaces the owner list, which stays as comp), 14 and 16; ADR 0010 |
+| **8.4c** | API: `billing/polar.py`, the only Polar client, pinned to API version 2026-10. `POST /billing/checkout` (with the internal secret and the buyer's IP) records the consent and returns a hosted checkout tied to the Clerk id; while billing is off, only for testers. `POST /billing/portal` opens Polar's portal. `POST /billing/checkout/confirm` copies the caller's paid checkout when the webhook is late. Return URLs must match `ALLOWED_ORIGINS` exactly |
+| **8.4d** | API: the deletion core in `businesses/service.py`, which owner-role scripts call. **Order (ADR 0010; 8.7 keeps it):** under the business's storage lock, the R2 prefix is emptied first, then the rows go in one commit; a rerun repeats both. The business's address is retired for 12 months (8.2's script and 8.3's card refuse it). With `--with-account`, each package deletes its rows and a tombstone is written; the webhook ignores events for an account with no `accounts` row or with a tombstone. Scripts: `export_business.py` (a ZIP) and `delete_business.py` (`--list-ended`, the 30-day tombstone purge). They print the manual steps left: Polar's customer, Clerk's user, and `DASHBOARD_OWNER_IDS` |
+| **8.4e** | Web: `/pro`, the page before Polar's checkout, and `/pro/setup`, which waits for the copy and confirms the checkout if the webhook is late; both protected like `/demo`. The dashboard routes by access: `none` to the demo, `pending` to setup. The checkout call goes through the demo's `apiPostAsVisitor` (session, secret and IP) |
+| **8.4f** | Web: Billing in each state, with "Manage billing" to Polar's portal; the limited dashboard, with every section locked except Billing; the payment-failed notice; the demo's "Create your assistant" CTAs and the sign-up's Pro intro |
+| **8.4g** | Legal: the Pro terms, both policies, refunds, and a new processing agreement page, Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
+| **8.4h** | Web: the buyable pricing, in a new `pro` mode of `LANDING_MODE`: the CTA to `/pro`, uncovered questions "coming soon" until 8.5, two FAQ items on paying and canceling, and footer links to the agreement and the SIC |
+
+- **Decided (2026-11-13):**
+  - **Comp:** `DASHBOARD_OWNER_IDS` stays as the comp list: the dashboard without Polar, with the calendar-month limit.
+  - **Before Polar's approval:** 8.4 is merged with `BILLING_ENABLED=false`, so only `BILLING_TESTER_IDS` can pay. Billing opens with `BILLING_ENABLED=true` and `LANDING_MODE=pro`.
+  - **Lapses** (10.3): a canceled plan works until its period ends. After a failed renewal, the link and the widget answer 7 more days, with a notice; then only Billing stays open (8.7 adds Account).
+  - **After a plan ends** (10.3): the data is kept 30 days (resubscribing restores it, and an export is sent on request), then deleted with its originals.
+  - **Money** (10.3): USD 19.99 is the final price, taxes included. The first payment is refunded in full within 5 business days.
+  - **The owner's email:** Clerk's session claim, stored only once the account has access or is comp, so an abandoned checkout leaves none.
+  - **The buyer's IP** goes to Polar, which sets the tax country from it. Askit never stores it.
+  - **Smaller ones:**
+    - the operator is named by NIT, address and phone;
+    - claims go by email now, and through a form if the lawyer requires one;
+    - Polar's receipts in English are an exception, recorded in `DEPLOYMENT.md`.
+- **Data (0012):** five tables with no `business_id` and no RLS, each reached only through its own package (rules 16):
+  - `accounts`: the email; the language, set once; the consent's version and time.
+  - `subscriptions`: Polar's ids, the status, the period, the cancel and past-due dates, `modified_at`. No email, name or address. The period is nullable if a status can leave it out, checked on the payloads in 8.4a.
+  - `processed_webhook_events`: one row per `webhook-id`.
+  - `deleted_accounts`: the tombstone.
+  - `retired_public_slugs`.
+
+  `askit_app` reads all five and writes the first three. The owner role writes the last two until 8.7.
+- **Release:**
+  - **Railway:**
+    - `POLAR_API_URL=https://api.polar.sh`;
+    - `POLAR_ACCESS_TOKEN=polar_oat_…` (secret), with the scopes `checkouts:read`, `checkouts:write`, `subscriptions:read`, `customer_sessions:write`, and `customers:write` for 8.7; its expiry goes in `DEPLOYMENT.md`;
+    - `POLAR_WEBHOOK_SECRET=whsec_…` (secret);
+    - `POLAR_PRODUCT_ID`;
+    - `BILLING_ENABLED=false`;
+    - `BILLING_TESTER_IDS=user_…`, a third account, never comp.
+    - `DASHBOARD_OWNER_IDS` keeps its value.
+  - **Vercel:** `LANDING_MODE` stays `live`.
+  - **The migration:** 0012. No script at the merge.
+  - **Polar, production:**
+    - the Pro product: USD 19.99 a month, no trial, taxes included, its text in EN and ES;
+    - the portal, with pausing and plan changes off;
+    - the Spanish checkout requested;
+    - the webhook `https://api.askit.site/billing/webhooks/polar`, on API version 2026-10, with the `subscription.*` events;
+    - single-use 100%-forever discount codes.
+  - **Clerk, both instances:** the email claim, and Clerk's own self-deletion turned off.
+  - **Legal dates:** the API's versions, then the web's dates, on the merge day.
+  - **Gates before the merge:**
+    - the Spanish texts approved;
+    - the Polar and Clerk settings in place;
+    - the sandbox run end to end, by Claude in Carlos's Chrome:
+      - cards 4242, 3D Secure 3184, and the Colombian 0003;
+      - a daily product with card 0341, into past due;
+      - cancel, keep and revoke;
+      - both scripts on Neon dev, with a forced R2 failure and a rerun.
+  - Claude says 8.4 is ready to merge into `main` and deploy.
+  - **After the deploy, read-only:**
+    - `/openapi.json` lists `/billing/status`;
+    - the webhook without a signature answers 403;
+    - both comp accounts keep the dashboard, with Billing "Included";
+    - any other account goes to the demo, and `/es/pro` says Pro opens soon;
+    - the legal pages show the new date;
+    - the landing is unchanged.
+  - **The purchase test in production:** Carlos runs it with the tester and a 100% code, never a real card. It runs right after the deploy if Polar takes production checkouts before its approval (undocumented); otherwise, right after the approval. The steps:
+    1. buy from `/pro` and land in the new dashboard;
+    2. open the portal;
+    3. cancel ("Ends on");
+    4. name the tester's business, turn its link on for the check, and ask once;
+    5. revoke in Polar: only Billing works, and the link says "Chat isn't available right now";
+    6. Polar's log shows only 2xx, and a redelivery changes nothing;
+    7. export and delete the tester with the scripts (its R2 prefix ends empty), and delete the test customer in Polar.
+  - **Opening billing,** once:
+    - Polar approves;
+    - the lawyer has reviewed the texts;
+    - Vercel is on Pro;
+    - the purchase test passed;
+    - `fix/conversations-paging` is out.
+
+    Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The plan records the date.
+- **Relies on / builds for later:**
+  - **8.2:** the monthly counter (8.4 adds Polar's period), `CHAT_NOT_AVAILABLE` and `set_public_link.py`.
+  - **8.3:** the Public link card, which gains the retired-address check.
+  - **8.5** takes the "coming soon" off.
+  - **8.6** uses `accounts.email`, `accounts.locale` and `AccountAccess.period`. The period is never null: the calendar month for comp, Polar's period otherwise.
+  - **8.7** uses the deletion core, the tombstone, the webhook guard, retired addresses, `customers:write`, Clerk's self-deletion off, and the limited state.
+  - **Until 8.7,** Ley 1581 requests are served with the two scripts.
+  - **Polar's API 2026-10** is removed in April 2027: moving to the next version is due by 2027-03-31.
+- **Commits:**
+  - 8.4a–8.4c, 8.4e and 8.4f `feat(billing)`;
+  - 8.4d `feat(api)`;
+  - 8.4g `chore(api)` (the legal version, first), then `feat(legal)`;
+  - 8.4h `feat(web)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2g and the Spanish legal texts, with the operator's NIT, address and phone;
+  - **Polar's sandbox:** an organization, the Pro product and a daily test product, a token in `apps/api/.env`, and the CLI signed in with `--sandbox`;
+  - **Polar's production setup,** after the payout account (Stripe Connect Express, as an individual, to a bank account in pesos) and the review, both started during 8.1;
+  - asking Polar's support whether the chatbot passes its restricted categories, and whether a production checkout works before approval;
+  - a third Clerk account, in both instances, for the tester;
+  - an accountant's answer on Polar's payouts and reverse invoices;
+  - until 8.7, every month: `delete_business.py --list-ended` and the tombstone purge.
+
+**Done when:** on askit.site.
+- **After the merge:**
+  - both comp accounts keep their dashboard, and Billing says Pro is included;
+  - any other account goes to the demo, and `/pro` says Pro opens soon;
+  - the terms, both policies, refunds and the processing agreement show the new date in EN and ES.
+- **The purchase test,** with a 100% code:
+  - the tester goes from the demo's "Create your assistant", through `/pro` and Polar's checkout, to its own new dashboard;
+  - Billing shows Pro active and opens Polar's portal;
+  - once the subscription is revoked in Polar, only Billing works, and the tester's link says "Chat isn't available right now";
+  - the scripts export and delete the tester's data, R2 included.
+- **Once billing opens:** the landing's pricing takes a new account through sign-up to Polar's checkout.
+
+#### 8.5 — Uncovered questions
+
+**Branch:** `feat/8.5-uncovered-questions` · **Design:** 2h · **Migration:** 0013 · **ADR:** none
+
+**Goal:** the questions an assistant refuses are kept, without visitor data, and grouped by meaning (6.1).
+- **Which questions:** those refused on its link and its widget, and, for La Terraza, in the demo.
+- **How they're grouped:** with the vector the search already computed.
+- **What the owner does:** in a new Uncovered questions section, they close each gap once, by answering it as an FAQ, uploading a document, marking it covered or dismissing it.
+- **Hits:** a similar question answered later with a source, on the link or the widget, counts as a hit.
+
+**Design 2h (approved before any code):** it starts from the Pro 7 board of the "Askit UI concept" canvas and from 2b's Conversations. EN and ES, at 1440, 834 (list and detail side by side) and 390 px (the detail as its own screen).
+- **The section:**
+  - two lists as tabs, with counts: "Not in your documents" and "Off topic";
+  - filters for status (open, resolved, dismissed) and period;
+  - the map by day;
+  - rows by frequency: the first question, times asked, last asked in the owner's time zone, channel and language.
+- **A group:**
+  - its wordings, each with its channel, language, date and "See conversation";
+  - Answer it, with its states: validation, saving, storage full, saved;
+  - upload a document, mark as covered, dismiss and restore, move to the other list;
+  - a group that only the threshold refused says the assistant didn't read it.
+- **Resolved:**
+  - by its FAQ (indexing, ready, couldn't be read, deleted), by marking it covered, or by a later answer;
+  - hits come from the link and the widget, never the demo;
+  - reopen.
+- **Other states:**
+  - first use, no match, an empty period;
+  - loading, error, a group that's gone;
+  - the FAQ in Documents and as a source;
+  - Conversations' notes.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.5a** | API: migration 0013. Refusals on the link, the widget and the demo are recorded once the reply is stored, best effort, bounded by `SET LOCAL` timeouts. Each one joins the group whose first question is nearest, above a cut measured precision first, or starts a new group: an exact search per business and embedding model, under a per-business lock. The backfill script for earlier refusals; rules 8's demo exception reworded. At the cap (~590 lines); fallback: the backfill as **8.5a2** |
+| **8.5b** | API: the owner's endpoints under `/uncovered-questions`: the list with its counts; the counts per hour for the map, which the web adds into local days; a group's detail; `POST …/answer` (the FAQ, queued at once); and `POST …/state` (dismiss, restore, mark covered, reopen, move). A later answer with a source on the link or the widget resolves an open group, or adds a hit to a resolved one. `schema.d.ts` regenerated |
+| **8.5c** | Web: the section at `/uncovered`, among the tools. The two lists, the filters in the URL, the rows, and the map by day in the owner's time zone (bars kept in the feature until 8.6), with their states. Conversations' day helpers move to `utils/` (rules 4) |
+| **8.5d** | Web: a group's detail and its actions, through server actions. The FAQ's status refreshes while it's indexed; Conversations' notes point to the section; the uncovered line loses 8.4's "coming soon". Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4). At the cap (~600 lines); fallback: those moves first, as a refactor with no visible change |
+| **8.5e** | Legal, only if the kick-off's check says no: a paragraph Carlos approves, Spanish first. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's date move to the merge day, the API first |
+
+- **Decided (2026-11-13):**
+  - **The demo feeds La Terraza's lists, refusals only:** a demo refusal is recorded and can reopen a group, but demo answers never add hits or resolve one.
+  - **Refusals by the threshold,** made without the model and tagged off topic (rules 17), are grouped with the rest:
+    - one "not documented" question puts its group under "Not in your documents";
+    - a group that only the threshold refused stays under "Off topic", with a note;
+    - the owner can move any group.
+  - **Answer it** saves one Markdown document per answer, "FAQ · <question>", through the paste path. It's indexed at once, counts toward the 10 MB, and can be deleted in Documents if it's wrong.
+  - **La Terraza keeps only its committed documents** (Phase 7), so the eval measures what visitors get. An FAQ added during a check is deleted after it.
+- **Data (0013):**
+  - `uncovered_groups`: an anchor `embedding` with its `embedding_model`, `detected_kind`, `owner_kind`, `status`, `resolved_by`, `faq_document_id`, `hits_since_resolved`.
+  - `uncovered_questions`: `group_id`, `message_id`, `channel` (`link`, `widget` or `demo`, never `test`), `language`, `refusal_reason`.
+  - The text stays in `messages`, which gains UNIQUE (`business_id`, `id`).
+  - Both tables have RLS, and `askit_app` gets no DELETE: questions go only by cascade, and a trigger drops a group with its last question, so no vector outlives them.
+- **Release:**
+  - **Nothing new:** no variables, platform settings, dependencies, prompt change or eval run.
+  - **The migration:** 0013. Building the unique index briefly blocks writes to `messages`.
+  - **Legal dates:** only if 8.5e runs.
+  - **Before the merge:** `DEPLOYMENT.md` has the backfill step, and Carlos has approved rules 8's new wording and, if needed, 8.5e.
+  - Claude says 8.5 is ready to merge into `main` and deploy.
+  - **After the deploy:**
+    1. `/uncovered-questions` shows in `openapi.json`.
+    2. Carlos runs `scripts/backfill_uncovered_questions.py` from Railway's shell, `--dry-run` first. It prints only counts.
+    3. The checks of "Done when", with Sentry clean and no question text in the logs.
+- **Relies on / builds for later:**
+  - **8.2 and 8.3:** the recorder hooks into their visitor path after the reply is stored, outside the quota's give-back, and runs for comp businesses too. A recording failure never changes the reply or the count.
+  - **8.4:** the "coming soon" on the pricing's uncovered line, which 8.5d removes.
+  - **8.6:** Overview's "Not covered yet" reads these groups, and `BarChart` replaces the bars.
+  - **8.7:** the export includes the groups and their questions, and deleting a business cascades into both tables.
+  - **The retention script** (outside Phase 8) needs nothing new: deleting old messages takes their questions and their empty groups.
+  - **Follow-ups:** re-anchoring the groups after an embedding-model change, and checking the cut again on real questions.
+- **Commits:**
+  - 8.5a `feat(uncovered)`, with rules 8's wording (the backfill in its own commit if 8.5a splits);
+  - 8.5b `feat(uncovered)`;
+  - 8.5c and 8.5d `feat(web)`, with a `refactor(web)` first if 8.5d splits;
+  - 8.5e, if needed, `chore(api)` and `feat(legal)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - the kick-off's legal check;
+  - approving 2h, rules 8's new wording and, if needed, 8.5e's paragraph;
+  - after the deploy, running the backfill and turning his link on for the hit check.
+
+**Done when:** on askit.site:
+- **Grouping:**
+  - «¿Tienen parqueadero?» and later «¿Hay parqueadero?», asked in the demo, form one group at the top of La Terraza's «No está en tus documentos», marked «2 veces»;
+  - each wording shows its channel, language, local time and conversation;
+  - «¿Quién ganó el Mundial de 2022?» shows only under «Fuera de tema»;
+  - a Test my bot question shows in neither list.
+- **Answer it, in the demo:** «Responder» saves «FAQ · ¿Tienen parqueadero?», which becomes ready, and the group moves to «Resueltas». Asked again in the demo, the answer cites the FAQ, and the group shows no hit.
+- **A hit, on the link:** on Carlos's link, turned on for the check, a refusal answered with Answer it is answered from its FAQ when asked again, and its group shows 1 hit. Both test FAQs are then deleted.
+- **The rest:**
+  - dismiss, restore, mark as covered and reopen work;
+  - the map counts today on the owner's local date;
+  - refusals from before the release show after the backfill;
+  - every screen works in EN and ES, light and dark, at 390, 834 and 1440 px, with Sentry clean.
+- **In CI:**
+  - no business crosses into another, through the filter and through RLS, each on its own;
+  - Test my bot never records, and demo answers never add hits;
+  - a recording failure or a lock timeout leaves the reply and the quota as they were;
+  - Answer it with the storage full, or with a failed commit, leaves the group open and no orphan in R2;
+  - deleting a group's messages leaves no vector.
+
+#### 8.6 — Usage and Overview
+
+**Branch:** `feat/8.6-usage-overview` · **Design:** 2i · **Migration:** 0014 · **ADR:** none
+
+**Goal:** the owner sees how their assistant is used and how close it is to the plan's limits, and is told before it stops.
+- **Overview** becomes the dashboard's home.
+- **Usage** shows the three limits: 2,000 customer questions per period, 10 MB, and Test my bot's 10 a day.
+- **At 80% and 100%** of the 2,000, the owner gets a dashboard notice and one email per level and period, sent by the API through Resend.
+
+**Design 2i (approved before any code):**
+- **Overview:**
+  - three KPIs: answered with a source, not in your documents, and questions this period (X of 2,000);
+  - questions per day as bars, with today hatched;
+  - the setup checklist: documents, name and greeting, contact channel, a test, sharing;
+  - "Not covered yet": the top 3 open groups of 6.1;
+  - the latest 5 customer questions;
+  - first use, 80%, 100%, loading and error.
+- **Usage:**
+  - three meters, each with its reset in local time: customer questions, space used, Test my bot today;
+  - the period's cumulative curve;
+  - breakdowns by channel, language and result, with test and demo questions apart as "Not counted toward your plan".
+- **The notices and the bell:**
+  - the 80% and 100% notices: an amber or red 3 px left border, with text;
+  - the bell: a link to Usage with a dot, hidden in the pending and limited states.
+- **The period's wording:** the calendar month in UTC for comp accounts, Polar's cycle for subscribers.
+- **The two emails' text,** EN and ES, Spanish first, approved before 8.6b, as in 7k.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.6a** | API: migration 0014 and `usage/`: `GET /usage`, `GET /overview` (each with the owner's time zone) and `GET /usage/notice`, over link and widget questions only. `core/time_zones.py` with `tzdata`: an unknown zone is a 422, never a 500. Rules 17 reworded: Usage shows no LLM cost. At the cap (~600 lines); if it passes, `/overview` moves to **8.6a2** |
+| **8.6b** | API: the warning emails. **A refactor commit first:** the launch email's HTML shell extracted with its output unchanged, and Resend's pacing under a lock. **Then:** `RESEND_API_KEY` and `EMAIL_FROM` in `Settings`; the EN / ES template; a background task scheduled after a link or widget answer is stored (never after a question given back); a `--test-to` command for a test send. Logs carry only ids and reasons |
+| **8.6c** | Web: `BarChart`, `KpiRow` and `ProgressBar` move into `components/ui` with no visible change, and onto the design-system page in light and dark. `BarChart` replaces the page's inline bars and 8.5's day bars |
+| **8.6d** | Web: Overview at `/[locale]/overview`, the new `DASHBOARD_HOME_PATH`, which the logo and Clerk's sign-in fallback follow; server components only |
+| **8.6e** | Web: Usage at `/[locale]/usage`, the `UsageNotice` both pages share, and the header bell. The bell shows only while access is open; any error from `/usage/notice` means no dot |
+
+- **Decided (2026-11-13):**
+  - **What counts:** link and widget questions only (10.3). Test and demo usage shows apart in Usage; Overview shows customers only.
+  - **The period** comes from `AccountAccess.period` (8.4). The meters and the notices read the same counter that enforces the limit.
+  - **The emails carry information only,** with a button to Usage.
+    - The reset is a date in UTC until Account stores a time zone (8.7).
+    - No unsubscribe link: Notifications is a text card (8.7).
+  - **Who gets them:** the account's stored email (8.4), in `accounts.locale`, or in English if it's empty.
+    - A comp owner's email is stored at their first dashboard visit after 8.4.
+    - The hooks run for comp businesses too.
+- **Data:** migration 0014.
+  - It adds the index `ix_messages_business_id_created_at` on `messages (business_id, created_at)`.
+  - It adds `limit_80_notified_at` and `limit_100_notified_at` on `monthly_question_counts`.
+  - No new table, grant or policy.
+  - A conditional UPDATE claims each marker once per period, so an email goes at most once. If the send fails, the dashboard notice remains.
+- **Release:**
+  - **Railway:** `RESEND_API_KEY=re_…` (secret), a new production key with sending access for `askit.site` only. Without it the API still starts, but it logs `email_disabled reason=no_key` and skips every warning, so the key is set before the merge. `EMAIL_FROM` stays unset: its default, `Askit <hola@askit.site>`, is the sender.
+  - **The migration:** 0014. No owner-role script.
+  - **Platforms:**
+    - delete Resend's old key `askit-prod-launch`;
+    - add a report address to the `_dmarc` record (`rua=mailto:dmarc@askit.site`, through ImprovMX), a Phase 7 follow-up.
+  - **Legal:** nothing, if 8.4's policies already name the warnings as a use of the stored email (8.4 writes them so). Otherwise the texts change here, Spanish first.
+  - **Gates before the merge:**
+    - 2i and the emails' text approved;
+    - the new key set;
+    - a development run with `MONTHLY_QUESTION_LIMIT=5`: one email per level in the account's language, the amber notice and then the red one, "Chat isn't available right now" at the limit, and nothing sent after it. A limited account reaches Billing without the bell.
+  - Claude says 8.6 is ready to merge into `main` and deploy.
+  - **After the deploy:** no `email_disabled` in the startup log; the checks of "Done when"; with Carlos's OK, a test send of both emails, in both languages, to his inbox.
+- **Builds for later / relies on:**
+  - **8.2:** the monthly counter and its reserve, which now also return the markers.
+  - **8.4:** `AccountAccess.period`, the stored email and locale, and the access state.
+  - **Each figure** comes from its own feature's service: Test my bot's count, Assistant, the widget settings, and Uncovered questions' summary.
+  - **8.7** reuses `core/time_zones.py`. Until then, the dashboard's days follow the `askit_tz` cookie.
+- **Commits:**
+  - 8.6a `feat(usage)`, and 8.6a2 `feat(usage)` if the fallback applies;
+  - 8.6b `refactor(email)`, then `feat(email)`;
+  - 8.6c `refactor(design-system)`;
+  - 8.6d and 8.6e `feat(web)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2i and the emails' text;
+  - a new Resend production key, and deleting the old one;
+  - the DMARC address in Hostinger;
+  - the OK for the production test send.
+
+**Done when:** on askit.site, with Carlos's comp account:
+- signing in and the logo land on Overview, which shows the period's customer KPIs, the bars, the checklist, "Not covered yet" and the latest questions, each one opening its conversation;
+- Usage shows "X of 2,000" equal to the counter, the space used as Documents shows it, Test my bot today, the curve, the breakdowns, and test and demo questions apart;
+- a question on his link adds one to both pages, and a Test my bot question moves only its own meter;
+- both pages and the bell work in EN and ES, light and dark, at 390, 834 and 1440 px;
+- the test send reached his inbox in both languages.
+
+The 80% and 100% path is checked in development with a limit of 5, so production's quota isn't spent.
+
+#### 8.7 — Account
+
+**Branch:** `feat/8.7-account` · **Design:** 2j · **Migration:** 0015 · **ADR:** 0011 account deletion (what is deleted where, in which order, and what survives for tax)
+
+**Goal:** every dashboard account gets Account. That covers comp, paying, and limited accounts while their data is kept. Account holds:
+- Clerk's profile;
+- the dashboard's language, time zone and appearance, saved on the account's `accounts` row and applied without a reload (rules 11);
+- a ZIP of all its data;
+- the deletion of the account from Neon, R2, Polar and Clerk (Ley 1581).
+
+Phase 8's close follows this release.
+
+**Design 2j (approved before any code):**
+- **Cards:**
+  - Profile, Language and time zone, Appearance, Notifications, and Your data;
+  - Delete, in a danger card: a 3 px red left border with text (rules 13).
+  - Language is the dashboard's only ES / EN switcher.
+  - The time zone offers "Automatic" first, then the zones by region.
+- **Delete:**
+  - what goes and what stays;
+  - the warning for a live subscription;
+  - Clerk's reverification;
+  - a typed word (DELETE / ELIMINAR);
+  - its failure state, and "Account deleted";
+  - `ConfirmDialog`'s new props, on the design-system board.
+- **States:** loading, error, toast, busy, rate-limited, the limited dashboard and a demo business. Also the export's README and CSV headers, in both languages.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **8.7a** | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
+| **8.7b** | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
+| **8.7c** | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
+| **8.7d** | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
+| **8.7e1** | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
+| **8.7e2** | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
+| **8.7f** | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
+
+- **Decided (2026-11-13):**
+  - **The theme switcher** goes in Account → Appearance, for the dashboard only.
+  - **Notifications is a text card,** with no toggle: the 100% email says the chat stopped, so it shouldn't be easy to turn off.
+  - **Deleting the account cancels the subscription at once** and anonymizes the Polar customer, so nothing is charged again.
+  - **Self-service deletion is only for dashboard accounts.** A demo-only account keeps the email procedure.
+  - **Clerk's account screens in «tú»** stay outside Phase 8.
+- **Data (0015):**
+  - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
+  - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
+  - `askit_app` gets DELETE on `businesses`, `accounts`, `subscriptions` and `demo_question_counts`, and INSERT on 8.4's tombstone and retired addresses, each reached only through its own service.
+  - No new table.
+- **Release:**
+  - **Variables:** none new. `CLERK_SECRET_KEY` (Vercel) now also deletes the Clerk user, and `POLAR_ACCESS_TOKEN` has had `customers:write` since 8.4.
+  - **The migration:** 0015. No script.
+  - **Clerk, both instances:** self-deletion still off, and `fva` in the session tokens.
+  - **Legal dates:** move to the merge day.
+  - **Before the merge:**
+    - 2j and 8.7f's texts approved, Spanish first;
+    - a throwaway production account for the deletion check: added to `DASHBOARD_OWNER_IDS`, with a synthetic document and a `/c` address, and taken off the list afterwards.
+  - Claude says 8.7 is ready to merge into `main` and deploy.
+  - **After the deploy, read-only:** the `/account` endpoints in `openapi.json`, then "Done when", with Carlos deleting the throwaway account.
+  - Then Phase 8's close.
+- **Relies on:**
+  - **8.4:**
+    - the deletion core, `FileStorage.delete_prefix`, the tombstone and its purge;
+    - the webhook guard and retired addresses;
+    - `accounts.locale` set once, and the limited state;
+    - `core/legal.py` and `customers:write`.
+  - **8.3:** RLS on `businesses`, and the real 404.
+  - **8.6:** `core/time_zones.py`. Its emails follow the language Account sets.
+  - **8.1–8.6:** their dashboard times move to `getOwnerTimeZone`, and the export reads their tables through their services.
+- **Commits:**
+  - 8.7a `feat(account)`;
+  - 8.7b and 8.7c `feat(web)`;
+  - 8.7d `feat(account)`;
+  - 8.7e1 `feat(account)`, with ADR 0011;
+  - 8.7e2 `feat(web)`;
+  - 8.7f `chore(api)` (the policy's version), then `feat(legal)`.
+  - Each one with the plan's update.
+- **Needs from Carlos:**
+  - approving 2j and 8.7f's texts;
+  - asking the lawyer whether a minimal record of what a deleted account accepted must be kept;
+  - the Clerk and Polar checks;
+  - a throwaway production account;
+  - the OK for the production checks.
+
+**Done when:** on askit.site, in both languages, light and dark, at 390, 834 and 1440 px:
+- **Account:**
+  - Account opens, and Profile opens Clerk's.
+  - Choosing Español moves the dashboard to `/es`, and an `/en` link lands in Spanish with no English frame first.
+  - An explicit zone moves the dashboard's times, Automatic brings back the browser's, and the demo keeps the browser's.
+  - The theme and the shadow apply without a reload and follow the account to another browser; the landing, the demo and sign-in stay light.
+- **Export:** the ZIP holds the originals byte for byte, the passages, the CSVs, the business and the account. A 6th export within the hour gets a translated refusal.
+- **Deletion:**
+  - the throwaway account is deleted after reverification and the typed word;
+  - nothing of it is left in Neon, R2 or Clerk;
+  - its address answers 404, and nothing recreates it;
+  - La Terraza's admin sees Delete disabled.
+- **The rest:** the legal pages show the new texts and date, and Sentry has no new errors.
+
+The limited dashboard and Polar's side are checked once billing opens, or in Polar's sandbox.
+
+**Needs from Carlos, by when:**
+- **Before 8.1's merge:** Railway on a paid plan (the trial ends around 2026-12-04).
+- **During 8.1:** apply for Polar's seller account, and open a sandbox organization for 8.4.
+- **Before any link or widget answers in production (8.2):**
+  - approve the visitors' texts, Spanish first;
+  - DeepSeek's written answer that it doesn't train on API inputs.
+- **Before 8.4's merge:**
+  - Polar's production setup: the product, the portal, the webhook and the codes;
+  - the email claim and Clerk's self-deletion turned off, in both Clerk instances;
+  - a third Clerk account, as the tester;
+  - the Pro legal texts approved, with the operator's NIT, address and phone.
+- **Before billing opens (8.4):**
+  - Polar's approval;
+  - a lawyer's review of the legal texts;
+  - Vercel Pro;
+  - ask Polar whether it charges Colombian IVA;
+  - a production purchase with a 100% discount code, never a real card;
+  - `fix/conversations-paging` released.
+- **For 8.6:** a production Resend key, a DMARC report address, and approving the two emails' texts.
+- **Every delivery:**
+  - approve its design;
+  - set its variables before the merge;
+  - merge it.
+
+**Outside Phase 8:**
+- **Conversations paging** (the list shows the latest 50): `fix/conversations-paging`, a small fix released after 8.4's merge and before billing opens.
+- **Deleting old visitor questions:** one owner-role script deletes link, widget and demo questions older than 12 months. It's due by 2027-10-01; the demo's first questions turn 12 months old on 2027-11-12.
+- **Polar's API version** 2026-10 is deprecated in January 2027 and removed in April 2027: move to the next version by 2027-03-31.
+- **Playwright** for the four critical flows of rules 18: not set up since Phase 4. To decide after Phase 8: add it, or reword the rule.
+- **Clerk's account-menu screens in «tú»,** and the retail demo business (Phase 9).
+
+**Done when:**
+- A new user signs up on askit.site and pays for Pro, with billing open.
+- They set up their assistant, upload their documents, and share their bot with a link and with the widget on their site.
+- Their customers' questions count toward the 2,000, and the owner sees them in Conversations, Uncovered questions and Usage.
+- The owner can export or delete their account.
+
+Checked end to end in production at Phase 8's close, after 8.7.
 
 ### Phase 9 — More demo businesses
 - [ ] Add 2 fictional businesses reusing the same engine.
@@ -860,7 +1806,7 @@ See section 10.
 | Free trial | **The demo** (*La Terraza*), with Clerk sign-up to enter and **10 queries per day per user**. No trial: if they like it, they pay right away |
 | Price and limits | **USD 19.99/month**. Limits in 10.3 |
 
-**Why not Clerk Billing:** it only uses Stripe, and Stripe doesn't accept businesses in Colombia without setting up a company in the US or the UK. Also: USD only, doesn't handle taxes, isn't a MoR, doesn't support 3D Secure (those payments fail) and doesn't allow refunds. A MoR handles billing and taxes and pays out to Colombia by bank transfer or PayPal.
+**Why not Clerk Billing:** it only uses Stripe, and Stripe doesn't accept businesses in Colombia without setting up a company in the US or the UK. Also: USD only, doesn't handle taxes, isn't a MoR, doesn't support 3D Secure (those payments fail) and doesn't allow refunds. A MoR handles billing and taxes. Polar pays out to Colombia through Stripe Connect Express, to a bank account in pesos; there is no PayPal (checked 2026-11-13).
 
 ### 10.2 Services (complementary)
 
@@ -872,7 +1818,7 @@ Virality isn't needed: one conversation with a company that has the problem is w
 | Custom implementation | Configure sources, adapt the look and deploy a version for their customers |
 | Maintenance and improvement | Add documents, review wrong answers, evaluate quality, control usage cost |
 
-Prices are set after validating the scope with potential clients (they depend on query volume, integrations and privacy requirements).
+Prices are set after validating the scope with potential clients (they depend on query volume, integrations and privacy requirements). They aren't charged through Polar: its acceptable-use policy doesn't allow human services (checked 2026-11-13).
 
 
 ### 10.3 Pro plan: price, limits and protection
@@ -882,11 +1828,15 @@ Prices are set after validating the scope with potential clients (they depend on
 | Price | **USD 19.99/month** |
 | Documents | Unlimited, as long as the total doesn't exceed **10 MB** per account |
 | Invalid formats | Rejected with a message that names the file and lists the accepted formats (PDF, TXT, MD, DOCX, PPTX, XLSX, CSV) |
-| Customer questions | **2,000 per month** (calculation below) |
+| Customer questions | **2,000 per month** (calculation below), from the public link and the widget. Every question that gets a reply counts, refusals included. Spam-blocked and limit-blocked messages don't count, and one that fails on Askit's side gives its place back (decided 2026-11-13) |
 | Test chat (Test my bot, the owner's) | Doesn't count toward the limit; cap of **10 questions per day** |
 | Public demo (*La Terraza*) | Not part of the Pro plan: it's the free trial. **10 queries per day per signed-up user** (Clerk). It's a different limit from the test chat: that one is the owner testing their own bot; this one is any signed-up user trying *La Terraza* |
-| When limits reset | Daily ones (10 demo queries, 10 test chat questions) at **00:00 UTC**, the same for everyone; the dashboard shows that time in the user's time zone. The monthly one (2,000) follows the subscription's **Polar billing cycle**, not the calendar month (decided 2026-11-03) |
+| When limits reset | Daily ones (10 demo queries, 10 test chat questions) at **00:00 UTC**, the same for everyone; the dashboard shows that time in the user's time zone. The monthly one (2,000) follows the subscription's **Polar billing cycle**, not the calendar month (decided 2026-11-03). Without a subscription (before 8.4, and Carlos's comp accounts afterwards), it follows the calendar month in UTC (decided 2026-11-13) |
 | On reaching the limit | The chat is blocked until the next billing cycle. The visitor sees "Chat isn't available right now", without the contact channel. The owner gets an email and a dashboard notice at **80%** and **100%** |
+| A renewal payment fails | The link and the widget keep answering for **7 days**, with a notice in the dashboard; then only Billing and Account stay open (decided 2026-11-13) |
+| When the plan ends | The data is kept **30 days**: resubscribing restores it, and the owner can export it. Then it's deleted with the original files (decided 2026-11-13) |
+| Withdrawal | The first payment is refunded in full if asked within **5 business days** (decided 2026-11-13) |
+| Price shown | USD 19.99 is the **final price, taxes included**, everywhere (decided 2026-11-13; ask Polar first whether it charges Colombian IVA) |
 | Spam | **1 hour** block (see below) |
 
 **Calculation of the 2,000 questions** (prices checked on 2026-10-21, and again on 2026-11-05):
@@ -894,6 +1844,10 @@ Prices are set after validating the scope with potential clients (they depend on
 - **Embeddings:** Voyage, within the free plan.
 - **Polar:** the Starter plan charges 5% + USD 0.50, plus 1.5% if the card isn't from the US, i.e. ≈ USD 1.80 per charge. On top of that come the payout costs to Colombia (USD 2/month, plus 0.25% + USD 0.25 per payout and up to 1% currency conversion).
 - **Result:** of USD 19.99, ≈ USD 18 remain; minus about 1 for the LLM, ≈ **USD 17 margin per customer** before fixed infrastructure (Railway, Neon, Vercel), which is shared across everyone. Revisited with the tokens measured in Phase 7 (2026-11-11); it was USD 15 with the first estimate.
+- **To recompute in 8.4** (found 2026-11-13):
+  - If Polar charges Colombia's 19% IVA inside the USD 19.99, about USD 15 is left before payouts and the LLM, not 18.
+  - Polar also charges its fee on the total, taxes included.
+  - Vercel Pro (USD 20/month), needed before charging customers, adds to the fixed costs.
 
 **Spam protection in the chat:**
 - **What counts as spam:** more than ~8 messages per minute, or the same message 3 times in a row. Thresholds are tuned with real usage.
@@ -940,7 +1894,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Logo: **"Bubble bot"** (option 21) and brand kit v1 approved (see 1.4). *(2026-11-02)*
 - [x] Tagline: **"Respuestas reales, 24/7."** *(2026-11-02)*
 - [x] English tagline: **"Real answers, 24/7."** *(2026-11-03)*
-- [x] Polar.sh account: applied for **right after Phase 3**, because it requires the published landing. *(2026-11-02)*
+- [x] Polar.sh account: applied for **right after Phase 3**, because it requires the published landing. *(2026-11-02; not applied yet, moved to 8.1 on 2026-11-13)*
 - [x] Design system with **dark mode**; light stays the default; light / dark / system theme (see 1.5). *(2026-11-03)*
 - [x] Only the **API** touches the database, including the waitlist; all emails go out from the API (see 7). *(2026-11-03)*
 - [x] Original files in **Cloudflare R2** (private bucket), deleted with the document or the account (see 7 and Phase 4). *(2026-11-03)*
@@ -949,7 +1903,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Clerk sign-in for the dashboard moves to **Phase 4**; the sign-up required for the demo stays in Phase 7. *(2026-11-04)*
 - [x] **One business per Clerk account** in the MVP. *(2026-11-04)*
 - [x] Embeddings with **1024 dimensions** (`voyage-4` default). *(2026-11-04)*
-- [x] Phase 4 reaches `main` at its close; the dashboard is **invite-only** in Clerk until Phase 8. *(2026-11-04)*
+- [x] Phase 4 reaches `main` at its close; the dashboard is **invite-only** in Clerk until Phase 8. *(2026-11-04; replaced by the API's owner list on 2026-11-11, and by the subscription in 8.4)*
 - [x] PDF library: **`pypdf`** (BSD); `pymupdf` is AGPL-3.0 (ADR 0002). *(2026-11-04)*
 - [x] Phase 5 split into the design sub-phase 2b, sub-phases 5a–5g and a production close; 2b also designs Test my bot's comparison (moved from 2c) and Conversations. *(2026-11-05)*
 - [x] No answer streaming in Phase 5: an answer is checked before it's shown. Streaming moves to Phase 7, only if latency calls for it. *(2026-11-05)*
@@ -965,8 +1919,16 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] La Terraza is a regular business of a second Clerk account, marked as a demo business by a script; the dashboard is its admin panel. *(2026-11-11)*
 - [x] The demo limit counts every question sent, refusals included; one that fails on Askit's side gives its place back. *(2026-11-11)*
 - [x] The embeddings comparison (Voyage against Gemini) moves to after the public demo, optional. *(2026-11-11)*
+- [x] Phase 8 split into seven deliveries (8.1–8.7), each released to production before the next one starts; at the end of each, Claude says it's ready to merge into `main` and deploy. *(2026-11-13)*
+- [x] Assistant: one business name, greeting and suggested questions in ES and EN, and a contact channel that is a kind and its value; no owner-written refusal, answer language or show-sources switch (5.6). *(2026-11-13)*
+- [x] Public link with a readable address set once; widget by a random public key; with no allowed domains the widget shows nowhere; no Web Analytics on either (5.5). *(2026-11-13)*
+- [x] The 2,000 count every question that gets a reply, refusals included; calendar month in UTC without a subscription (10.3). *(2026-11-13)*
+- [x] Visitors' questions: new policy versions and a notice in the chat with 8.2; no link or widget is turned on until DeepSeek confirms in writing that it doesn't train on API inputs; a lawyer reviews the texts before billing opens. *(2026-11-13)*
+- [x] Billing: 8.4 is merged with billing off and opened after Polar's approval; `DASHBOARD_OWNER_IDS` stays as the comp list; 7 days of grace after a failed renewal; data kept 30 days after the plan ends; first payment refundable within 5 business days; USD 19.99 with taxes included; Vercel Pro before charging; the owner's email from Clerk's session token (10.3). *(2026-11-13)*
+- [x] Uncovered questions: the demo's refusals feed La Terraza's list; "Answer it" makes one FAQ per answer (6.1). *(2026-11-13)*
+- [x] Account: deleting it cancels the subscription at once; notifications as a text card; the theme switcher in Account, for the dashboard only (1.5). *(2026-11-13)*
 - [ ] Renewal price of the askit.site domain: left for later.
-- [ ] Where the user picks the light / dark / system theme (proposal: Account → Appearance) and whether the landing and the widget offer it too.
+- [x] Where the user picks the light / dark / system theme: Account → Appearance, for the dashboard only; the landing, the demo and the widget don't offer it (1.5). *(2026-11-13)*
 
 ---
 
@@ -1989,6 +2951,48 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Follow-ups:** delete the Resend key `askit-prod-launch`; the account menu's Clerk screens in «tú»; `/docs` and `/redoc` in production; a DMARC report address; list answers cut short by top-k; the pasted text's reindex; the landing's demo video; DeepSeek V4.1 Flash, with the eval before any switch; Railway's paid plan before 2026-12-04.
 
   Next: Phase 8. Follow-up: copy v90 to the Spanish plan.
+
+- **2026-11-13 (v91)** — Phase 8 expanded into seven deliveries, 8.1–8.7, in the order Carlos approved. Each is released to production before the next one starts.
+  - **The rule** (Carlos's, also in CLAUDE.md's hand-over): at the end of each delivery, Claude says it's ready to merge into `main` and deploy.
+  - **The order:**
+    1. Assistant;
+    2. the public link, with the spam block and the monthly limit;
+    3. the widget and Widget & link;
+    4. Polar billing;
+    5. Uncovered questions;
+    6. Usage and Overview, with the 80% / 100% notices;
+    7. Account.
+  - **Size:** each delivery has its design first (2d–2j; the old 2d is spread over 2d, 2e, 2f and 2j) and one migration (0009–0015). In all, 43 sub-phases and about 15,000 changed lines outside tests.
+  - **How it was planned:**
+    - a reading of the code and the plan;
+    - research on Polar, embeddable widgets, and Colombian law (Ley 1581, Ley 1480);
+    - a shared design;
+    - each delivery designed, then reviewed twice (the rules and security; the scope and size), then revised;
+    - a critique of coverage and consistency across deliveries.
+  - **Decisions (Carlos, all as recommended):** in 5.5, 5.6, 6, 6.1, 10.3 and 11, and in each delivery.
+  - **Found while planning:**
+    - **Polar:**
+      - its sandbox needs no approval, so only opening billing waits for it (the plan said the approval came before building the checkout);
+      - payouts to Colombia go only through Stripe Connect Express, with no PayPal;
+      - chatbots are a restricted category that may get a closer review;
+      - its policy doesn't allow human services, so 10.2's services are charged outside it.
+    - **Margin:** with 19% IVA inside the price, the margin per customer may drop to about USD 15.
+    - **Vercel:** its Hobby plan doesn't allow commercial use.
+    - **Uncovered questions** (6.1) was never built in Phase 6.
+    - **Visitors:** the policies promise a new version before collecting customers' conversations. Link and widget visitors don't give the consent the demo's sign-up collects, and their questions go to DeepSeek, in China.
+    - **Allowed domains:** rules 16's Origin/Referer check can't work from inside the widget's iframe, so 8.3 replaces it with an embed token.
+    - **One replica:** the API's in-memory limiters need a single process and replica.
+  - **Fixed in the plan:**
+    - the retail business is Phase 9's candidate (section 3);
+    - the Assistant's fields (5.6, Phase 2) and the contact channel's shape (section 6);
+    - 6.1's phase;
+    - Clerk's and Polar's rows in 7.3;
+    - Polar's payouts (Phase 3, 10.1) and services (10.2);
+    - the invite-only notes (Phase 4, section 11);
+    - the theme switcher (1.5, Phase 2, section 11);
+    - 10.3's counting, grace, retention, refund and price rows.
+
+  Next: Carlos's Polar application, and the brief for design 2d (8.1). Follow-up: copy v91 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
