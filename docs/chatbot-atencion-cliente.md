@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done) and v87 (7n done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done) and v88 (7o done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11
-> **Version:** v87
+> **Version:** v88
 > **Last updated:** 2026-11-12
 
 ---
@@ -704,7 +704,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **7l** ✅ | API: fixes from the production test (below). The demo gives a question back on any failure on Askit's side; IPs leave memory once their window has passed and stay out of the logs; document processing failures and the release reach Sentry; security headers; the OpenAPI as the API answers |
 | **7m** ✅ | Web: the chat scrolls to each new answer; the limit card goes away at the reset; the language switcher keeps the query and warns before clearing a demo chat; small fixes on mobile and in Conversations |
 | **7n** ✅ | Web: Sentry without file names or thrown text, no framing and other security headers, less JavaScript per page |
-| **7o** | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
+| **7o** ✅ | Web: Clerk in «tú», the 404 rendered on the server, SEO tags, `DEPLOYMENT.md` and the design system page |
 | **7p** | API + web: texts Carlos approves. ImprovMX and Gmail in the policies, Bucaramanga, and the live pricing |
 | **Close** | Production: variables, migration, La Terraza on Neon `main`, sign-ups open, the landing in `live` mode; merge into `main` |
 
@@ -1937,6 +1937,35 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (865 keys), Vitest (247 tests) and the build. The API didn't change.
 
   Next: 7o (Clerk in «tú», the 404, SEO and docs). Follow-up: copy v87 to the Spanish plan.
+
+- **2026-11-12 (v88)** — Sub-phase 7o done: Clerk in «tú», the 404, SEO and docs.
+  - **Clerk** (closes v39's follow-up):
+    - `auth.clerk` in the messages now uses Clerk's own keys, and `ClerkLocalizedProvider` lays it over Clerk's translation (`deepMerge`).
+    - It covers the screens a visitor can reach: sign-up and its email code, sign-in with a password or a code, the password reset, Protect's check, the password-strength hints and their errors. Spanish says «tú» where Clerk's said «usted», and fills what it left in English. English keeps Clerk's own texts.
+    - The screens of features Askit doesn't use (phone, SSO, passkeys, organizations) and the account menu's are left as Clerk has them.
+  - **The 404** ([ADR 0007](adr/0007-global-not-found.md)): `app/global-not-found.tsx` with Next's `experimental.globalNotFound`, and no catch-all under `[locale]`. An unknown address gets a 404 whose HTML has its language, title and text. The `[locale]/not-found.tsx` stays for a page that calls `notFound()` itself.
+  - **Deviations:**
+    - **The 404 is bilingual,** like `global-error.tsx`: it renders before any layout, so the page's language isn't known. The plan asked for the page's own language; with the catch-all, that page only showed with JavaScript.
+    - **An address with a dot at the root** (`/site.webmanifest`, a bot's `/wp-login.php`) still gets Next's English 404, with a 404 status. `[locale]` takes it as a language, and Cache Components don't allow limiting it (ADR 0007).
+  - **SEO:**
+    - `publicPageMetadata` (`utils/page-metadata.helpers.ts`) gives the landing and the four legal pages their canonical address, hreflang with `x-default`, and Open Graph and Twitter tags, with `og:locale` as `en_US` or `es_CO` and the other language as an alternate. The landing's `ogAlt` describes the image on every page.
+    - The locale layout no longer sets hreflang, so the noindex pages don't inherit the landing's.
+    - next-intl's `Link` header is off (`alternateLinks: false`): its x-default pointed to an address that redirects.
+    - The sitemap has `x-default`.
+  - **Docs:**
+    - `DEPLOYMENT.md`: Resend's return path is `rsend.askit.site`, and both `send` and `rsend` are needed; `ALLOWED_ORIGINS` lists `www`, as production has it; the consent box's key moved.
+    - `apps/web/README.md`: how Clerk's texts are put together.
+    - `/es/design-system`: its title, the card shadows («Típica», «Optimizada») and «Cuenta → Apariencia» in Spanish. Component names (Toast, Toggle) stay.
+  - **Tests:** web, 11 new, 258 in all: `publicPageMetadata` (the alternates, the home page, `og:locale` and a language it doesn't know) and `deepMerge`.
+  - **Checked** (local production build):
+    - **With curl:** canonical, hreflang, `og:locale` and the preview on `/en`, `/es`, `/es/privacy` and `/en/terms`; none on `/es/sign-in` and `/es/design-system`; no `Link` header with alternates; 10 `x-default` in the sitemap. `/en/does-not-exist` and `/es/no-existe` answer 404 with `lang`, title and text in the HTML. `/es/sign-up` carries «Verifica tu correo», «Estamos verificando tu solicitud» and the password hints in Spanish; `/en/sign-up`, Clerk's English.
+    - **In Carlos's Chrome:** the 404 in both languages, at 1440 and 390 px.
+  - **Not seen:** Clerk's Spanish screens drawn without a session. The extension no longer allows `127.0.0.1`, where the session cookie doesn't reach. The close's new-account sign-up shows them.
+  - **Cost:** sign-up's HTML goes from 45 to 59 KB raw with Askit's texts for Clerk (about 7 KB, twice with Cache Components); about 1 KB with brotli.
+  - **Size:** about 250 lines of code outside tests, plus the Clerk texts in both messages files.
+  - **Checks:** web: lint, type check, i18n (933 keys), Vitest (258 tests) and the build. The API didn't change.
+
+  Next: 7p (the texts Carlos approves: the policies and the live pricing). Follow-up: copy v88 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
