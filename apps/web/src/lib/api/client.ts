@@ -17,6 +17,13 @@ type PostData<P extends PostPath> = paths[P] extends { post: { responses: { 200:
     ? Data
     : never;
 
+type JsonPut<Body> = { put: { requestBody: { content: { "application/json": Body } } } };
+type PutPath = { [P in keyof paths]: paths[P] extends JsonPut<unknown> ? P : never }[keyof paths];
+type PutBody<P extends PutPath> = paths[P] extends JsonPut<infer Body> ? Body : never;
+type PutData<P extends PutPath> = paths[P] extends { put: { responses: { 200: JsonContent<infer Data> } } }
+  ? Data
+  : never;
+
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
 type GetData<P extends GetPath> = paths[P] extends JsonGet<infer Data> ? Data : never;
@@ -134,6 +141,22 @@ export async function apiPostAsOwner<P extends PostPath>(
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<PostData<P>, ApiError>;
+}
+
+// Replaces what a path holds with `body`, as the owner (the Assistant's form).
+export async function apiPutAsOwner<P extends PutPath>(
+  path: P,
+  body: PutBody<P>,
+  token: string,
+): Promise<Result<PutData<P>, ApiError>> {
+  const result = await send(path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<PutData<P>, ApiError>;
 }
 
 // Calls for a signed-in visitor (the demo): their Clerk session token, and

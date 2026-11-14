@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved) and v93 (8.1a done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done) and v94 (8.1b done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v93
-> **Last updated:** 2026-11-13
+> **Version:** v94
+> **Last updated:** 2026-11-14
 
 ---
 
@@ -974,7 +974,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What it delivers |
 |---|---|
 | **8.1a** ✅ | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
-| **8.1b** | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
+| **8.1b** ✅ | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
 | **8.1c** | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
 | **8.1d** | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
 
@@ -3061,6 +3061,42 @@ Prices are set after validating the scope with potential clients (they depend on
     - web: lint, type check, i18n (933 keys), Vitest (258 tests) and the build.
 
   Next: 8.1b (the Assistant section on the web). Follow-up: copy v92 and v93 to the Spanish plan.
+
+- **2026-11-14 (v94)** — Sub-phase 8.1b done, on the branch `feat/8.1-assistant`: the Assistant section on the web, as design 2d draws it, without the suggested questions (8.1c).
+  - **The page** (`/assistant`, now in the tabs and the bottom bar):
+    - three cards: the business's name; the greeting in both languages, the dashboard's first, each with its counter; and the contact channel, with each kind's hint;
+    - the preview: the greeting as it's typed (the owner's, the other language's with its amber note, or Askit's greeting with the name as typed), two sample questions, and the replies from `GET /assistant`, which change when the owner saves;
+    - one Save with its status line.
+  - **Where the preview and Save sit:**
+    - desktop: a column on the right that stays in view, with Save at its foot; the column never grows past the screen, and the preview scrolls inside it;
+    - tablet: a bar fixed at the bottom with the status, "Preview" and Save, and the preview in a bottom sheet like 2b's sources;
+    - mobile: the same actions inside the dashboard's bottom bar, above the sections, as one bar.
+  - **Checks:**
+    - one Zod schema, with the API's rules (lengths, hidden characters, each kind's value), says what to fix in the form and checks the server action's input again;
+    - errors show after a first try to save;
+    - a contact value the API still turns down (its email check is stricter) shows as that field's error.
+  - **Shared pieces:**
+    - `apiPutAsOwner`;
+    - `TextInput` and `Textarea` take a hint, which can warn with an amber dot, and the textarea a counter, through a new `FieldMessage`; the message sits outside the label, so a screen reader no longer reads it as the field's name;
+    - the bottom bar has a slot for a page's actions (`BOTTOM_BAR_ACTIONS_ID`);
+    - the `Toast` can sit above the bottom bar and those actions;
+    - the store and eye icons;
+    - the hint and the counter on `/design-system`.
+  - **Found and fixed:** the red ring of a field with an error never showed. `ring-inset` clashed with the `inset` color token, so the ring took the field's own gray, in the waitlist and "Paste text" since Phase 1. `inset-ring-*` draws it now, as decided in v92.
+  - **Decided while building:** the preview's sample texts come in both languages from the server, as written, so the browser fills in the name as it's typed (next-intl's `createTranslator`).
+  - **Size:** about 940 changed lines outside tests (the plan estimated 430), over the rule's ~600: the page, its two layouts below desktop and the shared pieces. Carlos kept it as one commit, as with 8.1a (2026-11-14).
+  - **Tests:** web, 55 new, 313 in all:
+    - the schema: what it sends, and each field's error;
+    - the helpers: text normalization, hidden characters, numbers, each kind's value, what counts as a change, the missing greeting and its fallback, initials, the API's errors;
+    - each kind's texts in both languages;
+    - the dashboard's paths and the client namespaces.
+  - **Checked in Carlos's Chrome** (migration 0009 run on Neon `dev`):
+    - the first visit, typing with the preview following it, the missing English greeting and its fallback, a number without its country code turned down with the red ring, and saving, after which the replies name La Terraza and end with the WhatsApp sentence;
+    - the preview in English, dark mode, and the dashboard in English;
+    - 834 px with its bar and sheet, and 390 px with the actions in the bottom bar, in a same-origin frame, since the window wouldn't resize.
+  - **Checks:** web: lint, type check, i18n (1009 keys), Vitest (313 tests) and the build. The API didn't change.
+
+  Next: 8.1c (the owner's suggested questions: API, then web). Follow-up: copy v92–v94 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

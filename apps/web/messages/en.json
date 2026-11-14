@@ -258,7 +258,10 @@
         "searchLabel": "Search conversations",
         "searchPlaceholder": "Search conversations…",
         "greetingLabel": "Greeting",
-        "greetingPlaceholder": "Hi! Ask me about the menu, hours or bookings."
+        "greetingPlaceholder": "Hi! Ask me about the menu, hours or bookings.",
+        "businessHint": "Until you add it, your assistant says “this business”.",
+        "greetingWarning": "Missing in Spanish: visitors in Spanish see the English greeting.",
+        "greetingCount": "{count} / {max}"
       },
       "upload": {
         "title": "Upload zone",
@@ -1339,6 +1342,113 @@
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
       "testNote": "Test chats don’t count toward your monthly questions."
+    }
+  },
+  "assistant": {
+    "metaTitle": "Assistant · Askit",
+    "title": "Assistant",
+    "loading": "Loading your assistant",
+    "loadError": "We couldn’t load your assistant’s settings. Try again in a moment.",
+    "retry": "Try again",
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "name": {
+      "title": "Business name",
+      "subtitle": "Your assistant uses it in its replies. It’s the same in English and Spanish.",
+      "placeholder": "Your business’s name",
+      "empty": "Until you add it, your assistant says “this business”."
+    },
+    "greeting": {
+      "title": "Greeting",
+      "subtitle": "The first message in your chat. If you leave it empty, Askit’s greeting is used.",
+      "count": "{count} / {max}",
+      "missing": {
+        "en": "Missing in English: visitors in English see the Spanish greeting.",
+        "es": "Missing in Spanish: visitors in Spanish see the English greeting."
+      }
+    },
+    "contact": {
+      "title": "Contact channel",
+      "subtitle": "When a question isn’t in your documents, your assistant suggests this channel. Never in off-topic replies.",
+      "kind": "Type",
+      "kinds": {
+        "none": {
+          "label": "None",
+          "hint": "Your assistant will only say it doesn’t have the answer."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "value": "WhatsApp number",
+          "placeholder": "+57 300 000 0000",
+          "hint": "With the country code, like +57. Customers will message you there.",
+          "missing": "Write the WhatsApp number, or choose None.",
+          "invalid": "Write it with + and the country code, like +57 300 000 0000."
+        },
+        "phone": {
+          "label": "Phone",
+          "value": "Phone number",
+          "placeholder": "+57 601 000 0000",
+          "hint": "With the country code, like +57. A landline or a mobile.",
+          "missing": "Write the phone number, or choose None.",
+          "invalid": "Write it with + and the country code, like +57 601 000 0000."
+        },
+        "email": {
+          "label": "Email",
+          "value": "Email address",
+          "placeholder": "hello@yourbusiness.com",
+          "hint": "Customers will write to you at this address.",
+          "missing": "Write the email address, or choose None.",
+          "invalid": "Check the address: it should look like hello@yourbusiness.com."
+        },
+        "url": {
+          "label": "Web page",
+          "value": "Web address",
+          "placeholder": "https://yourbusiness.com",
+          "hint": "The full address, starting with https://. For example, your contact page.",
+          "missing": "Write the page’s address, or choose None.",
+          "invalid": "Write the full address, starting with https://."
+        }
+      }
+    },
+    "errors": {
+      "tooLong": "Use at most {max} characters.",
+      "hiddenCharacters": "It has hidden characters. Type it instead of pasting it."
+    },
+    "preview": {
+      "title": "Preview",
+      "subtitle": "How your chat greets and what it says when it can’t answer",
+      "language": "Preview language",
+      "chat": "Preview chat",
+      "open": "Preview",
+      "close": "Close preview",
+      "unnamed": "Your business",
+      "defaultGreeting": "Askit’s greeting, until you write yours.",
+      "greetingFallback": {
+        "en": "There’s no English greeting, so the Spanish one shows.",
+        "es": "There’s no Spanish greeting, so the English one shows."
+      },
+      "notDocumented": "Not in your documents: it ends with your contact channel.",
+      "notDocumentedWithoutChannel": "Not in your documents. Add a contact channel so customers know where to ask.",
+      "offTopic": "Off topic: it names your business, never your channel.",
+      "savedReplies": "The replies use your saved settings: they change when you save."
+    },
+    "sample": {
+      "greeting": "Hi! I’m {business}’s assistant. How can I help you? I’ll show you where each answer comes from.",
+      "greetingUnnamed": "Hi! I’m this business’s assistant. How can I help you? I’ll show you where each answer comes from.",
+      "notDocumented": "Do you have parking?",
+      "offTopic": "When did the dinosaurs go extinct?"
+    },
+    "save": {
+      "save": "Save changes",
+      "saving": "Saving…",
+      "clean": "All changes are saved.",
+      "dirty": "You have unsaved changes.",
+      "errors": "{count, plural, one {Check the marked field.} other {Check the # marked fields.}}",
+      "saved": "Changes saved.",
+      "failed": "We couldn’t save your changes. Try again in a moment.",
+      "signedOut": "Your session has ended. Reload the page and sign in again."
     }
   },
   "demo": {

@@ -441,6 +441,18 @@ export default function DesignSystemPage({
               placeholder={t("components.inputs.greetingPlaceholder")}
               rows={3}
             />
+            <TextInput
+              label={t("components.inputs.businessLabel")}
+              hint={t("components.inputs.businessHint")}
+            />
+            <Textarea
+              label={t("components.inputs.greetingLabel")}
+              placeholder={t("components.inputs.greetingPlaceholder")}
+              rows={3}
+              hint={t("components.inputs.greetingWarning")}
+              warning
+              counter={t("components.inputs.greetingCount", { count: 0, max: 300 })}
+            />
           </Demo>
 
           <Demo title={t("components.upload.title")} spec={t("components.upload.spec")}>
