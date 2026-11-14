@@ -1,6 +1,6 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done) and v98 (8.1d done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done) and v99 (8.1 closed in production) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
@@ -847,7 +847,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Delivery | What reaches production | Design | Sub-phases | Migration |
 |---|---|---|---|---|
-| **8.1** Assistant | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
+| **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
 | **8.2** Public link | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
 | **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 9 | 0011 |
 | **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
@@ -3236,6 +3236,37 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (1038 keys), Vitest (330 tests) and the build, which no longer logs a missing message. The API didn't change.
 
   Next: the merge of 8.1 (`TEST_QUESTIONS_PER_DAY=10` already set in Railway on 2026-11-14; the paid plan stays on 2026-12-01), then the production checks and the close entry. Follow-up: copy v92–v98 to the Spanish plan.
+
+- **2026-11-14 (v99)** — Delivery 8.1 (Assistant) closed in production.
+  - **Before the merge,** checked in the browser against the local web and API, Neon `dev`, with the real limit of 10:
+    - the Assistant: a new name updates the preview as it's typed, the replies and the header chip once saved, without a reload;
+    - the missing English greeting and questions flagged, with the preview's fallback;
+    - Test my bot: the off-topic reply and hint name the business, an undocumented question ends with the WhatsApp sentence, the counter goes from 10 to 1 with the amber dot from 3, and the 10th question brings the limit card;
+    - both languages, light and dark, at 390, 834 and 1440 px;
+    - the business's name was set back to La Terraza afterwards.
+  - **The release:**
+    - `TEST_QUESTIONS_PER_DAY=10` set in Railway's `askit` service before the merge, by Claude through Carlos's dashboard session (Railway's connector only sees another project). Railway redeployed the old code with it, and `/health` stayed at 200;
+    - then the merge of `feat/8.1-assistant` into `main`. Railway's pre-deploy ran migration 0009 on Neon `main`, and Vercel built `main`;
+    - Railway stays on its trial: Carlos moves it to a paid plan on 2026-12-01, three days before it ends.
+  - **La Terraza's admin** in production is the Clerk account that owns the business marked `la-terraza` (looked up read-only on Neon `main` and in Clerk's production instance, with Carlos's approval). Carlos signed in with it and saved the name «La Terraza», with no contact channel.
+  - **Checked in production** (read-only, apart from one demo question):
+    - the API: `/health` 200; `openapi.json` lists `/assistant` and `/chat/test/quota`; `GET /assistant` without a session gives 401; the web at `/es` 200;
+    - the demo's off-topic reply: «Solo puedo responder con la información de La Terraza…», with its hint; La Terraza's account has 9 of today's 10 demo questions left;
+    - Test my bot with La Terraza's account: «Te quedan 10 de 10 preguntas de prueba hoy», the four suggestions and the chip «LT La Terraza», at 1440 and 834 px;
+    - the Assistant at 390 px in dark mode, with the saved name and the save bar;
+    - Sentry: no unresolved issues in the last 24 hours.
+  - **Not checked in production:**
+    - the 11th test question, which would spend the day's ten (checked locally);
+    - a non-owner account landing in the demo (since 7g; Carlos can sign in with his third account);
+    - Carlos's own business.
+  - **Follow-ups:**
+    - the section tabs from 1024 to about 1136 px (v98), for Carlos to decide by 2f at the latest;
+    - Test my bot's header at 320 px (since 5d1);
+    - Polar's seller account and a sandbox organization for 8.4, if not applied for yet;
+    - Railway's paid plan on 2026-12-01;
+    - copy v92–v99 to the Spanish plan.
+
+  Next: 8.2 (public link): its kick-off and design 2e, before any code.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
