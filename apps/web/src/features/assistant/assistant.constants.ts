@@ -20,3 +20,11 @@ export const CONTACT_INPUT_TYPES = {
 // A number: "+", then 8 to 15 digits in all (E.164), as the API asks.
 export const PHONE_MIN_DIGITS = 8;
 export const PHONE_MAX_DIGITS = 15;
+
+// The owner's suggested questions: four slots, each short enough for a pill,
+// like Askit's (suggestions/constants.py).
+export const SUGGESTION_SLOTS = 4;
+export const QUESTION_MAX_CHARS = 80;
+export const SUGGESTION_MODES = ["askit", "own"] as const;
+// Askit's suggestions may be written by the model first: a few seconds.
+export const GENERATED_QUESTIONS_TIMEOUT_MS = 30_000;

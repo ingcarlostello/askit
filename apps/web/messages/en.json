@@ -1416,6 +1416,25 @@
       "tooLong": "Use at most {max} characters.",
       "hiddenCharacters": "It has hidden characters. Type it instead of pasting it."
     },
+    "suggestions": {
+      "title": "Suggested questions",
+      "subtitleAskit": "Askit proposes them from your documents and updates them when your documents change.",
+      "subtitleOwn": "Yours replace Askit’s and stay even if your documents change. Empty slots aren’t shown.",
+      "fromAskit": "Askit’s suggestions, from your documents",
+      "writeOwn": "Write your own",
+      "useAskit": "Use Askit’s suggestions",
+      "question": "Question {number}",
+      "missing": {
+        "en": "Missing in English: visitors in English see it in Spanish.",
+        "es": "Missing in Spanish: visitors in Spanish see it in English."
+      },
+      "repeated": "Questions {first} and {second} read the same. Change one.",
+      "noDocuments": "Askit suggests questions once one of your documents is ready.",
+      "noDocumentsDetail": "Meanwhile, you can write your own.",
+      "goToDocuments": "Go to Documents",
+      "loadError": "Askit’s suggestions couldn’t load. You can still write your own.",
+      "loading": "Loading Askit’s suggestions"
+    },
     "preview": {
       "title": "Preview",
       "subtitle": "How your chat greets and what it says when it can’t answer",
@@ -1432,7 +1451,11 @@
       "notDocumented": "Not in your documents: it ends with your contact channel.",
       "notDocumentedWithoutChannel": "Not in your documents. Add a contact channel so customers know where to ask.",
       "offTopic": "Off topic: it names your business, never your channel.",
-      "savedReplies": "The replies use your saved settings: they change when you save."
+      "savedReplies": "The replies use your saved settings: they change when you save.",
+      "questionsFallback": {
+        "en": "Questions with no English version show in Spanish.",
+        "es": "Questions with no Spanish version show in English."
+      }
     },
     "sample": {
       "greeting": "Hi! I’m {business}’s assistant. How can I help you? I’ll show you where each answer comes from.",

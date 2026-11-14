@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done) and v95 (8.1c's API done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done) and v96 (8.1c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v95
+> **Version:** v96
 > **Last updated:** 2026-11-14
 
 ---
@@ -975,7 +975,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|
 | **8.1a** ✅ | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
 | **8.1b** ✅ | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
-| **8.1c** | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
+| **8.1c** ✅ | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
 | **8.1d** | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
 
 - **Decided (2026-11-13):**
@@ -3123,6 +3123,37 @@ Prices are set after validating the scope with potential clients (they depend on
     - web, for the new types: lint, type check, i18n (1009 keys), Vitest (313 tests) and the build.
 
   Next: 8.1c's web (the suggested-questions editor and the preview's pills). Follow-up: copy v92–v95 to the Spanish plan.
+
+- **2026-11-14 (v96)** — Sub-phase 8.1c done, on the branch `feat/8.1-assistant`: the suggested-questions editor on the web, as design 2d draws it.
+  - **The card:**
+    - Askit's suggestions, read-only, in both languages, under "Askit's suggestions, from your documents", or the owner's four slots in English and Spanish;
+    - "Write your own" starts from Askit's four when the slots are empty, and "Use Askit's suggestions" goes back without losing what was typed;
+    - each slot flags a missing language, and after a first try to save, a question that repeats another names both;
+    - without Askit's suggestions (no ready document) the card sends the owner to Documents, and if they can't load it says the owner can still write theirs.
+  - **The preview's pills:** the owner's as they're typed, in the language picked or else the other one, with a note when one falls back; or Askit's.
+  - **What's sent:** Askit's as `null`, the owner's without their empty slots, and `[]` when all of them are empty. The schema checks the slots with the API's rules (length, hidden characters, repeated questions) only while the owner writes their own.
+  - **Askit's suggestions** (`GET /suggested-questions/generated`, 30 s) aren't awaited by the page. Only their list and pills wait for them, under Suspense, and saving doesn't load them again.
+  - **Shared pieces:**
+    - `TextInput` can show its label on mobile only, where the slots stack;
+    - `SuggestedQuestions` can line its pills up at the start.
+  - **Tests:** web, 10 new, 323 in all:
+    - the slots from what's saved, what's sent, and "Write your own";
+    - the repeated and too-long questions;
+    - the preview's questions and fallback;
+    - the missing language;
+    - what counts as a change;
+    - the schema's `null`, `[]` and repeats.
+  - **Checked in Carlos's Chrome** (desktop, 390 px and dark):
+    - Askit's set and "Write your own";
+    - a missing English version flagged;
+    - a repeated question turned down with both its fields ringed;
+    - saving;
+    - the English preview's fallback note;
+    - Test my bot showing the owner's questions.
+  - **Size:** about 390 changed lines outside tests.
+  - **Checks:** web: lint, type check, i18n (1026 keys), Vitest (323 tests) and the build. The API didn't change.
+
+  Next: 8.1d (Test my bot's 10 questions a day: API, then web). Follow-up: copy v92–v96 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

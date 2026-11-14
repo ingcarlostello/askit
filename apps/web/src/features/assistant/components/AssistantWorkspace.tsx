@@ -7,20 +7,39 @@ import { appIcons, Button, Card, IconButton, Toast } from "@/components/ui";
 import { BOTTOM_BAR_ACTIONS_ID } from "@/features/dashboard/dashboard.constants";
 import { cx } from "@/lib/cx";
 import { saveAssistantAction } from "../actions/save-assistant.action";
-import { isDirty, normalizeText, toForm, withContactKind } from "../assistant.helpers";
+import { isDirty, normalizeText, questionErrors, toForm, withContactKind } from "../assistant.helpers";
 import { assistantFormSchema, fieldErrorsOf } from "../assistant.schemas";
-import type { Assistant, AssistantForm as Form, FieldErrors, Locale, PreviewSamples, SaveError } from "../assistant.types";
+import type {
+  Assistant,
+  AssistantForm as Form,
+  FieldErrors,
+  GeneratedQuestion,
+  Locale,
+  PreviewSamples,
+  SaveError,
+} from "../assistant.types";
 import { AssistantColumns } from "./AssistantColumns";
 import { AssistantForm } from "./AssistantForm";
 import { AssistantPreview, defaultGreeting } from "./AssistantPreview";
+import { SuggestionsCard } from "./SuggestionsCard";
 
 type Status = "clean" | "dirty" | "errors" | "saving";
+
+type AssistantWorkspaceProps = {
+  saved: Assistant;
+  samples: PreviewSamples;
+  // Askit's own suggestions, awaited only where they show.
+  generated: Promise<GeneratedQuestion[] | null>;
+};
 
 // The Assistant's form, its preview and one Save for everything (design 2d).
 // Errors show after a first try to save. Below desktop the status, "Preview"
 // and Save stay at the bottom of the screen, and the preview opens in a sheet.
-export function AssistantWorkspace({ saved: initial, samples }: { saved: Assistant; samples: PreviewSamples }) {
+export function AssistantWorkspace({ saved: initial, samples, generated: firstGenerated }: AssistantWorkspaceProps) {
   const t = useTranslations("assistant");
+  // Saving refreshes the page, which asks for Askit's again; they don't change
+  // with the Assistant, so the first answer stays and nothing reloads.
+  const [generated] = useState(firstGenerated);
   const dashboardLocale: Locale = useLocale() === "es" ? "es" : "en";
   const [saved, setSaved] = useState(initial);
   const [form, setForm] = useState(() => toForm(initial));
@@ -41,7 +60,8 @@ export function AssistantWorkspace({ saved: initial, samples }: { saved: Assista
   const parsed = assistantFormSchema.safeParse(form);
   const errors: FieldErrors = hasTried ? (parsed.success ? {} : fieldErrorsOf(parsed.error.issues)) : {};
   if (isContactRejected) errors.contact ??= "invalid";
-  const errorCount = Object.keys(errors).length;
+  const slotErrors = hasTried && form.suggestions.mode === "own" ? questionErrors(form.suggestions.slots) : [];
+  const errorCount = Object.keys(errors).length + slotErrors.filter(Boolean).length;
   const status: Status = isSaving
     ? "saving"
     : errorCount > 0
@@ -81,6 +101,7 @@ export function AssistantWorkspace({ saved: initial, samples }: { saved: Assista
       form={form}
       saved={saved}
       samples={samples}
+      generated={generated}
       locale={previewLocale}
       onLocaleChange={setPreviewLocale}
       titleId={titleId}
@@ -105,13 +126,21 @@ export function AssistantWorkspace({ saved: initial, samples }: { saved: Assista
     <>
       <AssistantColumns
         form={
-          <AssistantForm
-            form={form}
-            errors={errors}
-            defaultGreetings={defaultGreetings}
-            onChange={change}
-            onKindChange={(kind) => change({ contact: withContactKind(form.contact, kind) })}
-          />
+          <>
+            <AssistantForm
+              form={form}
+              errors={errors}
+              defaultGreetings={defaultGreetings}
+              onChange={change}
+              onKindChange={(kind) => change({ contact: withContactKind(form.contact, kind) })}
+            />
+            <SuggestionsCard
+              suggestions={form.suggestions}
+              generated={generated}
+              errors={slotErrors}
+              onChange={(suggestions) => change({ suggestions })}
+            />
+          </>
         }
         preview={
           <>

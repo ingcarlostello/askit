@@ -7,14 +7,27 @@ export type AssistantInput = components["schemas"]["AssistantIn"];
 export type ContactKind = components["schemas"]["ContactKind"];
 export type Locale = components["schemas"]["Locale"];
 
-// The form as the owner edits it: every text as typed, and "none" for no channel.
+// Askit's own suggestions, in both languages (GET /suggested-questions/generated).
+export type GeneratedQuestion = components["schemas"]["SuggestedQuestion"];
+
+// The form as the owner edits it: every text as typed, "none" for no channel,
+// and Askit's suggestions or four slots of the owner's own (8.1c).
 export type ContactChoice = (typeof CONTACT_CHOICES)[number];
+export type QuestionSlot = { en: string; es: string };
+export type SuggestionsForm = { mode: "askit" | "own"; slots: QuestionSlot[] };
 export type AssistantForm = {
   name: string;
   greeting_en: string;
   greeting_es: string;
   contact: { kind: ContactChoice; value: string };
+  suggestions: SuggestionsForm;
 };
+
+// Why one of the owner's questions can't be saved; `first` is the number of
+// the question it repeats.
+export type QuestionError =
+  | { reason: "tooLong" | "hiddenCharacters" }
+  | { reason: "repeated"; first: number };
 
 // A field as the API names it in a 422, and why it can't be saved: a key under
 // assistant.errors, or under the kind's own messages for the contact channel.

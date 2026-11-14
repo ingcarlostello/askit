@@ -1,7 +1,25 @@
 import { z } from "zod";
 import type { ApiError } from "@/lib/api/errors";
-import { CONTACT_VALUE_MAX_CHARS, PHONE_MAX_DIGITS, PHONE_MIN_DIGITS } from "./assistant.constants";
-import type { Assistant, AssistantForm, ContactChoice, ContactKind, FieldError, Locale, SaveError } from "./assistant.types";
+import {
+  CONTACT_VALUE_MAX_CHARS,
+  PHONE_MAX_DIGITS,
+  PHONE_MIN_DIGITS,
+  QUESTION_MAX_CHARS,
+  SUGGESTION_SLOTS,
+} from "./assistant.constants";
+import type {
+  Assistant,
+  AssistantForm,
+  ContactChoice,
+  ContactKind,
+  FieldError,
+  GeneratedQuestion,
+  Locale,
+  QuestionError,
+  QuestionSlot,
+  SaveError,
+  SuggestionsForm,
+} from "./assistant.types";
 
 // Characters that can hide text or change how it reads, as the API rejects
 // them: control and format characters, surrogates, line and paragraph
@@ -53,24 +71,91 @@ export function withContactKind(contact: AssistantForm["contact"], kind: Contact
   return { kind, value: isNumber(kind) && isNumber(contact.kind) ? contact.value : "" };
 }
 
+// Four slots, the questions first and the rest empty.
+function toSlots(questions: readonly { en?: string | null; es?: string | null }[]): QuestionSlot[] {
+  const slots = questions.slice(0, SUGGESTION_SLOTS).map(({ en, es }) => ({ en: en ?? "", es: es ?? "" }));
+  return [...slots, ...Array.from({ length: SUGGESTION_SLOTS - slots.length }, () => ({ en: "", es: "" }))];
+}
+
 export function toForm(assistant: Assistant): AssistantForm {
+  const owner = assistant.suggested_questions;
   return {
     name: assistant.name ?? "",
     greeting_en: assistant.greeting_en ?? "",
     greeting_es: assistant.greeting_es ?? "",
     contact: { kind: assistant.contact?.kind ?? "none", value: assistant.contact?.value ?? "" },
+    suggestions: owner === null ? { mode: "askit", slots: toSlots([]) } : { mode: "own", slots: toSlots(owner) },
   };
+}
+
+// The owner's questions as the API takes them: trimmed, a missing language as
+// null, and the empty slots left out.
+export function toOwnerQuestions(slots: readonly QuestionSlot[]): { en: string | null; es: string | null }[] {
+  return slots
+    .map(({ en, es }) => ({ en: normalizeText(en) || null, es: normalizeText(es) || null }))
+    .filter(({ en, es }) => en !== null || es !== null);
+}
+
+// "Write your own" starts from Askit's suggestions, unless the slots already
+// hold questions of the owner's.
+export function withOwnQuestions(suggestions: SuggestionsForm, askits: readonly GeneratedQuestion[] | null): SuggestionsForm {
+  const isEmpty = toOwnerQuestions(suggestions.slots).length === 0;
+  return { mode: "own", slots: isEmpty && askits ? toSlots(askits) : suggestions.slots };
+}
+
+// Why each slot can't be saved, as the API checks them: too long, a hidden
+// character, or reading the same as an earlier one once a missing language
+// takes the other's text, as a visitor would see it.
+export function questionErrors(slots: readonly QuestionSlot[]): (QuestionError | null)[] {
+  const seen: Record<Locale, Map<string, number>> = { en: new Map(), es: new Map() };
+  return slots.map(({ en, es }, index) => {
+    const texts = [normalizeText(en), normalizeText(es)];
+    if (texts.some((text) => text.length > QUESTION_MAX_CHARS)) return { reason: "tooLong" };
+    if (texts.some((text) => hasHiddenCharacters(text, false))) return { reason: "hiddenCharacters" };
+    if (!texts[0] && !texts[1]) return null;
+    for (const [locale, text] of [["en", texts[0] || texts[1]], ["es", texts[1] || texts[0]]] as const) {
+      const first = seen[locale].get(text.toLowerCase());
+      if (first !== undefined) return { reason: "repeated", first };
+    }
+    seen.en.set((texts[0] || texts[1]).toLowerCase(), index + 1);
+    seen.es.set((texts[1] || texts[0]).toLowerCase(), index + 1);
+    return null;
+  });
+}
+
+// The questions a visitor in `locale` sees: the owner's, in that language or
+// else the other, or Askit's.
+export function previewQuestions(
+  suggestions: SuggestionsForm,
+  askits: readonly GeneratedQuestion[] | null,
+  locale: Locale,
+): { questions: string[]; hasFallback: boolean } {
+  if (suggestions.mode === "askit") return { questions: (askits ?? []).map((question) => question[locale]), hasFallback: false };
+  const other = locale === "en" ? "es" : "en";
+  const owner = toOwnerQuestions(suggestions.slots);
+  return {
+    questions: [...new Set(owner.map((question) => question[locale] ?? question[other] ?? ""))],
+    hasFallback: owner.some((question) => question[locale] === null),
+  };
+}
+
+// The language a text lacks while the other one is written.
+export function missingLanguage({ en, es }: QuestionSlot): Locale | null {
+  const hasEn = Boolean(normalizeText(en));
+  const hasEs = Boolean(normalizeText(es));
+  return hasEn === hasEs ? null : hasEn ? "es" : "en";
 }
 
 // Whether saving would change anything: the texts compared as the API stores them.
 export function isDirty(form: AssistantForm, saved: AssistantForm): boolean {
-  const comparable = ({ name, greeting_en, greeting_es, contact }: AssistantForm) =>
+  const comparable = ({ name, greeting_en, greeting_es, contact, suggestions }: AssistantForm) =>
     JSON.stringify([
       normalizeText(name),
       normalizeText(greeting_en),
       normalizeText(greeting_es),
       contact.kind,
       contact.kind === "none" ? "" : normalizeText(contact.value),
+      suggestions.mode === "askit" ? null : toOwnerQuestions(suggestions.slots),
     ]);
   return comparable(form) !== comparable(saved);
 }
@@ -78,11 +163,7 @@ export function isDirty(form: AssistantForm, saved: AssistantForm): boolean {
 // The language whose greeting is empty while the other one is written: its
 // visitors see the other's (plan, 5.6).
 export function missingGreeting(form: AssistantForm): Locale | null {
-  const en = normalizeText(form.greeting_en);
-  const es = normalizeText(form.greeting_es);
-  if (en && !es) return "es";
-  if (es && !en) return "en";
-  return null;
+  return missingLanguage({ en: form.greeting_en, es: form.greeting_es });
 }
 
 // The greeting a visitor in `locale` gets: theirs, the other language's, or

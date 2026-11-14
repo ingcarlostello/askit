@@ -1,17 +1,25 @@
 "use client";
 
 import { createTranslator, useLocale, useTranslations } from "next-intl";
-import { useMemo, type ReactNode } from "react";
-import { appIcons, BotBubble, CustomerBubble, SegmentedControl } from "@/components/ui";
+import { Suspense, use, useMemo, type ReactNode } from "react";
+import { appIcons, BotBubble, CustomerBubble, SegmentedControl, SuggestedQuestions } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { greetingFor, initialsOf, normalizeText } from "../assistant.helpers";
-import type { Assistant, AssistantForm, Locale, PreviewSamples } from "../assistant.types";
+import { greetingFor, initialsOf, normalizeText, previewQuestions } from "../assistant.helpers";
+import type {
+  Assistant,
+  AssistantForm,
+  GeneratedQuestion,
+  Locale,
+  PreviewSamples,
+  SuggestionsForm,
+} from "../assistant.types";
 import { SectionTitle } from "./SectionTitle";
 
 type AssistantPreviewProps = {
   form: AssistantForm;
   saved: Assistant;
   samples: PreviewSamples;
+  generated: Promise<GeneratedQuestion[] | null>;
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
   titleId: string;
@@ -25,19 +33,48 @@ export function defaultGreeting(samples: PreviewSamples, locale: Locale, name: s
   return name ? sample("greeting", { business: name }) : sample("greetingUnnamed");
 }
 
-function Note({ tone, children }: { tone: "warning" | "neutral"; children: ReactNode }) {
+function Note({ tone, lang, children }: { tone: "warning" | "neutral"; lang?: string; children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 text-label">
+    <p lang={lang} className="flex items-start gap-2 text-label">
       <span aria-hidden className={cx("mt-1.25 size-2 shrink-0 rounded-full", tone === "warning" ? "bg-warning" : "bg-neutral")} />
       {children}
     </p>
   );
 }
 
+type PreviewQuestionsProps = {
+  suggestions: SuggestionsForm;
+  generated: Promise<GeneratedQuestion[] | null>;
+  locale: Locale;
+};
+
+// The suggested questions as pills: the owner's as typed, or Askit's once
+// they've loaded.
+function PreviewQuestions({ suggestions, generated, locale }: PreviewQuestionsProps) {
+  const t = useTranslations("assistant");
+  const dashboardLocale = useLocale();
+  // Only Askit's wait: the owner's show as they're typed.
+  const askits = suggestions.mode === "askit" ? use(generated) : null;
+  const { questions, hasFallback } = previewQuestions(suggestions, askits, locale);
+  if (questions.length === 0) return null;
+
+  return (
+    <>
+      <SuggestedQuestions label={t("suggestions.title")} questions={questions} layout="wrap" align="start" />
+      {hasFallback && (
+        <Note tone="warning" lang={dashboardLocale}>
+          {t(`preview.questionsFallback.${locale}`)}
+        </Note>
+      )}
+    </>
+  );
+}
+
 // How the chat greets a visitor in the language picked, and what it says when
-// it can't answer (design 2d). The greeting follows the form as it's typed;
-// the replies come from the API, as saved.
-export function AssistantPreview({ form, saved, samples, locale, onLocaleChange, titleId, action }: AssistantPreviewProps) {
+// it can't answer (design 2d). The greeting and the suggested questions follow
+// the form as it's typed; the replies come from the API, as saved.
+export function AssistantPreview(props: AssistantPreviewProps) {
+  const { form, saved, samples, generated, locale, onLocaleChange, titleId, action } = props;
   const t = useTranslations("assistant");
   const dashboardLocale = useLocale();
   const sample = useMemo(() => createTranslator({ locale, messages: samples[locale] }), [locale, samples]);
@@ -78,6 +115,9 @@ export function AssistantPreview({ form, saved, samples, locale, onLocaleChange,
           {greeting.isFallback && <Note tone="warning">{t(`preview.greetingFallback.${locale}`)}</Note>}
           {greeting.text === null && <p className="text-caption text-fg-muted">{t("preview.defaultGreeting")}</p>}
         </div>
+        <Suspense fallback={null}>
+          <PreviewQuestions suggestions={form.suggestions} generated={generated} locale={locale} />
+        </Suspense>
         <CustomerBubble>{sample("notDocumented")}</CustomerBubble>
         <BotBubble onGray tone="refusal">{replies.not_documented}</BotBubble>
         <div lang={dashboardLocale} className="contents">

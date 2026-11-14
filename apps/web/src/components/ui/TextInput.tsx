@@ -4,8 +4,8 @@ import { FieldMessage } from "./FieldMessage";
 
 type TextInputProps = Omit<ComponentProps<"input">, "size"> & {
   label: string;
-  /** Keeps the label for screen readers only. */
-  hideLabel?: boolean;
+  /** Keeps the label for screen readers only; "fromTablet" shows it on mobile only. */
+  hideLabel?: boolean | "fromTablet";
   /** White field when the input sits on a lime card. */
   onLime?: boolean;
   /** Already translated message shown under the field. */
@@ -34,7 +34,15 @@ export function TextInput({
   return (
     <div className={cx("flex flex-col gap-2", className)}>
       <label className="flex flex-col gap-2">
-        <span className={cx("text-label", hideLabel && "sr-only")}>{label}</span>
+        <span
+          className={cx(
+            "text-label",
+            hideLabel === true && "sr-only",
+            hideLabel === "fromTablet" && "sm:sr-only",
+          )}
+        >
+          {label}
+        </span>
         <input
           type={type}
           aria-invalid={error ? true : undefined}

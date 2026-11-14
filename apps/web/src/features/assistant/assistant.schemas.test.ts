@@ -7,6 +7,7 @@ const FORM: AssistantForm = {
   greeting_en: "Hi! Ask me about the menu.",
   greeting_es: "¡Hola! Pregúntame por la carta.",
   contact: { kind: "whatsapp", value: "+57 300 000 0000" },
+  suggestions: { mode: "askit", slots: [] },
 };
 
 function errorsOf(form: AssistantForm): FieldErrors {
@@ -23,7 +24,13 @@ describe("assistantFormSchema", () => {
       contact: { kind: "none", value: "leftover" },
     });
 
-    expect(parsed).toEqual({ name: "La Terraza", greeting_en: null, greeting_es: FORM.greeting_es, contact: null });
+    expect(parsed).toEqual({
+      name: "La Terraza",
+      greeting_en: null,
+      greeting_es: FORM.greeting_es,
+      contact: null,
+      suggested_questions: null,
+    });
   });
 
   it("keeps the channel's value as typed, trimmed", () => {
@@ -49,5 +56,32 @@ describe("assistantFormSchema", () => {
 
   it("allows a greeting on several lines", () => {
     expect(errorsOf({ ...FORM, greeting_es: "¡Hola!\nPregúntame por la carta." })).toEqual({});
+  });
+});
+
+describe("the suggested questions in the form", () => {
+  const slots = (...pairs: [string, string][]) => pairs.map(([en, es]) => ({ en, es }));
+
+  it("send Askit's as null, and the owner's without their empty slots", () => {
+    const askits = assistantFormSchema.parse(FORM);
+    const own = assistantFormSchema.parse({
+      ...FORM,
+      suggestions: { mode: "own", slots: slots([" Hours? ", ""], ["", ""], ["", "¿Música?"]) },
+    });
+    const none = assistantFormSchema.parse({ ...FORM, suggestions: { mode: "own", slots: slots(["", ""]) } });
+
+    expect(askits.suggested_questions).toBeNull();
+    expect(own.suggested_questions).toEqual([
+      { en: "Hours?", es: null },
+      { en: null, es: "¿Música?" },
+    ]);
+    expect(none.suggested_questions).toEqual([]);
+  });
+
+  it("turn down two that read the same, but not while Askit's are used", () => {
+    const repeated = slots(["¿Horario?", ""], ["", "¿horario?"]);
+
+    expect(assistantFormSchema.safeParse({ ...FORM, suggestions: { mode: "own", slots: repeated } }).success).toBe(false);
+    expect(assistantFormSchema.safeParse({ ...FORM, suggestions: { mode: "askit", slots: repeated } }).success).toBe(true);
   });
 });
