@@ -4,6 +4,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askit_api.assistant.service import AssistantService
 from askit_api.chat.answering import AnswerService, answer_config_from
 from askit_api.chat.router import get_llm_provider
 from askit_api.conversations.service import ConversationsService
@@ -49,7 +50,13 @@ def get_demo_service(
 ) -> DemoService:
     return DemoService(
         session,
-        AnswerService(session, embeddings, llm, answer_config_from(settings)),
+        AnswerService(
+            session,
+            embeddings,
+            llm,
+            answer_config_from(settings),
+            voices=AssistantService(session),
+        ),
         ConversationsService(session),
         rate_limiter=rate_limiter,
         questions_per_day=settings.demo_questions_per_day,

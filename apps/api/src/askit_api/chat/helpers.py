@@ -10,11 +10,14 @@ from typing import Final, Literal
 
 from askit_api.chat.constants import (
     ACCENTED_VOWELS,
+    CONTACT_SENTENCES,
     ENGLISH_WORDS,
     OFF_TOPIC_REFUSALS,
     REFUSALS,
     SPANISH_MARKS,
     SPANISH_WORDS,
+    UNNAMED_BUSINESS,
+    ContactKind,
 )
 from askit_api.chat.schemas import ModelAnswer
 from askit_api.conversations.constants import OFF_TOPIC_REASONS
@@ -41,6 +44,23 @@ class CheckedAnswer:
     # The quote of each cited passage, by its index in the retrieved list;
     # None when the model's quote isn't in the passage.
     quotes: dict[int, str | None]
+
+
+@dataclass(frozen=True)
+class ContactChannel:
+    kind: ContactKind
+    # As the owner wrote it: a number, an email address or a web address.
+    value: str
+
+
+@dataclass(frozen=True)
+class ReplyVoice:
+    """What the fixed replies say about the business (design 2d): its name, and
+    the channel a refusal for what isn't documented points to. Without them,
+    the replies say "this business" and point nowhere."""
+
+    business_name: str | None = None
+    contact: ContactChannel | None = None
 
 
 def describe_location(location: Mapping[str, object]) -> str:
@@ -131,8 +151,24 @@ def detect_language(question: str, fallback: Locale) -> Locale:
     return "es" if spanish > english else "en"
 
 
-def refusal_text(locale: Locale, question: str, reason: RefusalReason) -> str:
+def refusal_text(locale: Locale, question: str, reason: RefusalReason, *, voice: ReplyVoice) -> str:
     """One of the variants for this kind of refusal, so it doesn't always sound
-    the same; the same question always gets the same one."""
-    variants = (OFF_TOPIC_REFUSALS if reason in OFF_TOPIC_REASONS else REFUSALS)[locale]
-    return variants[zlib.crc32(question.encode()) % len(variants)]
+    the same; the same question always gets the same one. It takes the
+    business's voice (voiced_refusal)."""
+    is_off_topic = reason in OFF_TOPIC_REASONS
+    variants = (OFF_TOPIC_REFUSALS if is_off_topic else REFUSALS)[locale]
+    refusal = variants[zlib.crc32(question.encode()) % len(variants)]
+    return voiced_refusal(refusal, locale, is_off_topic=is_off_topic, voice=voice)
+
+
+def voiced_refusal(refusal: str, locale: Locale, *, is_off_topic: bool, voice: ReplyVoice) -> str:
+    """A refusal with the business's voice (plan, section 6): an off-topic one
+    names the business, and one for what isn't documented ends with the
+    business's contact channel, when it has one."""
+    business = voice.business_name or UNNAMED_BUSINESS[locale]
+    if is_off_topic:
+        return refusal.format(business=business)
+    if voice.contact is None:
+        return refusal
+    sentence = CONTACT_SENTENCES[locale][voice.contact.kind]
+    return f"{refusal} {sentence.format(business=business, channel=voice.contact.value)}"

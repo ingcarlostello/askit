@@ -3,6 +3,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askit_api.assistant.service import AssistantService
 from askit_api.businesses.dependencies import DASHBOARD_ERRORS, get_current_business
 from askit_api.businesses.models import Business
 from askit_api.chat.answering import AnswerService, answer_config_from
@@ -37,7 +38,9 @@ def get_test_chat_service(
     llm: Annotated[LlmProvider, Depends(get_llm_provider)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TestChatService:
-    answers = AnswerService(session, embeddings, llm, answer_config_from(settings))
+    answers = AnswerService(
+        session, embeddings, llm, answer_config_from(settings), voices=AssistantService(session)
+    )
     return TestChatService(answers, ConversationsService(session))
 
 
@@ -50,8 +53,9 @@ async def ask_test_question(
     body: TestQuestionRequest, business: CurrentBusiness, service: Service
 ) -> TestAnswerOut:
     """Test my bot: the owner asks the way a customer would. The answer cites
-    the business's passages, or is the fixed refusal; every passage the search
-    found comes with its relevance. The question is stored in its test
+    the business's passages, or is the fixed refusal, with the business's name
+    and contact channel from the Assistant; every passage the search found
+    comes with its relevance. The question is stored in its test
     conversation, a new one without `conversation_id`. A test question counts
     toward no limit."""
     return await service.answer(business.id, body)

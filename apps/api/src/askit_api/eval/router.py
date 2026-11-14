@@ -7,6 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askit_api.assistant.service import AssistantService
 from askit_api.core.config import Settings, get_settings
 from askit_api.core.db import get_session
 from askit_api.core.security import require_internal_caller
@@ -38,6 +39,7 @@ def get_eval_service(
         session,
         embeddings,
         llm_for,
+        voices=AssistantService(session),
         default_model=settings.deepseek_model,
         default_threshold=settings.similarity_threshold,
     )

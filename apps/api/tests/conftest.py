@@ -269,7 +269,8 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
         await connection.execute(
             text(
                 "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
-                " suggested_questions, demo_question_counts"
+                " suggested_questions, demo_question_counts, assistant_settings,"
+                " test_question_counts"
             )
         )
     yield engine

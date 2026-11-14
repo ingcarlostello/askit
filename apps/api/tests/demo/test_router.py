@@ -190,6 +190,28 @@ async def test_a_refusal_counts_like_an_answer(
 
 
 @pytest.mark.usefixtures("terraza", "clock")
+async def test_the_off_topic_refusal_names_the_demo_business_once_its_admin_does(
+    client: AsyncClient, embeddings: FakeEmbeddings
+) -> None:
+    embeddings.query_vector = UNRELATED
+    before = (await client.post("/chat/demo", json=ASK, headers=visitor())).json()
+    await client.put(
+        "/assistant",
+        json={"name": "La Terraza", "greeting_en": None, "greeting_es": None, "contact": None},
+        headers=session_of("user_terraza_admin"),
+    )
+
+    after = (await client.post("/chat/demo", json=ASK, headers=visitor())).json()
+
+    assert before["answer"] == (
+        "Solo puedo responder con la información de este negocio, y eso no aparece en ella."
+    )
+    assert after["answer"] == (
+        "Solo puedo responder con la información de La Terraza, y eso no aparece en ella."
+    )
+
+
+@pytest.mark.usefixtures("terraza", "clock")
 async def test_a_failure_on_askits_side_gives_the_question_back(
     client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine
 ) -> None:

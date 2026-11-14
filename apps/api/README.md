@@ -19,12 +19,14 @@ Open http://localhost:8000/health (returns `{"status": "ok"}`) or http://localho
 src/askit_api/
 ├── main.py        App factory: routers, middleware, exception handlers
 ├── core/          config (settings), db, errors, auth (Clerk), security, rate_limit, logging, i18n
+├── assistant/     what the owner writes for the assistant: name, greetings, contact channel (GET and PUT /assistant)
 ├── businesses/    the owner's business (GET /businesses/me)
 ├── chat/          Test my bot (POST /chat/test): the answer with its sources, or the fixed refusal
 ├── conversations/ the questions and answers kept per conversation, also the usage record (GET /conversations)
 ├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
 ├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
+├── limits/        the daily counts behind the limits (Test my bot's, counted from Phase 8's 8.1d)
 ├── llm/           LlmProvider protocol + DeepSeek (the only module that calls DeepSeek), prices
 ├── prompts/       versioned prompts (answer.v1.md, …)
 ├── retrieval/     the similarity search per business (ADR 0006)
@@ -52,7 +54,16 @@ Every table with a `business_id` has a Row-Level Security policy for `askit_app`
 
 Dashboard endpoints take the Clerk session token in `Authorization: Bearer <token>`. The API checks it against Clerk's public keys (`CLERK_JWKS_URL`): RS256 signature, lifetime, a session id, and an authorized party (`azp`) among `ALLOWED_ORIGINS`. The owner's id comes only from that token. Any rejection is the same `401 UNAUTHORIZED`; if Clerk can't be reached, the request fails with a 500 instead of signing the person out.
 
-`GET /businesses/me` returns the signed-in owner's business and creates it on the first call: one business per Clerk account, until Phase 8 creates it after payment.
+`GET /businesses/me` returns the signed-in owner's business and creates it on the first call: one business per Clerk account, until Phase 8 creates it after payment. Its `name` is the one written in the Assistant, null until then.
+
+## Assistant
+
+`GET /assistant` returns what the owner wrote for their assistant (plan, 5.6; design 2d), and `PUT /assistant` saves all of it at once, as the form does.
+
+- **Fields:** the business's name, one line of up to 60 characters, the same in both languages; a greeting in English and one in Spanish, up to 300 characters each, with line breaks; and a contact channel, a kind (`whatsapp`, `phone`, `email` or `url`) and its value, up to 200 characters. A number needs `+` and 8 to 15 digits, with spaces, dots, hyphens or parentheses if the owner likes; an email address must be valid; a web address starts with `http://` or `https://`.
+- **Checks:** texts are trimmed and composed (NFC), and a blank one is stored as null. Control and format characters are rejected: tabs, line breaks outside a greeting, bidi overrides, zero-width spaces. The zero-width joiner stays, since emoji like the chef need it. A 422 names only the fields (`name`, `greeting_en`, `greeting_es`, `contact`), never what was written.
+- **The replies:** the fixed refusals take the business's voice after the model runs, so the prompt doesn't change. An off-topic refusal names the business; one for what isn't documented ends with Askit's sentence for the channel ("I recommend contacting La Terraza on WhatsApp at …"). Without a name they say "this business". The answering path gets them through `ReplyVoiceSource`, which `AssistantService` implements, so `chat` never imports `assistant`. `GET /assistant` also returns both replies in each language, for the preview.
+- **Table:** `assistant_settings`, one row per business, created on the first save, with Row-Level Security; `askit_app` can't delete it, and it goes with its business. Nothing the owner writes is logged.
 
 ## Documents
 
@@ -90,8 +101,8 @@ The task takes only ids, so running it twice changes nothing. A document replace
 `POST /chat/test` answers the owner's question the way the bot will answer customers:
 
 1. **Search:** the question is embedded with Voyage (`query` mode) and compared with the business's passages; the 8 closest (measured in Phase 7) come back with their relevance and their document's format, which the sources panel labels (ADR 0006). With none, the answer is the fixed refusal and DeepSeek isn't called.
-2. **Answer:** DeepSeek writes JSON with prompt `answer.v2`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
-3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown). A sentence that isn't in its passage only loses its highlight.
+2. **Answer:** DeepSeek writes JSON with prompt `answer.v3`: the answer, whether it could answer, its language, and each cited passage with the exact sentence it relies on. A reply that isn't that JSON gets one more try.
+3. **Checks:** an answer that can't answer, cites nothing, or cites a passage it wasn't given becomes the fixed refusal, in the question's language (the dashboard's if unknown), with the business's name and channel (see Assistant). A sentence that isn't in its passage only loses its highlight.
 4. **Side by side** (`"mode": "side_by_side"`): the same question also goes to DeepSeek without documents (prompt `answer_without_documents.v1`), at the same time. If that fails, the real answer still comes back.
 
 5. **Stored:** the question and its answer go into a test conversation, a new one unless the request sends `conversation_id`. The search's read transaction ends before DeepSeek is called, and the message is written in a transaction of its own, so no database connection waits on the model.

@@ -7,6 +7,7 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import Protocol
 from uuid import UUID
 
 from pydantic import BaseModel, TypeAdapter, ValidationError
@@ -21,6 +22,7 @@ from askit_api.chat.constants import (
 )
 from askit_api.chat.helpers import (
     RefusalReason,
+    ReplyVoice,
     build_user_message,
     check_answer,
     detect_language,
@@ -57,6 +59,14 @@ class AnswerConfig:
     similarity_threshold: float
     # The price of the model the provider calls.
     prices: TokenPrices
+
+
+class ReplyVoiceSource(Protocol):
+    """Where the fixed replies get the business's name and contact channel
+    (design 2d). The Assistant's settings give them (assistant.service), so
+    this module never imports the Assistant."""
+
+    async def reply_voice(self, business_id: UUID) -> ReplyVoice: ...
 
 
 def answer_config_from(settings: Settings) -> AnswerConfig:
@@ -143,11 +153,14 @@ class AnswerService:
         embeddings: EmbeddingProvider,
         llm: LlmProvider,
         config: AnswerConfig,
+        *,
+        voices: ReplyVoiceSource,
     ) -> None:
         self._session = session
         self._retrieval = RetrievalService(session, embeddings)
         self._llm = llm
         self._config = config
+        self._voices = voices
 
     async def answer(self, business_id: UUID, question: str, locale: Locale) -> DocumentsAnswer:
         """`locale` is the refusal's language when the question's is unknown.
@@ -156,6 +169,8 @@ class AnswerService:
         totals = _UsageTotals(model=self._llm.model, prompt_version=ANSWER_PROMPT)
         found = await self._retrieval.retrieve(business_id, question, top_k=self._config.top_k)
         passages = found.passages
+        # Read with the passages, in case the answer becomes a refusal.
+        voice = await self._voices.reply_voice(business_id)
         # Ends the read transaction, so no database connection waits while the
         # model writes; the caller stores the answer in a transaction of its own.
         await self._session.commit()
@@ -177,7 +192,7 @@ class AnswerService:
         language = parsed.language if parsed is not None else detect_language(question, locale)
         if isinstance(checked, str):
             logger.info("answer_refused reason=%s passages=%s", checked, len(passages))
-            answer = refusal_text(language, question, checked)
+            answer = refusal_text(language, question, checked, voice=voice)
             quotes, refusal_reason = {}, checked
         else:
             answer, quotes, refusal_reason = checked.answer, checked.quotes, None

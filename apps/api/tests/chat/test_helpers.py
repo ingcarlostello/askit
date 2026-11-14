@@ -2,10 +2,12 @@ from uuid import uuid4
 
 import pytest
 
-from askit_api.chat.constants import OFF_TOPIC_REFUSALS, REFUSALS
+from askit_api.chat.constants import REFUSALS, ContactKind
 from askit_api.chat.helpers import (
     CheckedAnswer,
+    ContactChannel,
     RefusalReason,
+    ReplyVoice,
     build_user_message,
     check_answer,
     describe_location,
@@ -125,18 +127,35 @@ def test_an_inconclusive_question_uses_the_fallback(question: str, fallback: Loc
     assert detect_language(question, fallback) == fallback
 
 
+UNNAMED = ReplyVoice()
+TERRAZA = ReplyVoice(
+    business_name="La Terraza", contact=ContactChannel(kind="whatsapp", value="+57 300 000 0000")
+)
+
+
 @pytest.mark.parametrize("locale", ["en", "es"])
 def test_the_refusal_is_in_the_given_language_and_stable(locale: Locale) -> None:
-    text = refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE")
+    text = refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE", voice=UNNAMED)
 
     assert text in REFUSALS[locale]
-    assert refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE") == text
+    assert refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE", voice=UNNAMED) == text
 
 
-@pytest.mark.parametrize("locale", ["en", "es"])
+@pytest.mark.parametrize(
+    ("locale", "expected"),
+    [
+        ("en", "I can only answer with this business's information, and that isn't in it."),
+        (
+            "es",
+            "Solo puedo responder con la información de este negocio, y eso no aparece en ella.",
+        ),
+    ],
+)
 @pytest.mark.parametrize("reason", ["OFF_TOPIC", "BELOW_THRESHOLD"])
-def test_an_off_topic_question_gets_its_own_refusal(locale: Locale, reason: RefusalReason) -> None:
-    assert refusal_text(locale, "¿Y los dinosaurios?", reason) in OFF_TOPIC_REFUSALS[locale]
+def test_an_off_topic_question_gets_its_own_refusal(
+    locale: Locale, expected: str, reason: RefusalReason
+) -> None:
+    assert refusal_text(locale, "¿Y los dinosaurios?", reason, voice=UNNAMED) == expected
 
 
 @pytest.mark.parametrize(
@@ -146,7 +165,87 @@ def test_an_off_topic_question_gets_its_own_refusal(locale: Locale, reason: Refu
 def test_every_other_reason_gets_the_refusal_for_what_isnt_documented(
     reason: RefusalReason,
 ) -> None:
-    assert refusal_text("es", "¿Tienen parqueadero?", reason) in REFUSALS["es"]
+    assert refusal_text("es", "¿Tienen parqueadero?", reason, voice=UNNAMED) in REFUSALS["es"]
+
+
+@pytest.mark.parametrize(
+    ("locale", "expected"),
+    [
+        ("en", "I can only answer with La Terraza's information, and that isn't in it."),
+        ("es", "Solo puedo responder con la información de La Terraza, y eso no aparece en ella."),
+    ],
+)
+def test_the_off_topic_refusal_names_the_business_and_never_its_channel(
+    locale: Locale, expected: str
+) -> None:
+    assert refusal_text(locale, "¿Y los dinosaurios?", "OFF_TOPIC", voice=TERRAZA) == expected
+
+
+@pytest.mark.parametrize(
+    ("kind", "value", "locale", "sentence"),
+    [
+        (
+            "whatsapp",
+            "+57 300 000 0000",
+            "es",
+            "Te recomiendo contactar a La Terraza por WhatsApp al +57 300 000 0000.",
+        ),
+        (
+            "whatsapp",
+            "+57 300 000 0000",
+            "en",
+            "I recommend contacting La Terraza on WhatsApp at +57 300 000 0000.",
+        ),
+        (
+            "phone",
+            "+57 607 000 0000",
+            "es",
+            "Te recomiendo llamar a La Terraza al +57 607 000 0000.",
+        ),
+        ("phone", "+57 607 000 0000", "en", "I recommend calling La Terraza at +57 607 000 0000."),
+        (
+            "email",
+            "hola@laterraza.example",
+            "es",
+            "Te recomiendo escribirle a La Terraza al correo hola@laterraza.example.",
+        ),
+        (
+            "email",
+            "hola@laterraza.example",
+            "en",
+            "I recommend writing to La Terraza at hola@laterraza.example.",
+        ),
+        (
+            "url",
+            "https://laterraza.example/contacto",
+            "es",
+            "Te recomiendo contactar a La Terraza en https://laterraza.example/contacto.",
+        ),
+        (
+            "url",
+            "https://laterraza.example/contacto",
+            "en",
+            "I recommend contacting La Terraza at https://laterraza.example/contacto.",
+        ),
+    ],
+)
+def test_a_refusal_for_what_isnt_documented_ends_with_the_channel(
+    kind: ContactKind, value: str, locale: Locale, sentence: str
+) -> None:
+    voice = ReplyVoice(business_name="La Terraza", contact=ContactChannel(kind=kind, value=value))
+
+    text = refusal_text(locale, "¿Tienen parqueadero?", "NOT_ANSWERABLE", voice=voice)
+
+    assert text.endswith(f" {sentence}")
+    assert text.removesuffix(f" {sentence}") in REFUSALS[locale]
+
+
+def test_the_channel_without_a_name_speaks_of_this_business() -> None:
+    voice = ReplyVoice(contact=ContactChannel(kind="phone", value="+57 607 000 0000"))
+
+    text = refusal_text("es", "¿Tienen parqueadero?", "NO_PASSAGES", voice=voice)
+
+    assert text.endswith(" Te recomiendo llamar a este negocio al +57 607 000 0000.")
 
 
 @pytest.mark.parametrize(

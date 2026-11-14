@@ -11,7 +11,6 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from askit_api.chat.constants import (
     ANSWER_PROMPT,
     ANSWER_WITHOUT_DOCUMENTS_PROMPT,
-    OFF_TOPIC_REFUSALS,
     REFUSALS,
 )
 from askit_api.prompts.loader import load_prompt
@@ -23,6 +22,17 @@ pytestmark = pytest.mark.db
 ASK = {"question": "¿Tienen opciones vegetarianas?", "locale": "es"}
 # Points away from every passage of `terraza`: no similarity reaches the threshold.
 UNRELATED = vector(0.0, 0.0, 0.0, 1.0)
+# The off-topic refusal of a business with no name yet.
+OFF_TOPIC = {
+    "en": "I can only answer with this business's information, and that isn't in it.",
+    "es": "Solo puedo responder con la información de este negocio, y eso no aparece en ella.",
+}
+TERRAZA_ASSISTANT = {
+    "name": "La Terraza",
+    "greeting_en": None,
+    "greeting_es": None,
+    "contact": {"kind": "whatsapp", "value": "+57 300 000 0000"},
+}
 
 
 def reply(
@@ -115,7 +125,7 @@ async def test_a_question_the_model_finds_off_topic_gets_its_own_refusal(
     body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
 
     assert body["answerable"] is False
-    assert body["answer"] in OFF_TOPIC_REFUSALS["es"]
+    assert body["answer"] == OFF_TOPIC["es"]
     assert body["refusal_kind"] == "off_topic"
 
 
@@ -129,6 +139,37 @@ async def test_a_question_about_the_business_that_isnt_documented_says_so(
 
     assert body["answer"] in REFUSALS["es"]
     assert body["refusal_kind"] == "not_documented"
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_the_off_topic_refusal_names_the_business_without_its_channel(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    await client.put("/assistant", json=TERRAZA_ASSISTANT, headers=bearer())
+    llm.with_documents_replies = [reply(answerable=False, off_topic=True)]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    assert body["answer"] == (
+        "Solo puedo responder con la información de La Terraza, y eso no aparece en ella."
+    )
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_a_refusal_for_what_isnt_documented_ends_with_the_channel_and_is_stored_so(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    await client.put("/assistant", json=TERRAZA_ASSISTANT, headers=bearer())
+    llm.with_documents_replies = [reply(answerable=False)]
+
+    body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
+
+    sentence = " Te recomiendo contactar a La Terraza por WhatsApp al +57 300 000 0000."
+    assert body["answer"].endswith(sentence)
+    assert body["answer"].removesuffix(sentence) in REFUSALS["es"]
+    async with db_engine.connect() as connection:
+        stored = await connection.scalar(text("SELECT answer FROM messages"))
+    assert stored == body["answer"]
 
 
 @pytest.mark.usefixtures("terraza")
@@ -167,7 +208,7 @@ async def test_refuses_without_the_model_when_no_passage_reaches_the_threshold(
     body = (await client.post("/chat/test", json=ASK, headers=bearer())).json()
 
     assert body["answerable"] is False
-    assert body["answer"] in OFF_TOPIC_REFUSALS["es"]
+    assert body["answer"] == OFF_TOPIC["es"]
     assert body["refusal_kind"] == "off_topic"
     assert llm.calls == []
     assert (body["usage"]["model"], body["usage"]["cost_micro_usd"]) == (None, 0)
@@ -190,7 +231,7 @@ async def test_the_refusal_without_the_model_is_in_the_language_of_the_question(
     ).json()
 
     assert (body["answerable"], body["language"]) == (False, "en")
-    assert body["answer"] in OFF_TOPIC_REFUSALS["en"]
+    assert body["answer"] == OFF_TOPIC["en"]
 
 
 @pytest.mark.usefixtures("terraza")
