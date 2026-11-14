@@ -15,7 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
-from askit_api.demo.router import get_demo_rate_limiter, get_now
+from askit_api.demo.router import get_demo_rate_limiter
+from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmError
 from tests.conftest import INTERNAL_SECRET, TEST_DEMO_QUESTIONS_PER_DAY, FakeEmbeddings, FakeLlm
 from tests.conftest import bearer as session_of

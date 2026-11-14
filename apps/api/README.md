@@ -26,7 +26,7 @@ src/askit_api/
 ├── documents/     upload, list, replace, delete and paste text; background processing; documents and chunks (pgvector)
 ├── embeddings/    EmbeddingProvider protocol + Voyage AI (the only module that calls Voyage)
 ├── ingestion/     format detection, one extractor per format, chunking (pure, no I/O)
-├── limits/        the daily counts behind the limits (Test my bot's, counted from Phase 8's 8.1d)
+├── limits/        the daily limits: the UTC day, the answer's time cap, Test my bot's count (GET /chat/test/quota)
 ├── llm/           LlmProvider protocol + DeepSeek (the only module that calls DeepSeek), prices
 ├── prompts/       versioned prompts (answer.v1.md, …)
 ├── retrieval/     the similarity search per business (ADR 0006)
@@ -108,7 +108,14 @@ The task takes only ids, so running it twice changes nothing. A document replace
 
 5. **Stored:** the question and its answer go into a test conversation, a new one unless the request sends `conversation_id`. The search's read transaction ends before DeepSeek is called, and the message is written in a transaction of its own, so no database connection waits on the model.
 
-Each answer carries its tokens, latency and cost in micro-USD, at the peak or off-peak price of its moment (`llm/pricing.py`). Test questions count toward no limit.
+Each answer carries its tokens, latency and cost in micro-USD, at the peak or off-peak price of its moment (`llm/pricing.py`).
+
+**The daily limit** (plan, 10.3): each business asks up to `TEST_QUESTIONS_PER_DAY` questions a day, the owner-list accounts too. The count starts again at 00:00 UTC.
+
+- **Counted before the model:** the question takes its place before the search, in one statement, so two questions at once can't both take the last one. Refusals count, and a side-by-side question counts once. Past the limit: `429 TEST_LIMIT_REACHED`, with `Retry-After`.
+- **Given back on a failure on Askit's side:** a provider error, storing the message, or the 50 s time cap (`limits/constants.py`, under the web's 60 s wait). The cap can cancel a query midway, so the session's connection is dropped and the question goes back on a fresh one; side by side, only the real answer uses the database, in the request's own task.
+- **What's left:** each answer carries it in `quota`, and `GET /chat/test/quota` gives it before the first question.
+- **Shared with the demo:** the UTC day and its reset (`limits/helpers.py`), the time cap, the 429's shape and the quota's (`DailyQuotaOut`). Each keeps its own count: the demo per account (`demo_question_counts`), Test my bot per business (`test_question_counts`, with Row-Level Security).
 
 ## Conversations
 

@@ -8,6 +8,7 @@ from askit_api.conversations.schemas import RefusalKind
 from askit_api.core.i18n import Locale
 from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
+from askit_api.limits.schemas import DailyQuotaOut
 
 # "side_by_side" also answers without documents, to compare (design 2b).
 type AnswerMode = Literal["documents", "side_by_side"]
@@ -76,6 +77,8 @@ class TestAnswerOut(BaseModel):
     passages: list[PassageOut]
     usage: CallUsageOut
     without_documents: WithoutDocumentsOut | None
+    # The business's test questions left after this one.
+    quota: DailyQuotaOut
 
 
 class ModelCitation(BaseModel):

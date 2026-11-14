@@ -3,7 +3,7 @@ import type { DEMO_BUSINESS_SLUGS } from "./demo.constants";
 
 // From the API's OpenAPI schema, never described by hand (rules, 7).
 export type DemoOverview = components["schemas"]["DemoOut"];
-export type DemoQuota = components["schemas"]["DemoQuotaOut"];
+export type DemoQuota = components["schemas"]["DailyQuotaOut"];
 export type DemoAnswer = components["schemas"]["DemoAnswerOut"];
 
 export type DemoBusinessSlug = (typeof DEMO_BUSINESS_SLUGS)[number];

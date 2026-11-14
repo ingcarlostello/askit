@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
@@ -18,6 +18,7 @@ from askit_api.demo.schemas import DemoAnswerOut, DemoOut, DemoQuestionRequest
 from askit_api.demo.service import DemoService
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
+from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmProvider
 
 router = APIRouter(tags=["demo"])
@@ -34,11 +35,6 @@ _ASK_RESPONSES: dict[int | str, dict[str, Any]] = {
 def get_demo_rate_limiter(request: Request) -> SlidingWindowRateLimiter:
     limiter: SlidingWindowRateLimiter = request.app.state.demo_rate_limiter
     return limiter
-
-
-def get_now() -> datetime:
-    """The time the limit counts by; tests replace it to cross a day."""
-    return datetime.now(UTC)
 
 
 def get_demo_service(

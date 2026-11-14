@@ -1,10 +1,10 @@
-"""The demo's day: it starts at 00:00 UTC for everyone (rules, 14)."""
+"""The daily limits' day: it starts at 00:00 UTC for everyone (rules, 14)."""
 
 from datetime import UTC, date, datetime, timedelta, timezone
 
 import pytest
 
-from askit_api.demo.helpers import demo_day, next_reset, questions_left
+from askit_api.limits.helpers import next_utc_midnight, questions_left, utc_day
 
 BOGOTA = timezone(timedelta(hours=-5))
 
@@ -39,7 +39,7 @@ BOGOTA = timezone(timedelta(hours=-5))
     ],
 )
 def test_the_day_and_its_reset_follow_utc(now: datetime, day: date, reset: datetime) -> None:
-    assert (demo_day(now), next_reset(now)) == (day, reset)
+    assert (utc_day(now), next_utc_midnight(now)) == (day, reset)
 
 
 def test_questions_left_never_goes_below_zero() -> None:

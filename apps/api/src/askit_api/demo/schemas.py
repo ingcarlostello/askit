@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
@@ -10,6 +9,7 @@ from askit_api.conversations.schemas import RefusalKind
 from askit_api.core.i18n import Locale
 from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.extractors.base import BlockLocation
+from askit_api.limits.schemas import DailyQuotaOut
 
 
 class DemoQuestionRequest(BaseModel):
@@ -28,15 +28,6 @@ class DemoQuestionRequest(BaseModel):
     conversation_id: UUID | None = None
 
 
-class DemoQuotaOut(BaseModel):
-    """The signed-in account's questions for today (plan, 10.3)."""
-
-    questions_per_day: int
-    questions_left: int
-    # The next 00:00 UTC, when the count starts again (rules, 14).
-    resets_at: datetime
-
-
 class DemoBusinessOut(BaseModel):
     slug: str
 
@@ -45,7 +36,8 @@ class DemoOut(BaseModel):
     """The demo's businesses: their texts are the web's, by slug."""
 
     businesses: list[DemoBusinessOut]
-    quota: DemoQuotaOut
+    # The signed-in account's questions for today.
+    quota: DailyQuotaOut
 
 
 class DemoPassageOut(BaseModel):
@@ -72,4 +64,4 @@ class DemoAnswerOut(BaseModel):
     language: Locale
     passages: list[DemoPassageOut]
     # What's left after this question.
-    quota: DemoQuotaOut
+    quota: DailyQuotaOut

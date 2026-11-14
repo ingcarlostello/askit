@@ -194,10 +194,31 @@ export interface paths {
          *     the business's passages, or is the fixed refusal, with the business's name
          *     and contact channel from the Assistant; every passage the search found
          *     comes with its relevance. The question is stored in its test
-         *     conversation, a new one without `conversation_id`. A test question counts
-         *     toward no limit.
+         *     conversation, a new one without `conversation_id`. Each business asks up
+         *     to TEST_QUESTIONS_PER_DAY a day, refusals included and a side-by-side
+         *     question once; a question that fails on Askit's side is given back.
          */
         post: operations["ask_test_question_chat_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/test/quota": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Test Quota
+         * @description The business's test questions left today, and when they come back.
+         */
+        get: operations["get_test_quota_chat_test_quota_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -519,6 +540,22 @@ export interface components {
             /** Languages */
             languages: components["schemas"]["Locale"][];
         };
+        /**
+         * DailyQuotaOut
+         * @description The questions left today, for the demo's account or Test my bot's
+         *     business (plan, 10.3).
+         */
+        DailyQuotaOut: {
+            /** Questions Per Day */
+            questions_per_day: number;
+            /** Questions Left */
+            questions_left: number;
+            /**
+             * Resets At
+             * Format: date-time
+             */
+            resets_at: string;
+        };
         /** DemoAnswerOut */
         DemoAnswerOut: {
             /**
@@ -534,7 +571,7 @@ export interface components {
             language: components["schemas"]["Locale"];
             /** Passages */
             passages: components["schemas"]["DemoPassageOut"][];
-            quota: components["schemas"]["DemoQuotaOut"];
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /** DemoBusinessOut */
         DemoBusinessOut: {
@@ -548,7 +585,7 @@ export interface components {
         DemoOut: {
             /** Businesses */
             businesses: components["schemas"]["DemoBusinessOut"][];
-            quota: components["schemas"]["DemoQuotaOut"];
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /**
          * DemoPassageOut
@@ -581,21 +618,6 @@ export interface components {
             locale: components["schemas"]["Locale"];
             /** Conversation Id */
             conversation_id?: string | null;
-        };
-        /**
-         * DemoQuotaOut
-         * @description The signed-in account's questions for today (plan, 10.3).
-         */
-        DemoQuotaOut: {
-            /** Questions Per Day */
-            questions_per_day: number;
-            /** Questions Left */
-            questions_left: number;
-            /**
-             * Resets At
-             * Format: date-time
-             */
-            resets_at: string;
         };
         /** @enum {string} */
         DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
@@ -881,6 +903,7 @@ export interface components {
             passages: components["schemas"]["PassageOut"][];
             usage: components["schemas"]["CallUsageOut"];
             without_documents: components["schemas"]["WithoutDocumentsOut"] | null;
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /** TestQuestionRequest */
         TestQuestionRequest: {
@@ -1474,6 +1497,53 @@ export interface operations {
             };
             /** @description VALIDATION_ERROR */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description TEST_LIMIT_REACHED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_test_quota_chat_test_quota_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyQuotaOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

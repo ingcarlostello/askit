@@ -97,6 +97,7 @@ DASHBOARD_ENDPOINTS = [
     ("GET", "/suggested-questions"),
     ("GET", "/suggested-questions/generated"),
     ("POST", "/chat/test"),
+    ("GET", "/chat/test/quota"),
 ]
 
 

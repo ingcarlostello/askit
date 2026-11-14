@@ -15,21 +15,18 @@ from askit_api.core.db import bind_business
 from askit_api.core.errors import RateLimitedError
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.demo import repository
-from askit_api.demo.constants import (
-    ANSWER_TIME_CAP_SECONDS,
-    UNKNOWN_CLIENT,
-    VISITOR_PASSAGE_FIELDS,
-)
+from askit_api.demo.constants import UNKNOWN_CLIENT, VISITOR_PASSAGE_FIELDS
 from askit_api.demo.exceptions import DemoBusinessNotFoundError, DemoLimitReachedError
-from askit_api.demo.helpers import demo_day, next_reset, questions_left
 from askit_api.demo.schemas import (
     DemoAnswerOut,
     DemoBusinessOut,
     DemoOut,
     DemoPassageOut,
     DemoQuestionRequest,
-    DemoQuotaOut,
 )
+from askit_api.limits.constants import ANSWER_TIME_CAP_SECONDS
+from askit_api.limits.helpers import next_utc_midnight, questions_left, utc_day
+from askit_api.limits.schemas import DailyQuotaOut
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +53,7 @@ class DemoService:
 
     async def overview(self, user_id: str, now: datetime) -> DemoOut:
         businesses = await BusinessService(self._session).list_demo()
-        used = await repository.count_questions(self._session, user_id, demo_day(now))
+        used = await repository.count_questions(self._session, user_id, utc_day(now))
         return DemoOut(
             businesses=[
                 DemoBusinessOut(slug=business.demo_slug)
@@ -87,13 +84,13 @@ class DemoService:
                 business.id, request.conversation_id, DEMO_CHANNEL
             )
 
-        day = demo_day(now)
+        day = utc_day(now)
         used = await repository.reserve_question(
             self._session, user_id, day, self._questions_per_day
         )
         if used is None:
             logger.info("demo_limit_reached")
-            raise DemoLimitReachedError(self._questions_per_day, next_reset(now), now)
+            raise DemoLimitReachedError(self._questions_per_day, next_utc_midnight(now), now)
         # Committed before the answer, so a question asked at the same time
         # already counts this one.
         await self._session.commit()
@@ -108,8 +105,11 @@ class DemoService:
                 DEMO_CHANNEL,
             )
         except Exception:
-            # A failure on Askit's side gives the question back (plan, 7e).
-            await self._session.rollback()
+            # A failure on Askit's side gives the question back (plan, 7e). The
+            # time cap can cancel a query midway and leave its connection
+            # unusable, so even a rollback fails there: the connection is
+            # dropped, and the question goes back on a fresh one.
+            await self._session.invalidate()
             await repository.give_back_question(self._session, user_id, day)
             await self._session.commit()
             raise
@@ -127,11 +127,11 @@ class DemoService:
             quota=self._quota(used, now),
         )
 
-    def _quota(self, used: int, now: datetime) -> DemoQuotaOut:
-        return DemoQuotaOut(
+    def _quota(self, used: int, now: datetime) -> DailyQuotaOut:
+        return DailyQuotaOut(
             questions_per_day=self._questions_per_day,
             questions_left=questions_left(used, self._questions_per_day),
-            resets_at=next_reset(now),
+            resets_at=next_utc_midnight(now),
         )
 
 
