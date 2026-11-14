@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done) and v94 (8.1b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done) and v95 (8.1c's API done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v94
+> **Version:** v95
 > **Last updated:** 2026-11-14
 
 ---
@@ -3097,6 +3097,32 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (1009 keys), Vitest (313 tests) and the build. The API didn't change.
 
   Next: 8.1c (the owner's suggested questions: API, then web). Follow-up: copy v92–v94 to the Spanish plan.
+
+- **2026-11-14 (v95)** — Sub-phase 8.1c's API done, on the branch `feat/8.1-assistant`: the owner's suggested questions. Its web, the editor and the preview's pills, is the next commit.
+  - **`PUT /assistant` takes `suggested_questions`:**
+    - up to four, each in English, Spanish or both, one line of up to 80 characters, like Askit's;
+    - no two that read the same, ignoring case, once a missing language takes the other's text;
+    - `null` brings Askit's back and `[]` means none;
+    - left out, they stay as they are, so the web of 8.1b keeps saving until its editor arrives.
+  - **`GET /assistant`** returns them.
+  - **`GET /suggested-questions`** returns the owner's when there are some, in the language asked for or else the other one, with no model call; they stay when the documents change. Test my bot shows them.
+  - **`GET /suggested-questions/generated`** (new) returns Askit's in both languages, for the editor's read-only list and for "Write your own", whether or not the owner wrote theirs.
+  - **Built like the replies' voice:** `suggestions` gets the owner's questions through an injected `OwnerQuestionsSource`, which `AssistantService` implements, so it never imports `assistant`.
+  - **Tests:** 16 new, 520 in all:
+    - saving, keeping and clearing the owner's questions, and each invalid case naming `suggested_questions`;
+    - the owner's replacing Askit's with no model call and staying when a document is added;
+    - the language fallback, `[]` and `null`;
+    - `/generated` in both languages, written once;
+    - another business's questions never shown;
+    - the repeated-question rule;
+    - the new path in the 403 list.
+  - **Docs:** the API README (Assistant, Suggested questions); `schema.d.ts` regenerated.
+  - **Size:** about 150 changed lines outside tests.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest (520 passed against Docker, none skipped);
+    - web, for the new types: lint, type check, i18n (1009 keys), Vitest (313 tests) and the build.
+
+  Next: 8.1c's web (the suggested-questions editor and the preview's pills). Follow-up: copy v92–v95 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

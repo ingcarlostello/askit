@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from collections.abc import Sequence
 from typing import Final
 
 from pydantic import EmailStr, HttpUrl, TypeAdapter, ValidationError
@@ -57,6 +58,20 @@ def is_contact_value(kind: ContactKind, value: str) -> bool:
             return value.lower().startswith(("http://", "https://")) and _is_valid(
                 WEB_ADDRESS, value
             )
+
+
+def has_repeated_questions(questions: Sequence[tuple[str | None, str | None]]) -> bool:
+    """Whether two of the owner's (English, Spanish) questions read the same in
+    a language, ignoring case, once a missing language takes the other's text,
+    as a visitor would see them."""
+    for language in (0, 1):
+        seen: set[str] = set()
+        for question in questions:
+            text = (question[language] or question[1 - language] or "").casefold()
+            if text in seen:
+                return True
+            seen.add(text)
+    return False
 
 
 def is_phone_number(value: str) -> bool:

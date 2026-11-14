@@ -1,8 +1,8 @@
 """What the owner writes in the Assistant, and what the dashboard gets back.
 
 Every check of a field raises on that field, never on a part of it, so a 422
-names `name`, `greeting_en`, `greeting_es` or `contact` (core.errors), and
-never the rejected text."""
+names `name`, `greeting_en`, `greeting_es`, `contact` or `suggested_questions`
+(core.errors), and never the rejected text."""
 
 from typing import Annotated, Self
 
@@ -13,8 +13,10 @@ from askit_api.assistant.constants import (
     GREETING_MAX_CHARS,
     NAME_MAX_CHARS,
 )
-from askit_api.assistant.helpers import is_contact_value, owner_text
+from askit_api.assistant.helpers import has_repeated_questions, is_contact_value, owner_text
 from askit_api.chat.constants import ContactKind
+from askit_api.suggestions.constants import MAX_SUGGESTIONS, SUGGESTION_MAX_CHARS
+from askit_api.suggestions.schemas import OwnerQuestion
 
 
 def _name(value: str | None) -> str | None:
@@ -31,6 +33,40 @@ def _greeting(value: str | None) -> str | None:
 type BusinessName = Annotated[str | None, AfterValidator(_name)]
 # The chat's first message in one language; it may have line breaks.
 type Greeting = Annotated[str | None, AfterValidator(_greeting)]
+
+
+class SuggestedQuestionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    en: str | None = None
+    es: str | None = None
+
+
+def _question(question: SuggestedQuestionIn) -> SuggestedQuestionIn:
+    """One line each, as short as a pill, in at least one language."""
+    en, es = (
+        None if text is None else owner_text(text, max_chars=SUGGESTION_MAX_CHARS)
+        for text in (question.en, question.es)
+    )
+    if en is None and es is None:
+        raise ValueError("a question in neither language")
+    return SuggestedQuestionIn(en=en, es=es)
+
+
+def _questions(questions: list[SuggestedQuestionIn] | None) -> list[SuggestedQuestionIn] | None:
+    if questions is None:
+        return None
+    if len(questions) > MAX_SUGGESTIONS:
+        raise ValueError(f"more than {MAX_SUGGESTIONS} questions")
+    cleaned = [_question(question) for question in questions]
+    if has_repeated_questions([(question.en, question.es) for question in cleaned]):
+        raise ValueError("two questions read the same")
+    return cleaned
+
+
+# The owner's, which replace Askit's (8.1c): up to four. Null brings Askit's
+# back; [] means none.
+type OwnerQuestions = Annotated[list[SuggestedQuestionIn] | None, AfterValidator(_questions)]
 
 
 class ContactChannelIn(BaseModel):
@@ -63,6 +99,8 @@ class AssistantIn(BaseModel):
     greeting_es: Greeting
     # Null: no channel, and a refusal only says the answer isn't there.
     contact: ContactChannelIn | None
+    # Left out, they stay as they are.
+    suggested_questions: OwnerQuestions = None
 
 
 class ContactChannelOut(BaseModel):
@@ -94,4 +132,6 @@ class AssistantOut(BaseModel):
     greeting_en: str | None
     greeting_es: str | None
     contact: ContactChannelOut | None
+    # Null: Askit's suggestions (GET /suggested-questions/generated); []: none.
+    suggested_questions: list[OwnerQuestion] | None
     replies: RepliesByLocaleOut

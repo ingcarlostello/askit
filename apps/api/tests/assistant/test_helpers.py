@@ -1,6 +1,6 @@
 import pytest
 
-from askit_api.assistant.helpers import is_contact_value, owner_text
+from askit_api.assistant.helpers import has_repeated_questions, is_contact_value, owner_text
 from askit_api.chat.constants import ContactKind
 
 
@@ -82,3 +82,19 @@ def test_accepts_what_each_kind_asks_for(kind: ContactKind, value: str) -> None:
 )
 def test_rejects_what_its_kind_doesnt_ask_for(kind: ContactKind, value: str) -> None:
     assert not is_contact_value(kind, value)
+
+
+@pytest.mark.parametrize(
+    ("questions", "is_repeated"),
+    [
+        ([("Hours?", "¿Horario?"), ("Parking?", "¿Parqueadero?")], False),
+        ([("Hours?", "¿Horario?"), ("HOURS?", "¿Abren hoy?")], True),
+        # Without an English version, the Spanish one shows to English visitors.
+        ([("¿Horario?", None), (None, "¿horario?")], True),
+        ([("Hours?", None), (None, "¿Horario?")], False),
+    ],
+)
+def test_finds_two_questions_that_read_the_same_as_a_visitor_sees_them(
+    questions: list[tuple[str | None, str | None]], is_repeated: bool
+) -> None:
+    assert has_repeated_questions(questions) is is_repeated

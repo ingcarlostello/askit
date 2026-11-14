@@ -261,3 +261,94 @@ async def test_rejects_a_language_it_doesnt_speak(client: AsyncClient) -> None:
         "code": "VALIDATION_ERROR",
         "params": {"fields": ["locale"]},
     }
+
+
+# The owner's own questions (8.1c), saved in the Assistant.
+KIDS: dict[str, str | None] = {"en": "Do you have a kids' menu?", "es": "¿Tienen menú infantil?"}
+MUSIC: dict[str, str | None] = {"en": None, "es": "¿Hay música en vivo?"}
+
+
+async def save_owner_questions(
+    client: AsyncClient, questions: list[dict[str, str | None]] | None, owner: str = "user_owner_a"
+) -> None:
+    body = {"name": None, "greeting_en": None, "greeting_es": None, "contact": None}
+    response = await client.put(
+        "/assistant", json=body | {"suggested_questions": questions}, headers=bearer(owner)
+    )
+    assert response.status_code == 200
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_the_owner_questions_replace_askits_with_no_model_call(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    await save_owner_questions(client, [KIDS, MUSIC])
+
+    spanish = (await suggested(client, "es")).json()
+    english = (await suggested(client, "en")).json()
+
+    assert spanish == {"questions": ["¿Tienen menú infantil?", "¿Hay música en vivo?"]}
+    # Without an English version, the Spanish one shows.
+    assert english == {"questions": ["Do you have a kids' menu?", "¿Hay música en vivo?"]}
+    assert llm.calls == []
+    assert await stored_sets(db_engine) == []
+
+
+async def test_the_owner_questions_stay_when_the_documents_change(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine, terraza: UUID
+) -> None:
+    await save_owner_questions(client, [KIDS])
+    async with db_engine.begin() as connection:
+        await seed_document(connection, terraza, "reglas.md", ["Se permiten perros pequeños."])
+
+    body = (await suggested(client)).json()
+
+    assert body == {"questions": ["¿Tienen menú infantil?"]}
+    assert llm.calls == []
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_an_empty_list_shows_none_and_null_brings_askits_back(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.with_documents_replies = [reply(SUNDAYS)]
+    await save_owner_questions(client, [])
+    none = (await suggested(client)).json()
+    await save_owner_questions(client, None)
+
+    askits = (await suggested(client)).json()
+
+    assert none == {"questions": []}
+    assert askits == {"questions": ["¿Abren los domingos?"]}
+    assert len(llm.calls) == 1
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_generated_gives_askits_in_both_languages_even_with_the_owner_questions(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    await save_owner_questions(client, [KIDS])
+    llm.with_documents_replies = [reply(SUNDAYS)]
+
+    first = await client.get("/suggested-questions/generated", headers=bearer())
+    second = await client.get("/suggested-questions/generated", headers=bearer())
+
+    assert first.status_code == 200
+    assert first.json() == second.json()
+    assert first.json() == {
+        "questions": [{"en": "Do you open on Sundays?", "es": "¿Abren los domingos?"}]
+    }
+    assert len(llm.calls) == 1
+
+
+@pytest.mark.usefixtures("terraza")
+async def test_never_shows_another_business_owner_questions(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    await save_owner_questions(client, [KIDS], owner="user_owner_b")
+    llm.with_documents_replies = [reply(SUNDAYS)]
+
+    body = (await suggested(client)).json()
+
+    assert body == {"questions": ["¿Abren los domingos?"]}
+    assert len(llm.calls) == 1

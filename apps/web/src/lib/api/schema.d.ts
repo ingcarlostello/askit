@@ -254,13 +254,35 @@ export interface paths {
         };
         /**
          * Get Suggested Questions
-         * @description Up to four questions the business's documents answer, in `locale`, for
-         *     Test my bot (design 2b). The model writes them again the first time
-         *     they're asked for after the documents change, so that call takes a few
-         *     seconds. Empty without ready documents, or when the model couldn't be
-         *     reached.
+         * @description Up to four questions for Test my bot (design 2b), in `locale`: the ones
+         *     the owner wrote in the Assistant, or else the ones the business's documents
+         *     answer. The model writes those again the first time they're asked for after
+         *     the documents change, so that call takes a few seconds. Empty without ready
+         *     documents, when the model couldn't be reached, or when the owner wants none.
          */
         get: operations["get_suggested_questions_suggested_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suggested-questions/generated": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Generated Questions
+         * @description Askit's own suggestions in both languages, for the Assistant's editor
+         *     (design 2d), whether or not the owner wrote theirs. Written by the model
+         *     the first time after the documents change, as above.
+         */
+        get: operations["get_generated_questions_suggested_questions_generated_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -331,6 +353,7 @@ export interface components {
             greeting_en: components["schemas"]["Greeting"];
             greeting_es: components["schemas"]["Greeting"];
             contact: components["schemas"]["ContactChannelIn"] | null;
+            suggested_questions?: components["schemas"]["OwnerQuestions"];
         };
         /**
          * AssistantOut
@@ -346,6 +369,8 @@ export interface components {
             /** Greeting Es */
             greeting_es: string | null;
             contact: components["schemas"]["ContactChannelOut"] | null;
+            /** Suggested Questions */
+            suggested_questions: components["schemas"]["OwnerQuestion"][] | null;
             replies: components["schemas"]["RepliesByLocaleOut"];
         };
         BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
@@ -646,6 +671,15 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorDetail"];
         };
+        /**
+         * GeneratedQuestionsOut
+         * @description Askit's own suggestions in both languages, for the Assistant's editor
+         *     (design 2d). Empty without ready documents, or when none could be written.
+         */
+        GeneratedQuestionsOut: {
+            /** Questions */
+            questions: components["schemas"]["SuggestedQuestion"][];
+        };
         Greeting: string | null;
         /** JoinWaitlistRequest */
         JoinWaitlistRequest: {
@@ -690,6 +724,18 @@ export interface components {
              */
             created_at: string;
         };
+        /**
+         * OwnerQuestion
+         * @description One of the questions the owner wrote, which replace Askit's (8.1c): in
+         *     English, Spanish or both.
+         */
+        OwnerQuestion: {
+            /** En */
+            en: string | null;
+            /** Es */
+            es: string | null;
+        };
+        OwnerQuestions: components["schemas"]["SuggestedQuestionIn"][] | null;
         /** PageLocation */
         PageLocation: {
             /**
@@ -785,6 +831,23 @@ export interface components {
             kind: "slide";
             /** Slide */
             slide: number;
+        };
+        /**
+         * SuggestedQuestion
+         * @description One suggestion in both languages, as stored (rules, 12).
+         */
+        SuggestedQuestion: {
+            /** En */
+            en: string;
+            /** Es */
+            es: string;
+        };
+        /** SuggestedQuestionIn */
+        SuggestedQuestionIn: {
+            /** En */
+            en?: string | null;
+            /** Es */
+            es?: string | null;
         };
         /**
          * SuggestedQuestionsOut
@@ -1568,6 +1631,44 @@ export interface operations {
             };
             /** @description VALIDATION_ERROR */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_generated_questions_suggested_questions_generated_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedQuestionsOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

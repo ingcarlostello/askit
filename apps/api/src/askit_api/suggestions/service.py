@@ -2,6 +2,7 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import Protocol
 from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
@@ -21,9 +22,19 @@ from askit_api.suggestions.constants import (
 )
 from askit_api.suggestions.helpers import accept_suggestions, build_user_message, fit_passages
 from askit_api.suggestions.models import SuggestedQuestions
-from askit_api.suggestions.schemas import ModelSuggestions, SuggestedQuestion
+from askit_api.suggestions.schemas import ModelSuggestions, OwnerQuestion, SuggestedQuestion
 
 logger = logging.getLogger(__name__)
+
+
+class OwnerQuestionsSource(Protocol):
+    """Where the questions the owner wrote come from: the Assistant's settings
+    (assistant.service), so this module never imports the Assistant."""
+
+    async def owner_questions(self, business_id: UUID) -> list[OwnerQuestion] | None:
+        """None while the owner uses Askit's; [] when they want none."""
+        ...
+
 
 # Stored questions read back through the same validation they were written with.
 QUESTIONS: TypeAdapter[list[SuggestedQuestion]] = TypeAdapter(list[SuggestedQuestion])
@@ -48,20 +59,38 @@ class _Usage:
 
 
 class SuggestionsService:
-    """The questions Askit suggests from the business's documents (plan,
-    Phase 5). The session must be bound to the business (ADR 0001)."""
+    """The questions a customer can ask with a click (plan, Phase 5): the ones
+    the owner wrote (8.1c), or else the ones Askit suggests from the business's
+    documents. The session must be bound to the business (ADR 0001)."""
 
-    def __init__(self, session: AsyncSession, llm: LlmProvider, *, prices: TokenPrices) -> None:
+    def __init__(
+        self,
+        session: AsyncSession,
+        llm: LlmProvider,
+        *,
+        prices: TokenPrices,
+        owner_questions: OwnerQuestionsSource,
+    ) -> None:
         self._session = session
         self._llm = llm
         self._prices = prices
+        self._owner_questions = owner_questions
 
     async def suggested_questions(self, business_id: UUID, locale: Locale) -> list[str]:
-        """The questions in `locale`, the ones written for the business's
-        passages as they are now, with this prompt. When there are none yet
-        (a document changed, or the prompt did), the model writes them first:
-        one call, made by whoever asks first. None without passages, nor when
-        the model can't be reached; then the next call tries again."""
+        """The questions in `locale`. The owner's replace Askit's, with no model
+        call, and stay when the documents change; each one shows in the other
+        language when it has none in `locale`."""
+        owner = await self._owner_questions.owner_questions(business_id)
+        if owner is not None:
+            return [question.text(locale) for question in owner]
+        return [question.text(locale) for question in await self.generated(business_id)]
+
+    async def generated(self, business_id: UUID) -> list[SuggestedQuestion]:
+        """Askit's own, the ones written for the business's passages as they
+        are now, with this prompt. When there are none yet (a document changed,
+        or the prompt did), the model writes them first: one call, made by
+        whoever asks first. None without passages, nor when the model can't be
+        reached; then the next call tries again."""
         # Read before the passages it describes: if a document changes in
         # between, the questions are written again next time, never kept stale.
         fingerprint = await repository.passages_fingerprint(self._session, business_id)
@@ -74,7 +103,7 @@ class SuggestionsService:
             found = await self._write(business_id, fingerprint)
         if found is None:
             return []
-        return [question.text(locale) for question in QUESTIONS.validate_python(found.questions)]
+        return QUESTIONS.validate_python(found.questions)
 
     async def _write(self, business_id: UUID, fingerprint: str) -> SuggestedQuestions | None:
         """A new set from a sample of the passages, stored with its usage. A

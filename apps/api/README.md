@@ -61,6 +61,7 @@ Dashboard endpoints take the Clerk session token in `Authorization: Bearer <toke
 `GET /assistant` returns what the owner wrote for their assistant (plan, 5.6; design 2d), and `PUT /assistant` saves all of it at once, as the form does.
 
 - **Fields:** the business's name, one line of up to 60 characters, the same in both languages; a greeting in English and one in Spanish, up to 300 characters each, with line breaks; and a contact channel, a kind (`whatsapp`, `phone`, `email` or `url`) and its value, up to 200 characters. A number needs `+` and 8 to 15 digits, with spaces, dots, hyphens or parentheses if the owner likes; an email address must be valid; a web address starts with `http://` or `https://`.
+- **Suggested questions** (`suggested_questions`): up to four of the owner's own, each in English, Spanish or both, one line of up to 80 characters, and no two that read the same once a missing language takes the other's text. They replace Askit's (see Suggested questions). `null` brings Askit's back, `[]` means none, and leaving the field out keeps them as they are.
 - **Checks:** texts are trimmed and composed (NFC), and a blank one is stored as null. Control and format characters are rejected: tabs, line breaks outside a greeting, bidi overrides, zero-width spaces. The zero-width joiner stays, since emoji like the chef need it. A 422 names only the fields (`name`, `greeting_en`, `greeting_es`, `contact`), never what was written.
 - **The replies:** the fixed refusals take the business's voice after the model runs, so the prompt doesn't change. An off-topic refusal names the business; one for what isn't documented ends with Askit's sentence for the channel ("I recommend contacting La Terraza on WhatsApp at …"). Without a name they say "this business". The answering path gets them through `ReplyVoiceSource`, which `AssistantService` implements, so `chat` never imports `assistant`. `GET /assistant` also returns both replies in each language, for the preview.
 - **Table:** `assistant_settings`, one row per business, created on the first save, with Row-Level Security; `askit_app` can't delete it, and it goes with its business. Nothing the owner writes is logged.
@@ -120,7 +121,10 @@ Each answer carries its tokens, latency and cost in micro-USD, at the peak or of
 
 ## Suggested questions
 
-`GET /suggested-questions?locale=es` returns up to four questions the business's documents answer, in that language, for Test my bot (design 2b).
+`GET /suggested-questions?locale=es` returns up to four questions for Test my bot (design 2b), in that language: the ones the owner wrote in the Assistant, or else the ones the business's documents answer.
+
+- **The owner's come first:** read from the Assistant's settings through `OwnerQuestionsSource`, which `AssistantService` implements, so `suggestions` never imports `assistant`. No passages are read and the model isn't called, and they stay when the documents change. A question with no version in the language asked for shows in the other one.
+- **Askit's own:** `GET /suggested-questions/generated` returns them in both languages, for the Assistant's editor, whether or not the owner wrote theirs. The rest of this section is how they're written.
 
 - **Written once for each state of the passages:** each set is stored with a fingerprint of the business's passages (an md5 of their ids) and its prompt version. When no set matches the passages as they are now, DeepSeek writes one with prompt `suggested_questions.v1`, in English and Spanish at once. So the first request after a document changes waits for that call, a few seconds, and going back to earlier passages (a document added, then deleted) reuses their set.
 - **What the model reads:** a sample, since all the documents don't fit in one call. The first passage of each document, then the second of each, newest documents first, up to 12 passages and 8,000 characters.

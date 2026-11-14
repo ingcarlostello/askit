@@ -16,10 +16,13 @@ from askit_api.assistant.schemas import (
 from askit_api.chat.constants import OFF_TOPIC_REFUSALS, REFUSALS, ContactKind
 from askit_api.chat.helpers import ContactChannel, ReplyVoice, voiced_refusal
 from askit_api.core.i18n import Locale
+from askit_api.suggestions.schemas import OwnerQuestion
 
 logger = logging.getLogger(__name__)
 
 CONTACT_KIND: TypeAdapter[ContactKind] = TypeAdapter(ContactKind)
+# Stored questions read back through the shape they were written with.
+OWNER_QUESTIONS: TypeAdapter[list[OwnerQuestion]] = TypeAdapter(list[OwnerQuestion])
 
 
 class AssistantService:
@@ -34,15 +37,19 @@ class AssistantService:
         return assistant_out(await repository.find_settings(self._session, business_id))
 
     async def save(self, business_id: UUID, changes: AssistantIn) -> AssistantOut:
-        settings = await repository.save_settings(
-            self._session,
-            business_id,
-            name=changes.name,
-            greeting_en=changes.greeting_en,
-            greeting_es=changes.greeting_es,
-            contact_kind=changes.contact.kind if changes.contact is not None else None,
-            contact_value=changes.contact.value if changes.contact is not None else None,
-        )
+        values: repository.SettingsValues = {
+            "name": changes.name,
+            "greeting_en": changes.greeting_en,
+            "greeting_es": changes.greeting_es,
+            "contact_kind": changes.contact.kind if changes.contact is not None else None,
+            "contact_value": changes.contact.value if changes.contact is not None else None,
+        }
+        if "suggested_questions" in changes.model_fields_set:
+            questions = changes.suggested_questions
+            values["suggested_questions"] = (
+                None if questions is None else [question.model_dump() for question in questions]
+            )
+        settings = await repository.save_settings(self._session, business_id, values)
         await self._session.commit()
         # Ids only: what the owner wrote may be personal data (rules, 16).
         logger.info("assistant_saved business_id=%s", business_id)
@@ -55,6 +62,10 @@ class AssistantService:
     async def reply_voice(self, business_id: UUID) -> ReplyVoice:
         """For the answers (chat.answering.ReplyVoiceSource)."""
         return reply_voice_of(await repository.find_settings(self._session, business_id))
+
+    async def owner_questions(self, business_id: UUID) -> list[OwnerQuestion] | None:
+        """For the suggested questions (suggestions.service.OwnerQuestionsSource)."""
+        return _owner_questions(await repository.find_settings(self._session, business_id))
 
 
 def reply_voice_of(settings: AssistantSettings | None) -> ReplyVoice:
@@ -71,8 +82,15 @@ def assistant_out(settings: AssistantSettings | None) -> AssistantOut:
         greeting_en=settings.greeting_en if settings is not None else None,
         greeting_es=settings.greeting_es if settings is not None else None,
         contact=ContactChannelOut(kind=contact.kind, value=contact.value) if contact else None,
+        suggested_questions=_owner_questions(settings),
         replies=RepliesByLocaleOut(en=_replies("en", voice), es=_replies("es", voice)),
     )
+
+
+def _owner_questions(settings: AssistantSettings | None) -> list[OwnerQuestion] | None:
+    if settings is None or settings.suggested_questions is None:
+        return None
+    return OWNER_QUESTIONS.validate_python(settings.suggested_questions)
 
 
 def _contact_of(settings: AssistantSettings) -> ContactChannel | None:

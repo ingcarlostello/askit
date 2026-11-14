@@ -20,6 +20,7 @@ TERRAZA: dict[str, Any] = {
     "greeting_es": "¡Hola! Pregúntame por la carta.",
     "contact": {"kind": "whatsapp", "value": "+57 300 000 0000"},
 }
+QUESTIONS = "suggested_questions"
 UNNAMED_REPLIES = {
     "en": {
         "not_documented": "That's not in my database.",
@@ -43,6 +44,7 @@ async def test_starts_with_nothing_written_and_the_generic_replies(client: Async
         "greeting_en": None,
         "greeting_es": None,
         "contact": None,
+        "suggested_questions": None,
         "replies": UNNAMED_REPLIES,
     }
 
@@ -96,6 +98,32 @@ async def test_a_save_replaces_what_was_there(client: AsyncClient) -> None:
     assert body["replies"]["es"]["not_documented"] == "Eso no está en mi base de datos."
 
 
+async def test_saves_the_owner_questions_until_they_change_them(client: AsyncClient) -> None:
+    questions = [
+        {"en": "Do you have a kids' menu?", "es": " ¿Tienen menú infantil? "},
+        {"es": "¿Hay música en vivo?"},
+    ]
+    saved = await client.put(
+        "/assistant", json=TERRAZA | {"suggested_questions": questions}, headers=bearer()
+    )
+    # Left out, they stay as they are.
+    kept = await client.put("/assistant", json=TERRAZA, headers=bearer())
+    askits = await client.put(
+        "/assistant", json=TERRAZA | {"suggested_questions": None}, headers=bearer()
+    )
+    none = await client.put(
+        "/assistant", json=TERRAZA | {"suggested_questions": []}, headers=bearer()
+    )
+
+    assert saved.json()["suggested_questions"] == [
+        {"en": "Do you have a kids' menu?", "es": "¿Tienen menú infantil?"},
+        {"en": None, "es": "¿Hay música en vivo?"},
+    ]
+    assert kept.json()["suggested_questions"] == saved.json()["suggested_questions"]
+    assert askits.json()["suggested_questions"] is None
+    assert none.json()["suggested_questions"] == []
+
+
 async def test_each_owner_saves_only_their_own_business(client: AsyncClient) -> None:
     await client.put("/assistant", json=TERRAZA, headers=bearer("user_owner_a"))
 
@@ -122,6 +150,12 @@ async def test_each_owner_saves_only_their_own_business(client: AsyncClient) -> 
             {"contact": {"kind": "url", "value": "https://laterraza.example/" + "a" * 200}},
             "contact",
         ),
+        ({"suggested_questions": [{"en": f"Question {n}?"} for n in range(5)]}, QUESTIONS),
+        ({"suggested_questions": [{"en": "a" * 81}]}, QUESTIONS),
+        ({"suggested_questions": [{"es": "¿Abren\nhoy?"}]}, QUESTIONS),
+        ({"suggested_questions": [{"en": "   ", "es": None}]}, QUESTIONS),
+        # The same once the English visitor sees the Spanish one.
+        ({"suggested_questions": [{"en": "¿Horario?"}, {"es": "¿horario?"}]}, QUESTIONS),
     ],
 )
 async def test_rejects_what_cant_be_saved_naming_only_the_field(

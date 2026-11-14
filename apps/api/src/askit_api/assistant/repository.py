@@ -1,6 +1,7 @@
 """Every function takes the business explicitly and filters by it in SQL, on
 top of Row-Level Security (rules, 16)."""
 
+from typing import NotRequired, TypedDict
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -10,6 +11,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from askit_api.assistant.models import AssistantSettings
 
 
+class SettingsValues(TypedDict):
+    name: str | None
+    greeting_en: str | None
+    greeting_es: str | None
+    contact_kind: str | None
+    contact_value: str | None
+    # Left out, they stay as they are; None brings Askit's back.
+    suggested_questions: NotRequired[list[dict[str, str | None]] | None]
+
+
 async def find_settings(session: AsyncSession, business_id: UUID) -> AssistantSettings | None:
     """None until the owner saves the Assistant for the first time."""
     statement = select(AssistantSettings).where(AssistantSettings.business_id == business_id)
@@ -17,24 +28,9 @@ async def find_settings(session: AsyncSession, business_id: UUID) -> AssistantSe
 
 
 async def save_settings(
-    session: AsyncSession,
-    business_id: UUID,
-    *,
-    name: str | None,
-    greeting_en: str | None,
-    greeting_es: str | None,
-    contact_kind: str | None,
-    contact_value: str | None,
+    session: AsyncSession, business_id: UUID, values: SettingsValues
 ) -> AssistantSettings:
-    """Creates the business's row or replaces what it holds; the suggested
-    questions stay as they are."""
-    values = {
-        "name": name,
-        "greeting_en": greeting_en,
-        "greeting_es": greeting_es,
-        "contact_kind": contact_kind,
-        "contact_value": contact_value,
-    }
+    """Creates the business's row or replaces what `values` holds."""
     statement = (
         insert(AssistantSettings)
         .values(business_id=business_id, **values)
