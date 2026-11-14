@@ -1,12 +1,31 @@
+import { LOW_QUESTIONS_LEFT } from "./chat.constants";
 import type {
   AnswerMode,
   AskError,
   ChatAnswer,
   ChatPassage,
+  ChatQuota,
   ChatState,
   ChatTurn,
   SourcesView,
 } from "./chat.types";
+
+// Few enough questions left to warn (design 2c). None left is the limit instead.
+export function isLowOnQuestions(left: number): boolean {
+  return left > 0 && left <= LOW_QUESTIONS_LEFT;
+}
+
+// The day's questions once its reset (00:00 UTC) has passed: all of them, until
+// the next one. The next answer brings the API's own count.
+export function quotaAfterReset(quota: ChatQuota): ChatQuota {
+  const nextReset = new Date(quota.resets_at);
+  nextReset.setUTCDate(nextReset.getUTCDate() + 1);
+  return {
+    ...quota,
+    questions_left: quota.questions_per_day,
+    resets_at: nextReset.toISOString(),
+  };
+}
 
 // The API's error code as a key under <namespace>.errors. The web's server
 // calls the API, so even a network error there is on Askit's side: "failed".

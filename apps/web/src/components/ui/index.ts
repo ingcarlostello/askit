@@ -5,6 +5,7 @@ export { Card } from "./Card";
 export { ConfirmDialog } from "./ConfirmDialog";
 export { BotBubble, CitedPassage, CustomerBubble, SourceChip } from "./Chat";
 export { EmptyState } from "./EmptyState";
+export { FieldMessage } from "./FieldMessage";
 export { IconButton } from "./IconButton";
 export { appIcons, type AppIconName } from "./icons";
 export { SegmentedControl } from "./SegmentedControl";

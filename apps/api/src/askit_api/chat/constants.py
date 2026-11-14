@@ -1,4 +1,4 @@
-from typing import Final
+from typing import Final, Literal
 
 from askit_api.core.i18n import Locale
 
@@ -112,7 +112,6 @@ ENGLISH_WORDS: Final = frozenset(
 )
 
 # The bot's fixed refusal (plan, section 6), in the language of the question.
-# The variant that names the business waits until a business has a name (Phase 8).
 REFUSALS: Final[dict[Locale, tuple[str, ...]]] = {
     "en": (
         "That's not in my database.",
@@ -123,8 +122,31 @@ REFUSALS: Final[dict[Locale, tuple[str, ...]]] = {
         "No tengo información sobre eso en mis documentos.",
     ),
 }
-# For a question that has nothing to do with the business (design 2b).
+# For a question that has nothing to do with the business (design 2b). It names
+# the business (design 2d).
 OFF_TOPIC_REFUSALS: Final[dict[Locale, tuple[str, ...]]] = {
-    "en": ("I can only answer with this business's information, and that isn't in it.",),
-    "es": ("Solo puedo responder con la información de este negocio, y eso no aparece en ella.",),
+    "en": ("I can only answer with {business}'s information, and that isn't in it.",),
+    "es": ("Solo puedo responder con la información de {business}, y eso no aparece en ella.",),
+}
+# What the replies call a business whose owner hasn't written its name.
+UNNAMED_BUSINESS: Final[dict[Locale, str]] = {"en": "this business", "es": "este negocio"}
+
+# How a customer can reach the business (plan, section 6): a kind and its value,
+# which reads the same in both languages.
+type ContactKind = Literal["whatsapp", "phone", "email", "url"]
+# Ends a refusal for what isn't documented when the business has a channel;
+# never an off-topic one (plan, section 6; design 2d).
+CONTACT_SENTENCES: Final[dict[Locale, dict[ContactKind, str]]] = {
+    "en": {
+        "whatsapp": "I recommend contacting {business} on WhatsApp at {channel}.",
+        "phone": "I recommend calling {business} at {channel}.",
+        "email": "I recommend writing to {business} at {channel}.",
+        "url": "I recommend contacting {business} at {channel}.",
+    },
+    "es": {
+        "whatsapp": "Te recomiendo contactar a {business} por WhatsApp al {channel}.",
+        "phone": "Te recomiendo llamar a {business} al {channel}.",
+        "email": "Te recomiendo escribirle a {business} al correo {channel}.",
+        "url": "Te recomiendo contactar a {business} en {channel}.",
+    },
 }

@@ -13,6 +13,7 @@ export function SuggestedQuestions({
   label,
   questions,
   layout = "row",
+  align = "center",
   disabled = false,
   onAsk,
   className,
@@ -20,6 +21,8 @@ export function SuggestedQuestions({
   label: string;
   questions: string[];
   layout?: "row" | "wrap";
+  /** Where wrapped pills line up: centered on a chat's first use, at the start under a bubble. */
+  align?: "center" | "start";
   /** While an answer is on its way: one question at a time. */
   disabled?: boolean;
   onAsk?: (question: string) => void;
@@ -35,7 +38,7 @@ export function SuggestedQuestions({
       className={cx(
         "flex gap-2",
         isWrapped
-          ? "flex-wrap justify-center"
+          ? cx("flex-wrap", align === "center" ? "justify-center" : "justify-start")
           : "-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]",
         edges.start && edges.end ? "fade-x" : edges.end ? "fade-x-end" : edges.start && "fade-x-start",
         className,

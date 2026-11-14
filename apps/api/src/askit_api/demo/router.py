@@ -1,9 +1,10 @@
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askit_api.assistant.service import AssistantService
 from askit_api.chat.answering import AnswerService, answer_config_from
 from askit_api.chat.router import get_llm_provider
 from askit_api.conversations.service import ConversationsService
@@ -17,6 +18,7 @@ from askit_api.demo.schemas import DemoAnswerOut, DemoOut, DemoQuestionRequest
 from askit_api.demo.service import DemoService
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
+from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmProvider
 
 router = APIRouter(tags=["demo"])
@@ -35,11 +37,6 @@ def get_demo_rate_limiter(request: Request) -> SlidingWindowRateLimiter:
     return limiter
 
 
-def get_now() -> datetime:
-    """The time the limit counts by; tests replace it to cross a day."""
-    return datetime.now(UTC)
-
-
 def get_demo_service(
     session: Annotated[AsyncSession, Depends(get_session)],
     embeddings: Annotated[EmbeddingProvider, Depends(get_embedding_provider)],
@@ -49,7 +46,13 @@ def get_demo_service(
 ) -> DemoService:
     return DemoService(
         session,
-        AnswerService(session, embeddings, llm, answer_config_from(settings)),
+        AnswerService(
+            session,
+            embeddings,
+            llm,
+            answer_config_from(settings),
+            voices=AssistantService(session),
+        ),
         ConversationsService(session),
         rate_limiter=rate_limiter,
         questions_per_day=settings.demo_questions_per_day,

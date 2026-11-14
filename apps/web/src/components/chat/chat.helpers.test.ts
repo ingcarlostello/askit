@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   askErrorKey,
@@ -6,6 +7,8 @@ import {
   chatReducer,
   citedFirst,
   EMPTY_CHAT,
+  isLowOnQuestions,
+  quotaAfterReset,
   sourcesView,
   unaskedSuggestions,
 } from "./chat.helpers";
@@ -280,5 +283,51 @@ describe("canRetry", () => {
 
   it.each(["signedOut", "limitReached"] as const)("doesn't offer it when %s", (error) => {
     expect(canRetry(error)).toBe(false);
+  });
+});
+
+describe("isLowOnQuestions", () => {
+  it.each([
+    [4, false],
+    [3, true],
+    [1, true],
+    // None left: the limit's card, not the warning.
+    [0, false],
+  ])("with %d left warns: %s", (left, isLow) => {
+    expect(isLowOnQuestions(left)).toBe(isLow);
+  });
+});
+
+describe("quotaAfterReset", () => {
+  it("gives the whole day back, until the next reset", () => {
+    const atTheLimit = { questions_per_day: 10, questions_left: 0, resets_at: "2026-11-13T00:00:00Z" };
+
+    expect(quotaAfterReset(atTheLimit)).toEqual({
+      questions_per_day: 10,
+      questions_left: 10,
+      resets_at: "2026-11-14T00:00:00.000Z",
+    });
+  });
+
+  it("crosses into the next month", () => {
+    const lastDay = { questions_per_day: 10, questions_left: 3, resets_at: "2026-11-30T00:00:00Z" };
+
+    expect(quotaAfterReset(lastDay).resets_at).toBe("2026-12-01T00:00:00.000Z");
+  });
+});
+
+describe("the daily quota's texts", () => {
+  const quotaKeys = (locale: string, namespace: string) => {
+    const messages = JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
+    return Object.keys(messages[namespace].quota);
+  };
+
+  // ChatQuota reads the same keys under each chat's namespace.
+  it.each(["en", "es"])("has every key the counter and the limit card read in %s", (locale) => {
+    for (const namespace of ["demo", "testBot"]) {
+      expect(quotaKeys(locale, namespace)).toEqual(
+        expect.arrayContaining(["left", "low", "limitTitle", "limitDetail", "limitDetailNoAnswers", "limitAction"]),
+      );
+    }
   });
 });

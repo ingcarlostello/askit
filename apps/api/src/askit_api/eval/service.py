@@ -3,7 +3,7 @@ from collections.abc import Callable
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.businesses.service import BusinessService
-from askit_api.chat.answering import AnswerConfig, AnswerService
+from askit_api.chat.answering import AnswerConfig, AnswerService, ReplyVoiceSource
 from askit_api.chat.constants import ANSWER_PROMPT
 from askit_api.chat.service import usage_out
 from askit_api.conversations.helpers import refusal_kind
@@ -29,12 +29,14 @@ class EvalService:
         embeddings: EmbeddingProvider,
         llm_for: LlmForModel,
         *,
+        voices: ReplyVoiceSource,
         default_model: DeepSeekModel,
         default_threshold: float,
     ) -> None:
         self._session = session
         self._embeddings = embeddings
         self._llm_for = llm_for
+        self._voices = voices
         self._default_model = default_model
         self._default_threshold = default_threshold
 
@@ -53,7 +55,9 @@ class EvalService:
             else self._default_threshold,
             prices=PEAK_PRICES[model],
         )
-        answers = AnswerService(self._session, self._embeddings, self._llm_for(model), config)
+        answers = AnswerService(
+            self._session, self._embeddings, self._llm_for(model), config, voices=self._voices
+        )
         answer = await answers.answer(request.business_id, request.question, request.locale)
         return EvalAnswerOut(
             answerable=answer.answerable,

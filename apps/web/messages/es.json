@@ -231,7 +231,9 @@
       "replace": "Reemplazar",
       "lock": "Bloqueado",
       "chevron": "Desplegar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "business": "Negocio",
+      "preview": "Vista previa"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -258,7 +260,10 @@
         "searchLabel": "Buscar conversaciones",
         "searchPlaceholder": "Buscar conversaciones…",
         "greetingLabel": "Saludo",
-        "greetingPlaceholder": "¡Hola! Pregúntame por el menú, el horario o las reservas."
+        "greetingPlaceholder": "¡Hola! Pregúntame por el menú, el horario o las reservas.",
+        "businessHint": "Mientras no lo agregues, tu asistente dice «este negocio».",
+        "greetingWarning": "Falta en español: los visitantes en español ven el saludo en inglés.",
+        "greetingCount": "{count} / {max}"
       },
       "upload": {
         "title": "Zona de carga",
@@ -1033,6 +1038,10 @@
       "billing": "Facturación",
       "account": "Cuenta",
       "support": "Soporte"
+    },
+    "chip": {
+      "label": "Negocio:",
+      "unnamed": "Tu negocio"
     }
   },
   "documents": {
@@ -1209,7 +1218,8 @@
       "searching": "Buscando en tus documentos…",
       "sources": "Fuentes",
       "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
-      "offTopicHint": "Fuera de tema. Tu asistente solo responde sobre tu negocio.",
+      "offTopicHint": "Fuera de tema. Tu asistente solo responde sobre {business}.",
+      "yourBusiness": "tu negocio",
       "seePassages": "Ver pasajes encontrados",
       "goToDocuments": "Ir a Documentos",
       "mode": "Modo de respuesta",
@@ -1230,12 +1240,21 @@
       "from": "Sugeridas a partir de tus documentos",
       "label": "Preguntas sugeridas"
     },
+    "quota": {
+      "left": "Te quedan {left} de {total} preguntas de prueba hoy · se reinician a las {time}",
+      "low": "{left, plural, one {Solo te queda # pregunta de prueba hoy} other {Solo te quedan # preguntas de prueba hoy}} · se reinician a las {time}",
+      "limitTitle": "Ya usaste las {total} preguntas de prueba de hoy",
+      "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
+      "limitDetailNoAnswers": "Vuelven a las {time}, tu hora (00:00 UTC).",
+      "limitAction": "Ir a Documentos"
+    },
     "errors": {
       "title": "Tu asistente no pudo responder",
-      "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "failed": "Algo falló de nuestro lado y esta pregunta no contó. Vuelve a intentarlo en un momento.",
       "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
       "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+      "limitReached": "Ya usaste todas las preguntas de prueba de hoy, así que esta no se respondió.",
       "retry": "Reintentar"
     },
     "sources": {
@@ -1339,6 +1358,136 @@
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
       "testNote": "Los chats de prueba no cuentan para tus preguntas del mes."
+    }
+  },
+  "assistant": {
+    "metaTitle": "Asistente · Askit",
+    "title": "Asistente",
+    "loading": "Cargando tu asistente",
+    "loadError": "No pudimos cargar la configuración de tu asistente. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "name": {
+      "title": "Nombre del negocio",
+      "subtitle": "Tu asistente lo usa en sus respuestas. Es el mismo en inglés y en español.",
+      "placeholder": "El nombre de tu negocio",
+      "empty": "Mientras no lo agregues, tu asistente dice «este negocio»."
+    },
+    "greeting": {
+      "title": "Saludo",
+      "subtitle": "El primer mensaje de tu chat. Si lo dejas vacío, se usa el saludo de Askit.",
+      "count": "{count} / {max}",
+      "missing": {
+        "en": "Falta en inglés: los visitantes en inglés ven el saludo en español.",
+        "es": "Falta en español: los visitantes en español ven el saludo en inglés."
+      }
+    },
+    "contact": {
+      "title": "Canal de contacto",
+      "subtitle": "Cuando una pregunta no está en tus documentos, tu asistente sugiere este canal. Nunca en las respuestas fuera de tema.",
+      "kind": "Tipo",
+      "kinds": {
+        "none": {
+          "label": "Ninguno",
+          "hint": "Tu asistente solo dirá que no tiene la respuesta."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "value": "Número de WhatsApp",
+          "placeholder": "+57 300 000 0000",
+          "hint": "Con el código del país, como +57. Tus clientes te escribirán ahí.",
+          "missing": "Escribe el número de WhatsApp o elige «Ninguno».",
+          "invalid": "Escríbelo con + y el código del país, como +57 300 000 0000."
+        },
+        "phone": {
+          "label": "Teléfono",
+          "value": "Número de teléfono",
+          "placeholder": "+57 601 000 0000",
+          "hint": "Con el código del país, como +57. Puede ser fijo o celular.",
+          "missing": "Escribe el número de teléfono o elige «Ninguno».",
+          "invalid": "Escríbelo con + y el código del país, como +57 601 000 0000."
+        },
+        "email": {
+          "label": "Correo",
+          "value": "Correo electrónico",
+          "placeholder": "hola@tunegocio.com",
+          "hint": "Tus clientes te escribirán a este correo.",
+          "missing": "Escribe el correo o elige «Ninguno».",
+          "invalid": "Revisa el correo: debe verse como hola@tunegocio.com."
+        },
+        "url": {
+          "label": "Página web",
+          "value": "Dirección web",
+          "placeholder": "https://tunegocio.com",
+          "hint": "La dirección completa, empezando por https://. Por ejemplo, tu página de contacto.",
+          "missing": "Escribe la dirección de la página o elige «Ninguno».",
+          "invalid": "Escribe la dirección completa, empezando por https://."
+        }
+      }
+    },
+    "errors": {
+      "tooLong": "Usa como máximo {max} caracteres.",
+      "hiddenCharacters": "Tiene caracteres ocultos. Escríbelo en vez de pegarlo."
+    },
+    "suggestions": {
+      "title": "Preguntas sugeridas",
+      "subtitleAskit": "Askit las propone a partir de tus documentos y las actualiza cuando tus documentos cambian.",
+      "subtitleOwn": "Las tuyas reemplazan las de Askit y se quedan aunque cambien tus documentos. Los espacios vacíos no se muestran.",
+      "fromAskit": "Sugerencias de Askit, a partir de tus documentos",
+      "writeOwn": "Escribir las mías",
+      "useAskit": "Usar las sugerencias de Askit",
+      "question": "Pregunta {number}",
+      "missing": {
+        "en": "Falta en inglés: los visitantes en inglés la ven en español.",
+        "es": "Falta en español: los visitantes en español la ven en inglés."
+      },
+      "repeated": "Las preguntas {first} y {second} dicen lo mismo. Cambia una.",
+      "noDocuments": "Askit sugiere preguntas cuando alguno de tus documentos esté listo.",
+      "noDocumentsDetail": "Mientras tanto, puedes escribir las tuyas.",
+      "goToDocuments": "Ir a Documentos",
+      "loadError": "No se pudieron cargar las sugerencias de Askit. Igual puedes escribir las tuyas.",
+      "loading": "Cargando las sugerencias de Askit"
+    },
+    "preview": {
+      "title": "Vista previa",
+      "subtitle": "Cómo saluda tu chat y qué dice cuando no puede responder",
+      "language": "Idioma de la vista previa",
+      "chat": "Chat de la vista previa",
+      "open": "Vista previa",
+      "close": "Cerrar vista previa",
+      "unnamed": "Tu negocio",
+      "defaultGreeting": "El saludo de Askit, hasta que escribas el tuyo.",
+      "greetingFallback": {
+        "en": "No hay saludo en inglés, así que se muestra el de español.",
+        "es": "No hay saludo en español, así que se muestra el de inglés."
+      },
+      "notDocumented": "No está en tus documentos: termina con tu canal de contacto.",
+      "notDocumentedWithoutChannel": "No está en tus documentos. Agrega un canal de contacto para que tus clientes sepan dónde preguntar.",
+      "offTopic": "Fuera de tema: nombra tu negocio, nunca tu canal.",
+      "savedReplies": "Las respuestas usan lo que guardaste: cambian al guardar.",
+      "questionsFallback": {
+        "en": "Las preguntas sin versión en inglés se muestran en español.",
+        "es": "Las preguntas sin versión en español se muestran en inglés."
+      }
+    },
+    "sample": {
+      "greeting": "¡Hola! Soy el asistente de {business}. ¿En qué te puedo ayudar? Te muestro de dónde sale cada respuesta.",
+      "greetingUnnamed": "¡Hola! Soy el asistente de este negocio. ¿En qué te puedo ayudar? Te muestro de dónde sale cada respuesta.",
+      "notDocumented": "¿Tienen parqueadero?",
+      "offTopic": "¿En qué año se extinguieron los dinosaurios?"
+    },
+    "save": {
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "clean": "Todo está guardado.",
+      "dirty": "Tienes cambios sin guardar.",
+      "errors": "{count, plural, one {Revisa el campo marcado.} other {Revisa los # campos marcados.}}",
+      "saved": "Cambios guardados.",
+      "failed": "No pudimos guardar tus cambios. Inténtalo de nuevo en un momento.",
+      "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión."
     }
   },
   "demo": {

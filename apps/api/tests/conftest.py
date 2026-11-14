@@ -32,8 +32,9 @@ INTERNAL_SECRET = "test-internal-secret-0123456789abcdef"
 WEB_ORIGIN = "http://localhost:3000"
 TEST_STORAGE_MB = 1
 TEST_SIMILARITY_THRESHOLD = 0.3
-# Small, so the demo's daily limit is easy to reach in tests.
+# Small, so the demo's and Test my bot's daily limits are easy to reach in tests.
 TEST_DEMO_QUESTIONS_PER_DAY = 3
+TEST_BOT_QUESTIONS_PER_DAY = 5
 # The accounts the tests use the dashboard as. The demo's visitors (user_visitor,
 # user_other, user_a…) aren't on it: the demo is open to anyone signed in.
 TEST_DASHBOARD_OWNER_IDS = [
@@ -208,6 +209,7 @@ def make_settings(database_url: str | None = None) -> Settings:
         deepseek_model="deepseek-flash",
         similarity_threshold=TEST_SIMILARITY_THRESHOLD,
         demo_questions_per_day=TEST_DEMO_QUESTIONS_PER_DAY,
+        test_questions_per_day=TEST_BOT_QUESTIONS_PER_DAY,
         dashboard_owner_ids=TEST_DASHBOARD_OWNER_IDS,
     )
 
@@ -269,7 +271,8 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
         await connection.execute(
             text(
                 "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
-                " suggested_questions, demo_question_counts"
+                " suggested_questions, demo_question_counts, assistant_settings,"
+                " test_question_counts"
             )
         )
     yield engine

@@ -49,6 +49,10 @@ class Settings(BaseSettings):
     # starts again at 00:00 UTC (plan, 10.3). An environment variable so
     # production can tune it (rules, 10).
     demo_questions_per_day: int = Field(gt=0)
+    # Questions each business can ask Test my bot per day, every account
+    # included; the count starts again at 00:00 UTC (plan, 10.3). An environment
+    # variable so production can tune it (rules, 10).
+    test_questions_per_day: int = Field(gt=0)
     # Comma-separated Clerk user ids: the accounts the dashboard is open to
     # (plan, 7g). Until the Pro subscription (Phase 8), anyone else signed in
     # only has the demo.

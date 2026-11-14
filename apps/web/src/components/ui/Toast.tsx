@@ -7,10 +7,17 @@ type ToastProps = {
   open: boolean;
   onClose: () => void;
   tone?: "default" | "error";
-  /** On mobile, sits above the bottom bar. */
-  aboveBottomBar?: boolean;
+  /** Below desktop, sits above the bottom bar, or above it and a page's
+   * actions (the Assistant's Save). */
+  above?: "bottomBar" | "bottomBarActions";
   children: ReactNode;
 };
+
+const BOTTOM = {
+  page: "bottom-6",
+  bottomBar: "bottom-24 lg:bottom-6",
+  bottomBarActions: "bottom-56 sm:bottom-24 lg:bottom-6",
+} as const;
 
 const DURATION_MS = 4000;
 
@@ -20,7 +27,7 @@ export function Toast({
   open,
   onClose,
   tone = "default",
-  aboveBottomBar = false,
+  above,
   children,
 }: ToastProps) {
   useEffect(() => {
@@ -35,7 +42,7 @@ export function Toast({
       aria-live="polite"
       className={cx(
         "pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4",
-        aboveBottomBar ? "bottom-24 lg:bottom-6" : "bottom-6",
+        BOTTOM[above ?? "page"],
       )}
     >
       {open && (

@@ -11,6 +11,7 @@ from tests.conftest import make_settings
 # account off the owner list gets 403 DASHBOARD_NOT_AVAILABLE (plan, 7g).
 DASHBOARD_PATHS = (
     "/businesses",
+    "/assistant",
     "/documents",
     "/chat/test",
     "/conversations",

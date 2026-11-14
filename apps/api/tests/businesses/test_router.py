@@ -37,8 +37,24 @@ async def test_creates_the_business_on_the_first_call_and_returns_it_after(
 
     assert first.status_code == second.status_code == 200
     assert first.json() == second.json()
-    assert set(first.json()) == {"id", "created_at"}
+    assert set(first.json()) == {"id", "created_at", "name"}
     assert await count_businesses(db_engine) == 1
+
+
+@pytest.mark.db
+@pytest.mark.usefixtures("db_engine")
+async def test_the_business_has_the_name_written_in_the_assistant(client: AsyncClient) -> None:
+    before = await client.get("/businesses/me", headers=bearer())
+    await client.put(
+        "/assistant",
+        json={"name": "La Terraza", "greeting_en": None, "greeting_es": None, "contact": None},
+        headers=bearer(),
+    )
+    after = await client.get("/businesses/me", headers=bearer())
+
+    assert before.json()["name"] is None
+    assert after.json()["name"] == "La Terraza"
+    assert after.json()["id"] == before.json()["id"]
 
 
 @pytest.mark.db
@@ -69,6 +85,8 @@ async def test_each_owner_gets_their_own_business(
 ANY_ID = "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a"
 DASHBOARD_ENDPOINTS = [
     ("GET", "/businesses/me"),
+    ("GET", "/assistant"),
+    ("PUT", "/assistant"),
     ("GET", "/documents"),
     ("POST", "/documents"),
     ("POST", "/documents/text"),
@@ -77,7 +95,9 @@ DASHBOARD_ENDPOINTS = [
     ("GET", "/conversations"),
     ("GET", f"/conversations/{ANY_ID}"),
     ("GET", "/suggested-questions"),
+    ("GET", "/suggested-questions/generated"),
     ("POST", "/chat/test"),
+    ("GET", "/chat/test/quota"),
 ]
 
 

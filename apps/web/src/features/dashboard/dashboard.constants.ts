@@ -18,7 +18,7 @@ export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
   { key: "overview", icon: "overview", href: null },
   { key: "documents", icon: "documents", href: "/documents" },
   { key: "conversations", icon: "conversations", href: "/conversations" },
-  { key: "assistant", icon: "assistant", href: null },
+  { key: "assistant", icon: "assistant", href: "/assistant" },
   { key: "widget", icon: "widget", href: null },
 ];
 
@@ -30,6 +30,9 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "billing", icon: "billing", href: null },
   { key: "account", icon: "account", href: null },
 ];
+
+// Where a page puts its own actions in the mobile bottom bar (BottomBar).
+export const BOTTOM_BAR_ACTIONS_ID = "bottom-bar-actions";
 
 // The dashboard pages that exist so far, without the locale. src/proxy.ts sends
 // a signed-out visitor from any of them to the sign-in page (ADR 0005).

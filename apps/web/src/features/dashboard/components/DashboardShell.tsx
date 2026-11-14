@@ -5,13 +5,15 @@ import { TimeZoneSync } from "@/components/TimeZoneSync";
 import { Link } from "@/i18n/navigation";
 import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
 import { BottomBar } from "./BottomBar";
+import { BusinessChip } from "./BusinessChip";
 import { SectionTabs } from "./SectionTabs";
 import { ToolsMenu } from "./ToolsMenu";
 import { ToolsRail } from "./ToolsRail";
 
 // The Pro dashboard's frame (plan, Phase 2; design 2a). Sections: top tabs on
 // desktop and tablet (their own row on tablet), the bottom bar on mobile.
-// Tools: the side rail on desktop, the side menu on tablet and mobile.
+// Tools: the side rail on desktop, the side menu on tablet and mobile. On the
+// right, the business and the account menu (design 2d).
 export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
@@ -23,9 +25,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           </Link>
         </div>
         <SectionTabs className="order-3 hidden basis-full sm:block lg:order-none lg:grow lg:basis-105" />
-        {/* The account menu (profile, sign out); its 44px box keeps the header steady while Clerk loads. */}
-        <div className="ml-auto grid size-11 place-items-center">
-          <UserButton />
+        {/* Below desktop it takes the row's free space, so a long name is cut instead of wrapping. */}
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3 lg:flex-none">
+          <BusinessChip />
+          {/* The account menu (profile, sign out); its 44px box keeps the header steady while Clerk loads. */}
+          <div className="grid size-11 shrink-0 place-items-center">
+            <UserButton />
+          </div>
         </div>
       </header>
       <div className="flex flex-1 gap-6 px-4 pt-2 pb-3 sm:px-6 sm:pb-10 lg:px-8 lg:pt-3 lg:pb-12">

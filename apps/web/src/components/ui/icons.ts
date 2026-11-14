@@ -9,6 +9,7 @@ import {
   Code,
   CreditCard,
   Download,
+  Eye,
   File,
   Headphones,
   LayoutGrid,
@@ -20,6 +21,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   SquarePen,
+  Store,
   Trash2,
   Upload,
   User,
@@ -56,6 +58,8 @@ export const appIcons = {
   delete: Trash2,
   lock: Lock,
   chevron: ChevronDown,
+  business: Store,
+  preview: Eye,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

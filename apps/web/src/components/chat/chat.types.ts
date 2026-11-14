@@ -20,14 +20,18 @@ export type ChatAnswer = {
   without_documents?: unknown;
 };
 
+// The questions left today, in the demo or Test my bot (plan, 10.3).
+export type ChatQuota = components["schemas"]["DailyQuotaOut"];
+
 // The messages namespace of a chat's texts: the same keys under each.
 export type ChatNamespace = "testBot" | "demo";
 
-// Values a chat's texts may use: the demo's name its business.
+// Values a chat's texts may use: the business's name, in the demo's texts
+// and in Test my bot's off-topic hint.
 export type ChatTextValues = Record<string, string>;
 
-// Why a question got no answer: a key under <namespace>.errors. Only the demo
-// has a daily limit and a per-IP backup so far.
+// Why a question got no answer: a key under <namespace>.errors. Both chats
+// have a daily limit; only the demo has a per-IP backup.
 export type AskError =
   | "signedOut"
   | "conversationLost"

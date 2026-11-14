@@ -15,7 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
-from askit_api.demo.router import get_demo_rate_limiter, get_now
+from askit_api.demo.router import get_demo_rate_limiter
+from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmError
 from tests.conftest import INTERNAL_SECRET, TEST_DEMO_QUESTIONS_PER_DAY, FakeEmbeddings, FakeLlm
 from tests.conftest import bearer as session_of
@@ -187,6 +188,28 @@ async def test_a_refusal_counts_like_an_answer(
     assert (body["answerable"], body["refusal_kind"]) == (False, "off_topic")
     assert body["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY - 1
     assert llm.calls == []
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_the_off_topic_refusal_names_the_demo_business_once_its_admin_does(
+    client: AsyncClient, embeddings: FakeEmbeddings
+) -> None:
+    embeddings.query_vector = UNRELATED
+    before = (await client.post("/chat/demo", json=ASK, headers=visitor())).json()
+    await client.put(
+        "/assistant",
+        json={"name": "La Terraza", "greeting_en": None, "greeting_es": None, "contact": None},
+        headers=session_of("user_terraza_admin"),
+    )
+
+    after = (await client.post("/chat/demo", json=ASK, headers=visitor())).json()
+
+    assert before["answer"] == (
+        "Solo puedo responder con la información de este negocio, y eso no aparece en ella."
+    )
+    assert after["answer"] == (
+        "Solo puedo responder con la información de La Terraza, y eso no aparece en ella."
+    )
 
 
 @pytest.mark.usefixtures("terraza", "clock")

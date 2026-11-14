@@ -9,6 +9,7 @@ from httpx import AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from askit_api.chat.constants import REFUSALS
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
 from tests.retrieval.seed import QUESTION, Catalog, Passage, seed_passages, vector
 
@@ -75,6 +76,33 @@ async def test_each_exchange_is_stored_with_the_business_that_asked(
         rivals.a.business_id: [str(rivals.a.chunk_ids[TERRAZA_MENU])],
         rivals.b.business_id: [str(rivals.b.chunk_ids[FOGON_MENU])],
     }
+
+
+@pytest.mark.usefixtures("rivals")
+async def test_a_refusal_never_takes_another_business_name_or_channel(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    fogon = {
+        "name": "El Fogón",
+        "greeting_en": None,
+        "greeting_es": None,
+        "contact": {"kind": "phone", "value": "+57 607 111 1111"},
+    }
+    await client.put("/assistant", json=fogon, headers=bearer("user_owner_b"))
+    llm.with_documents_replies = [
+        json.dumps({"language": "es", "answerable": False, "off_topic": off_topic})
+        for off_topic in (False, True)
+    ]
+
+    not_documented, off_topic = [
+        (await client.post("/chat/test", json=ASK, headers=bearer("user_owner_a"))).json()
+        for _ in range(2)
+    ]
+
+    assert not_documented["answer"] in REFUSALS["es"]
+    assert off_topic["answer"] == (
+        "Solo puedo responder con la información de este negocio, y eso no aparece en ella."
+    )
 
 
 async def test_a_business_without_documents_finds_nothing_in_another_one(

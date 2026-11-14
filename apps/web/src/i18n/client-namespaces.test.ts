@@ -39,7 +39,14 @@ describe("CLIENT_NAMESPACES", () => {
   it.each([
     [
       "dashboard",
-      ["features/dashboard", "features/documents", "features/conversations", "features/test-bot", "components/chat"],
+      [
+        "features/dashboard",
+        "features/documents",
+        "features/conversations",
+        "features/assistant",
+        "features/test-bot",
+        "components/chat",
+      ],
     ],
     ["demo", ["features/demo", "components/chat"]],
     ["landing", ["features/waitlist"]],

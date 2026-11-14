@@ -50,11 +50,40 @@ export interface paths {
         };
         /**
          * Get My Business
-         * @description The signed-in owner's business, created on the first call. The web's
-         *     dashboard asks it first: an account off the owner list gets 403.
+         * @description The signed-in owner's business, created on the first call, with the name
+         *     written in the Assistant. The web's dashboard asks it first: an account off
+         *     the owner list gets 403.
          */
         get: operations["get_my_business_businesses_me_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Assistant
+         * @description The Assistant's settings (design 2d), all null until the first save, and
+         *     the replies a customer gets with them, for the preview.
+         */
+        get: operations["get_assistant_assistant_get"];
+        /**
+         * Save Assistant
+         * @description Saves everything the Assistant's form holds at once. Texts are trimmed,
+         *     and a blank one is stored as null. A 422 names the fields to check: a text
+         *     too long or with hidden characters, or a contact value that isn't what its
+         *     kind asks for.
+         */
+        put: operations["save_assistant_assistant_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -162,12 +191,34 @@ export interface paths {
         /**
          * Ask Test Question
          * @description Test my bot: the owner asks the way a customer would. The answer cites
-         *     the business's passages, or is the fixed refusal; every passage the search
-         *     found comes with its relevance. The question is stored in its test
-         *     conversation, a new one without `conversation_id`. A test question counts
-         *     toward no limit.
+         *     the business's passages, or is the fixed refusal, with the business's name
+         *     and contact channel from the Assistant; every passage the search found
+         *     comes with its relevance. The question is stored in its test
+         *     conversation, a new one without `conversation_id`. Each business asks up
+         *     to TEST_QUESTIONS_PER_DAY a day, refusals included and a side-by-side
+         *     question once; a question that fails on Askit's side is given back.
          */
         post: operations["ask_test_question_chat_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/test/quota": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Test Quota
+         * @description The business's test questions left today, and when they come back.
+         */
+        get: operations["get_test_quota_chat_test_quota_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -224,13 +275,35 @@ export interface paths {
         };
         /**
          * Get Suggested Questions
-         * @description Up to four questions the business's documents answer, in `locale`, for
-         *     Test my bot (design 2b). The model writes them again the first time
-         *     they're asked for after the documents change, so that call takes a few
-         *     seconds. Empty without ready documents, or when the model couldn't be
-         *     reached.
+         * @description Up to four questions for Test my bot (design 2b), in `locale`: the ones
+         *     the owner wrote in the Assistant, or else the ones the business's documents
+         *     answer. The model writes those again the first time they're asked for after
+         *     the documents change, so that call takes a few seconds. Empty without ready
+         *     documents, when the model couldn't be reached, or when the owner wants none.
          */
         get: operations["get_suggested_questions_suggested_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/suggested-questions/generated": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Generated Questions
+         * @description Askit's own suggestions in both languages, for the Assistant's editor
+         *     (design 2d), whether or not the owner wrote theirs. Written by the model
+         *     the first time after the documents change, as above.
+         */
+        get: operations["get_generated_questions_suggested_questions_generated_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -291,6 +364,36 @@ export interface components {
         AnswerFilter: "answered" | "not_documented" | "off_topic";
         /** @enum {string} */
         AnswerMode: "documents" | "side_by_side";
+        /**
+         * AssistantIn
+         * @description Everything the Assistant's form saves at once (design 2d). A blank text
+         *     is stored as null.
+         */
+        AssistantIn: {
+            name: components["schemas"]["BusinessName"];
+            greeting_en: components["schemas"]["Greeting"];
+            greeting_es: components["schemas"]["Greeting"];
+            contact: components["schemas"]["ContactChannelIn"] | null;
+            suggested_questions?: components["schemas"]["OwnerQuestions"];
+        };
+        /**
+         * AssistantOut
+         * @description The Assistant's settings (plan, 5.6). Null where the owner wrote nothing:
+         *     the replies then say "this business", and the chat greets with Askit's
+         *     greeting.
+         */
+        AssistantOut: {
+            /** Name */
+            name: string | null;
+            /** Greeting En */
+            greeting_en: string | null;
+            /** Greeting Es */
+            greeting_es: string | null;
+            contact: components["schemas"]["ContactChannelOut"] | null;
+            /** Suggested Questions */
+            suggested_questions: components["schemas"]["OwnerQuestion"][] | null;
+            replies: components["schemas"]["RepliesByLocaleOut"];
+        };
         BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
         /** Body_replace_document_documents__document_id__file_put */
         Body_replace_document_documents__document_id__file_put: {
@@ -302,6 +405,7 @@ export interface components {
             /** File */
             file: string;
         };
+        BusinessName: string | null;
         /** BusinessOut */
         BusinessOut: {
             /**
@@ -314,6 +418,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Name */
+            name: string | null;
         };
         /** @enum {string} */
         BusinessType: "restaurant" | "store" | "services" | "other";
@@ -358,6 +464,20 @@ export interface components {
             /** Quote */
             quote: string | null;
         };
+        /** ContactChannelIn */
+        ContactChannelIn: {
+            kind: components["schemas"]["ContactKind"];
+            /** Value */
+            value: string;
+        };
+        /** ContactChannelOut */
+        ContactChannelOut: {
+            kind: components["schemas"]["ContactKind"];
+            /** Value */
+            value: string;
+        };
+        /** @enum {string} */
+        ContactKind: "whatsapp" | "phone" | "email" | "url";
         /** @enum {string} */
         ConversationChannel: "test" | "demo";
         /**
@@ -420,6 +540,22 @@ export interface components {
             /** Languages */
             languages: components["schemas"]["Locale"][];
         };
+        /**
+         * DailyQuotaOut
+         * @description The questions left today, for the demo's account or Test my bot's
+         *     business (plan, 10.3).
+         */
+        DailyQuotaOut: {
+            /** Questions Per Day */
+            questions_per_day: number;
+            /** Questions Left */
+            questions_left: number;
+            /**
+             * Resets At
+             * Format: date-time
+             */
+            resets_at: string;
+        };
         /** DemoAnswerOut */
         DemoAnswerOut: {
             /**
@@ -435,7 +571,7 @@ export interface components {
             language: components["schemas"]["Locale"];
             /** Passages */
             passages: components["schemas"]["DemoPassageOut"][];
-            quota: components["schemas"]["DemoQuotaOut"];
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /** DemoBusinessOut */
         DemoBusinessOut: {
@@ -449,7 +585,7 @@ export interface components {
         DemoOut: {
             /** Businesses */
             businesses: components["schemas"]["DemoBusinessOut"][];
-            quota: components["schemas"]["DemoQuotaOut"];
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /**
          * DemoPassageOut
@@ -482,21 +618,6 @@ export interface components {
             locale: components["schemas"]["Locale"];
             /** Conversation Id */
             conversation_id?: string | null;
-        };
-        /**
-         * DemoQuotaOut
-         * @description The signed-in account's questions for today (plan, 10.3).
-         */
-        DemoQuotaOut: {
-            /** Questions Per Day */
-            questions_per_day: number;
-            /** Questions Left */
-            questions_left: number;
-            /**
-             * Resets At
-             * Format: date-time
-             */
-            resets_at: string;
         };
         /** @enum {string} */
         DocumentErrorCode: "UNSUPPORTED_FORMAT" | "CONTENT_MISMATCH" | "FILE_UNREADABLE" | "NO_EXTRACTABLE_TEXT" | "PROCESSING_FAILED";
@@ -572,6 +693,16 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorDetail"];
         };
+        /**
+         * GeneratedQuestionsOut
+         * @description Askit's own suggestions in both languages, for the Assistant's editor
+         *     (design 2d). Empty without ready documents, or when none could be written.
+         */
+        GeneratedQuestionsOut: {
+            /** Questions */
+            questions: components["schemas"]["SuggestedQuestion"][];
+        };
+        Greeting: string | null;
         /** JoinWaitlistRequest */
         JoinWaitlistRequest: {
             name: components["schemas"]["PersonName"];
@@ -615,6 +746,18 @@ export interface components {
              */
             created_at: string;
         };
+        /**
+         * OwnerQuestion
+         * @description One of the questions the owner wrote, which replace Askit's (8.1c): in
+         *     English, Spanish or both.
+         */
+        OwnerQuestion: {
+            /** En */
+            en: string | null;
+            /** Es */
+            es: string | null;
+        };
+        OwnerQuestions: components["schemas"]["SuggestedQuestionIn"][] | null;
         /** PageLocation */
         PageLocation: {
             /**
@@ -663,6 +806,22 @@ export interface components {
         PersonName: string;
         /** @enum {string} */
         RefusalKind: "not_documented" | "off_topic";
+        /** RepliesByLocaleOut */
+        RepliesByLocaleOut: {
+            en: components["schemas"]["RepliesOut"];
+            es: components["schemas"]["RepliesOut"];
+        };
+        /**
+         * RepliesOut
+         * @description What a customer gets when the assistant can't answer, with the
+         *     business's name and channel as saved: the preview shows them (design 2d).
+         */
+        RepliesOut: {
+            /** Not Documented */
+            not_documented: string;
+            /** Off Topic */
+            off_topic: string;
+        };
         /** RowLocation */
         RowLocation: {
             /**
@@ -696,6 +855,23 @@ export interface components {
             slide: number;
         };
         /**
+         * SuggestedQuestion
+         * @description One suggestion in both languages, as stored (rules, 12).
+         */
+        SuggestedQuestion: {
+            /** En */
+            en: string;
+            /** Es */
+            es: string;
+        };
+        /** SuggestedQuestionIn */
+        SuggestedQuestionIn: {
+            /** En */
+            en?: string | null;
+            /** Es */
+            es?: string | null;
+        };
+        /**
          * SuggestedQuestionsOut
          * @description Questions the business's documents answer, for a customer to ask with a
          *     click (design 2b), in the language asked for. Empty without ready
@@ -727,6 +903,7 @@ export interface components {
             passages: components["schemas"]["PassageOut"][];
             usage: components["schemas"]["CallUsageOut"];
             without_documents: components["schemas"]["WithoutDocumentsOut"] | null;
+            quota: components["schemas"]["DailyQuotaOut"];
         };
         /** TestQuestionRequest */
         TestQuestionRequest: {
@@ -859,6 +1036,95 @@ export interface operations {
             };
             /** @description DASHBOARD_NOT_AVAILABLE */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_assistant_assistant_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_assistant_assistant_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1238,6 +1504,53 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description TEST_LIMIT_REACHED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_test_quota_chat_test_quota_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DailyQuotaOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
         };
     };
     list_conversations_conversations_get: {
@@ -1388,6 +1701,44 @@ export interface operations {
             };
             /** @description VALIDATION_ERROR */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_generated_questions_suggested_questions_generated_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedQuestionsOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
