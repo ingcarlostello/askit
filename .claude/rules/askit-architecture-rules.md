@@ -213,7 +213,7 @@ apps/api/
 │   ├── ingestion/
 │   │   ├── extractors/                  base.py, pdf.py, docx.py, pptx.py, xlsx.py, csv.py, text.py, markdown.py
 │   │   └── chunking.py
-│   └── documents/                       Same shape for: businesses, chat, retrieval, uncovered,
+│   └── documents/                       Same shape for: businesses, assistant, chat, retrieval, uncovered,
 │       ├── router.py                    usage, limits, widget, billing, waitlist, account, eval (dev only)
 │       ├── service.py
 │       ├── repository.py
@@ -419,7 +419,7 @@ The app is bilingual: **everything a person sees exists in both languages** (pla
 - **API texts that reach a person** (the bot's fixed messages from plan section 6, the contact-channel line, "chat not available", email templates) have an `en` and an `es` version and are chosen by an explicit `locale` parameter, never by guessing inside the function.
 - **API errors are not translated by the API.** It returns a stable `code` (and params); the web maps it to a translated message (section 15).
 - The bot answers in **the language of each question**, and the citation shows the original passage in the document's language.
-- Business-owner content (greeting, refusal message, suggested questions, contact channel) is stored per locale; if one is empty, the other is used and the panel flags it.
+- Business-owner content (plan, 5.6): the greeting and the suggested questions are stored per locale; if one is empty, the other is used and the dashboard flags it. The business's name and the contact channel's value are written once and read the same in both languages, inside Askit's own sentences in each locale. There is no owner-written refusal: the refusals stay Askit's fixed replies, with the business's name and channel.
 - **Always** review new screens in both languages: Spanish is usually longer and must not cut buttons or tabs.
 
 ---
@@ -430,7 +430,7 @@ Lime / Neutral, light by default, with dark mode (plan Phase 1, 1.1–1.5).
 
 - **Always** use the design tokens (CSS variables / Tailwind theme). **Never** write a hex color, shadow, radius or spacing value directly in a component.
 - Dark mode changes **only token values** through `data-theme`; components never branch on the theme. Every new component is checked in light and dark.
-- **Always** follow the usage rules: lime never as text or icon color, at most ~10 % of the view, at most one dark (inverse) card and one lime card per view; semantic amber and red only as an 8 px dot or a 3 px left border, and never color alone without text.
+- **Always** follow the usage rules: lime never as text or icon color, at most ~10 % of the view, at most one dark (inverse) card and one lime card per view; semantic amber and red only as an 8 px dot or a 3 px left border, and never color alone without text. The one exception: a form field with an error gets a 2 px red ring, always with its message under it (plan, Phase 1; design 2d).
 - **Always** build from the base components in `components/ui/` before creating new ones; a new base component is added there with its light and dark states.
 - **Use shadcn/ui only for complex primitives** that need focus, keyboard and accessibility handling (dialog, dropdown menu, popover, side drawer, tooltip). When added, its styles are rewritten to the Lime / Neutral tokens: shadcn's default palette and radii never reach the app. Simple components (buttons, inputs, badges, chips, bubbles) stay the Phase 1 ones.
 - Icons: Lucide, 2 px stroke, `currentColor`. Icon-only buttons carry an `aria-label`; icons next to text are `aria-hidden`.

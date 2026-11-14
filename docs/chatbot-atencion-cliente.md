@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished) and v91 (Phase 8 expanded) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved) and v93 (8.1a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v91
+> **Version:** v93
 > **Last updated:** 2026-11-13
 
 ---
@@ -394,7 +394,7 @@ A separate document, in the repository (`docs/`, see 7.4), that lists **every pl
 | Shapes | Cards radius 24 with no border; pill buttons and tags; circular icon buttons 40–44 |
 | Card shadow | **Chosen by the user** (Account → Appearance); **default: no shadow**. 3 options: **no shadow** · **typical** `0 6px 6px hsl(0deg 0% 0% / 0.3)` · **optimized** `0 1px 1px, 0 2px 2px, 0 4px 4px, 0 8px 8px, 0 16px 16px`, all in `hsl(0deg 0% 0% / 0.075)`. Applies to all cards (white, dark and lime), always with horizontal offset 0. Source: [Josh W. Comeau](https://www.joshwcomeau.com/css/designing-shadows/) |
 | Charts | No Y axis and no grid; a single highlighted data point with diagonal hatching + lime label |
-| Semantic | Rejection / warning `#F5B544` and error `#E5484D`, only as an 8 px dot or a 3 px left border |
+| Semantic | Rejection / warning `#F5B544` and error `#E5484D`, only as an 8 px dot or a 3 px left border. One exception: a field with an error gets a 2 px red ring, always with its message under it (decided 2026-11-13, design 2d) |
 | Per-view rules | Max. 1 dark card and 1 lime card |
 
 Decide and document:
@@ -433,8 +433,8 @@ Values taken from the canvas designs.
 | Primary button | Pill `#262626` (or `#000000` on the landing), white text 14–15 px / 400, height 44 (48 on large CTAs) |
 | Secondary button | Pill `#F2F2F2` on the card, or `#FFFFFF` on an inset block; or a 1 px outline on colored backgrounds |
 | Icon button | 40–44 px circle, `#F2F2F2`, 18 px icon; active in `#262626` with a white icon |
-| Single-line input | 48 px pill, `#E8E8E8` background, no border, 16 px text (avoids zoom on iOS), placeholder `#5E5E5E`, visible or accessible label |
-| Textarea | Radius 16, `#E8E8E8` background (or white on lime), padding 14 × 16, text 16 / 22 |
+| Single-line input | 48 px pill, `#E8E8E8` background, no border, 16 px text (avoids zoom on iOS), placeholder `#5E5E5E`, visible or accessible label. With an error: a 2 px red ring inside, and the message under it with an 8 px red dot |
+| Textarea | Radius 16, `#E8E8E8` background (or white on lime), padding 14 × 16, text 16 / 22. With an error, like the input |
 | Upload area | Inset block radius 16 with a dashed border; icon, "Drag or choose files", accepted formats and space used out of the 10 MB. Invalid file: message in the area with a red left border, file name and accepted formats |
 | Status badge | 24–28 px pill with an 8 px dot: ready (`#1C1C1C`), processing (`#8C8C8C`), warning (`#F5B544`), error (`#E5484D`). Color never goes alone: always with text |
 | Customer bubble | `#E8E8E8`, radius `16 16 4 16`, right-aligned, max. 80% of the width |
@@ -548,7 +548,7 @@ Screens:
 - [x] Conversations, list and detail. *(2b, 2026-11-05)*
 - [ ] Widget: floating bubble + chat window (desktop and mobile browser). *(2f)*
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
-- [ ] Business settings (includes the contact channel). *(2d)*
+- [x] Business settings (includes the contact channel). *(2d, approved 2026-11-13: canvas "Askit · Fase 2d · Asistente", with Test my bot's daily cap and the business chip)*
 - [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
 - [ ] ES / EN language switcher on the landing, the dashboard and the widget. *(The landing's since Phase 3; the link's in 2e, the widget's in 2f, the dashboard's in Account in 2j)*
 
@@ -561,7 +561,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2a** ✅ | Document management with the "How to prepare your documents" guide, and its states | Phase 4 |
 | **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
 | **2c** ✅ | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
-| **2d** | Assistant (name, greeting, contact channel, suggested-question editor, live preview); the refusals with the business's name and the contact line; Test my bot's daily cap; the business chip in the header (re-scoped 2026-11-13: the widget and the switchers moved to 2e, 2f and 2j) | 8.1 |
+| **2d** ✅ | Assistant (name, greeting, contact channel, suggested-question editor, live preview); the refusals with the business's name and the contact line; Test my bot's daily cap; the business chip in the header (re-scoped 2026-11-13: the widget and the switchers moved to 2e, 2f and 2j) | 8.1 |
 | **2e** | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
 | **2f** | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
 | **2g** | The payment flow, which has no design yet: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing | 8.4 |
@@ -973,7 +973,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.1a** | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
+| **8.1a** ✅ | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
 | **8.1b** | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
 | **8.1c** | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
 | **8.1d** | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
@@ -2994,6 +2994,73 @@ Prices are set after validating the scope with potential clients (they depend on
     - 10.3's counting, grace, retention, refund and price rows.
 
   Next: Carlos's Polar application, and the brief for design 2d (8.1). Follow-up: copy v91 to the Spanish plan.
+
+- **2026-11-13 (v92)** — Sub-phase 2d approved: the Assistant is designed in a new canvas, "Askit · Fase 2d · Asistente" (40 boards, EN / ES, desktop, tablet and mobile).
+  - **What it covers:**
+    - the Assistant section: filled, the first visit, a missing language, the contact kinds and their hints, errors, saving, no documents, loading, and the preview's replies;
+    - Test my bot: the counter, few questions left, the limit card, the replies that name the business, and an error that doesn't count;
+    - the business chip in the header.
+  - **Decisions:**
+    - **The preview:** a column on the right that stays in place on desktop. On tablet and mobile, a bar at the bottom holds "Preview", which opens a bottom sheet like 2b's sources, and "Save changes".
+    - **One Save** for the page, with a status line next to it: all saved, unsaved changes, or the fields to check.
+    - **English and Spanish** side by side on desktop and tablet, stacked on mobile, with the dashboard's language first.
+    - **Suggested questions:**
+      - four fixed slots, with no reordering;
+      - "Write your own" starts from Askit's four;
+      - an empty slot isn't shown, and four empty ones mean no suggestions (`[]`);
+      - each one has up to 80 characters, like Askit's.
+    - **Test my bot's limit card** leads to Documents: while the questions come back, the useful step is adding what the tests showed is missing.
+    - **Character counters:** only the greeting has one (300). The name (60), the channel's value (200) and each question (80) stop at their limit.
+    - **The header** holds only the chip and the account menu in 8.1: the bell comes in 8.6 and the "Pro" badge in 8.4. The page keeps its title without the canvas's breadcrumb, since the chip already shows the name.
+    - **Without a name,** the replies, the greeting and the contact sentences say "this business" / "este negocio", and Test my bot's hint says "your business" / "tu negocio".
+    - **A field with an error keeps its red ring** (Carlos's decision): `TextInput` and `Textarea` already draw a 2 px red ring, which neither Phase 1's semantic row nor rules 13 allowed. Both now name it as the one exception to the dot and the border, always with the message under the field.
+  - **Texts:** the replies and the hint with `{business}`, the four contact sentences, the default greeting, the cap's texts and the section's own, in English and Spanish, approved as proposed, with four adjustments:
+    - the cap's texts follow the demo's: one question left in the singular, a text for none left, and the number from `TEST_QUESTIONS_PER_DAY`;
+    - "save failed" says «Inténtalo de nuevo», like the rest of the dashboard;
+    - "Check the {n} marked fields";
+    - email and web examples only as plain text.
+  - As in 2a, 2b and 2c, the canvas is drawn in light mode only, and dark mode is checked in code.
+
+  Next: 8.1a (the Assistant's API). Follow-up: copy v92 to the Spanish plan.
+
+- **2026-11-13 (v93)** — Sub-phase 8.1a done, on the branch `feat/8.1-assistant`: the Assistant's API, and the fixed replies that name the business.
+  - **Migration 0009:** two tables, both cascading with their business, with Row-Level Security (the `business_isolation` policy) and `SELECT`, `INSERT` and `UPDATE` for `askit_app`, never `DELETE`. Upgrade, downgrade and upgrade again checked on Docker.
+    - `assistant_settings`, one row per business, created on the first save: the name (60), `greeting_en` and `greeting_es` (300 each), `contact_kind` and `contact_value` (200), both or neither, and `suggested_questions` (jsonb, at most 4) for 8.1c. A blank text can't be stored.
+    - `test_question_counts` (business, UTC day, questions), which 8.1d counts in. It comes now so 0009 holds all of 8.1's tables: a migration that ran on Neon `dev` can't be edited (rules, 5).
+  - **`GET` and `PUT /assistant`** (new `assistant/` package): the name, the two greetings and the channel, saved at once, as the form does. `GET` also returns both replies in each language for the preview, as saved.
+    - **Checks:**
+      - texts trimmed and composed (NFC), a blank one stored as null;
+      - a number with `+` and 8 to 15 digits, keeping the owner's spaces; a valid email address; a web address with `http://` or `https://`.
+      - Control and format characters are rejected (Unicode Cc and Cf, plus surrogates and line and paragraph separators), except a greeting's line breaks and the zero-width joiner.
+    - **A 422 names only the field:** the greetings are two fields, and the channel is one object (`{kind, value}`, or null for none), so "both or neither" is its shape.
+  - **The replies** (`chat/`) take the business's voice after the model runs, so `answer.v3` stays and no eval is needed.
+    - An off-topic refusal names the business, and one for what isn't documented ends with the channel's sentence. Without a name, they say "this business" / "este negocio", the text they had.
+    - `AnswerService` reads the name and channel with the passages, through an injected `ReplyVoiceSource` that `AssistantService` implements, so `chat` never imports `assistant`. Test my bot, the demo and the evaluation endpoint wire it.
+    - The stored message keeps the reply as given.
+  - **`GET /businesses/me`** now goes through `get_current_business`, which binds the business for Row-Level Security, and returns `name`.
+  - **Decided while building:**
+    - **The zero-width joiner stays allowed:** emoji like the chef are two emoji joined by it, and an owner types them from the keyboard.
+    - **The preview's replies** are each refusal's first variant.
+  - **Deviations:**
+    - `limits/models.py` arrives with its table; the rest of `limits/` comes in 8.1d.
+    - **Size:** about 710 changed lines outside tests, over the rule's ~600 (the plan estimated 470), mostly docstrings, comments and the migration's explicit SQL. Carlos kept it as one commit instead of splitting it in two (2026-11-13).
+  - **Tests:**
+    - each table's policy on its own, as `askit_app`;
+    - the repository's filter, as the owner role;
+    - the endpoints: the defaults, saving, trimming, each invalid field, the logs, and both new paths in the 403 list and the OpenAPI check;
+    - the replies: each channel in both languages, never the channel off topic, and no name;
+    - another business's name and channel never reach a reply;
+    - the demo names La Terraza once its admin saves the name;
+    - `GET /businesses/me`'s name.
+  - **Docs:**
+    - the API README (Assistant, the layout, `answer.v3`);
+    - rules 5 (the package) and 12 (the owner's content, as in 5.6);
+    - `schema.d.ts` regenerated.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest (504 passed against Docker, none skipped);
+    - web: lint, type check, i18n (933 keys), Vitest (258 tests) and the build.
+
+  Next: 8.1b (the Assistant section on the web). Follow-up: copy v92 and v93 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
