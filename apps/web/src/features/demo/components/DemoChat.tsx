@@ -1,9 +1,10 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 import { ChatColumns } from "@/components/chat/ChatColumns";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import { LimitReached, QuestionsLeft } from "@/components/chat/ChatQuota";
 import { ChatSuggestions } from "@/components/chat/ChatSuggestions";
 import { ChatTurnView } from "@/components/chat/ChatTurnView";
 import type { ChatTextValues } from "@/components/chat/chat.types";
@@ -11,15 +12,14 @@ import { SourcesAside } from "@/components/chat/SourcesAside";
 import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { useDailyQuota } from "@/components/chat/use-daily-quota";
 import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { useGuardLocaleSwitch } from "@/components/LocaleSwitchGuard";
-import { appIcons, Card, IconButton } from "@/components/ui";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { appIcons, buttonStyles, Card, IconButton } from "@/components/ui";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { askDemoQuestionAction } from "../actions/ask-demo-question.action";
-import { quotaAfterReset } from "../demo.helpers";
 import type { DemoBusiness, DemoQuota } from "../demo.types";
 import { BusinessAvatar } from "./BusinessAvatar";
-import { LimitReached, QuestionsLeft } from "./DemoQuota";
 
 // The shared chat's texts for a visitor.
 const NAMESPACE = "demo";
@@ -38,15 +38,11 @@ type DemoChatProps = {
 // beside the chat, or in a sheet below desktop. Without what only an owner
 // sees in Test my bot: relevance, cost, side by side and "Go to Documents".
 export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuestion }: DemoChatProps) {
-  const t = useTranslations("demo.chat");
-  const format = useFormatter();
-  // Its own state, so "New chat" keeps the day's count.
-  const [quota, setQuota] = useState(loadedQuota);
+  const t = useTranslations("demo");
+  const { quota, update, canAsk, resetTime } = useDailyQuota(loadedQuota, timeZone);
   const chat = useChat(async ({ question, locale, conversationId }) => {
     const result = await askDemoQuestionAction({ business: business.slug, question, locale, conversationId });
-    // Each answer brings the questions left; turned away at the limit, none are.
-    if (result.ok) setQuota(result.value.quota);
-    else if (result.error === "limitReached") setQuota((current) => ({ ...current, questions_left: 0 }));
+    update(result);
     return result;
   });
   const { turns, isPending } = chat;
@@ -60,9 +56,6 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
     business: business.name,
     documentsLanguage: business.documentsLanguage,
   };
-  const canAsk = quota.questions_left > 0;
-  // 00:00 UTC, in the visitor's time.
-  const resetTime = format.dateTime(new Date(quota.resets_at), { timeStyle: "short", timeZone });
   const ask = thenFocusComposer((question: string) => chat.ask(question, "documents"));
   const router = useRouter();
   const pathname = usePathname();
@@ -78,14 +71,6 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
     if (canAsk) ask(initialQuestion);
   }, [initialQuestion, canAsk, ask, router, pathname]);
 
-  // At 00:00 UTC the day's questions come back, the limit's card goes, without
-  // a reload. An effect: only the browser knows when that moment comes.
-  useEffect(() => {
-    const wait = Math.max(Date.parse(quota.resets_at) - Date.now(), 0);
-    const timer = window.setTimeout(() => setQuota(quotaAfterReset), wait);
-    return () => window.clearTimeout(timer);
-  }, [quota.resets_at]);
-
   return (
     <>
       <ChatColumns
@@ -94,14 +79,14 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-1">
                 <h2 id="demo-chat-title" className="text-card-title">
-                  {t("title", values)}
+                  {t("chat.title", values)}
                 </h2>
                 <p className="text-caption text-fg-muted">{business.description}</p>
               </div>
               {hasAnswers && (
                 <IconButton
                   icon={appIcons.newChat}
-                  label={t("newChat")}
+                  label={t("chat.newChat")}
                   size={44}
                   onClick={thenFocusComposer(chat.newChat)}
                   disabled={isPending}
@@ -128,7 +113,7 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
               <div
                 ref={logRef}
                 role="log"
-                aria-label={t("log", values)}
+                aria-label={t("chat.log", values)}
                 className="flex flex-col gap-6 *:scroll-mt-4 *:scroll-mb-56"
               >
                 {turns.map((turn) => (
@@ -164,10 +149,22 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                     isPending={isPending}
                     onAsk={ask}
                   />
-                  <QuestionsLeft quota={quota} resetTime={resetTime} />
+                  {quota && <QuestionsLeft namespace={NAMESPACE} quota={quota} resetTime={resetTime} />}
                 </>
               ) : (
-                <LimitReached quota={quota} resetTime={resetTime} hasAnswers={hasAnswers} />
+                quota && (
+                  <LimitReached
+                    namespace={NAMESPACE}
+                    quota={quota}
+                    resetTime={resetTime}
+                    hasAnswers={hasAnswers}
+                    action={
+                      <Link href="/" className={buttonStyles({ variant: "secondary", on: "inset" })}>
+                        {t("quota.limitAction")}
+                      </Link>
+                    }
+                  />
+                )
               )}
             </div>
           </Card>

@@ -231,7 +231,9 @@
       "replace": "Reemplazar",
       "lock": "Bloqueado",
       "chevron": "Desplegar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "business": "Negocio",
+      "preview": "Vista previa"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1036,6 +1038,10 @@
       "billing": "Facturación",
       "account": "Cuenta",
       "support": "Soporte"
+    },
+    "chip": {
+      "label": "Negocio:",
+      "unnamed": "Tu negocio"
     }
   },
   "documents": {
@@ -1212,7 +1218,8 @@
       "searching": "Buscando en tus documentos…",
       "sources": "Fuentes",
       "refusalHint": "No está en tus documentos. Si tus clientes lo preguntan, agrégalo a uno.",
-      "offTopicHint": "Fuera de tema. Tu asistente solo responde sobre tu negocio.",
+      "offTopicHint": "Fuera de tema. Tu asistente solo responde sobre {business}.",
+      "yourBusiness": "tu negocio",
       "seePassages": "Ver pasajes encontrados",
       "goToDocuments": "Ir a Documentos",
       "mode": "Modo de respuesta",
@@ -1233,12 +1240,21 @@
       "from": "Sugeridas a partir de tus documentos",
       "label": "Preguntas sugeridas"
     },
+    "quota": {
+      "left": "Te quedan {left} de {total} preguntas de prueba hoy · se reinician a las {time}",
+      "low": "{left, plural, one {Solo te queda # pregunta de prueba hoy} other {Solo te quedan # preguntas de prueba hoy}} · se reinician a las {time}",
+      "limitTitle": "Ya usaste las {total} preguntas de prueba de hoy",
+      "limitDetail": "Vuelven a las {time}, tu hora (00:00 UTC). Mientras tanto, puedes seguir abriendo las fuentes de cada respuesta.",
+      "limitDetailNoAnswers": "Vuelven a las {time}, tu hora (00:00 UTC).",
+      "limitAction": "Ir a Documentos"
+    },
     "errors": {
       "title": "Tu asistente no pudo responder",
-      "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "failed": "Algo falló de nuestro lado y esta pregunta no contó. Vuelve a intentarlo en un momento.",
       "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
       "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+      "limitReached": "Ya usaste todas las preguntas de prueba de hoy, así que esta no se respondió.",
       "retry": "Reintentar"
     },
     "sources": {

@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { formatUsdCost } from "./test-bot.helpers";
+import { formatUsdCost, testAskErrorKey } from "./test-bot.helpers";
+
+describe("testAskErrorKey", () => {
+  it.each([
+    ["TEST_LIMIT_REACHED", "limitReached"],
+    ["UNAUTHORIZED", "signedOut"],
+    ["CONVERSATION_NOT_FOUND", "conversationLost"],
+    // The demo's codes never reach Test my bot.
+    ["DEMO_LIMIT_REACHED", "failed"],
+    ["NETWORK_ERROR", "failed"],
+  ])("turns %s into %s", (code, key) => {
+    expect(testAskErrorKey(code)).toBe(key);
+  });
+});
 
 describe("formatUsdCost", () => {
   // Intl separates the amount and the code with a no-break space.

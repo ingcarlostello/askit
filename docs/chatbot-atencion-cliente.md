@@ -1,6 +1,6 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done) and v97 (8.1d's API done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done) and v98 (8.1d done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
@@ -976,7 +976,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **8.1a** ✅ | API: migration 0009. `GET` and `PUT /assistant`, which reject control and invisible characters. The off-topic reply names the business, and "not documented" refusals end with the channel's sentence, through an injected `ReplyVoiceSource`. The name in `GET /businesses/me`. Rules 12 reworded (plan 5.6 already is, v91) |
 | **8.1b** ✅ | Web: the Assistant section: the name, the greeting in EN and ES, the contact channel with each kind's hint, one Save, and the live preview, with the replies from `GET /assistant` and the missing-language flags. `apiPutAsOwner` |
 | **8.1c** ✅ | API + web: the owner's suggested questions (up to 4, each in EN, ES or both) replace Askit's, with no model call. `GET /suggested-questions/generated`. The editor (Askit's set read-only, "Write your own", four slots, "Use Askit's suggestions") and the preview's pills |
-| **8.1d** | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
+| **8.1d** ✅ | API + web: Test my bot's 10 questions a day. The demo's limit code and constants move to `limits/`, with `ANSWER_TIME_CAP_SECONDS`. Every question counts, refusals included, and a side-by-side question counts once, for every account, comp too. A failure gives the question back, including a timeout at the new 50 s cap. 429 `TEST_LIMIT_REACHED`; the counter and the limit card, shared with the demo; the name in the hint, and the header chip |
 
 - **Decided (2026-11-13):**
   - **The fields of 5.6:**
@@ -3193,6 +3193,49 @@ Prices are set after validating the scope with potential clients (they depend on
     - web: lint, type check, i18n (1026 keys), Vitest (323 tests) and the build.
 
   Next: 8.1d's web. Follow-up: copy v92–v97 to the Spanish plan.
+
+- **2026-11-14 (v98)** — Sub-phase 8.1d done, on the branch `feat/8.1-assistant`: Test my bot's daily limit on the web, and the business chip in the header. With it, 8.1's code is complete and ready to merge into `main` and deploy, following its release notes (8.1, Release).
+  - **Shared with the demo** (`components/chat`):
+    - the counter under the question box and the limit card (`ChatQuota.tsx`), each by its chat's texts, the card with its own action;
+    - `useDailyQuota`: the day's questions as the page loaded them and as each answer brings them, back at 00:00 UTC without a reload;
+    - `isLowOnQuestions` and `quotaAfterReset`.
+
+    The demo's `DemoQuota.tsx` is gone; what the demo shows doesn't change.
+  - **Test my bot:**
+    - the page reads the day's questions (`GET /chat/test/quota`) with the documents. If they can't be read, the chat still works and the API still counts;
+    - the counter, with the amber dot from three left, and one question in the singular;
+    - at the limit, the card takes the question box's place: when the questions come back in the owner's time (00:00 UTC), that the sources still open when there are answers, and "Go to Documents". The suggestions go;
+    - `TEST_LIMIT_REACHED` gets its own message, and the counter goes to zero;
+    - an error on Askit's side now says the question didn't count, since the API gives it back (v97). The web waits 60 s, past the API's 50 s cap;
+    - the off-topic hint names the business, or says "your business" without a name.
+  - **The header chip:**
+    - the business's initials and name as saved, or "Your business" in grey; "Business:" for screen readers;
+    - 44 px tall from tablet up and 36 px on mobile, up to 280 and 150 px wide. A long name is cut, with the whole name in a tooltip;
+    - below desktop it shares its row with the account menu and takes the free space, so a long name is cut instead of wrapping;
+    - not shown if the business can't be read.
+
+    `getMyBusiness()` reads `GET /businesses/me` once per request (React `cache`), for the layout's access check, the chip and the hint.
+  - **Moved:** `initialsOf` to `src/utils/initials.utils.ts`, since the preview and the chip both use it.
+  - **Texts, in EN and ES, as approved in 2d:**
+    - new: `testBot.quota` (six), `testBot.errors.limitReached`, `testBot.chat.yourBusiness` and `dashboard.chip` (two);
+    - reworded: `testBot.errors.failed` and `testBot.chat.offTopicHint`.
+  - **Tests:** 7 new, 330 in all: `testAskErrorKey`, and the quota's texts in both chats and both languages. The moved helpers took their tests along.
+  - **Checked in the browser** against the local web and API, Neon `dev`, with `TEST_QUESTIONS_PER_DAY=3` for the run:
+    - in Spanish: the counter from 3 to 1; the off-topic hint naming La Terraza; a side-by-side question using one; the limit card after the third, with the sources still opening; a reload at the limit, with the shorter text and no suggestions;
+    - in English: the card's and the chip's texts;
+    - the chip at 320, 390, 834, 1024, 1280 and 1440 px, with no page overflow it causes;
+    - dark mode, by the computed colors: the chip, the card and its button change, with contrast of 12.5:1 or more for the name and the title, and 5.4:1 for the card's detail;
+    - the demo's counter, unchanged.
+
+    Chrome's window was minimized during the run, so screenshots failed: the layout was checked by measuring the page inside frames of each width, not by eye.
+  - **Found and fixed:** the design system's reference page had no labels for the `business` and `preview` icons, added in 8.1b, so the build logged `MISSING_MESSAGE` and the page showed the keys. Both labels are now in EN and ES.
+  - **Found, not fixed:**
+    - **The section tabs at narrow desktop widths:** from 1024 to about 1136 px (wider with a long name), the chip leaves the tabs less room than they need. The last one, "Widget & link", still disabled, is cut inside the tabs' own horizontal scroll. Showing only the initials there would need a breakpoint the design system doesn't have (it has 640 and 1024). Carlos decides, at the latest in 2f, since that tab opens in 8.3.
+    - **Test my bot at 320 px:** the mode switcher and "New chat" overflow the card, since 5d1. The design's widths are 390, 834 and 1440.
+  - **Size:** about 440 changed lines outside tests.
+  - **Checks:** web: lint, type check, i18n (1038 keys), Vitest (330 tests) and the build, which no longer logs a missing message. The API didn't change.
+
+  Next: Carlos's release steps for 8.1 (Railway's paid plan and `TEST_QUESTIONS_PER_DAY=10` before the merge), then the production checks and the close entry. Follow-up: copy v92–v98 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

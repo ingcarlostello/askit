@@ -3,7 +3,6 @@ import {
   contactError,
   greetingFor,
   hasHiddenCharacters,
-  initialsOf,
   isDirty,
   isPhoneNumber,
   missingGreeting,
@@ -132,18 +131,6 @@ describe("greetings", () => {
     expect(greetingFor(FORM, "en")).toEqual({ text: "Hi!", isFallback: false });
     expect(greetingFor({ ...FORM, greeting_en: "" }, "en")).toEqual({ text: "¡Hola!", isFallback: true });
     expect(greetingFor({ ...FORM, greeting_en: "", greeting_es: "" }, "es")).toEqual({ text: null, isFallback: false });
-  });
-});
-
-describe("initialsOf", () => {
-  it.each([
-    ["La Terraza", "LT"],
-    ["  el fogón ", "EF"],
-    ["Restaurante y Parrilla Los Almendros del Valle", "RV"],
-    ["Askit", "A"],
-    ["", ""],
-  ])("%j → %j", (name, initials) => {
-    expect(initialsOf(name)).toBe(initials);
   });
 });
 

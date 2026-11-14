@@ -175,15 +175,6 @@ export function greetingFor(form: AssistantForm, locale: Locale): { text: string
   return { text: other || null, isFallback: Boolean(other) };
 }
 
-// "La Terraza" → "LT": the first and the last word's first letter.
-export function initialsOf(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "";
-  const first = [...words[0]][0];
-  const last = words.length > 1 ? [...words[words.length - 1]][0] : "";
-  return (first + last).toUpperCase();
-}
-
 // The API checks everything again; its email check is stricter than the form's,
 // so a contact value can still come back as invalid.
 export function saveErrorKey({ code, params }: ApiError): SaveError {

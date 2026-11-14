@@ -3,17 +3,25 @@ import { ChatColumns } from "@/components/chat/ChatColumns";
 import { SourcesAside } from "@/components/chat/SourcesAside";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
+import { getMyBusiness } from "@/features/dashboard/dashboard.service";
 import { Link } from "@/i18n/navigation";
-import { countReadyDocuments, listSuggestedQuestions } from "../test-bot.service";
+import { getTimeZone } from "@/lib/time-zone";
+import { countReadyDocuments, getTestQuota, listSuggestedQuestions } from "../test-bot.service";
 import { TestBotTitle } from "./TestBotTitle";
 import { TestChat } from "./TestChat";
 
 // The page, read with the owner's session (design 2b): the test chat, or why
 // it can't be used yet. Without a ready document every question would be
-// refused, so the page sends the owner to Documents instead.
+// refused, so the page sends the owner to Documents instead. The day's
+// questions and the business's name are read alongside, for the chat.
 export async function TestBotOverview() {
-  const result = await countReadyDocuments();
-  const t = await getTranslations("testBot");
+  const [result, quota, business, timeZone, t] = await Promise.all([
+    countReadyDocuments(),
+    getTestQuota(),
+    getMyBusiness(),
+    getTimeZone(),
+    getTranslations("testBot"),
+  ]);
 
   let content;
   if (!result.ok) {
@@ -50,7 +58,16 @@ export async function TestBotOverview() {
     const suggestions = listSuggestedQuestions(await getLocale()).then((found) =>
       found.ok ? found.value : [],
     );
-    content = <TestChat readyDocuments={result.value} suggestions={suggestions} />;
+    content = (
+      <TestChat
+        readyDocuments={result.value}
+        suggestions={suggestions}
+        quota={quota}
+        timeZone={timeZone}
+        // Without a name, the off-topic hint says "your business" (design 2d).
+        business={(business.ok && business.value.name) || t("chat.yourBusiness")}
+      />
+    );
   }
 
   return (

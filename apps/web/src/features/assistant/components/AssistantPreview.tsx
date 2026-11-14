@@ -4,7 +4,8 @@ import { createTranslator, useLocale, useTranslations } from "next-intl";
 import { Suspense, use, useMemo, type ReactNode } from "react";
 import { appIcons, BotBubble, CustomerBubble, SegmentedControl, SuggestedQuestions } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { greetingFor, initialsOf, normalizeText, previewQuestions } from "../assistant.helpers";
+import { initialsOf } from "@/utils/initials.utils";
+import { greetingFor, normalizeText, previewQuestions } from "../assistant.helpers";
 import type {
   Assistant,
   AssistantForm,

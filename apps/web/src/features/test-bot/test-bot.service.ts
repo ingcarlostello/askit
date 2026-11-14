@@ -1,12 +1,12 @@
 import "server-only";
 import { hasLocale } from "next-intl";
-import { askErrorKey } from "@/components/chat/chat.helpers";
-import type { AskError } from "@/components/chat/chat.types";
+import type { AskError, ChatQuota } from "@/components/chat/chat.types";
 import { routing } from "@/i18n/routing";
 import { apiGet, apiPostAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
 import { ANSWER_TIMEOUT_MS, SUGGESTIONS_TIMEOUT_MS } from "./test-bot.constants";
+import { testAskErrorKey } from "./test-bot.helpers";
 import type { AskQuestionInput } from "./test-bot.schemas";
 import type { TestAnswer } from "./test-bot.types";
 
@@ -38,6 +38,15 @@ export async function listSuggestedQuestions(locale: string): Promise<Result<str
   return result.ok ? { ok: true, value: result.value.questions } : result;
 }
 
+// The test questions left today, and when they come back (plan, 10.3). Null
+// if they couldn't be read: the chat still works, and the API still counts.
+export async function getTestQuota(): Promise<ChatQuota | null> {
+  const token = await getSessionToken();
+  if (token === null) return null;
+  const result = await apiGet("/chat/test/quota", token);
+  return result.ok ? result.value : null;
+}
+
 // The owner's question, asked the way a customer would. The API answers from
 // the business's documents and stores it in its test conversation.
 export async function askTestQuestion(input: AskQuestionInput): Promise<Result<TestAnswer, AskError>> {
@@ -54,5 +63,5 @@ export async function askTestQuestion(input: AskQuestionInput): Promise<Result<T
     token,
     { timeoutMs: ANSWER_TIMEOUT_MS },
   );
-  return result.ok ? result : { ok: false, error: askErrorKey(result.error.code) };
+  return result.ok ? result : { ok: false, error: testAskErrorKey(result.error.code) };
 }

@@ -5,7 +5,8 @@ export const ANSWER_MODES = ["documents", "side_by_side"] as const satisfies rea
 
 // An answer takes a search and a model call, with one retry if the model's
 // reply is invalid (and twice that side by side): far longer than the API
-// client's usual 10 seconds.
+// client's usual 10 seconds. The API stops at 50 and gives the question back,
+// so a question the web gives up on never counts.
 export const ANSWER_TIMEOUT_MS = 60_000;
 
 // After the documents change, the API writes the suggested questions again

@@ -1,10 +1,10 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { isLowOnQuestions } from "@/components/chat/chat.helpers";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, Card } from "@/components/ui";
 import { FROM_DASHBOARD } from "@/lib/site.constants";
 import { getTimeZone } from "@/lib/time-zone";
 import { DEMO_BUSINESS_SLUGS } from "../demo.constants";
-import { isLowOnQuestions } from "../demo.helpers";
 import { demoPageSearchSchema } from "../demo.schemas";
 import { getDemo } from "../demo.service";
 import type { DemoQuota } from "../demo.types";

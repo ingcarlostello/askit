@@ -231,7 +231,9 @@
       "replace": "Replace",
       "lock": "Locked",
       "chevron": "Expand",
-      "delete": "Delete"
+      "delete": "Delete",
+      "business": "Business",
+      "preview": "Preview"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1036,6 +1038,10 @@
       "billing": "Billing",
       "account": "Account",
       "support": "Support"
+    },
+    "chip": {
+      "label": "Business:",
+      "unnamed": "Your business"
     }
   },
   "documents": {
@@ -1212,7 +1218,8 @@
       "searching": "Searching your documents…",
       "sources": "Sources",
       "refusalHint": "Not in your documents. If your customers ask about it, add it to one.",
-      "offTopicHint": "Off topic. Your assistant only answers about your business.",
+      "offTopicHint": "Off topic. Your assistant only answers about {business}.",
+      "yourBusiness": "your business",
       "seePassages": "See passages found",
       "goToDocuments": "Go to Documents",
       "mode": "Answer mode",
@@ -1233,12 +1240,21 @@
       "from": "Suggested from your documents",
       "label": "Suggested questions"
     },
+    "quota": {
+      "left": "{left} of {total} test questions left today · resets at {time}",
+      "low": "{left, plural, one {Only # test question left today} other {Only # test questions left today}} · resets at {time}",
+      "limitTitle": "You’ve used today’s {total} test questions",
+      "limitDetail": "They come back at {time} your time (00:00 UTC). Meanwhile, you can still open the sources of every answer.",
+      "limitDetailNoAnswers": "They come back at {time} your time (00:00 UTC).",
+      "limitAction": "Go to Documents"
+    },
     "errors": {
       "title": "Your assistant couldn’t answer",
-      "failed": "Something went wrong on our side. Try again in a moment.",
+      "failed": "Something went wrong on our side, and this question didn’t count. Try again in a moment.",
       "network": "It couldn’t be sent. Check your connection and try again.",
       "conversationLost": "This chat is no longer available. Try again to start a new one.",
       "signedOut": "Your session has ended. Reload the page and sign in again.",
+      "limitReached": "You’ve used all of today’s test questions, so this one wasn’t answered.",
       "retry": "Try again"
     },
     "sources": {

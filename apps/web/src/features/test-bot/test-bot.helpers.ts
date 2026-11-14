@@ -1,4 +1,13 @@
+import { askErrorKey } from "@/components/chat/chat.helpers";
+import type { AskError } from "@/components/chat/chat.types";
+
 const MICRO_PER_USD = 1_000_000;
+
+// The API's error code as a key under testBot.errors: the chat's own, plus the
+// day's limit (plan, 10.3).
+export function testAskErrorKey(code: string): AskError {
+  return code === "TEST_LIMIT_REACHED" ? "limitReached" : askErrorKey(code);
+}
 
 // An answer's cost in the user's language, from the integer micro-USD the API
 // stores (rules, 14): "USD 0.00014", "0,000040 USD". Always two significant

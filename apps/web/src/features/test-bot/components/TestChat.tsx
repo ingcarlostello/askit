@@ -4,13 +4,15 @@ import { useTranslations } from "next-intl";
 import { Suspense, useState } from "react";
 import { ChatColumns } from "@/components/chat/ChatColumns";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import { LimitReached, QuestionsLeft } from "@/components/chat/ChatQuota";
 import { ChatSuggestions, ChatSuggestionsSkeleton } from "@/components/chat/ChatSuggestions";
 import { ChatTurnView } from "@/components/chat/ChatTurnView";
-import type { AnswerMode } from "@/components/chat/chat.types";
+import type { AnswerMode, ChatQuota, ChatTextValues } from "@/components/chat/chat.types";
 import { SourcesAside } from "@/components/chat/SourcesAside";
 import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { useDailyQuota } from "@/components/chat/use-daily-quota";
 import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { appIcons, buttonStyles, Card, IconButton, SegmentedControl } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -24,18 +26,36 @@ const NAMESPACE = "testBot";
 // Test my bot (design 2b): the owner asks the way a customer would, typing or
 // with a suggested question, and each source opens its passage beside the
 // chat, or in a sheet below desktop. Each visit starts a new chat; earlier
-// ones are in Conversations.
+// ones are in Conversations. Up to the day's limit (plan, 10.3): then the
+// chat can still be read, and its card leads to Documents (design 2d).
 export function TestChat({
   readyDocuments,
   suggestions,
+  quota: loadedQuota,
+  timeZone,
+  business,
 }: {
   readyDocuments: number;
   // Started by the page and not awaited, so the chat doesn't wait for them.
   suggestions: Promise<string[]>;
+  // Today's questions when the page loaded, or null if they couldn't be read;
+  // each answer brings them up to date.
+  quota: ChatQuota | null;
+  timeZone: string;
+  // The business's name, for the off-topic hint.
+  business: string;
 }) {
   const t = useTranslations("testBot.chat");
-  const chat = useChat(askTestQuestionAction);
+  const tQuota = useTranslations("testBot.quota");
+  const { quota, update, canAsk, resetTime } = useDailyQuota(loadedQuota, timeZone);
+  const chat = useChat(async (input) => {
+    const result = await askTestQuestionAction(input);
+    update(result);
+    return result;
+  });
   const { turns, isPending } = chat;
+  const hasAnswers = turns.length > 0;
+  const values: ChatTextValues = { business };
   const { composerRef, panelRef, isSheetOpen, thenFocusComposer, openSources, closeSheet } =
     useChatFocus(chat);
   const logRef = useFollowLatestTurn(turns);
@@ -78,11 +98,11 @@ export function TestChat({
                   label={t("newChat")}
                   size={44}
                   onClick={thenFocusComposer(chat.newChat)}
-                  disabled={isPending || turns.length === 0}
+                  disabled={isPending || !hasAnswers}
                 />
               </div>
             </div>
-            {turns.length === 0 ? (
+            {!hasAnswers ? (
               <div className="flex flex-col items-center gap-3 rounded-lg bg-control px-5 py-6 text-center">
                 <span aria-hidden className="grid size-11 place-items-center rounded-full bg-raised">
                   <appIcons.test size={18} />
@@ -91,16 +111,18 @@ export function TestChat({
                 <p className="max-w-110 text-body-sm text-fg-muted">
                   {t("introDetail", { count: readyDocuments })}
                 </p>
-                <Suspense fallback={<ChatSuggestionsSkeleton />}>
-                  <ChatSuggestions
-                    namespace={NAMESPACE}
-                    suggestions={suggestions}
-                    turns={turns}
-                    layout="wrap"
-                    isPending={isPending}
-                    onAsk={ask}
-                  />
-                </Suspense>
+                {canAsk && (
+                  <Suspense fallback={<ChatSuggestionsSkeleton />}>
+                    <ChatSuggestions
+                      namespace={NAMESPACE}
+                      suggestions={suggestions}
+                      turns={turns}
+                      layout="wrap"
+                      isPending={isPending}
+                      onAsk={ask}
+                    />
+                  </Suspense>
+                )}
               </div>
             ) : (
               <div
@@ -114,6 +136,7 @@ export function TestChat({
                   <ChatTurnView
                     key={turn.id}
                     namespace={NAMESPACE}
+                    values={values}
                     turn={turn}
                     selection={chat.selection}
                     onShowSources={(open) => openSources(turn.id, open)}
@@ -136,24 +159,44 @@ export function TestChat({
               </div>
             )}
             <div className="flex flex-col gap-2.5 border-t border-separator pt-4">
-              {turns.length > 0 && (
-                <Suspense fallback={null}>
-                  <ChatSuggestions
+              {canAsk ? (
+                <>
+                  {hasAnswers && (
+                    <Suspense fallback={null}>
+                      <ChatSuggestions
+                        namespace={NAMESPACE}
+                        suggestions={suggestions}
+                        turns={turns}
+                        layout="row"
+                        isPending={isPending}
+                        onAsk={ask}
+                      />
+                    </Suspense>
+                  )}
+                  <ChatComposer
                     namespace={NAMESPACE}
-                    suggestions={suggestions}
-                    turns={turns}
-                    layout="row"
+                    inputRef={composerRef}
                     isPending={isPending}
                     onAsk={ask}
                   />
-                </Suspense>
+                  {quota && <QuestionsLeft namespace={NAMESPACE} quota={quota} resetTime={resetTime} />}
+                </>
+              ) : (
+                quota && (
+                  <LimitReached
+                    namespace={NAMESPACE}
+                    quota={quota}
+                    resetTime={resetTime}
+                    hasAnswers={hasAnswers}
+                    action={
+                      <Link href="/documents" className={buttonStyles({ variant: "secondary", on: "inset" })}>
+                        <appIcons.documents size={16} aria-hidden />
+                        {tQuota("limitAction")}
+                      </Link>
+                    }
+                  />
+                )
               )}
-              <ChatComposer
-                namespace={NAMESPACE}
-                inputRef={composerRef}
-                isPending={isPending}
-                onAsk={ask}
-              />
             </div>
           </Card>
         }
