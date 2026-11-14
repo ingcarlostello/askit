@@ -995,7 +995,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **Railway:** `TEST_QUESTIONS_PER_DAY=10`. Without it the new API won't start.
   - **The migration:** 0009.
   - **No script and no legal change:** until 8.4, only owner-list accounts reach the Assistant.
-  - **Before the merge:** Railway on a paid plan (its trial ends around 2026-12-04), and the variable set.
+  - **Before the merge:** the variable set (done 2026-11-14). Railway's paid plan is Carlos's on 2026-12-01, three days before its trial ends (around 2026-12-04); it doesn't hold the merge.
   - Claude says 8.1 is ready to merge into `main` and deploy.
   - **After the deploy:**
     - `openapi.json` lists `/assistant` (a green `/health` alone doesn't prove the new API is live);
@@ -3235,7 +3235,7 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Size:** about 440 changed lines outside tests.
   - **Checks:** web: lint, type check, i18n (1038 keys), Vitest (330 tests) and the build, which no longer logs a missing message. The API didn't change.
 
-  Next: Carlos's release steps for 8.1 (Railway's paid plan and `TEST_QUESTIONS_PER_DAY=10` before the merge), then the production checks and the close entry. Follow-up: copy v92–v98 to the Spanish plan.
+  Next: the merge of 8.1 (`TEST_QUESTIONS_PER_DAY=10` already set in Railway on 2026-11-14; the paid plan stays on 2026-12-01), then the production checks and the close entry. Follow-up: copy v92–v98 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
