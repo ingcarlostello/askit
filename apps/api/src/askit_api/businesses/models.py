@@ -8,6 +8,9 @@ from askit_api.businesses.constants import (
     DEMO_SLUG_MAX_LENGTH,
     DEMO_SLUG_PATTERN,
     OWNER_USER_ID_MAX_LENGTH,
+    PUBLIC_SLUG_MAX_LENGTH,
+    PUBLIC_SLUG_MIN_LENGTH,
+    PUBLIC_SLUG_PATTERN,
 )
 from askit_api.core.db import Base
 
@@ -23,6 +26,15 @@ class Business(Base):
     __tablename__ = "businesses"
     __table_args__ = (
         CheckConstraint(f"demo_slug ~ '{DEMO_SLUG_PATTERN}'", name="demo_slug_format"),
+        CheckConstraint(
+            f"public_slug ~ '{PUBLIC_SLUG_PATTERN}'"
+            f" AND char_length(public_slug) >= {PUBLIC_SLUG_MIN_LENGTH}",
+            name="public_slug_format",
+        ),
+        # A demo business never gets a link (plan, Phase 8).
+        CheckConstraint(
+            "public_slug IS NULL OR demo_slug IS NULL", name="public_slug_not_on_a_demo"
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, server_default=text("gen_random_uuid()"))
@@ -32,3 +44,6 @@ class Business(Base):
     # Set only for a demo business, which answers anyone signed in (plan,
     # Phase 7). Only the owner role sets it (scripts/set_demo_business.py).
     demo_slug: Mapped[str | None] = mapped_column(String(DEMO_SLUG_MAX_LENGTH), unique=True)
+    # The link's address, askit.site/c/<public_slug> (plan, 8.2). Only the
+    # owner role sets it (scripts/set_public_link.py).
+    public_slug: Mapped[str | None] = mapped_column(String(PUBLIC_SLUG_MAX_LENGTH), unique=True)

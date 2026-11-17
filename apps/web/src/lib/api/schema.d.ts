@@ -480,7 +480,7 @@ export interface components {
         /** @enum {string} */
         ContactKind: "whatsapp" | "phone" | "email" | "url";
         /** @enum {string} */
-        ConversationChannel: "test" | "demo";
+        ConversationChannel: "test" | "demo" | "link";
         /**
          * ConversationListOut
          * @description The most recent conversations first.

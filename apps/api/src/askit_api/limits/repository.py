@@ -1,5 +1,6 @@
-"""Test my bot's daily count. Every function takes the business explicitly and
-filters by it in SQL, on top of Row-Level Security (rules, 16)."""
+"""The limits' counts: Test my bot's per day, and the customers' per month.
+Every function takes the business explicitly and filters by it in SQL, on top
+of Row-Level Security (rules, 16)."""
 
 from datetime import date
 from uuid import UUID
@@ -8,7 +9,8 @@ from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.limits.models import TestQuestionCount
+from askit_api.limits.helpers import Period
+from askit_api.limits.models import MonthlyQuestionCount, TestQuestionCount
 
 
 async def count_test_questions(session: AsyncSession, business_id: UUID, day: date) -> int:
@@ -48,4 +50,50 @@ async def give_back_test_question(session: AsyncSession, business_id: UUID, day:
             TestQuestionCount.questions > 0,
         )
         .values(questions=TestQuestionCount.questions - 1)
+    )
+
+
+async def count_monthly_questions(session: AsyncSession, business_id: UUID, period: Period) -> int:
+    statement = select(MonthlyQuestionCount.questions).where(
+        MonthlyQuestionCount.business_id == business_id,
+        MonthlyQuestionCount.period_start == period.start,
+    )
+    return (await session.scalar(statement)) or 0
+
+
+async def reserve_monthly_question(
+    session: AsyncSession, business_id: UUID, period: Period, *, limit: int
+) -> int | None:
+    """Counts one more question for the business if its period has room: the
+    new count, or None at the limit. One statement, as for Test my bot."""
+    statement = (
+        insert(MonthlyQuestionCount)
+        .values(
+            business_id=business_id,
+            period_start=period.start,
+            period_end=period.end,
+            questions=1,
+        )
+        .on_conflict_do_update(
+            index_elements=[MonthlyQuestionCount.business_id, MonthlyQuestionCount.period_start],
+            set_={"questions": MonthlyQuestionCount.questions + 1},
+            where=(MonthlyQuestionCount.business_id == business_id)
+            & (MonthlyQuestionCount.questions < limit),
+        )
+        .returning(MonthlyQuestionCount.questions)
+    )
+    return await session.scalar(statement)
+
+
+async def give_back_monthly_question(
+    session: AsyncSession, business_id: UUID, period: Period
+) -> None:
+    await session.execute(
+        update(MonthlyQuestionCount)
+        .where(
+            MonthlyQuestionCount.business_id == business_id,
+            MonthlyQuestionCount.period_start == period.start,
+            MonthlyQuestionCount.questions > 0,
+        )
+        .values(questions=MonthlyQuestionCount.questions - 1)
     )

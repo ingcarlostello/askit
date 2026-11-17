@@ -1,5 +1,6 @@
-"""A business with one test conversation of one refused question, written
-directly as the owner role (no RLS): the starting point of the isolation tests."""
+"""A business with one conversation of one refused question, a test chat
+unless told otherwise, written directly as the owner role (no RLS): the
+starting point of the isolation tests."""
 
 from dataclasses import dataclass
 from uuid import UUID
@@ -15,7 +16,9 @@ class SeededConversation:
     message_id: UUID
 
 
-async def seed_conversation(connection: AsyncConnection, owner_user_id: str) -> SeededConversation:
+async def seed_conversation(
+    connection: AsyncConnection, owner_user_id: str, *, channel: str = "test"
+) -> SeededConversation:
     business_id = (
         await connection.execute(
             text("INSERT INTO businesses (owner_user_id) VALUES (:owner) RETURNING id"),
@@ -25,10 +28,10 @@ async def seed_conversation(connection: AsyncConnection, owner_user_id: str) -> 
     conversation_id = (
         await connection.execute(
             text(
-                "INSERT INTO conversations (business_id, channel) VALUES (:business_id, 'test')"
+                "INSERT INTO conversations (business_id, channel) VALUES (:business_id, :channel)"
                 " RETURNING id"
             ),
-            {"business_id": business_id},
+            {"business_id": business_id, "channel": channel},
         )
     ).scalar_one()
     message_id = (

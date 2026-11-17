@@ -66,6 +66,22 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 
 **Check:** `GET /demo` with any signed-in session lists `la-terraza`.
 
+### A business's public link (8.2)
+
+A business's link, `askit.site/c/<address>`, has an address and is off until it's turned on. Until owners set their own (8.3), the owner role does both, once the account's first dashboard visit created its business:
+
+```bash
+cd apps/api
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set_public_link.py --owner-user-id user_xxx --slug la-esquina
+MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_public_link.py --owner-user-id user_xxx --enable
+```
+
+- **The address:** 3 to 40 lowercase letters and digits, words joined by single dashes. Never a demo's address or another business's. Reserved words (`help`, `support`, `askit`…) need `--allow-reserved`, only for Askit's own business, like its help assistant at `/c/help`.
+- **`--disable`** turns the link off and keeps its address. A demo business never gets a link.
+- **A link answers** while it's on and its business has a name, and until 8.4 only for the accounts in `DASHBOARD_OWNER_IDS`. The script warns when it turns on a link whose business has no name yet.
+
+The app role can change neither the address nor the link: only this script, as the owner.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.

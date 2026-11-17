@@ -14,6 +14,7 @@ import {
   File,
   Headphones,
   LayoutGrid,
+  Link,
   Lock,
   Menu,
   MessageCircle,
@@ -62,6 +63,7 @@ export const appIcons = {
   business: Store,
   preview: Eye,
   paused: Clock,
+  link: Link,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

@@ -234,7 +234,8 @@
       "delete": "Delete",
       "business": "Business",
       "preview": "Preview",
-      "paused": "Paused"
+      "paused": "Paused",
+      "link": "Link"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1303,7 +1304,8 @@
       "channels": {
         "all": "All channels",
         "test": "Test chats",
-        "demo": "Demo chats"
+        "demo": "Demo chats",
+        "link": "Link chats"
       },
       "answer": "Answer",
       "answers": {
@@ -1319,7 +1321,8 @@
     },
     "channel": {
       "test": "Test",
-      "demo": "Demo"
+      "demo": "Demo",
+      "link": "Link"
     },
     "languages": {
       "en": "English",
@@ -1344,11 +1347,13 @@
       "notFound": "This conversation isn’t available anymore.",
       "title": {
         "test": "Test chat",
-        "demo": "Demo chat"
+        "demo": "Demo chat",
+        "link": "Link chat"
       },
       "who": {
         "test": "You",
-        "demo": "A demo visitor"
+        "demo": "A demo visitor",
+        "link": "A visitor"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# question} other {# questions}}",

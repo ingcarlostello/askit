@@ -234,7 +234,8 @@
       "delete": "Eliminar",
       "business": "Negocio",
       "preview": "Vista previa",
-      "paused": "En pausa"
+      "paused": "En pausa",
+      "link": "Enlace"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1303,7 +1304,8 @@
       "channels": {
         "all": "Todos los canales",
         "test": "Chats de prueba",
-        "demo": "Chats de la demo"
+        "demo": "Chats de la demo",
+        "link": "Chats del enlace"
       },
       "answer": "Respuesta",
       "answers": {
@@ -1319,7 +1321,8 @@
     },
     "channel": {
       "test": "Prueba",
-      "demo": "Demo"
+      "demo": "Demo",
+      "link": "Enlace"
     },
     "languages": {
       "en": "Inglés",
@@ -1344,11 +1347,13 @@
       "notFound": "Esta conversación ya no está disponible.",
       "title": {
         "test": "Chat de prueba",
-        "demo": "Chat de la demo"
+        "demo": "Chat de la demo",
+        "link": "Chat del enlace"
       },
       "who": {
         "test": "Tú",
-        "demo": "Un visitante de la demo"
+        "demo": "Un visitante de la demo",
+        "link": "Un visitante"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",

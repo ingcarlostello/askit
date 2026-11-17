@@ -29,6 +29,10 @@ describe("conversationFiltersSchema", () => {
     expect(conversationFiltersSchema.parse({ answer })).toEqual({ answer });
   });
 
+  it.each(["test", "demo", "link"])("accepts the channel %s", (channel) => {
+    expect(conversationFiltersSchema.parse({ channel })).toEqual({ channel });
+  });
+
   it.each([
     ["a channel that doesn't exist yet", { channel: "widget" }],
     ["an answer filter the API doesn't have", { answer: "refused" }],

@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved) and v101 (8.2a done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done) and v102 (8.2b done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v101
-> **Last updated:** 2026-11-14
+> **Version:** v102
+> **Last updated:** 2026-11-17
 
 ---
 
@@ -1068,7 +1068,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Sub-phase | What it delivers |
 |---|---|
 | **8.2a** ✅ | API + web: the spam guard of 10.3, in the API's memory, in front of the demo first. More than ~8 messages a minute, or the same one 3 times in a row, blocks the visitor for `SPAM_BLOCK_MINUTES` and bars new visitors from that IP on that business. An IP alone is blocked above 30 a minute. Questions are compared only as keyed fingerprints |
-| **8.2b** | API + web: migration 0010; the monthly counter, reserved in one statement and given back on a failure; `scripts/set_public_link.py`, which sets a business's address and turns its link on or off (off by default); the `link` channel in Conversations |
+| **8.2b** ✅ | API + web: migration 0010; the monthly counter, reserved in one statement and given back on a failure; `scripts/set_public_link.py`, which sets a business's address and turns its link on or off (off by default); the `link` channel in Conversations |
 | **8.2c** | API: `GET /visitor/link/{slug}` and `POST /visitor/link/{slug}/questions`, with a per-IP backup of 60 an hour per business. A link answers while it's on and its business has a name; until 8.4, its owner must also be on `DASHBOARD_OWNER_IDS`. `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, never set in production. ADR 0008 and the rules it changes. Near the cap (~560 lines); fallback: the GET apart from the POST |
 | **8.2d** | Web: the proxy rewrites `/c/<slug>` to the browser's language before Clerk and next-intl, so the address stays as shared. `apiGetAsServer` and `apiPostAsServer` (secret and IP, no session), next to the demo's `apiPostAsVisitor`. The question's server action, which sets the visitor cookie |
 | **8.2e** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first. They cover: link chats kept 12 months without visitor data; the cookie; the IP in memory for about an hour; DeepSeek in China and the authorization; and refused questions grouped for the business (8.5), so 8.5 may not need new texts. Plus a `chats` section in the privacy policy for the notice to link to, and the notice's text |
@@ -1093,6 +1093,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - `channel_settings`: `business_id`, `link_enabled` off by default; `askit_app` may only SELECT.
   - `monthly_question_counts`: `business_id`, `period_start`, `period_end`, `questions`; SELECT, INSERT and UPDATE, never DELETE.
   - Both new tables get Row-Level Security, and `conversations.channel` gains `link`.
+  - Reserved addresses: the list in `businesses/constants.py` (v102), to revisit when owners choose theirs (8.3).
 - **Release:**
   - **Railway:** `MONTHLY_QUESTION_LIMIT=2000`, `SPAM_BLOCK_MINUTES=60`, and `VISITOR_TOKEN_SECRET` as a secret (`openssl rand -hex 32`, never the internal secret's value). Nothing new in Vercel.
   - **The migration:** 0010.
@@ -3324,6 +3325,42 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest against Docker (553 passed, none skipped). Web: lint, type check, i18n (1042 keys), Vitest (336 tests) and the build. `schema.d.ts` regenerated: the demo's 429 now lists `SPAM_BLOCKED`.
 
   Next: 8.2b (migration 0010, the monthly counter, `scripts/set_public_link.py` and Conversations' `link` channel). Follow-up: copy v100 and v101 to the Spanish plan.
+
+- **2026-11-17 (v102)** — Sub-phase 8.2b done, on the branch `feat/8.2-public-link`: the link's data, the monthly counter, the publishing script and Conversations' "Link" channel. No link answers yet: its endpoints come in 8.2c.
+  - **Migration 0010:**
+    - `businesses.public_slug`: unique, with a CHECK on its format (3 to 40 characters, lowercase words joined by single hyphens) and another that keeps a demo business without one. No new grant: `askit_app` still can't update businesses;
+    - `channel_settings`: one row per business, with `link_enabled` off by default. `askit_app` may only read its bound business's row;
+    - `monthly_question_counts`: `business_id`, `period_start`, `period_end` and `questions`, with SELECT, INSERT and UPDATE, never DELETE;
+    - both tables with Row-Level Security, and `conversations.channel` gains `link`. The downgrade deletes link chats with their messages, as 0007's does with the demo's;
+    - run down and up on Docker, with a link chat stored, and then on Neon `dev`.
+  - **The monthly counter** (`limits/`):
+    - `utc_month(now)`, the calendar month in UTC, until Polar's cycle in 8.4;
+    - `reserve_monthly_question`, in one statement, up to the limit it's given, and `give_back_monthly_question`.
+
+    `MONTHLY_QUESTION_LIMIT` comes with 8.2c's endpoint, the first to use it.
+  - **`scripts/set_public_link.py`**, as the owner role, with `--slug`, `--enable`, `--disable` and `--allow-reserved`:
+    - it refuses an account without a business, a demo business, a malformed or reserved address, a demo's address or another business's, and turning on a link with no address;
+    - it warns when it turns on a link whose business has no name;
+    - its logic lives in `channels/publishing.py`, so the tests run it against the database. `DEPLOYMENT.md` explains it.
+  - **Reserved addresses** (Claude's choice, to revisit when owners choose theirs in 8.3): account, admin, api, app, askit, ayuda, billing, dashboard, demo, embed, help, legal, login, privacy, signup, soporte, status, support, terms, widget, www. That an address isn't a demo's is checked by the script, since it compares rows; the database keeps a demo business without one.
+  - **Conversations, as 2e draws them:** the "Link chats" / «Chats del enlace» filter, the "Link" / «Enlace» tag with the link icon, and the detail "Link chat" / «Chat del enlace», by "A visitor" / «Un visitante». New icon `link` (Lucide `Link`), with its label on the design system's page.
+  - **Tests:**
+    - API: 44 new: the month's edges; the counter per business, per month and never below zero; Row-Level Security and grants on both tables; the address's rules, in the helper and in the database; the script's logic; and the link chats in Conversations;
+    - web: 3 new, the channel filters.
+  - **Checked in the browser** against the local web and an API on the Docker test database, with a seeded link chat of three questions, so Neon `dev` got no test chats:
+    - the list with «Enlace» and the detail «Chat del enlace» · «Un visitante · Hoy, 13:00 · Español · 3 preguntas»;
+    - `?channel=link` keeps only the link chat, with «Chats del enlace» in the filter;
+    - English: "Link chat", "A visitor" and "Link";
+    - at 390 px, in a frame: no page overflow.
+  - **Found, not fixed (outside 8.2b):**
+    - **Next.js 16.4.4** has two moderate advisories (GHSA-mfr8-8qww-v76h and GHSA-vc7v-qv4w-wrv8: cache leaks across root params in `'use cache'` functions), fixed in 16.4.6. Askit uses neither `'use cache'` nor `unstable_cache`, though `cacheComponents` is on;
+    - since 2026-11-17, `next build` and `next dev` stop every other run to recommend the upgrade; the next run completes;
+    - `npm audit` also flags `picomatch` (ReDoS, high) in build tooling: Sentry's rollup plugins, vite and @parcel/watcher;
+    - Carlos decides when to upgrade.
+  - **Size:** about 545 changed lines outside tests, under the cap.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (597 passed, none skipped). Web: lint, type check, i18n (1047 keys), Vitest (339 tests) and the build. `schema.d.ts` regenerated: `ConversationChannel` gains `link`.
+
+  Next: 8.2c (the visitor endpoints, `MONTHLY_QUESTION_LIMIT`, `API_DOCS_ENABLED`, ADR 0008 and the rules it changes). Follow-up: copy v100–v102 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
