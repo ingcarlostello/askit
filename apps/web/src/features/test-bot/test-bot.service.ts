@@ -1,11 +1,12 @@
 import "server-only";
 import { hasLocale } from "next-intl";
+import { ANSWER_TIMEOUT_MS } from "@/components/chat/chat.constants";
 import type { AskError, ChatQuota } from "@/components/chat/chat.types";
 import { routing } from "@/i18n/routing";
 import { apiGet, apiPostAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
-import { ANSWER_TIMEOUT_MS, SUGGESTIONS_TIMEOUT_MS } from "./test-bot.constants";
+import { SUGGESTIONS_TIMEOUT_MS } from "./test-bot.constants";
 import { testAskErrorKey } from "./test-bot.helpers";
 import type { AskQuestionInput } from "./test-bot.schemas";
 import type { TestAnswer } from "./test-bot.types";

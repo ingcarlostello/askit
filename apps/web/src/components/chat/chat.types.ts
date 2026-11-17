@@ -30,9 +30,10 @@ export type ChatNamespace = "testBot" | "demo";
 // and in Test my bot's off-topic hint.
 export type ChatTextValues = Record<string, string>;
 
-// Why a question got no answer: a key under <namespace>.errors. Both chats
-// have a daily limit; only the demo has a per-IP backup and the spam guard,
-// whose question shows as not sent instead of as an error.
+// Why a question got no answer: a key under <namespace>.errors. The demo and
+// Test my bot have a daily limit; the demo and the public link, a per-IP
+// backup and the spam guard, whose question shows as not sent instead of as
+// an error. Only the link stops answering ("unavailable", plan 8.2).
 export type AskError =
   | "signedOut"
   | "conversationLost"
@@ -40,7 +41,8 @@ export type AskError =
   | "failed"
   | "limitReached"
   | "rateLimited"
-  | "spamBlocked";
+  | "spamBlocked"
+  | "unavailable";
 
 // A question the spam guard turned away (plan, 10.3): not sent, not counted,
 // and no more questions until `pausedUntil`, the API's UTC time.

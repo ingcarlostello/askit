@@ -1,10 +1,10 @@
 import "server-only";
+import { ANSWER_TIMEOUT_MS } from "@/components/chat/chat.constants";
 import { spamPauseEnd } from "@/components/chat/chat.helpers";
 import type { AskError, SpamBlocked } from "@/components/chat/chat.types";
 import { apiGet, apiPostAsVisitor, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
-import { ANSWER_TIMEOUT_MS } from "./demo.constants";
 import { demoAskErrorKey } from "./demo.helpers";
 import type { AskDemoQuestionInput } from "./demo.schemas";
 import type { DemoAnswer, DemoOverview } from "./demo.types";

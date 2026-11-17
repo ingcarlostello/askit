@@ -282,7 +282,7 @@ describe("canRetry", () => {
     expect(canRetry(error)).toBe(true);
   });
 
-  it.each(["signedOut", "limitReached"] as const)("doesn't offer it when %s", (error) => {
+  it.each(["signedOut", "limitReached", "unavailable"] as const)("doesn't offer it when %s", (error) => {
     expect(canRetry(error)).toBe(false);
   });
 });
