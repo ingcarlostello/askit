@@ -20,7 +20,8 @@ export const LEGAL_SECTIONS = {
     "law",
     "contact",
   ],
-  privacy: ["who", "collect", "use", "share", "cookies", "retention", "rights", "minors", "changes"],
+  // "chats" is what the link's notice points to (plan, 8.2).
+  privacy: ["who", "collect", "chats", "use", "share", "cookies", "retention", "rights", "minors", "changes"],
   dataPolicy: [
     "controller",
     "scope",
@@ -48,8 +49,8 @@ export type LegalDocumentId = keyof typeof LEGAL_SECTIONS;
 // waitlist: it must match DATA_POLICY_VERSION in the API.
 export const LEGAL_UPDATED_AT = {
   terms: Date.UTC(2026, 10, 12),
-  privacy: Date.UTC(2026, 10, 12),
-  dataPolicy: Date.UTC(2026, 10, 12),
+  privacy: Date.UTC(2026, 10, 17),
+  dataPolicy: Date.UTC(2026, 10, 17),
   refunds: Date.UTC(2026, 10, 3),
 } as const satisfies Record<LegalDocumentId, number>;
 

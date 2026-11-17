@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done) and v104 (8.2d done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done) and v105 (8.2e done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v104
+> **Version:** v105
 > **Last updated:** 2026-11-17
 
 ---
@@ -1071,7 +1071,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **8.2b** ✅ | API + web: migration 0010; the monthly counter, reserved in one statement and given back on a failure; `scripts/set_public_link.py`, which sets a business's address and turns its link on or off (off by default); the `link` channel in Conversations |
 | **8.2c** ✅ | API: `GET /visitor/link/{slug}` and `POST /visitor/link/{slug}/questions`, with a per-IP backup of 60 an hour per business. A link answers while it's on and its business has a name; until 8.4, its owner must also be on `DASHBOARD_OWNER_IDS`. `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, never set in production. ADR 0008 and the rules it changes. Near the cap (~560 lines); fallback: the GET apart from the POST |
 | **8.2d** ✅ | Web: the proxy rewrites `/c/<slug>` to the browser's language before Clerk and next-intl, so the address stays as shared. `apiGetAsServer` and `apiPostAsServer` (secret and IP, no session), next to the demo's `apiPostAsVisitor`. The question's server action, which sets the visitor cookie |
-| **8.2e** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first. They cover: link chats kept 12 months without visitor data; the cookie; the IP in memory for about an hour; DeepSeek in China and the authorization; and refused questions grouped for the business (8.5), so 8.5 may not need new texts. Plus a `chats` section in the privacy policy for the notice to link to, and the notice's text |
+| **8.2e** ✅ | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first. They cover: link chats kept 12 months without visitor data; the cookie; the IP in memory for about an hour; DeepSeek in China and the authorization; and refused questions grouped for the business (8.5), so 8.5 may not need new texts. Plus a `chats` section in the privacy policy for the notice to link to, and the notice's text |
 | **8.2f** | Web: the page as approved in 2e, in a `(visitor)` route group without Clerk or the time-zone cookie. `ContactAction`, the contact button, builds only `wa.me`, `tel:`, `mailto:` or `https` links. Web Analytics moves from the root layout to the other groups' layouts, so `/c` loads none. Near the cap (~550 lines); fallback: the Analytics move as its own commit |
 
 - **Decided (2026-11-13):**
@@ -3425,6 +3425,30 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** web: lint, type check, i18n (1047 keys), Vitest (372 tests) and the build (on its second run, past Next.js's notice, v102). The API didn't change.
 
   Next: 8.2e (the legal texts, Spanish first: `DATA_POLICY_VERSION`, the new privacy and data-policy versions, the `chats` section and the notice), which needs Carlos's approval of the texts. Follow-up: copy v100–v104 to the Spanish plan.
+
+- **2026-11-17 (v105)** — Sub-phase 8.2e done, on the branch `feat/8.2-public-link`: the visitors' legal texts. Carlos approved the Spanish drafts on 2026-11-17; Claude translated them.
+  - **The privacy policy:**
+    - a new section, "Chats with a business's assistant" (anchor `#chats`, where the notice leads): who processes the messages (Voyage AI in the United States, DeepSeek in China), the authorization by writing after the notice, what's kept (12 months, with no visitor data), who sees it (the business, with its unanswered questions grouped, 8.5), and the `__Host-askit_vid` cookie with the IP in memory for about an hour at most;
+    - What we collect, What we use it for, Who we share it with, Cookies and How long we keep it cover the chats;
+    - the IP is now held "for about an hour at most", and the businesses' chat pages load no Web Analytics;
+    - Changes now promises, for Pro, who is responsible for each business's customers' chats.
+  - **The data policy:**
+    - Scope: the link chats. Until Pro, only Askit publishes a link, such as its help assistant;
+    - Data we process: the chats and the cookie;
+    - Authorization: writing after the notice, as unequivocal conduct (article 7 of Decree 1377 of 2013);
+    - Processing and purposes: the chats and the grouped unanswered questions, so 8.5 needs no new text;
+    - Processors: Voyage AI and DeepSeek also for the chats;
+    - Retention: the chats 12 months, the identifier 24 hours in the cookie and about an hour in the API's memory;
+    - Security: the signed identifier;
+    - Changes: who is responsible for the chats comes with Pro.
+  - **One change beyond the approved list:** Authorization's opening line said "prior, express and informed", which writing after the notice isn't. It now reads "prior and informed …, expressly or through unequivocal conduct", for Carlos to confirm.
+  - **The notice** (`link.notice`, for 8.2f): «Responde una IA con la información de {business}. Tus mensajes se procesan con DeepSeek, en China; al escribir, lo autorizas. Más información», and its English.
+  - **Dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` are dated 2026-11-17. If 8.2 merges on another day, all three move to that day (8.2, Release).
+  - **Checked:** the built pages carry the new texts in both languages, with no missing message; the development server shows them at `/es/privacy#chats` and `/en/privacy#chats`.
+  - **Not done here:** the lawyer's review (before 8.4). If it calls for an express act, the notice becomes an "Accept and chat" button (8.2, Decided).
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (626 passed). Web: lint, type check, i18n (1050 keys), Vitest (372 tests) and the build (on its second run, past Next.js's notice).
+
+  Next: 8.2f (the page as approved in 2e, in a `(visitor)` route group, `ContactAction`, and Web Analytics out of `/c`). Follow-up: copy v100–v105 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
