@@ -357,6 +357,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visitor/link/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Link
+         * @description A link's page before any question (design 2e): the business's name,
+         *     greeting, suggested questions and channel, in the page's language. Never
+         *     asks the model: only questions already written show.
+         */
+        get: operations["get_link_visitor_link__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/link/{slug}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Link Question
+         * @description A visitor's question to a business's link. Too many messages in a row
+         *     are turned away first and count toward nothing (SPAM_BLOCKED). Every reply
+         *     counts toward the business's month, refusals included, and one that fails
+         *     on Askit's side is given back. Stored in the link channel, with no visitor
+         *     data: the visitor token comes back to keep, and is never stored.
+         */
+        post: operations["ask_link_question_visitor_link__slug__questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -719,6 +765,53 @@ export interface components {
              * @constant
              */
             consent: true;
+        };
+        /** LinkAnswerOut */
+        LinkAnswerOut: {
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Answerable */
+            answerable: boolean;
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
+            /** Answer */
+            answer: string;
+            language: components["schemas"]["Locale"];
+            /** Passages */
+            passages: components["schemas"]["DemoPassageOut"][];
+            /** Visitor Token */
+            visitor_token: string;
+            /**
+             * Visitor Token Expires At
+             * Format: date-time
+             */
+            visitor_token_expires_at: string;
+        };
+        /**
+         * LinkOut
+         * @description What a link's page shows before any question (design 2e), in the page's
+         *     language, or in the other one when the owner wrote only that (plan, 5.6).
+         */
+        LinkOut: {
+            /** Name */
+            name: string;
+            /** Greeting */
+            greeting: string | null;
+            /** Suggested Questions */
+            suggested_questions: string[];
+            contact: components["schemas"]["ContactChannelOut"] | null;
+        };
+        /** LinkQuestionRequest */
+        LinkQuestionRequest: {
+            /** Question */
+            question: string;
+            locale: components["schemas"]["Locale"];
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Visitor Token */
+            visitor_token?: string | null;
         };
         /** @enum {string} */
         Locale: "en" | "es";
@@ -1831,6 +1924,142 @@ export interface operations {
                 };
             };
             /** @description SPAM_BLOCKED, RATE_LIMITED, DEMO_LIMIT_REACHED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_link_visitor_link__slug__get: {
+        parameters: {
+            query: {
+                locale: components["schemas"]["Locale"];
+            };
+            header?: {
+                "x-internal-secret"?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description LINK_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_link_question_visitor_link__slug__questions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkAnswerOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description LINK_NOT_FOUND, CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SPAM_BLOCKED, RATE_LIMITED */
             429: {
                 headers: {
                     [name: string]: unknown;

@@ -22,6 +22,10 @@ class BusinessService:
         """A demo business by its slug; never a business that isn't one."""
         return await repository.find_by_demo_slug(self._session, demo_slug)
 
+    async def find_by_link(self, public_slug: str) -> Business | None:
+        """The business whose link has that address, whether it answers or not."""
+        return await repository.find_by_public_slug(self._session, public_slug)
+
     async def list_demo(self) -> list[Business]:
         return await repository.list_demo_businesses(self._session)
 

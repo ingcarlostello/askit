@@ -57,6 +57,13 @@ class Settings(BaseSettings):
     # IP on that business (plan, 10.3). An environment variable so production
     # can tune it (rules, 10).
     spam_block_minutes: int = Field(gt=0)
+    # Questions each business's customers can ask a month, from its link and
+    # widget, refusals included (plan, 10.3). An environment variable so
+    # production can tune it (rules, 10).
+    monthly_question_limit: int = Field(gt=0)
+    # Signs the visitor tokens (plan, 8.2; ADR 0008). Its own secret, never the
+    # internal one's value; generate it with `openssl rand -hex 32`.
+    visitor_token_secret: SecretStr = Field(min_length=INTERNAL_SECRET_MIN_LENGTH)
     # Comma-separated Clerk user ids: the accounts the dashboard is open to
     # (plan, 7g). Until the Pro subscription (Phase 8), anyone else signed in
     # only has the demo.
@@ -65,6 +72,9 @@ class Settings(BaseSettings):
     # configurations (rules, 1). Never set in production, where the endpoint
     # then doesn't exist at all.
     eval_endpoint_enabled: bool = False
+    # Development only: serves /docs and /redoc. Never set in production, where
+    # they don't exist; /openapi.json stays, for the web's types.
+    api_docs_enabled: bool = False
     # Sentry, where unexpected errors are reported (rules, 15). Unset or empty,
     # nothing is sent: local development and tests.
     sentry_dsn: str | None = Field(default=None, pattern=r"^https://\S+$")

@@ -96,14 +96,25 @@ class SuggestionsService:
         fingerprint = await repository.passages_fingerprint(self._session, business_id)
         if fingerprint is None:
             return []
-        found = await repository.find_suggestions(
-            self._session, business_id, fingerprint=fingerprint, prompt_version=SUGGESTIONS_PROMPT
-        )
+        found = await self._find(business_id, fingerprint)
         if found is None:
             found = await self._write(business_id, fingerprint)
         if found is None:
             return []
         return QUESTIONS.validate_python(found.questions)
+
+    async def stored(self, business_id: UUID) -> list[SuggestedQuestion]:
+        """Askit's own as they're stored, never written now: a visitor's page
+        doesn't make the model write them (plan, 8.2). None until the owner's
+        dashboard wrote a set for the passages as they are now."""
+        fingerprint = await repository.passages_fingerprint(self._session, business_id)
+        found = None if fingerprint is None else await self._find(business_id, fingerprint)
+        return [] if found is None else QUESTIONS.validate_python(found.questions)
+
+    async def _find(self, business_id: UUID, fingerprint: str) -> SuggestedQuestions | None:
+        return await repository.find_suggestions(
+            self._session, business_id, fingerprint=fingerprint, prompt_version=SUGGESTIONS_PROMPT
+        )
 
     async def _write(self, business_id: UUID, fingerprint: str) -> SuggestedQuestions | None:
         """A new set from a sample of the passages, stored with its usage. A

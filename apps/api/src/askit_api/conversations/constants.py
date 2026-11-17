@@ -5,6 +5,7 @@ from typing import Final, Literal
 type ConversationChannel = Literal["test", "demo", "link"]
 TEST_CHANNEL: Final = "test"
 DEMO_CHANNEL: Final = "demo"
+LINK_CHANNEL: Final = "link"
 
 # The list shows the most recent conversations; paging comes with the
 # customer channels (Phase 8).

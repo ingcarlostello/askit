@@ -20,6 +20,7 @@ from askit_api.core.logging import configure_logging
 from askit_api.core.monitoring import init_monitoring
 from askit_api.core.rate_limit import (
     IDLE_KEYS_SWEEP_INTERVAL,
+    ForgetsIdleKeys,
     SlidingWindowRateLimiter,
     forget_idle_keys_every,
 )
@@ -36,6 +37,8 @@ from askit_api.llm.deepseek import DeepSeekLlm
 from askit_api.llm.pricing import DeepSeekModel
 from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
+from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
+from askit_api.visitor.router import router as visitor_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
 
@@ -57,16 +60,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Keyed by the visitor's IP, which the policies say is kept for a short time.
     waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
     demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
+    # Keyed by the business and the visitor's IP.
+    link_rate_limiter = SlidingWindowRateLimiter(LINK_QUESTIONS_PER_IP, LINK_IP_WINDOW)
     # Holds visitors and IPs only while they can still be blocked (plan, 10.3).
     spam_guard = SpamGuard(timedelta(minutes=settings.spam_block_minutes))
+    limiters: list[ForgetsIdleKeys] = [
+        waitlist_rate_limiter,
+        demo_rate_limiter,
+        link_rate_limiter,
+        spam_guard,
+    ]
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-        sweep = asyncio.create_task(
-            forget_idle_keys_every(
-                IDLE_KEYS_SWEEP_INTERVAL, [waitlist_rate_limiter, demo_rate_limiter, spam_guard]
-            )
-        )
+        sweep = asyncio.create_task(forget_idle_keys_every(IDLE_KEYS_SWEEP_INTERVAL, limiters))
         yield
         sweep.cancel()
         with suppress(asyncio.CancelledError):
@@ -74,11 +81,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await http_client.aclose()
         await engine.dispose()
 
-    app = FastAPI(title="Askit API", lifespan=lifespan)
+    app = FastAPI(
+        title="Askit API",
+        lifespan=lifespan,
+        # Development only: in production they don't exist (plan, 8.2c).
+        docs_url="/docs" if settings.api_docs_enabled else None,
+        redoc_url="/redoc" if settings.api_docs_enabled else None,
+    )
     app.state.settings = settings
     app.state.session_factory = create_session_factory(engine)
     app.state.waitlist_rate_limiter = waitlist_rate_limiter
     app.state.demo_rate_limiter = demo_rate_limiter
+    app.state.link_rate_limiter = link_rate_limiter
     app.state.spam_guard = spam_guard
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
@@ -131,6 +145,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(conversations_router)
     app.include_router(suggestions_router)
     app.include_router(demo_router)
+    app.include_router(visitor_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for
