@@ -346,8 +346,9 @@ export interface paths {
          * @description The public demo: anyone signed in asks a demo business. The web server
          *     calls it with the internal secret and the visitor's IP; each account asks
          *     up to DEMO_QUESTIONS_PER_DAY questions a day, refusals included, and a
-         *     question that fails on Askit's side is given back. Stored in the demo
-         *     channel, with no visitor data.
+         *     question that fails on Askit's side is given back. Too many messages in a
+         *     row are turned away first, and count toward nothing (SPAM_BLOCKED). Stored
+         *     in the demo channel, with no visitor data.
          */
         post: operations["ask_demo_question_chat_demo_post"];
         delete?: never;
@@ -1829,7 +1830,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DEMO_LIMIT_REACHED, RATE_LIMITED */
+            /** @description SPAM_BLOCKED, RATE_LIMITED, DEMO_LIMIT_REACHED */
             429: {
                 headers: {
                     [name: string]: unknown;

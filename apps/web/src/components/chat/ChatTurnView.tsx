@@ -71,11 +71,21 @@ export function ChatTurnView<A extends ChatAnswer>({
       <CustomerBubble>{turn.question}</CustomerBubble>
       {turn.status === "pending" && <Searching namespace={namespace} values={values} />}
       {answer}
-      {turn.status === "failed" && (
-        <Failure namespace={namespace} values={values} error={turn.error} onRetry={onRetry} />
-      )}
+      {turn.status === "failed" &&
+        (turn.error === "spamBlocked" ? (
+          <NotSent namespace={namespace} values={values} />
+        ) : (
+          <Failure namespace={namespace} values={values} error={turn.error} onRetry={onRetry} />
+        ))}
     </div>
   );
+}
+
+// A question the spam guard turned away (design 2e): no reply and nothing to
+// retry. The pause card, in place of the question box, says until when.
+function NotSent({ namespace, values }: Texts) {
+  const t = useTranslations(`${namespace}.chat`);
+  return <p className="self-end text-caption text-fg-muted">{t("notSent", values)}</p>;
 }
 
 function Searching({ namespace, values }: Texts) {

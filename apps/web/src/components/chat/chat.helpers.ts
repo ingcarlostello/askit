@@ -1,3 +1,4 @@
+import type { ApiError } from "@/lib/api/errors";
 import { LOW_QUESTIONS_LEFT } from "./chat.constants";
 import type {
   AnswerMode,
@@ -33,6 +34,14 @@ export function askErrorKey(code: string): AskError {
   if (code === "UNAUTHORIZED") return "signedOut";
   if (code === "CONVERSATION_NOT_FOUND") return "conversationLost";
   return "failed";
+}
+
+// When the chat opens again, if the API's error is the spam guard's pause
+// (plan, 10.3): its UTC time. Null for any other error, or one without a time.
+export function spamPauseEnd(error: ApiError): string | null {
+  if (error.code !== "SPAM_BLOCKED") return null;
+  const until = error.params?.blocked_until;
+  return typeof until === "string" && !Number.isNaN(Date.parse(until)) ? until : null;
 }
 
 // When the question's server action couldn't run at all. The browser being

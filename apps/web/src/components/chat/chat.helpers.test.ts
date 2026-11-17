@@ -10,6 +10,7 @@ import {
   isLowOnQuestions,
   quotaAfterReset,
   sourcesView,
+  spamPauseEnd,
   unaskedSuggestions,
 } from "./chat.helpers";
 import type { AnswerMode, ChatAnswer, ChatPassage, ChatState } from "./chat.types";
@@ -316,18 +317,45 @@ describe("quotaAfterReset", () => {
   });
 });
 
-describe("the daily quota's texts", () => {
-  const quotaKeys = (locale: string, namespace: string) => {
-    const messages = JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
-    return Object.keys(messages[namespace].quota);
-  };
+describe("spamPauseEnd", () => {
+  it("is when the spam guard opens the chat again", () => {
+    const error = { code: "SPAM_BLOCKED", params: { blocked_until: "2026-11-14T20:40:00Z" } };
 
+    expect(spamPauseEnd(error)).toBe("2026-11-14T20:40:00Z");
+  });
+
+  it.each([
+    ["another error", { code: "RATE_LIMITED", params: { retry_after_seconds: 60 } }],
+    ["a pause without its time", { code: "SPAM_BLOCKED" }],
+    ["a time that isn't one", { code: "SPAM_BLOCKED", params: { blocked_until: "soon" } }],
+  ])("is null for %s", (_case, error) => {
+    expect(spamPauseEnd(error)).toBeNull();
+  });
+});
+
+function messagesOf(locale: string) {
+  return JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
+}
+
+describe("the daily quota's texts", () => {
   // ChatQuota reads the same keys under each chat's namespace.
   it.each(["en", "es"])("has every key the counter and the limit card read in %s", (locale) => {
     for (const namespace of ["demo", "testBot"]) {
-      expect(quotaKeys(locale, namespace)).toEqual(
+      expect(Object.keys(messagesOf(locale)[namespace].quota)).toEqual(
         expect.arrayContaining(["left", "low", "limitTitle", "limitDetail", "limitDetailNoAnswers", "limitAction"]),
       );
+    }
+  });
+});
+
+describe("the spam pause's texts", () => {
+  // ChatPause and the "not sent" caption read them under each chat the spam
+  // guard watches: the demo's, until the link's (8.2f).
+  it.each(["en", "es"])("has what the pause card and the caption read in %s", (locale) => {
+    const { demo } = messagesOf(locale);
+
+    for (const key of ["pause.title", "pause.detail", "chat.notSent"]) {
+      expect(demo).toHaveProperty(key);
     }
   });
 });

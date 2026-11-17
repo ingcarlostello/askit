@@ -35,6 +35,7 @@ TEST_SIMILARITY_THRESHOLD = 0.3
 # Small, so the demo's and Test my bot's daily limits are easy to reach in tests.
 TEST_DEMO_QUESTIONS_PER_DAY = 3
 TEST_BOT_QUESTIONS_PER_DAY = 5
+TEST_SPAM_BLOCK_MINUTES = 60
 # The accounts the tests use the dashboard as. The demo's visitors (user_visitor,
 # user_other, user_a…) aren't on it: the demo is open to anyone signed in.
 TEST_DASHBOARD_OWNER_IDS = [
@@ -210,6 +211,7 @@ def make_settings(database_url: str | None = None) -> Settings:
         similarity_threshold=TEST_SIMILARITY_THRESHOLD,
         demo_questions_per_day=TEST_DEMO_QUESTIONS_PER_DAY,
         test_questions_per_day=TEST_BOT_QUESTIONS_PER_DAY,
+        spam_block_minutes=TEST_SPAM_BLOCK_MINUTES,
         dashboard_owner_ids=TEST_DASHBOARD_OWNER_IDS,
     )
 

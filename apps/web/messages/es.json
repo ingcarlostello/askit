@@ -233,7 +233,8 @@
       "chevron": "Desplegar",
       "delete": "Eliminar",
       "business": "Negocio",
-      "preview": "Vista previa"
+      "preview": "Vista previa",
+      "paused": "En pausa"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1547,7 +1548,12 @@
       "sources": "Fuentes",
       "refusalHint": "Los documentos de {business} no lo dicen, así que el asistente no adivina.",
       "offTopicHint": "Fuera de tema. Este asistente solo responde sobre {business}.",
-      "seePassages": "Ver pasajes encontrados"
+      "seePassages": "Ver pasajes encontrados",
+      "notSent": "No se envió"
+    },
+    "pause": {
+      "title": "Pausamos la demo un momento",
+      "detail": "Llegaron muchos mensajes seguidos. Podrás volver a preguntar a las {time}, tu hora. Esta pausa no gasta tus preguntas de hoy."
     },
     "quota": {
       "left": "Te quedan {left} de {total} preguntas hoy · se reinician a las {time}",

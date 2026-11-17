@@ -233,7 +233,8 @@
       "chevron": "Expand",
       "delete": "Delete",
       "business": "Business",
-      "preview": "Preview"
+      "preview": "Preview",
+      "paused": "Paused"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1547,7 +1548,12 @@
       "sources": "Sources",
       "refusalHint": "{business}’s documents don’t say, so the assistant doesn’t guess.",
       "offTopicHint": "Off topic. This assistant only answers about {business}.",
-      "seePassages": "See passages found"
+      "seePassages": "See passages found",
+      "notSent": "Not sent"
+    },
+    "pause": {
+      "title": "We’ve paused the demo for a moment",
+      "detail": "Too many messages arrived in a row. You can ask again at {time} your time. This pause doesn’t use any of today’s questions."
     },
     "quota": {
       "left": "{left} of {total} questions left today · resets at {time}",

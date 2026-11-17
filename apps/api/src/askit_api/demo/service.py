@@ -25,8 +25,10 @@ from askit_api.demo.schemas import (
     DemoQuestionRequest,
 )
 from askit_api.limits.constants import ANSWER_TIME_CAP_SECONDS
+from askit_api.limits.exceptions import SpamBlockedError
 from askit_api.limits.helpers import next_utc_midnight, questions_left, utc_day
 from askit_api.limits.schemas import DailyQuotaOut
+from askit_api.limits.spam import SpamGuard, SpamMessage
 
 logger = logging.getLogger(__name__)
 
@@ -43,12 +45,14 @@ class DemoService:
         conversations: ConversationsService,
         *,
         rate_limiter: SlidingWindowRateLimiter,
+        spam_guard: SpamGuard,
         questions_per_day: int,
     ) -> None:
         self._session = session
         self._answers = answers
         self._conversations = conversations
         self._rate_limiter = rate_limiter
+        self._spam_guard = spam_guard
         self._questions_per_day = questions_per_day
 
     async def overview(self, user_id: str, now: datetime) -> DemoOut:
@@ -66,18 +70,25 @@ class DemoService:
     async def ask(
         self, user_id: str, client_ip: str | None, request: DemoQuestionRequest, now: datetime
     ) -> DemoAnswerOut:
-        """Before the model, in the order of rules 17: the per-IP backup, then
+        """Before the model, in the order of rules 17 and of the visitors' path
+        (plan, Phase 8): the business, the spam guard, the per-IP backup, then
         the account's daily limit; the answer then applies the similarity
-        threshold. Raises RateLimitedError, DemoBusinessNotFoundError,
-        ConversationNotFoundError and DemoLimitReachedError. Any other failure
-        once the question is counted (a provider, the time cap, the database)
-        gives the question back before it's raised."""
-        decision = self._rate_limiter.hit(client_ip or UNKNOWN_CLIENT, now)
-        if not decision.is_allowed:
-            raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
+        threshold. Raises DemoBusinessNotFoundError, SpamBlockedError,
+        RateLimitedError, ConversationNotFoundError and DemoLimitReachedError.
+        Any other failure once the question is counted (a provider, the time
+        cap, the database) gives the question back, to the day's count and to
+        the spam guard, before it's raised."""
         business = await BusinessService(self._session).find_demo(request.business)
         if business is None:
             raise DemoBusinessNotFoundError()
+        # The demo's visitor is the account, with its IP (plan, 10.3).
+        message = SpamMessage(
+            scope=str(business.id), visitor=user_id, ip=client_ip, question=request.question
+        )
+        self._check_spam(message, now)
+        decision = self._rate_limiter.hit(client_ip or UNKNOWN_CLIENT, now)
+        if not decision.is_allowed:
+            raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
         await bind_business(self._session, business.id)
         if request.conversation_id is not None:
             await self._conversations.check_conversation(
@@ -109,6 +120,7 @@ class DemoService:
             # time cap can cancel a query midway and leave its connection
             # unusable, so even a rollback fails there: the connection is
             # dropped, and the question goes back on a fresh one.
+            self._spam_guard.give_back(message, now)
             await self._session.invalidate()
             await repository.give_back_question(self._session, user_id, day)
             await self._session.commit()
@@ -126,6 +138,15 @@ class DemoService:
             ],
             quota=self._quota(used, now),
         )
+
+    def _check_spam(self, message: SpamMessage, now: datetime) -> None:
+        block = self._spam_guard.check(message, now)
+        if block is None:
+            return
+        if block.rule is not None:
+            # Which rule, to tune the thresholds (plan, 10.3); never who or what.
+            logger.info("spam_blocked rule=%s", block.rule)
+        raise SpamBlockedError(block.until, now)
 
     def _quota(self, used: int, now: datetime) -> DailyQuotaOut:
         return DailyQuotaOut(

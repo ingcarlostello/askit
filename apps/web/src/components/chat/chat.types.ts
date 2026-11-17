@@ -31,14 +31,20 @@ export type ChatNamespace = "testBot" | "demo";
 export type ChatTextValues = Record<string, string>;
 
 // Why a question got no answer: a key under <namespace>.errors. Both chats
-// have a daily limit; only the demo has a per-IP backup.
+// have a daily limit; only the demo has a per-IP backup and the spam guard,
+// whose question shows as not sent instead of as an error.
 export type AskError =
   | "signedOut"
   | "conversationLost"
   | "network"
   | "failed"
   | "limitReached"
-  | "rateLimited";
+  | "rateLimited"
+  | "spamBlocked";
+
+// A question the spam guard turned away (plan, 10.3): not sent, not counted,
+// and no more questions until `pausedUntil`, the API's UTC time.
+export type SpamBlocked = { ok: false; error: "spamBlocked"; pausedUntil: string };
 
 // One question of a chat, asked in one mode (the demo always asks with
 // documents), and what became of it.

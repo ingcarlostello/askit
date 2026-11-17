@@ -1,6 +1,7 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
+from datetime import timedelta
 from typing import Final
 
 import httpx
@@ -30,6 +31,7 @@ from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
 from askit_api.embeddings.voyage import VoyageEmbeddings
 from askit_api.eval.router import router as eval_router
+from askit_api.limits.spam import SpamGuard
 from askit_api.llm.deepseek import DeepSeekLlm
 from askit_api.llm.pricing import DeepSeekModel
 from askit_api.storage.r2 import R2Storage
@@ -55,12 +57,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Keyed by the visitor's IP, which the policies say is kept for a short time.
     waitlist_rate_limiter = SlidingWindowRateLimiter(SIGNUPS_PER_IP, SIGNUP_WINDOW)
     demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
+    # Holds visitors and IPs only while they can still be blocked (plan, 10.3).
+    spam_guard = SpamGuard(timedelta(minutes=settings.spam_block_minutes))
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         sweep = asyncio.create_task(
             forget_idle_keys_every(
-                IDLE_KEYS_SWEEP_INTERVAL, [waitlist_rate_limiter, demo_rate_limiter]
+                IDLE_KEYS_SWEEP_INTERVAL, [waitlist_rate_limiter, demo_rate_limiter, spam_guard]
             )
         )
         yield
@@ -75,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.session_factory = create_session_factory(engine)
     app.state.waitlist_rate_limiter = waitlist_rate_limiter
     app.state.demo_rate_limiter = demo_rate_limiter
+    app.state.spam_guard = spam_guard
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
     app.state.file_storage = R2Storage(

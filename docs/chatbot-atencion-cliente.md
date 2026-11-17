@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done) and v99 (8.1 closed in production) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved) and v101 (8.2a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v97
+> **Version:** v101
 > **Last updated:** 2026-11-14
 
 ---
@@ -1046,7 +1046,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - The chats reach the owner's Conversations in a new "Link" channel, with no visitor data.
 - The privacy and data policies cover these visitors.
 
-**Design 2e (approved before any code):** 2b and 2c's chat and sources, in light mode, with the longer texts drawn in Spanish.
+**Design 2e (approved on 2026-11-14, before any code; its decisions in v100):** 2b and 2c's chat and sources, in light mode, with the longer texts drawn in Spanish.
 - **The page:**
   - first use: the greeting, the suggested questions, the visitor notice and "Powered by askit";
   - searching;
@@ -1067,7 +1067,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.2a** | API + web: the spam guard of 10.3, in the API's memory, in front of the demo first. More than ~8 messages a minute, or the same one 3 times in a row, blocks the visitor for `SPAM_BLOCK_MINUTES` and bars new visitors from that IP on that business. An IP alone is blocked above 30 a minute. Questions are compared only as keyed fingerprints |
+| **8.2a** ✅ | API + web: the spam guard of 10.3, in the API's memory, in front of the demo first. More than ~8 messages a minute, or the same one 3 times in a row, blocks the visitor for `SPAM_BLOCK_MINUTES` and bars new visitors from that IP on that business. An IP alone is blocked above 30 a minute. Questions are compared only as keyed fingerprints |
 | **8.2b** | API + web: migration 0010; the monthly counter, reserved in one statement and given back on a failure; `scripts/set_public_link.py`, which sets a business's address and turns its link on or off (off by default); the `link` channel in Conversations |
 | **8.2c** | API: `GET /visitor/link/{slug}` and `POST /visitor/link/{slug}/questions`, with a per-IP backup of 60 an hour per business. A link answers while it's on and its business has a name; until 8.4, its owner must also be on `DASHBOARD_OWNER_IDS`. `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, never set in production. ADR 0008 and the rules it changes. Near the cap (~560 lines); fallback: the GET apart from the POST |
 | **8.2d** | Web: the proxy rewrites `/c/<slug>` to the browser's language before Clerk and next-intl, so the address stays as shared. `apiGetAsServer` and `apiPostAsServer` (secret and IP, no session), next to the demo's `apiPostAsVisitor`. The question's server action, which sets the visitor cookie |
@@ -3267,6 +3267,63 @@ Prices are set after validating the scope with potential clients (they depend on
     - copy v92–v99 to the Spanish plan.
 
   Next: 8.2 (public link): its kick-off and design 2e, before any code.
+
+- **2026-11-14 (v100)** — Sub-phase 2e approved: the public link is designed in a new canvas, "Askit · Fase 2e · Enlace público" (30 boards, ES / EN, at 390, 834 and 1440 px).
+  - **What it covers:**
+    - the link's page: an answer with its sources, in the aside and in the mobile sheet; first use; searching; the contact button for each kind of channel, and without one;
+    - in the chat: the spam pause, the per-IP limit, "Chat isn't available right now" mid-chat, and an error with Try again;
+    - on opening: "not available", an unknown address, the load error, the loading skeleton and the language-switch warning;
+    - elsewhere: Conversations' "Link" channel and a link chat's detail ("A visitor"), and the demo's spam pause.
+  - **Decided by Carlos, in the brief:**
+    - **Mobile:** full screen, like a messaging app, with the question box fixed at the bottom. Desktop puts the chat and the sources side by side, like the demo.
+    - **Not documented, with a channel:** the reply keeps its sentence, so the number can still be copied, and a button under it opens the channel: "Message on WhatsApp", "Call", "Send an email", "Open their page".
+    - **No "See passages found" under a refusal:** sources only show under answers with citations.
+    - **The WhatsApp preview:** text only ("Chat with La Terraza" and one line) until 8.3 adds the business's logo and color.
+  - **Drawn in the canvas, approved with it:**
+    - no hints under the link's refusals; the demo and Test my bot keep theirs, since they explain the system to whoever is trying it;
+    - the greeting stays as the chat's first message, as in the Assistant's preview (2d);
+    - "not available" on opening shows neither the business nor its channel: the page is the same for a link that's off, a business without a name and the month's limit;
+    - the per-IP limit offers no Try again, which would fail until the hour passes;
+    - an error on Askit's side doesn't say the question didn't count: nothing counts for the visitor;
+    - tablet keeps the demo's card and sources sheet;
+    - the visitor notice sits under the question box, and the spam and "not available" cards take the box's place;
+    - a question the spam guard stops stays in the chat as "Not sent", with no reply.
+  - **Texts:** approved as drawn, Spanish first, with the English on the boards. The notice's text is a draft, approved with the legal texts in 8.2e.
+  - As in 2a–2d, the canvas is drawn in light mode only, and dark mode is checked in code.
+
+  Next: 8.2a (the spam guard, in front of the demo). Follow-up: copy v100 to the Spanish plan.
+
+- **2026-11-14 (v101)** — Sub-phase 8.2a done, on the branch `feat/8.2-public-link`: the spam guard, in front of the demo.
+  - **The guard** (`limits/spam.py`), in the API's memory:
+    - more than 8 messages a minute, or the same message 3 times in a row, block the visitor for `SPAM_BLOCK_MINUTES`. They also bar the visitors that are new from that IP on that business: the same person, with a new account or new cookies. Visitors already chatting from that IP go on;
+    - an IP alone is blocked above 30 messages a minute, from every visitor behind it;
+    - "the same message" ignores case and spacing, and a repeat only counts within 10 minutes of the one before;
+    - a message turned away counts toward no rule, so a blocked visitor who keeps writing doesn't block the others behind their IP. Once a block is over, the visitor starts afresh;
+    - questions are kept only as HMAC fingerprints, with a random key per process. Nothing is stored, and the log names only the rule broken (`spam_blocked rule=repeats`), to tune the thresholds;
+    - a visitor stays in memory until a block's length after its last message, so a bar doesn't take it for a new one; an IP, until a minute after its last message or the end of its block or bar (about an hour). The rate limiters' sweep drops them.
+  - **In the demo:**
+    - the order is now the business, the spam guard, the per-IP backup and the day's limit, as on the visitors' path: a spam-blocked question never spends the backup;
+    - 429 `SPAM_BLOCKED`, with `blocked_until` and `Retry-After`. The question isn't stored or counted;
+    - a failure on Askit's side also gives the message back to the guard, so asking again after an error isn't a repeat.
+  - **The web, as 2e draws it:**
+    - the question turned away stays as «No se envió» / "Not sent", with no reply;
+    - the pause card takes the question box's place, with the API's time in the visitor's time, and goes on its own when the pause ends, without a reload;
+    - the card (`ChatPause`) and its hook are shared, for the link in 8.2f. New icon `paused` (Lucide `Clock`), with its label on the design system's page.
+  - **New variable:** `SPAM_BLOCK_MINUTES` (60 in production), in `.env.example` and `DEPLOYMENT.md`. The API doesn't start without it.
+  - **Tests:**
+    - API: 22 new, 19 for the guard and 3 for the demo (the third identical question, the order before the IP backup, and a retry after failures). The daily-limit test now asks different questions, since the same one three times is spam;
+    - web: 6 new, `spamPauseEnd` and the pause's texts in both languages.
+  - **Checked in the browser** against the local web and API, Neon `dev`, with `SPAM_BLOCK_MINUTES=1`:
+    - in Spanish: two identical questions answered, and the third «No se envió» with «Pausamos la demo un momento… a las 19:57, tu hora». After the minute, the box came back on its own with 8 of 10 questions left: the blocked one didn't count;
+    - in English: "Not sent" and "We’ve paused the demo for a moment… at 7:59 PM your time";
+    - at 390 px, in a frame: the card wraps without overflowing the page;
+    - dark mode, by the computed colors: the card's tokens change, with 12.5:1 for the title and 5.4:1 for the detail. The demo itself has no dark mode;
+    - the API's log line names only the rule.
+  - **Left for later in 8.2:** the visitor token and the link's scopes (8.2c), with ADR 0008, which records the guard; the link's own pause texts (8.2f).
+  - **Size:** about 410 changed lines outside tests.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (553 passed, none skipped). Web: lint, type check, i18n (1042 keys), Vitest (336 tests) and the build. `schema.d.ts` regenerated: the demo's 429 now lists `SPAM_BLOCKED`.
+
+  Next: 8.2b (migration 0010, the monthly counter, `scripts/set_public_link.py` and Conversations' `link` channel). Follow-up: copy v100 and v101 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

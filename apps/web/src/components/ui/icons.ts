@@ -6,6 +6,7 @@ import {
   Bot,
   ChevronDown,
   CircleQuestionMark,
+  Clock,
   Code,
   CreditCard,
   Download,
@@ -60,6 +61,7 @@ export const appIcons = {
   chevron: ChevronDown,
   business: Store,
   preview: Eye,
+  paused: Clock,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

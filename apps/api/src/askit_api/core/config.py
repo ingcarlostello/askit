@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     # included; the count starts again at 00:00 UTC (plan, 10.3). An environment
     # variable so production can tune it (rules, 10).
     test_questions_per_day: int = Field(gt=0)
+    # How long the spam guard blocks a visitor, and bars new visitors from that
+    # IP on that business (plan, 10.3). An environment variable so production
+    # can tune it (rules, 10).
+    spam_block_minutes: int = Field(gt=0)
     # Comma-separated Clerk user ids: the accounts the dashboard is open to
     # (plan, 7g). Until the Pro subscription (Phase 8), anyone else signed in
     # only has the demo.

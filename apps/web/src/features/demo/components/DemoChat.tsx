@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { ChatColumns } from "@/components/chat/ChatColumns";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import { ChatPause } from "@/components/chat/ChatPause";
 import { LimitReached, QuestionsLeft } from "@/components/chat/ChatQuota";
 import { ChatSuggestions } from "@/components/chat/ChatSuggestions";
 import { ChatTurnView } from "@/components/chat/ChatTurnView";
@@ -12,6 +13,7 @@ import { SourcesAside } from "@/components/chat/SourcesAside";
 import { SourcesSheet } from "@/components/chat/SourcesSheet";
 import { useChat } from "@/components/chat/use-chat";
 import { useChatFocus } from "@/components/chat/use-chat-focus";
+import { useChatPause } from "@/components/chat/use-chat-pause";
 import { useDailyQuota } from "@/components/chat/use-daily-quota";
 import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { useGuardLocaleSwitch } from "@/components/LocaleSwitchGuard";
@@ -37,12 +39,15 @@ type DemoChatProps = {
 // a customer would, up to the day's limit, and each source opens its passage
 // beside the chat, or in a sheet below desktop. Without what only an owner
 // sees in Test my bot: relevance, cost, side by side and "Go to Documents".
+// Too many messages in a row pause it for a while (design 2e).
 export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuestion }: DemoChatProps) {
   const t = useTranslations("demo");
   const { quota, update, canAsk, resetTime } = useDailyQuota(loadedQuota, timeZone);
+  const pause = useChatPause(timeZone);
   const chat = useChat(async ({ question, locale, conversationId }) => {
     const result = await askDemoQuestionAction({ business: business.slug, question, locale, conversationId });
     update(result);
+    pause.update(result);
     return result;
   });
   const { turns, isPending } = chat;
@@ -130,7 +135,9 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
               </div>
             )}
             <div className="flex flex-col gap-2.5 border-t border-separator pt-4">
-              {canAsk ? (
+              {pause.isPaused ? (
+                <ChatPause namespace={NAMESPACE} resumeTime={pause.resumeTime} />
+              ) : canAsk ? (
                 <>
                   {hasAnswers && (
                     <ChatSuggestions
