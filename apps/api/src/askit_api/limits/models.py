@@ -1,7 +1,7 @@
-from datetime import date
+from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
 from askit_api.core.db import Base
@@ -25,4 +25,26 @@ class TestQuestionCount(Base):
         ForeignKey("businesses.id", ondelete="CASCADE"), primary_key=True
     )
     day: Mapped[date] = mapped_column(Date, primary_key=True)
+    questions: Mapped[int] = mapped_column(Integer)
+
+
+class MonthlyQuestionCount(Base):
+    """How many questions a business's customers asked in one period (plan,
+    10.3): the calendar month in UTC until 8.4 brings Polar's billing cycle.
+    Created with the link's migration (0010); counted from 8.2c.
+
+    Row-Level Security as for TestQuestionCount.
+    """
+
+    __tablename__ = "monthly_question_counts"
+    __table_args__ = (
+        CheckConstraint("questions >= 0", name="questions_not_negative"),
+        CheckConstraint("period_end > period_start", name="period_forward"),
+    )
+
+    business_id: Mapped[UUID] = mapped_column(
+        ForeignKey("businesses.id", ondelete="CASCADE"), primary_key=True
+    )
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     questions: Mapped[int] = mapped_column(Integer)

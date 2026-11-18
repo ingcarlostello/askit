@@ -3,7 +3,7 @@ from collections import deque
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Final
+from typing import Final, Protocol
 
 # Past this many keys, keys with no recent hits are dropped so memory stays small.
 MAX_TRACKED_KEYS: Final = 10_000
@@ -59,9 +59,13 @@ class SlidingWindowRateLimiter:
             del self._hits[key]
 
 
-async def forget_idle_keys_every(
-    interval: timedelta, limiters: Sequence[SlidingWindowRateLimiter]
-) -> None:
+class ForgetsIdleKeys(Protocol):
+    """A limiter that holds keys in memory: the rate limiters and the spam guard."""
+
+    def forget_idle_keys(self, now: datetime) -> None: ...
+
+
+async def forget_idle_keys_every(interval: timedelta, limiters: Sequence[ForgetsIdleKeys]) -> None:
     """Runs for the life of the app: without it, an IP would stay until it
     came back or the API restarted."""
     while True:

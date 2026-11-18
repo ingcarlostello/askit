@@ -49,6 +49,7 @@ describe("CLIENT_NAMESPACES", () => {
       ],
     ],
     ["demo", ["features/demo", "components/chat"]],
+    ["visitor", ["features/link", "components/chat"]],
     ["landing", ["features/waitlist"]],
     ["designSystem", ["app/[locale]/design-system"]],
   ] as const)("covers what the %s's features read", (part, folders) => {

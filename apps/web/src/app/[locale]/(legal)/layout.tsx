@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { PageViews } from "@/components/PageViews";
 import { LandingFooter } from "@/features/landing/components/LandingFooter";
 import { LegalHeader } from "@/features/legal/components/LegalHeader";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
@@ -19,6 +20,7 @@ export default async function LegalLayout({ children, params }: LayoutProps<"/[l
           <LandingFooter />
         </div>
       </div>
+      <PageViews />
     </ClientMessages>
   );
 }

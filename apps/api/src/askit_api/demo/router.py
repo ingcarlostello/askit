@@ -18,7 +18,8 @@ from askit_api.demo.schemas import DemoAnswerOut, DemoOut, DemoQuestionRequest
 from askit_api.demo.service import DemoService
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
-from askit_api.limits.dependencies import get_now
+from askit_api.limits.dependencies import get_now, get_spam_guard
+from askit_api.limits.spam import SpamGuard
 from askit_api.llm.base import LlmProvider
 
 router = APIRouter(tags=["demo"])
@@ -28,7 +29,7 @@ _ASK_RESPONSES: dict[int | str, dict[str, Any]] = {
     401: {"model": ErrorResponse, "description": "Missing session token or internal secret"},
     404: {"model": ErrorResponse, "description": "DEMO_BUSINESS_NOT_FOUND, CONVERSATION_NOT_FOUND"},
     422: {"model": ErrorResponse, "description": "VALIDATION_ERROR"},
-    429: {"model": ErrorResponse, "description": "DEMO_LIMIT_REACHED, RATE_LIMITED"},
+    429: {"model": ErrorResponse, "description": "SPAM_BLOCKED, RATE_LIMITED, DEMO_LIMIT_REACHED"},
 }
 
 
@@ -43,6 +44,7 @@ def get_demo_service(
     llm: Annotated[LlmProvider, Depends(get_llm_provider)],
     settings: Annotated[Settings, Depends(get_settings)],
     rate_limiter: Annotated[SlidingWindowRateLimiter, Depends(get_demo_rate_limiter)],
+    spam_guard: Annotated[SpamGuard, Depends(get_spam_guard)],
 ) -> DemoService:
     return DemoService(
         session,
@@ -55,6 +57,7 @@ def get_demo_service(
         ),
         ConversationsService(session),
         rate_limiter=rate_limiter,
+        spam_guard=spam_guard,
         questions_per_day=settings.demo_questions_per_day,
     )
 
@@ -85,6 +88,7 @@ async def ask_demo_question(
     """The public demo: anyone signed in asks a demo business. The web server
     calls it with the internal secret and the visitor's IP; each account asks
     up to DEMO_QUESTIONS_PER_DAY questions a day, refusals included, and a
-    question that fails on Askit's side is given back. Stored in the demo
-    channel, with no visitor data."""
+    question that fails on Askit's side is given back. Too many messages in a
+    row are turned away first, and count toward nothing (SPAM_BLOCKED). Stored
+    in the demo channel, with no visitor data."""
     return await service.ask(user.user_id, client_ip, body, now)

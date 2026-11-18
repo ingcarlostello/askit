@@ -6,7 +6,3 @@ export const DEMO_BUSINESS_SLUGS = ["la-terraza"] as const;
 // How many of a business's suggested questions its card on the businesses'
 // page offers (design 2c); its chat shows them all.
 export const SUGGESTIONS_ON_CARD = 3;
-
-// An answer takes a search and a model call, with one retry if the model's
-// reply is invalid: far longer than the API client's usual 10 seconds.
-export const ANSWER_TIMEOUT_MS = 60_000;

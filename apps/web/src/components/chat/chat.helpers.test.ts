@@ -10,6 +10,7 @@ import {
   isLowOnQuestions,
   quotaAfterReset,
   sourcesView,
+  spamPauseEnd,
   unaskedSuggestions,
 } from "./chat.helpers";
 import type { AnswerMode, ChatAnswer, ChatPassage, ChatState } from "./chat.types";
@@ -147,6 +148,33 @@ describe("the sources in chatReducer", () => {
     expect(state.sources).toBeNull();
   });
 
+  it("stays on the earlier answer after a refusal, where refusals don't offer their passages", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+    const refusal = { ...answer(), answerable: false, passages: [{ ...GARDEN, cited: false }] };
+
+    const state = chatReducer(asked(showing, "q2"), {
+      type: "answered",
+      id: "q2",
+      answer: refusal,
+      passagesOnRefusal: false,
+    });
+
+    expect(state.sources).toEqual({ turnId: "q1", open: 0 });
+  });
+
+  it("moves on there too to an answer that cites a passage", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    const state = chatReducer(asked(showing, "q2"), {
+      type: "answered",
+      id: "q2",
+      answer: answer(),
+      passagesOnRefusal: false,
+    });
+
+    expect(state.sources).toEqual({ turnId: "q2", open: null });
+  });
+
   it("opens one passage at a time, and closes the open one when it's clicked again", () => {
     const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: null });
 
@@ -281,7 +309,7 @@ describe("canRetry", () => {
     expect(canRetry(error)).toBe(true);
   });
 
-  it.each(["signedOut", "limitReached"] as const)("doesn't offer it when %s", (error) => {
+  it.each(["signedOut", "limitReached", "unavailable"] as const)("doesn't offer it when %s", (error) => {
     expect(canRetry(error)).toBe(false);
   });
 });
@@ -316,18 +344,48 @@ describe("quotaAfterReset", () => {
   });
 });
 
-describe("the daily quota's texts", () => {
-  const quotaKeys = (locale: string, namespace: string) => {
-    const messages = JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
-    return Object.keys(messages[namespace].quota);
-  };
+describe("spamPauseEnd", () => {
+  it("is when the spam guard opens the chat again", () => {
+    const error = { code: "SPAM_BLOCKED", params: { blocked_until: "2026-11-14T20:40:00Z" } };
 
+    expect(spamPauseEnd(error)).toBe("2026-11-14T20:40:00Z");
+  });
+
+  it.each([
+    ["another error", { code: "RATE_LIMITED", params: { retry_after_seconds: 60 } }],
+    ["a pause without its time", { code: "SPAM_BLOCKED" }],
+    ["a time that isn't one", { code: "SPAM_BLOCKED", params: { blocked_until: "soon" } }],
+  ])("is null for %s", (_case, error) => {
+    expect(spamPauseEnd(error)).toBeNull();
+  });
+});
+
+function messagesOf(locale: string) {
+  return JSON.parse(readFileSync(new URL(`../../../messages/${locale}.json`, import.meta.url), "utf8"));
+}
+
+describe("the daily quota's texts", () => {
   // ChatQuota reads the same keys under each chat's namespace.
   it.each(["en", "es"])("has every key the counter and the limit card read in %s", (locale) => {
     for (const namespace of ["demo", "testBot"]) {
-      expect(quotaKeys(locale, namespace)).toEqual(
+      expect(Object.keys(messagesOf(locale)[namespace].quota)).toEqual(
         expect.arrayContaining(["left", "low", "limitTitle", "limitDetail", "limitDetailNoAnswers", "limitAction"]),
       );
     }
+  });
+});
+
+describe("the spam pause's texts", () => {
+  // ChatPause and the "not sent" caption read them under each chat the spam
+  // guard watches: the demo's, until the link's (8.2f).
+  it.each(["en", "es"])("has what the pause card and the caption read in %s", (locale) => {
+    const { demo, link } = messagesOf(locale);
+
+    for (const key of ["pause.title", "pause.detail", "chat.notSent"]) {
+      expect(demo).toHaveProperty(key);
+      expect(link).toHaveProperty(key);
+    }
+    // Only the link stops answering mid-chat.
+    expect(link).toHaveProperty("chat.noAnswer");
   });
 });

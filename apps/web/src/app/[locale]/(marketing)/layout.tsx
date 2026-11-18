@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { PageViews } from "@/components/PageViews";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
 
@@ -8,5 +9,10 @@ export default async function MarketingLayout({ children, params }: LayoutProps<
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <ClientMessages namespaces={CLIENT_NAMESPACES.landing}>{children}</ClientMessages>;
+  return (
+    <ClientMessages namespaces={CLIENT_NAMESPACES.landing}>
+      {children}
+      <PageViews />
+    </ClientMessages>
+  );
 }

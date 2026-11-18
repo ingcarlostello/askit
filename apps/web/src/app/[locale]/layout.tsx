@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -65,8 +64,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col bg-canvas text-body text-fg">
         {/* Each part's layout sends its own messages; this one, the error page's. */}
         <ClientMessages namespaces={CLIENT_NAMESPACES.root}>{children}</ClientMessages>
-        {/* Page views only: the Hobby plan doesn't record custom events. */}
-        <Analytics />
+        {/* Web Analytics comes with each part's layout: a business's link loads none (plan, 8.2). */}
       </body>
     </html>
   );

@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from askit_api.chat.constants import ANSWER_PROMPT
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
+from tests.conversations.seed import seed_conversation
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 
 pytestmark = pytest.mark.db
@@ -220,6 +221,21 @@ async def test_lists_the_latest_conversation_first_with_its_counts(
     assert await filtered("answered") == [answered["conversation_id"]]
     assert await filtered("not_documented") == [undocumented["conversation_id"]]
     assert await filtered("off_topic") == [off_topic["conversation_id"]]
+
+
+async def test_the_link_chats_have_a_channel_of_their_own(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        link_chat = await seed_conversation(connection, "user_owner_a", channel="link")
+
+    listed = (await client.get("/conversations?channel=link", headers=bearer())).json()
+    tests = (await client.get("/conversations?channel=test", headers=bearer())).json()
+    opened = await client.get(f"/conversations/{link_chat.conversation_id}", headers=bearer())
+
+    assert [chat["channel"] for chat in listed["conversations"]] == ["link"]
+    assert tests["conversations"] == []
+    assert opened.json()["channel"] == "link"
 
 
 @pytest.mark.usefixtures("terraza")

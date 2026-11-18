@@ -17,6 +17,13 @@ type PostData<P extends PostPath> = paths[P] extends { post: { responses: { 200:
     ? Data
     : never;
 
+// The values of a POST path's {placeholders}, `never` for one without them.
+type PostParams<P extends PostPath> = paths[P] extends {
+  post: { parameters: { path: infer Params extends object } };
+}
+  ? Params
+  : never;
+
 type JsonPut<Body> = { put: { requestBody: { content: { "application/json": Body } } } };
 type PutPath = { [P in keyof paths]: paths[P] extends JsonPut<unknown> ? P : never }[keyof paths];
 type PutBody<P extends PutPath> = paths[P] extends JsonPut<infer Body> ? Body : never;
@@ -175,6 +182,42 @@ export async function apiPostAsVisitor<P extends PostPath>(
   };
   if (options.clientIp) headers["X-Client-IP"] = options.clientIp;
   const result = await send(path, { method: "POST", headers, body: JSON.stringify(body) }, options.timeoutMs);
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<PostData<P>, ApiError>;
+}
+
+// Calls for a visitor without a session (a business's public link, ADR 0008):
+// only our server makes them, with the internal secret, and the visitor's IP
+// for the API's limits. Never with a Clerk token.
+export async function apiGetAsServer<P extends GetPath>(
+  path: P,
+  request: GetRequest<P> = {},
+): Promise<Result<GetData<P>, ApiError>> {
+  const result = await send(withParams(path, request), {
+    method: "GET",
+    headers: { "X-Internal-Secret": env.INTERNAL_API_SECRET },
+  });
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<GetData<P>, ApiError>;
+}
+
+export async function apiPostAsServer<P extends PostPath>(
+  path: P,
+  body: PostBody<P>,
+  options: RequestOptions & OwnerOptions & { params?: PostParams<P> } = {},
+): Promise<Result<PostData<P>, ApiError>> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "X-Internal-Secret": env.INTERNAL_API_SECRET,
+  };
+  if (options.clientIp) headers["X-Client-IP"] = options.clientIp;
+  const result = await send(
+    withParams(path, { params: options.params }),
+    { method: "POST", headers, body: JSON.stringify(body) },
+    options.timeoutMs,
+  );
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<PostData<P>, ApiError>;

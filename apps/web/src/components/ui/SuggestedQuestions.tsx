@@ -14,6 +14,7 @@ export function SuggestedQuestions({
   questions,
   layout = "row",
   align = "center",
+  onCard = false,
   disabled = false,
   onAsk,
   className,
@@ -23,6 +24,8 @@ export function SuggestedQuestions({
   layout?: "row" | "wrap";
   /** Where wrapped pills line up: centered on a chat's first use, at the start under a bubble. */
   align?: "center" | "start";
+  /** Wrapped pills on a white card, not a grey block: outlined, their text at the start (design 2e). */
+  onCard?: boolean;
   /** While an answer is on its way: one question at a time. */
   disabled?: boolean;
   onAsk?: (question: string) => void;
@@ -54,7 +57,10 @@ export function SuggestedQuestions({
             className={cx(
               "cursor-pointer rounded-full text-body-sm text-fg transition-[background-color,opacity] duration-120 disabled:pointer-events-none disabled:opacity-40",
               isWrapped
-                ? "min-h-11 bg-raised px-4.5 py-2.5 hover:bg-inset"
+                ? cx(
+                    "min-h-11 bg-raised py-2.5 hover:bg-inset",
+                    onCard ? "border border-separator px-4 text-left" : "px-4.5",
+                  )
                 : "h-10 whitespace-nowrap bg-inset px-4 hover:bg-control",
             )}
           >

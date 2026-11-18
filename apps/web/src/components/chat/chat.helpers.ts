@@ -1,3 +1,4 @@
+import type { ApiError } from "@/lib/api/errors";
 import { LOW_QUESTIONS_LEFT } from "./chat.constants";
 import type {
   AnswerMode,
@@ -35,6 +36,14 @@ export function askErrorKey(code: string): AskError {
   return "failed";
 }
 
+// When the chat opens again, if the API's error is the spam guard's pause
+// (plan, 10.3): its UTC time. Null for any other error, or one without a time.
+export function spamPauseEnd(error: ApiError): string | null {
+  if (error.code !== "SPAM_BLOCKED") return null;
+  const until = error.params?.blocked_until;
+  return typeof until === "string" && !Number.isNaN(Date.parse(until)) ? until : null;
+}
+
 // When the question's server action couldn't run at all. The browser being
 // offline is the one sure sign that the person's connection is the cause; an
 // online browser may still lack internet, but then it's more likely Askit's
@@ -44,16 +53,18 @@ export function askErrorWhenActionThrows(isOnline: boolean): AskError {
 }
 
 // Whether trying a question again can help: not for someone signed out, who
-// has to reload and sign in, nor past the day's limit.
+// has to reload and sign in, nor past the day's limit, nor on a link that
+// stopped answering.
 export function canRetry(error: AskError): boolean {
-  return error !== "signedOut" && error !== "limitReached";
+  return error !== "signedOut" && error !== "limitReached" && error !== "unavailable";
 }
 
 export const EMPTY_CHAT: ChatState<never> = { conversationId: null, turns: [], sources: null };
 
 export type ChatAction<A extends ChatAnswer> =
   | { type: "asked"; id: string; question: string; mode: AnswerMode }
-  | { type: "answered"; id: string; answer: A }
+  // passagesOnRefusal: false where a refusal doesn't offer its passages (the link, design 2e).
+  | { type: "answered"; id: string; answer: A; passagesOnRefusal?: boolean }
   | { type: "failed"; id: string; error: AskError }
   | { type: "retried"; id: string }
   | { type: "sourcesShown"; turnId: string; open: number | null }
@@ -80,13 +91,17 @@ export function chatReducer<A extends ChatAnswer>(state: ChatState<A>, action: C
           { id: action.id, question: action.question, mode: action.mode, status: "pending" },
         ],
       };
-    case "answered":
+    case "answered": {
+      // Where refusals don't offer their passages, sources only show under an
+      // answer that cites one, so only such an answer takes the panel.
+      const takesPanel =
+        (action.passagesOnRefusal ?? true) || action.answer.passages.some(({ cited }) => cited);
       return {
         ...state,
         // Every answer names its conversation: the next question continues it.
         conversationId: action.answer.conversation_id,
         // A panel showing an earlier answer moves on to this one; an empty one stays empty.
-        sources: state.sources && { turnId: action.id, open: null },
+        sources: state.sources && takesPanel ? { turnId: action.id, open: null } : state.sources,
         turns: update(state.turns, action.id, ({ id, question, mode }) => ({
           id,
           question,
@@ -95,6 +110,7 @@ export function chatReducer<A extends ChatAnswer>(state: ChatState<A>, action: C
           answer: action.answer,
         })),
       };
+    }
     case "failed":
       return {
         ...state,

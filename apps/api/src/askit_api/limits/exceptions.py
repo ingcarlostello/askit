@@ -19,6 +19,22 @@ class DailyLimitReachedError(AppError):
         return {"Retry-After": str(self.retry_after_seconds)}
 
 
+class SpamBlockedError(AppError):
+    """The spam guard turned the message away (plan, 10.3): not stored, not
+    counted, and its visitor may write again at `blocked_until`."""
+
+    code = "SPAM_BLOCKED"
+    status_code = 429
+
+    def __init__(self, blocked_until: datetime, now: datetime) -> None:
+        when = blocked_until.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        super().__init__({"blocked_until": when})
+        self.retry_after_seconds = max(1, math.ceil((blocked_until - now).total_seconds()))
+
+    def headers(self) -> dict[str, str]:
+        return {"Retry-After": str(self.retry_after_seconds)}
+
+
 class TestLimitReachedError(DailyLimitReachedError):
     """The business asked Test my bot its questions for today (plan, 10.3)."""
 

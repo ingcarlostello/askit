@@ -1,8 +1,9 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { DASHBOARD_PATHS } from "./features/dashboard/dashboard.constants";
 import { dashboardPathLocale } from "./features/dashboard/dashboard.helpers";
+import { linkPagePath } from "./features/link/link.helpers";
 import { routing } from "./i18n/routing";
 import { SIGN_IN_PATH, SIGN_UP_PATH } from "./lib/auth/auth.constants";
 import { DEMO_PATH } from "./lib/site.constants";
@@ -17,7 +18,7 @@ const handleI18nRouting = createMiddleware(routing);
 // dashboard layout and every data read still check the session (ADR 0004).
 // The demo is for signed-up visitors: one who isn't gets the sign-up page,
 // and comes back to the page they asked for once the account exists.
-export default clerkMiddleware(async (auth, request) => {
+const withClerk = clerkMiddleware(async (auth, request) => {
   const { pathname } = request.nextUrl;
   const dashboardLocale = dashboardPathLocale(pathname, routing.locales, DASHBOARD_PATHS);
   const demoLocale = dashboardPathLocale(pathname, routing.locales, [DEMO_PATH]);
@@ -31,6 +32,19 @@ export default clerkMiddleware(async (auth, request) => {
   signUp.searchParams.set("redirect_url", request.nextUrl.href);
   return NextResponse.redirect(signUp);
 });
+
+// A business's public link (plan, 8.2) is served before Clerk and next-intl,
+// so it sets no cookie and keeps its address as shared: /c/<address> opens
+// in the browser's language, and /es/c/… or /en/c/… in the one they name.
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  const { pathname } = request.nextUrl;
+  const linkPath = linkPagePath(pathname, routing.locales, request.headers.get("accept-language"));
+  if (linkPath === null) return withClerk(request, event);
+  if (linkPath === pathname) return NextResponse.next();
+  const url = request.nextUrl.clone();
+  url.pathname = linkPath;
+  return NextResponse.rewrite(url);
+}
 
 export const config = {
   // Everything except API routes, Next internals and files with an extension.

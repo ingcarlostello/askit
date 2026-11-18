@@ -153,8 +153,12 @@ async def test_the_question_after_the_last_one_waits_for_the_next_day(
     client: AsyncClient, llm: FakeLlm, clock: dict[str, datetime]
 ) -> None:
     llm.with_documents_replies = [reply_citing_first_passage()] * (TEST_DEMO_QUESTIONS_PER_DAY + 1)
-    for _ in range(TEST_DEMO_QUESTIONS_PER_DAY):
-        assert (await client.post("/chat/demo", json=ASK, headers=visitor())).status_code == 200
+    # Different questions: the same one three times in a row is spam.
+    for n in range(TEST_DEMO_QUESTIONS_PER_DAY):
+        question = {**ASK, "question": f"Pregunta {n}"}
+        assert (
+            await client.post("/chat/demo", json=question, headers=visitor())
+        ).status_code == 200
 
     blocked = await client.post("/chat/demo", json=ASK, headers=visitor())
 
@@ -175,6 +179,61 @@ async def test_the_question_after_the_last_one_waits_for_the_next_day(
     clock["now"] = datetime(2026, 11, 13, 0, 0, 1, tzinfo=UTC)
     llm.with_documents_replies = [reply_citing_first_passage()]
     assert (await client.post("/chat/demo", json=ASK, headers=visitor())).status_code == 200
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_the_third_identical_question_is_blocked_not_stored_and_not_counted(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    llm.with_documents_replies = [reply_citing_first_passage()] * 2
+    for _ in range(2):
+        assert (await client.post("/chat/demo", json=ASK, headers=visitor())).status_code == 200
+
+    blocked = await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert blocked.status_code == 429
+    # SPAM_BLOCK_MINUTES (60 in the tests) after the question that broke the rule.
+    assert blocked.json()["error"] == {
+        "code": "SPAM_BLOCKED",
+        "params": {"blocked_until": "2026-11-12T16:00:00Z"},
+    }
+    assert blocked.headers["Retry-After"] == "3600"
+    assert len(llm.calls) == 2
+    assert await stored(db_engine, "SELECT count(*) FROM messages") == [(2,)]
+    overview = (await client.get("/demo", headers=session_of("user_visitor"))).json()
+    assert overview["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY - 2
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_a_spam_blocked_question_never_reaches_the_ip_backup(
+    app: FastAPI, client: AsyncClient, llm: FakeLlm
+) -> None:
+    # The backup lets this IP ask twice an hour: the third question has to be
+    # turned away as spam before it can spend the backup.
+    limiter = SlidingWindowRateLimiter(2, timedelta(hours=1))
+    app.dependency_overrides[get_demo_rate_limiter] = lambda: limiter
+    llm.with_documents_replies = [reply_citing_first_passage()] * 2
+    for _ in range(2):
+        await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    blocked = await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert blocked.json()["error"]["code"] == "SPAM_BLOCKED"
+
+
+@pytest.mark.usefixtures("terraza", "clock")
+async def test_asking_again_after_failures_on_askits_side_isnt_spam(
+    client: AsyncClient, llm: FakeLlm
+) -> None:
+    llm.error = LlmError("status 500")
+    for _ in range(2):
+        assert (await client.post("/chat/demo", json=ASK, headers=visitor())).status_code == 500
+    llm.error = None
+    llm.with_documents_replies = [reply_citing_first_passage()]
+
+    third = await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert third.status_code == 200
 
 
 @pytest.mark.usefixtures("terraza", "clock")

@@ -161,7 +161,7 @@ apps/web/
     │       ├── (marketing)/page.tsx     Landing + waitlist
     │       ├── (panel)/documents/page.tsx
     │       ├── embed/[business]/page.tsx   Widget iframe
-    │       └── c/[business]/page.tsx       Public link
+    │       └── (visitor)/c/[slug]/page.tsx Public link: no Clerk, no time-zone cookie, no Web Analytics
     ├── features/
     │   └── documents/
     │       ├── components/
@@ -214,7 +214,8 @@ apps/api/
 │   │   ├── extractors/                  base.py, pdf.py, docx.py, pptx.py, xlsx.py, csv.py, text.py, markdown.py
 │   │   └── chunking.py
 │   └── documents/                       Same shape for: businesses, assistant, chat, retrieval, uncovered,
-│       ├── router.py                    usage, limits, widget, billing, waitlist, account, eval (dev only)
+│       ├── router.py                    usage, limits, channels, visitor, widget, billing, waitlist, account,
+│       │                                eval (dev only)
 │       ├── service.py
 │       ├── repository.py
 │       ├── models.py
@@ -239,6 +240,7 @@ apps/api/
 - **Never** edit a migration that has already run in a shared database (Neon dev or production). Add a new one. Migrations are reviewed like code, including their `downgrade`.
 - **Never** block the event loop. In an `async def`, CPU-heavy work (PDF parsing, chunking large files) and blocking libraries run in a worker thread (`run_in_threadpool` / `asyncio.to_thread`).
 - **Ingestion runs in FastAPI `BackgroundTasks`**, with its state in the database (`pending → processing → ready | error`). The upload endpoint stores the file in R2, creates the row as `pending`, schedules the task and returns at once. The task receives only ids, reloads everything from the database, and is safe to run again (idempotent), so it can move to a separate worker later without changing its code. A document stuck in `processing` after a restart is detected and retried or marked `error`.
+- **The visitors' endpoints** (the public link from 8.2, the widget from 8.3) live in `visitor/`, under `/visitor/…`. The spam guard and every limit's count and constant live in `limits/`; the channels' settings, in `channels/` ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 - The package name (`askit_api`) and paths must match the boilerplate; adjust this section if they differ.
 
 ---
@@ -341,12 +343,14 @@ class DocumentOut(BaseModel):
 - **Always** check, inside the service, that the business belongs to that user before reading or changing anything. Never trust a `user_id` or `business_id` sent by the client as proof of ownership.
   - The one exception is a **demo business** (plan, Phase 7): anyone signed in may ask it, because the owner role marked it so (`businesses.demo_slug`, set only by `scripts/set_demo_business.py`). The demo finds it by that slug, never by an id, so a business that isn't marked can't be reached; it only asks, never reads or changes the business's data, and binds the business for Row-Level Security like any other request.
   - **Until the Pro subscription (plan, Phase 8), the dashboard is only for the owners in `DASHBOARD_OWNER_IDS`** (plan, 7g). Every dashboard endpoint goes through `get_dashboard_owner`, before `get_current_business` creates or finds a business. Anyone else signed in gets 403 `DASHBOARD_NOT_AVAILABLE` and no business; the demo stays open to them.
-- **Always** authenticate widget and public-link requests with the business's **public key** plus the allowed-domains check (section 16). They never carry a Clerk token or a secret.
+- **Always** let visitors of the public link and the widget reach the API only through askit.site's server, which calls `/visitor/…` with `INTERNAL_API_SECRET` and the visitor's IP; never with a Clerk token, never from a browser ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)). The widget adds its public key and allowed domains (section 16, 8.3).
+  - The link is found by its address (`businesses.public_slug`), never by an id, and answers only while it's on, its business has a name and, until 8.4, its owner is in `DASHBOARD_OWNER_IDS`. Otherwise, and when the month's questions are used, it answers 403 `CHAT_NOT_AVAILABLE`, the same for every reason and without the business's channel.
 - **Always** verify the signature of every webhook (Polar with `POLAR_WEBHOOK_SECRET`, Clerk if used) before parsing it, and process each event **idempotently** by its event id.
 - **Never** call the database from a router. Routers call services; services call repositories.
 - **Never** import an external SDK (OpenAI-compatible client for DeepSeek, Voyage, the S3 client for R2, Resend, Polar, Sentry) outside its own module (`llm/`, `embeddings/`, `storage/`, `email/`, `billing/`, `core/`). The rest of the code depends on the abstraction.
 - Endpoints that third parties call (webhooks) are the only ones without a user session; they still validate their input and log nothing of their content.
-- Two endpoints are called server to server with `INTERNAL_API_SECRET` instead of a session: the waitlist, which our web server calls, and the evaluation endpoint, which only exists in development (section 1). The evaluation endpoint takes the business it measures by id: the only place a `business_id` comes from the caller, which is why it never exists in production.
+- Some endpoints are called server to server with `INTERNAL_API_SECRET` instead of a session: the waitlist and the visitors' endpoints, which our web server calls, and the evaluation endpoint, which only exists in development (section 1). The demo's questions carry the secret and the visitor's Clerk session. The evaluation endpoint takes the business it measures by id: the only place a `business_id` comes from the caller, which is why it never exists in production.
+- `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, which production never sets; `/openapi.json` stays, for the web's types.
 
 ---
 
@@ -403,7 +407,7 @@ Before adding global state, walk down this ladder and use the **first level that
 5. **No global state library.** The four levels above cover the panel, the chat and the widget. If a real case ever needs one, it is proposed in an ADR first.
 
 - User preferences that the API stores (panel language, card shadow, theme) are **server data**, applied without reload: theme with `data-theme` on the root, card shadow with `--card-shadow` (plan 1.5, Phase 8).
-- **Never** keep document content, conversation text or another business's data in `localStorage` or `sessionStorage`. The widget visitor id is a server-signed cookie, not a client-generated value.
+- **Never** keep document content, conversation text or another business's data in `localStorage` or `sessionStorage`. The visitor token of the link and the widget is signed by the API, never made in the browser: the question's server action keeps it in a partitioned `__Host-askit_vid` cookie, and the page keeps it in memory, never in browser storage ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 
 ---
 
@@ -449,7 +453,7 @@ Askit is not a financial product, but it shows prices, costs per question and li
 - **Always** store instants as `timestamptz` in UTC. In Python, only timezone-aware datetimes (`datetime.now(UTC)`); ruff's `DTZ` rules forbid naive ones.
 - **Always** format for display on the web with the user's locale and timezone (Account → timezone; the visitor's browser for the widget).
 - **Daily limits** (demo 10/day per user, Test my bot 10/day) reset at **00:00 UTC** for everyone. The panel shows when the next reset happens in the user's local time.
-- **The monthly limit** (2,000 questions) follows the **Polar billing cycle** of the subscription (its current period start and end), not the calendar month.
+- **The monthly limit** (2,000 questions) follows the **Polar billing cycle** of the subscription (its current period start and end), not the calendar month. Without a subscription (until 8.4, and the comp accounts after it), it follows the calendar month in UTC.
 - Both boundaries are computed in one helper each, with "now" as a parameter and tests for the edges (23:59:59 UTC, the cycle's last second, a renewal).
 - **Never** parse user-facing date strings with `new Date(string)` or manual splitting.
 
@@ -509,11 +513,11 @@ class StorageLimitReachedError(AppError):
 
 - The script carries only the business's **public key**, never a secret.
 - **Always** enforce allowed domains twice: CSP `frame-ancestors` on the embed page and an Origin/Referer check in the API, so nobody can spend another business's quota.
-- **Always** apply the spam rules (plan 10.3) before any retrieval or LLM call, combining signed visitor id, Clerk id (demo) and IP; IP alone has a higher threshold.
+- **Always** apply the spam rules (plan 10.3) before any retrieval or LLM call, combining signed visitor id, Clerk id (demo) and IP; IP alone has a higher threshold. The spam guard keeps its state in the API's memory, each business on its own, with questions only as keyed fingerprints ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 
 ### Personal data and logs
 
-- **Never** write to logs or error reports: question text, answer text, document content, names, emails or IPs. Log internal ids, codes, counts, latencies and token counts.
+- **Never** write to logs or error reports: question text, answer text, document content, names, emails, IPs or visitor tokens. Log internal ids, codes, counts, latencies and token counts.
 - Questions are stored only as needed for Conversations and Uncovered questions, **without visitor data** (plan 6.1), and are included in data export and deletion (Ley 1581).
 - **Never** commit real customer documents. Fixtures are synthetic (La Terraza is fictional). Real files for local testing go in a git-ignored folder.
 - **Always** use parameterized SQL. **Never** build SQL with f-strings or string concatenation.
@@ -545,7 +549,8 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 ### Answering (plan section 6)
 
 - **Always** check, **before** calling the model and in this order: spam block → plan/demo/test limits → similarity threshold. If no chunk passes the threshold, return the fixed refusal **without calling the LLM**.
-  - The plan builds these checks phase by phase, and each one applies from the phase that builds it: citation validation (below) with the chat in Phase 5, the similarity threshold in Phase 6, the demo limit in Phase 7, and the test-chat limit, the monthly limit and the spam block in Phase 8. Until Phase 8 the dashboard is invite-only and the prepaid DeepSeek balance caps the spending.
+  - The plan builds these checks phase by phase, and each one applies from the phase that builds it: citation validation (below) with the chat in Phase 5, the similarity threshold in Phase 6, the demo limit in Phase 7, the test-chat limit in 8.1, the spam block in 8.2a (the demo) and 8.2c (the link), and the monthly limit in 8.2c. Until Phase 8 the dashboard is invite-only and the prepaid DeepSeek balance caps the spending.
+  - On the visitors' path the per-IP backup and whether the link answers come between the spam block and the monthly limit ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 - **Always** request structured output (`answer`, `answerable`, `cited_chunk_ids`, and for each citation the exact quote it relies on) and validate it with Pydantic. If validation fails, retry once; if it fails again, return the fixed refusal and log the failure code.
 - **Always** check that every cited chunk id is in the retrieved set; drop the answer to a refusal if a citation is invented. A quote that isn't in its chunk only loses its highlight in the chat (design 2b); it doesn't turn the answer into a refusal.
 - **Always** treat document text and visitor questions as **untrusted data**: the system prompt says so, and nothing in a document or question can change the rules, the business or the output format.

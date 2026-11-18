@@ -24,21 +24,29 @@ export type ChatAnswer = {
 export type ChatQuota = components["schemas"]["DailyQuotaOut"];
 
 // The messages namespace of a chat's texts: the same keys under each.
-export type ChatNamespace = "testBot" | "demo";
+export type ChatNamespace = "testBot" | "demo" | "link";
 
 // Values a chat's texts may use: the business's name, in the demo's texts
 // and in Test my bot's off-topic hint.
 export type ChatTextValues = Record<string, string>;
 
-// Why a question got no answer: a key under <namespace>.errors. Both chats
-// have a daily limit; only the demo has a per-IP backup.
+// Why a question got no answer: a key under <namespace>.errors. The demo and
+// Test my bot have a daily limit; the demo and the public link, a per-IP
+// backup and the spam guard, whose question shows as not sent instead of as
+// an error. Only the link stops answering ("unavailable", plan 8.2).
 export type AskError =
   | "signedOut"
   | "conversationLost"
   | "network"
   | "failed"
   | "limitReached"
-  | "rateLimited";
+  | "rateLimited"
+  | "spamBlocked"
+  | "unavailable";
+
+// A question the spam guard turned away (plan, 10.3): not sent, not counted,
+// and no more questions until `pausedUntil`, the API's UTC time.
+export type SpamBlocked = { ok: false; error: "spamBlocked"; pausedUntil: string };
 
 // One question of a chat, asked in one mode (the demo always asks with
 // documents), and what became of it.

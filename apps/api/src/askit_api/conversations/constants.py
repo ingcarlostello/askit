@@ -1,10 +1,11 @@
 from typing import Final, Literal
 
-# Where a conversation happened: Test my bot or the public demo. The widget and
-# the link join in Phase 8.
-type ConversationChannel = Literal["test", "demo"]
+# Where a conversation happened: Test my bot, the public demo or the business's
+# public link (8.2). The widget joins in 8.3.
+type ConversationChannel = Literal["test", "demo", "link"]
 TEST_CHANNEL: Final = "test"
 DEMO_CHANNEL: Final = "demo"
+LINK_CHANNEL: Final = "link"
 
 # The list shows the most recent conversations; paging comes with the
 # customer channels (Phase 8).

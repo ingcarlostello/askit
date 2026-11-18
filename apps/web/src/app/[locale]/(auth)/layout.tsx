@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcherKeepingQuery } from "@/components/LocaleSwitcher";
+import { PageViews } from "@/components/PageViews";
 import { Skeleton } from "@/components/ui";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
@@ -37,6 +38,7 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[lo
             </Suspense>
           </main>
         </div>
+        <PageViews />
       </ClientMessages>
     </AuthProvider>
   );

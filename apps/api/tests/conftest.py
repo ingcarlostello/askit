@@ -35,6 +35,10 @@ TEST_SIMILARITY_THRESHOLD = 0.3
 # Small, so the demo's and Test my bot's daily limits are easy to reach in tests.
 TEST_DEMO_QUESTIONS_PER_DAY = 3
 TEST_BOT_QUESTIONS_PER_DAY = 5
+TEST_SPAM_BLOCK_MINUTES = 60
+# Small, so a link's month is easy to use up in tests.
+TEST_MONTHLY_QUESTION_LIMIT = 3
+TEST_VISITOR_TOKEN_SECRET = "test-visitor-token-secret-0123456789abcdef"
 # The accounts the tests use the dashboard as. The demo's visitors (user_visitor,
 # user_other, user_a…) aren't on it: the demo is open to anyone signed in.
 TEST_DASHBOARD_OWNER_IDS = [
@@ -210,6 +214,9 @@ def make_settings(database_url: str | None = None) -> Settings:
         similarity_threshold=TEST_SIMILARITY_THRESHOLD,
         demo_questions_per_day=TEST_DEMO_QUESTIONS_PER_DAY,
         test_questions_per_day=TEST_BOT_QUESTIONS_PER_DAY,
+        spam_block_minutes=TEST_SPAM_BLOCK_MINUTES,
+        monthly_question_limit=TEST_MONTHLY_QUESTION_LIMIT,
+        visitor_token_secret=SecretStr(TEST_VISITOR_TOKEN_SECRET),
         dashboard_owner_ids=TEST_DASHBOARD_OWNER_IDS,
     )
 
@@ -272,7 +279,7 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
             text(
                 "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
                 " suggested_questions, demo_question_counts, assistant_settings,"
-                " test_question_counts"
+                " test_question_counts, channel_settings, monthly_question_counts"
             )
         )
     yield engine
