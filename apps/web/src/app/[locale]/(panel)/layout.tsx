@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { PageViews } from "@/components/PageViews";
 import { DashboardShell } from "@/features/dashboard/components/DashboardShell";
 import { NOT_OWNER_HREF } from "@/features/dashboard/dashboard.constants";
 import { getDashboardAccess } from "@/features/dashboard/dashboard.service";
@@ -32,6 +33,7 @@ export default async function DashboardLayout({ children, params }: LayoutProps<
     <AuthProvider locale={locale}>
       <ClientMessages namespaces={CLIENT_NAMESPACES.dashboard}>
         <DashboardShell>{children}</DashboardShell>
+        <PageViews />
       </ClientMessages>
     </AuthProvider>
   );
