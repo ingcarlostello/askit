@@ -12,5 +12,7 @@ export const CLIENT_NAMESPACES = {
   dashboard: ["dashboard", "documents", "conversations", "assistant", "testBot", "citations"],
   // The shared chat reads demo.* and citations.
   demo: ["LocaleSwitcher", "demo", "citations"],
+  // A business's public link (plan, 8.2): the shared chat reads link.* and citations.
+  visitor: ["LocaleSwitcher", "link", "citations"],
   designSystem: ["LocaleSwitcher", "DesignSystem"],
 } as const satisfies Record<string, readonly string[]>;

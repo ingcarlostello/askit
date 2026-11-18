@@ -33,10 +33,15 @@ type ChatTurnViewProps<A extends ChatAnswer> = Texts & {
   renderAnswer?: (answer: A, mode: AnswerMode, withDocuments: ReactNode) => ReactNode;
   /** Under the answer: Test my bot's latency, tokens and cost. */
   renderUsage?: (answer: A) => ReactNode;
-  /** Beside "See passages found" under a "not in the documents" refusal. */
+  /** Under a "not in the documents" refusal, beside "See passages found" if it shows. */
   gapAction?: ReactNode;
   /** An off-topic refusal also offers the passages found (Test my bot). */
   offersPassagesWhenOffTopic?: boolean;
+  /** Under a refusal: its hint, and "See passages found". Not on the link (design 2e). */
+  hints?: boolean;
+  passagesOnRefusal?: boolean;
+  /** Whether a failed question offers Try again; the link has its own rule. */
+  retryable?: (error: AskError) => boolean;
 };
 
 // One question and what became of it: searching, the answer, or the error.
@@ -48,6 +53,7 @@ export function ChatTurnView<A extends ChatAnswer>({
   onShowSources,
   onRetry,
   renderAnswer,
+  retryable = canRetry,
   ...answerOptions
 }: ChatTurnViewProps<A>) {
   const isShown = selection?.turnId === turn.id;
@@ -72,20 +78,30 @@ export function ChatTurnView<A extends ChatAnswer>({
       {turn.status === "pending" && <Searching namespace={namespace} values={values} />}
       {answer}
       {turn.status === "failed" &&
-        (turn.error === "spamBlocked" ? (
-          <NotSent namespace={namespace} values={values} />
+        (turn.error === "spamBlocked" || turn.error === "unavailable" ? (
+          <Unanswered
+            namespace={namespace}
+            values={values}
+            caption={turn.error === "spamBlocked" ? "notSent" : "noAnswer"}
+          />
         ) : (
-          <Failure namespace={namespace} values={values} error={turn.error} onRetry={onRetry} />
+          <Failure
+            namespace={namespace}
+            values={values}
+            error={turn.error}
+            onRetry={retryable(turn.error) ? onRetry : undefined}
+          />
         ))}
     </div>
   );
 }
 
-// A question the spam guard turned away (design 2e): no reply and nothing to
-// retry. The pause card, in place of the question box, says until when.
-function NotSent({ namespace, values }: Texts) {
+// A question turned away by the spam guard, or by a link that stopped
+// answering (design 2e): no reply and nothing to retry. The card in place of
+// the question box says why.
+function Unanswered({ namespace, values, caption }: Texts & { caption: "notSent" | "noAnswer" }) {
   const t = useTranslations(`${namespace}.chat`);
-  return <p className="self-end text-caption text-fg-muted">{t("notSent", values)}</p>;
+  return <p className="self-end text-caption text-fg-muted">{t(caption, values)}</p>;
 }
 
 function Searching({ namespace, values }: Texts) {
@@ -115,6 +131,8 @@ type WithDocumentsProps<A extends ChatAnswer> = Texts & {
   renderUsage?: (answer: A) => ReactNode;
   gapAction?: ReactNode;
   offersPassagesWhenOffTopic?: boolean;
+  hints?: boolean;
+  passagesOnRefusal?: boolean;
 };
 
 // The answer with a chip per cited source, which opens its passage in the
@@ -129,6 +147,8 @@ function WithDocuments<A extends ChatAnswer>({
   renderUsage,
   gapAction,
   offersPassagesWhenOffTopic = false,
+  hints = true,
+  passagesOnRefusal = true,
 }: WithDocumentsProps<A>) {
   const t = useTranslations(`${namespace}.chat`);
   const tc = useTranslations("citations");
@@ -136,7 +156,10 @@ function WithDocuments<A extends ChatAnswer>({
   const cited = answer.passages.flatMap((passage, index) => (passage.cited ? [{ passage, index }] : []));
   const isEveryPassageShown = isShown && open === null;
   const isOffTopic = answer.refusal_kind === "off_topic";
-  const offersPassages = !answer.answerable && (!isOffTopic || offersPassagesWhenOffTopic);
+  const offersPassages =
+    passagesOnRefusal && !answer.answerable && (!isOffTopic || offersPassagesWhenOffTopic);
+  // Nothing to add to the documents, nor anyone to ask, for a question about something else.
+  const action = !answer.answerable && !isOffTopic ? gapAction : undefined;
 
   return (
     <div className="flex flex-col gap-2">
@@ -160,7 +183,7 @@ function WithDocuments<A extends ChatAnswer>({
           </ul>
         )}
       </BotBubble>
-      {!answer.answerable && (
+      {!answer.answerable && hints && (
         <p className="flex items-start gap-2 text-label">
           <span
             aria-hidden
@@ -170,18 +193,19 @@ function WithDocuments<A extends ChatAnswer>({
         </p>
       )}
       {renderUsage?.(answer)}
-      {offersPassages && (
+      {(offersPassages || action) && (
         <div className="flex flex-wrap gap-1.5">
-          <Button
-            variant={isEveryPassageShown ? "primary" : "secondary"}
-            icon={appIcons.search}
-            aria-pressed={isEveryPassageShown}
-            onClick={() => onShowSources(null)}
-          >
-            {t("seePassages", values)}
-          </Button>
-          {/* Nothing to add to the documents for a question about something else. */}
-          {!isOffTopic && gapAction}
+          {offersPassages && (
+            <Button
+              variant={isEveryPassageShown ? "primary" : "secondary"}
+              icon={appIcons.search}
+              aria-pressed={isEveryPassageShown}
+              onClick={() => onShowSources(null)}
+            >
+              {t("seePassages", values)}
+            </Button>
+          )}
+          {action}
         </div>
       )}
     </div>
@@ -195,7 +219,8 @@ function Failure({
   onRetry,
 }: Texts & {
   error: AskError;
-  onRetry: () => void;
+  // None when trying again can't help.
+  onRetry: (() => void) | undefined;
 }) {
   const t = useTranslations(`${namespace}.errors`);
   return (
@@ -207,7 +232,7 @@ function Failure({
         <p className="font-medium">{t("title", values)}</p>
         <p>{t(error, values)}</p>
       </div>
-      {canRetry(error) && (
+      {onRetry && (
         <Button icon={appIcons.replace} onClick={onRetry}>
           {t("retry", values)}
         </Button>

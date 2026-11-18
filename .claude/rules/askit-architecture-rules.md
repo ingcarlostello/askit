@@ -161,7 +161,7 @@ apps/web/
     │       ├── (marketing)/page.tsx     Landing + waitlist
     │       ├── (panel)/documents/page.tsx
     │       ├── embed/[business]/page.tsx   Widget iframe
-    │       └── c/[business]/page.tsx       Public link
+    │       └── (visitor)/c/[slug]/page.tsx Public link: no Clerk, no time-zone cookie, no Web Analytics
     ├── features/
     │   └── documents/
     │       ├── components/

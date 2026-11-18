@@ -848,7 +848,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | Delivery | What reaches production | Design | Sub-phases | Migration |
 |---|---|---|---|---|
 | **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
-| **8.2** Public link | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
+| **8.2** Public link ✅ | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
 | **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 9 | 0011 |
 | **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
 | **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
@@ -1072,7 +1072,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **8.2c** ✅ | API: `GET /visitor/link/{slug}` and `POST /visitor/link/{slug}/questions`, with a per-IP backup of 60 an hour per business. A link answers while it's on and its business has a name; until 8.4, its owner must also be on `DASHBOARD_OWNER_IDS`. `/docs` and `/redoc` exist only with `API_DOCS_ENABLED`, never set in production. ADR 0008 and the rules it changes. Near the cap (~560 lines); fallback: the GET apart from the POST |
 | **8.2d** ✅ | Web: the proxy rewrites `/c/<slug>` to the browser's language before Clerk and next-intl, so the address stays as shared. `apiGetAsServer` and `apiPostAsServer` (secret and IP, no session), next to the demo's `apiPostAsVisitor`. The question's server action, which sets the visitor cookie |
 | **8.2e** ✅ | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first. They cover: link chats kept 12 months without visitor data; the cookie; the IP in memory for about an hour; DeepSeek in China and the authorization; and refused questions grouped for the business (8.5), so 8.5 may not need new texts. Plus a `chats` section in the privacy policy for the notice to link to, and the notice's text |
-| **8.2f** | Web: the page as approved in 2e, in a `(visitor)` route group without Clerk or the time-zone cookie. `ContactAction`, the contact button, builds only `wa.me`, `tel:`, `mailto:` or `https` links. Web Analytics moves from the root layout to the other groups' layouts, so `/c` loads none. Near the cap (~550 lines); fallback: the Analytics move as its own commit |
+| **8.2f** ✅ | Web: the page as approved in 2e, in a `(visitor)` route group without Clerk or the time-zone cookie. `ContactAction`, the contact button, builds only `wa.me`, `tel:`, `mailto:` or `https` links. Web Analytics moves from the root layout to the other groups' layouts, so `/c` loads none. Near the cap (~550 lines); fallback: the Analytics move as its own commit |
 
 - **Decided (2026-11-13):**
   - **The kick-off's legal check is already answered: no.** The published policies promise a new version before customers' conversations are collected, so 8.2e ships one.
@@ -3449,6 +3449,55 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest against Docker (626 passed). Web: lint, type check, i18n (1050 keys), Vitest (372 tests) and the build (on its second run, past Next.js's notice).
 
   Next: 8.2f (the page as approved in 2e, in a `(visitor)` route group, `ContactAction`, and Web Analytics out of `/c`). Follow-up: copy v100–v105 to the Spanish plan.
+
+- **2026-11-17 (v106)** — Sub-phase 8.2f done, on the branch `feat/8.2-public-link`: the link's page, as approved in 2e. **8.2 is complete** and ready to merge with its release steps (8.2, Release).
+  - **The route:** `app/[locale]/(visitor)/c/[slug]`, in a new `(visitor)` group whose layout has no Clerk, no time-zone cookie and no Web Analytics.
+    - The page waits for the API's first answer behind a skeleton, as the demo does (ADR 0005).
+    - Its metadata is text only: "Chat with <business>" and one line.
+    - The pages without a chat (not found, not available, load error) each get a title of their own and `noindex`, and never name the business.
+  - **Web Analytics** moves from the root layout to the other groups' layouts, through a `PageViews` component, so `/c` loads none and the landing still does (checked with curl). Rules 4's folder tree shows the new group.
+  - **`features/link/components`:** `LinkChat`, `LinkHeader` (initials, name, language, and New chat on a phone), `LinkFrame` (the language-switch warning), `LinkState`, `LinkSkeleton`, `LinkOverview`, `ContactAction`, `PoweredBy` and `ReloadButton`.
+  - **`ContactAction`** builds only these links, and shows no button for any other value (the reply's sentence still names the channel):
+    - `https://wa.me/<digits>` and `tel:+<digits>`, for 8 to 15 digits;
+    - `mailto:` for a valid address;
+    - an `https` page.
+
+    WhatsApp and pages open in a new tab, so the chat stays.
+  - **The shared chat gains options that only the link uses:**
+    - `ChatTurnView`:
+      - no hints and no "See passages found" under a refusal;
+      - "Not sent" under a question the spam guard stopped, and "No answer" under one a closed link turned away;
+      - the link's own Try again rule: none after the per-IP limit or the spam pause.
+    - `useChat`: a refusal doesn't take over the sources panel, which stays on the last answer with a citation. 2e decided that sources only show under answers with citations; the demo and Test my bot keep showing a refusal's passages.
+    - `ChatColumns`: the chat fills a phone's screen, with the question box at the bottom.
+    - `SuggestedQuestions`: outlined pills, their text at the start, on a white card.
+    - `ChatNoticeCard`: the card that takes the question box's place, for the spam pause and "Chat isn't available right now".
+    - `useChatPause`: the browser's time zone when the page has no time-zone cookie.
+  - **Texts:** the `link` namespace in EN and ES, as drawn in 2e; four new icons (chat off, phone, email, external).
+  - **Tests:** 25 new:
+    - the contact links, each kind and the values refused;
+    - the page's states and the link's Try again rule;
+    - the panel after a refusal;
+    - the visitor layout's namespaces.
+  - **Checked in Chrome** against the development server, the local API and Neon dev, with the dev business's link on at `/c/negocio-dev`:
+    - an answer with its passage in the aside;
+    - the undocumented question, with «Escribir por WhatsApp» (`wa.me`, new tab);
+    - off topic, with no hint, passages or button;
+    - three repeats: "Not sent" and the pause card, with the time in local time;
+    - the language-switch warning and `/en/c/…`;
+    - 390 px (full screen, the bar at the bottom), 834 px (the card and the sheet), desktop, and dark mode through `data-theme`;
+    - not found; not available, on opening and mid-chat (with `--disable`);
+    - with the API stopped: the load error and the in-chat error, each recovering with its button once the API was back.
+  - **Fixed while checking it against the canvas:**
+    - the first-use pills: at the start, outlined, with no label;
+    - the panel after a refusal;
+    - the phone's bottom bar, with "Powered by askit" inside it;
+    - a title for "not available" and the load error.
+  - **Size:** about 700 changed lines outside tests (528 of them in new files), plus about 80 lines of texts per language. That's over the ~600 cap even with the planned fallback, so it's handed over as two commits: the Analytics move first, then the page.
+  - **Checks:** web: lint, type check, i18n (1108 keys), Vitest (397 tests) and the build (on its second run, past Next.js's notice, v102). The API didn't change.
+  - **Dev data:** the link stays on in Neon dev (`/c/negocio-dev`); the test chats are in Conversations, on the Link channel.
+
+  Next: merge 8.2 into `main` and deploy, with the release steps of 8.2, Release; then 8.3. Follow-up: copy v100–v106 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

@@ -24,7 +24,7 @@ export type ChatAnswer = {
 export type ChatQuota = components["schemas"]["DailyQuotaOut"];
 
 // The messages namespace of a chat's texts: the same keys under each.
-export type ChatNamespace = "testBot" | "demo";
+export type ChatNamespace = "testBot" | "demo" | "link";
 
 // Values a chat's texts may use: the business's name, in the demo's texts
 // and in Test my bot's off-topic hint.

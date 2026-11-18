@@ -235,7 +235,11 @@
       "business": "Business",
       "preview": "Preview",
       "paused": "Paused",
-      "link": "Link"
+      "link": "Link",
+      "chatOff": "Chat unavailable",
+      "phone": "Phone",
+      "email": "Email",
+      "external": "Open elsewhere"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1501,7 +1505,83 @@
     }
   },
   "link": {
-    "notice": "An AI answers with {business}’s information. Your messages are processed by DeepSeek, in China; by writing, you authorize it. <more>Learn more</more>"
+    "metaTitle": "Chat with {business}",
+    "metaDescription": "Ask its assistant: it answers with its information and shows you where each answer comes from.",
+    "loading": "Loading the chat",
+    "poweredBy": "Powered by",
+    "notice": "An AI answers with {business}’s information. Your messages are processed by DeepSeek, in China; by writing, you authorize it. <more>Learn more</more>",
+    "greeting": "Hi! I’m {business}’s assistant. How can I help you? I’ll show you where each answer comes from.",
+    "chat": {
+      "title": "Chat with {business}",
+      "subtitle": "Answers from its documents and shows you where each answer comes from",
+      "log": "Chat with {business}",
+      "newChat": "New chat",
+      "searching": "Searching {business}’s documents…",
+      "sources": "Sources",
+      "notSent": "Not sent",
+      "noAnswer": "No answer"
+    },
+    "composer": {
+      "label": "Your question",
+      "placeholder": "Ask {business} something…",
+      "send": "Send"
+    },
+    "suggestions": {
+      "from": "You can also ask",
+      "label": "Suggested questions"
+    },
+    "contact": {
+      "whatsapp": "Message on WhatsApp",
+      "phone": "Call",
+      "email": "Send an email",
+      "url": "Open their page"
+    },
+    "sources": {
+      "title": "Sources",
+      "subtitle": "Where each answer comes from",
+      "for": "For “{question}”",
+      "found": "{found, plural, one {# passage found} other {# passages found}} · {cited, plural, =0 {none cited} one {# cited} other {# cited}}",
+      "empty": "Ask a question, then click a source to see the passage it comes from.",
+      "refusalNote": "None of these passages answers the question, so the assistant said so instead of guessing.",
+      "cited": "Cited",
+      "close": "Close sources",
+      "footnote": "The assistant can only cite these passages. They show as written in {business}’s documents."
+    },
+    "errors": {
+      "title": "The assistant couldn’t answer",
+      "failed": "Something went wrong on our side. Try again in a moment.",
+      "network": "It couldn’t be sent. Check your connection and try again.",
+      "conversationLost": "This chat is no longer available. Try again to start a new one.",
+      "rateLimited": "Too many questions from your connection in the last hour. Try again later.",
+      "retry": "Try again"
+    },
+    "pause": {
+      "title": "We’ve paused the chat for a moment",
+      "detail": "Too many messages arrived in a row. You can write again at {time}."
+    },
+    "unavailable": {
+      "metaTitle": "Chat not available · Askit",
+      "title": "Chat isn’t available right now",
+      "detail": "Please try again later.",
+      "detailMidChat": "Please try again later. You can still read this conversation."
+    },
+    "notFound": {
+      "metaTitle": "We couldn’t find this chat · Askit",
+      "title": "We couldn’t find this chat",
+      "detail": "Check the link you were given."
+    },
+    "loadError": {
+      "metaTitle": "We couldn’t load the chat · Askit",
+      "title": "We couldn’t load the chat",
+      "detail": "Check your connection, or try again in a moment.",
+      "retry": "Try again"
+    },
+    "languageWarning": {
+      "title": "Change the language?",
+      "detail": "The conversation on this page will be cleared.",
+      "confirm": "Change language",
+      "cancel": "Stay here"
+    }
   },
   "demo": {
     "metaTitle": "{business} · Askit demo",

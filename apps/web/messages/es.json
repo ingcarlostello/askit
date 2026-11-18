@@ -235,7 +235,11 @@
       "business": "Negocio",
       "preview": "Vista previa",
       "paused": "En pausa",
-      "link": "Enlace"
+      "link": "Enlace",
+      "chatOff": "Chat no disponible",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "external": "Abrir afuera"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1501,7 +1505,83 @@
     }
   },
   "link": {
-    "notice": "Responde una IA con la información de {business}. Tus mensajes se procesan con DeepSeek, en China; al escribir, lo autorizas. <more>Más información</more>"
+    "metaTitle": "Chatea con {business}",
+    "metaDescription": "Pregúntale a su asistente: responde con su información y te muestra de dónde sale cada respuesta.",
+    "loading": "Cargando el chat",
+    "poweredBy": "Funciona con",
+    "notice": "Responde una IA con la información de {business}. Tus mensajes se procesan con DeepSeek, en China; al escribir, lo autorizas. <more>Más información</more>",
+    "greeting": "¡Hola! Soy el asistente de {business}. ¿En qué te puedo ayudar? Te muestro de dónde sale cada respuesta.",
+    "chat": {
+      "title": "Chatea con {business}",
+      "subtitle": "Responde con sus documentos y te muestra de dónde sale cada respuesta",
+      "log": "Chat con {business}",
+      "newChat": "Nuevo chat",
+      "searching": "Buscando en los documentos de {business}…",
+      "sources": "Fuentes",
+      "notSent": "No se envió",
+      "noAnswer": "Sin respuesta"
+    },
+    "composer": {
+      "label": "Tu pregunta",
+      "placeholder": "Pregúntale algo a {business}…",
+      "send": "Enviar"
+    },
+    "suggestions": {
+      "from": "También puedes preguntar",
+      "label": "Preguntas sugeridas"
+    },
+    "contact": {
+      "whatsapp": "Escribir por WhatsApp",
+      "phone": "Llamar",
+      "email": "Escribir un correo",
+      "url": "Abrir su página"
+    },
+    "sources": {
+      "title": "Fuentes",
+      "subtitle": "De dónde sale cada respuesta",
+      "for": "Para «{question}»",
+      "found": "{found, plural, one {# pasaje encontrado} other {# pasajes encontrados}} · {cited, plural, =0 {ninguno citado} one {# citado} other {# citados}}",
+      "empty": "Haz una pregunta y luego haz clic en una fuente para ver el pasaje de donde sale.",
+      "refusalNote": "Ninguno de estos pasajes responde la pregunta, así que el asistente lo dijo en vez de adivinar.",
+      "cited": "Citado",
+      "close": "Cerrar fuentes",
+      "footnote": "El asistente solo puede citar estos pasajes. Se muestran tal como están escritos en los documentos de {business}."
+    },
+    "errors": {
+      "title": "El asistente no pudo responder",
+      "failed": "Algo falló de nuestro lado. Vuelve a intentarlo en un momento.",
+      "network": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+      "conversationLost": "Este chat ya no está disponible. Reintenta para empezar uno nuevo.",
+      "rateLimited": "Hay demasiadas preguntas desde tu conexión en la última hora. Vuelve a intentarlo más tarde.",
+      "retry": "Reintentar"
+    },
+    "pause": {
+      "title": "Pausamos el chat un momento",
+      "detail": "Llegaron muchos mensajes seguidos. Podrás volver a escribir a las {time}."
+    },
+    "unavailable": {
+      "metaTitle": "Chat no disponible · Askit",
+      "title": "El chat no está disponible en este momento",
+      "detail": "Vuelve a intentarlo más tarde.",
+      "detailMidChat": "Vuelve a intentarlo más tarde. Puedes seguir leyendo esta conversación."
+    },
+    "notFound": {
+      "metaTitle": "No encontramos este chat · Askit",
+      "title": "No encontramos este chat",
+      "detail": "Revisa el enlace que te compartieron."
+    },
+    "loadError": {
+      "metaTitle": "No pudimos cargar el chat · Askit",
+      "title": "No pudimos cargar el chat",
+      "detail": "Revisa tu conexión o vuelve a intentarlo en un momento.",
+      "retry": "Reintentar"
+    },
+    "languageWarning": {
+      "title": "¿Cambiar el idioma?",
+      "detail": "La conversación de esta página se borra.",
+      "confirm": "Cambiar idioma",
+      "cancel": "Quedarme aquí"
+    }
   },
   "demo": {
     "metaTitle": "{business} · Demo de Askit",

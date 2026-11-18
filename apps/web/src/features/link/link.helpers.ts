@@ -1,8 +1,9 @@
+import { canRetry } from "@/components/chat/chat.helpers";
 import type { AskError } from "@/components/chat/chat.types";
 import { LINK_PATH } from "@/lib/site.constants";
 import { preferredLocale } from "@/utils/accept-language.utils";
-import { VISITOR_COOKIE } from "./link.constants";
-import type { LinkAnswer } from "./link.types";
+import { PHONE_MAX_DIGITS, PHONE_MIN_DIGITS, VISITOR_COOKIE } from "./link.constants";
+import type { ContactChannel, LinkAnswer } from "./link.types";
 
 // Where src/proxy.ts serves a public link (plan, 8.2): /c/<address> in the
 // browser's language, keeping the address as shared; /<locale>/c/<address>
@@ -36,6 +37,40 @@ export function linkAskErrorKey(code: string): AskError {
       return "conversationLost";
     default:
       return "failed";
+  }
+}
+
+export type LinkPageState = "notFound" | "unavailable" | "loadError";
+
+// What a link's page shows when the API doesn't give it its chat (design 2e).
+export function linkPageState(code: string): LinkPageState {
+  if (code === "LINK_NOT_FOUND" || code === "VALIDATION_ERROR") return "notFound";
+  if (code === "CHAT_NOT_AVAILABLE") return "unavailable";
+  return "loadError";
+}
+
+// Whether trying a link's question again can help: not past the per-IP
+// limit, which would fail again until the hour passes (design 2e).
+export function linkCanRetry(error: AskError): boolean {
+  return canRetry(error) && error !== "rateLimited" && error !== "spamBlocked";
+}
+
+// Where the contact button under a "not in the documents" reply goes (plan,
+// 8.2f): only wa.me, tel:, mailto: or https, from what the owner wrote. Null
+// for anything else: the reply's sentence still shows the channel.
+export function contactHref({ kind, value }: ContactChannel): string | null {
+  const text = value.trim();
+  const digits = text.replace(/\D/g, "");
+  const isNumber = digits.length >= PHONE_MIN_DIGITS && digits.length <= PHONE_MAX_DIGITS;
+  switch (kind) {
+    case "whatsapp":
+      return isNumber ? `https://wa.me/${digits}` : null;
+    case "phone":
+      return isNumber ? `tel:+${digits}` : null;
+    case "email":
+      return /^[^\s@?&#/:]+@[^\s@?&#/:]+\.[^\s@?&#/:]+$/.test(text) ? `mailto:${text}` : null;
+    case "url":
+      return URL.canParse(text) && new URL(text).protocol === "https:" ? new URL(text).href : null;
   }
 }
 

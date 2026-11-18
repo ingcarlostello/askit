@@ -63,7 +63,8 @@ export const EMPTY_CHAT: ChatState<never> = { conversationId: null, turns: [], s
 
 export type ChatAction<A extends ChatAnswer> =
   | { type: "asked"; id: string; question: string; mode: AnswerMode }
-  | { type: "answered"; id: string; answer: A }
+  // passagesOnRefusal: false where a refusal doesn't offer its passages (the link, design 2e).
+  | { type: "answered"; id: string; answer: A; passagesOnRefusal?: boolean }
   | { type: "failed"; id: string; error: AskError }
   | { type: "retried"; id: string }
   | { type: "sourcesShown"; turnId: string; open: number | null }
@@ -90,13 +91,17 @@ export function chatReducer<A extends ChatAnswer>(state: ChatState<A>, action: C
           { id: action.id, question: action.question, mode: action.mode, status: "pending" },
         ],
       };
-    case "answered":
+    case "answered": {
+      // Where refusals don't offer their passages, sources only show under an
+      // answer that cites one, so only such an answer takes the panel.
+      const takesPanel =
+        (action.passagesOnRefusal ?? true) || action.answer.passages.some(({ cited }) => cited);
       return {
         ...state,
         // Every answer names its conversation: the next question continues it.
         conversationId: action.answer.conversation_id,
         // A panel showing an earlier answer moves on to this one; an empty one stays empty.
-        sources: state.sources && { turnId: action.id, open: null },
+        sources: state.sources && takesPanel ? { turnId: action.id, open: null } : state.sources,
         turns: update(state.turns, action.id, ({ id, question, mode }) => ({
           id,
           question,
@@ -105,6 +110,7 @@ export function chatReducer<A extends ChatAnswer>(state: ChatState<A>, action: C
           answer: action.answer,
         })),
       };
+    }
     case "failed":
       return {
         ...state,

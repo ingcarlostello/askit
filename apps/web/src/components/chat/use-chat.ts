@@ -18,10 +18,18 @@ export type AskQuestion<A extends ChatAnswer> = (input: AskInput) => Promise<Res
 
 type Question = { id: string; question: string; mode: AnswerMode };
 
-// A chat and its sources panel, whatever sends its questions: Test my bot or
-// the demo. A question waits for its answer before the next one can be sent;
-// "New chat" forgets the conversation, which stays stored, and empties the panel.
-export function useChat<A extends ChatAnswer>(askQuestion: AskQuestion<A>) {
+type ChatOptions = {
+  /** Whether a refusal offers its passages in the panel: not on the link (design 2e). */
+  passagesOnRefusal?: boolean;
+};
+
+// A chat and its sources panel, whatever sends its questions: Test my bot, the
+// demo or the link. A question waits for its answer before the next one can be
+// sent; "New chat" forgets the conversation, which stays stored, and empties the panel.
+export function useChat<A extends ChatAnswer>(
+  askQuestion: AskQuestion<A>,
+  { passagesOnRefusal }: ChatOptions = {},
+) {
   const locale = useLocale();
   const [state, dispatch] = useReducer(chatReducer<A>, EMPTY_CHAT);
   const [isPending, startTransition] = useTransition();
@@ -32,7 +40,7 @@ export function useChat<A extends ChatAnswer>(askQuestion: AskQuestion<A>) {
         const result = await askQuestion({ question, locale, conversationId, mode });
         dispatch(
           result.ok
-            ? { type: "answered", id, answer: result.value }
+            ? { type: "answered", id, answer: result.value, passagesOnRefusal }
             : { type: "failed", id, error: result.error },
         );
       } catch {

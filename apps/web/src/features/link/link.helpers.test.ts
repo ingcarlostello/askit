@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { linkAskErrorKey, linkPagePath, visitorCookie } from "./link.helpers";
+import {
+  contactHref,
+  linkAskErrorKey,
+  linkCanRetry,
+  linkPagePath,
+  linkPageState,
+  visitorCookie,
+} from "./link.helpers";
 
 const LOCALES = ["en", "es"] as const;
 
@@ -35,6 +42,53 @@ describe("linkAskErrorKey", () => {
     ["NETWORK_ERROR", "failed"],
   ])("turns %s into %s", (code, key) => {
     expect(linkAskErrorKey(code)).toBe(key);
+  });
+});
+
+describe("linkPageState", () => {
+  it.each([
+    ["LINK_NOT_FOUND", "notFound"],
+    // An address no business could have, as /c/La_Esquina.
+    ["VALIDATION_ERROR", "notFound"],
+    ["CHAT_NOT_AVAILABLE", "unavailable"],
+    ["NETWORK_ERROR", "loadError"],
+    ["INTERNAL_ERROR", "loadError"],
+  ])("shows %s as %s", (code, state) => {
+    expect(linkPageState(code)).toBe(state);
+  });
+});
+
+describe("linkCanRetry", () => {
+  it.each(["failed", "network", "conversationLost"] as const)("offers to try %s again", (error) => {
+    expect(linkCanRetry(error)).toBe(true);
+  });
+
+  // The per-IP limit would fail again until the hour passes (design 2e).
+  it.each(["rateLimited", "unavailable", "spamBlocked"] as const)("doesn't when %s", (error) => {
+    expect(linkCanRetry(error)).toBe(false);
+  });
+});
+
+describe("contactHref", () => {
+  it.each([
+    [{ kind: "whatsapp", value: "+57 300 000 0000" }, "https://wa.me/573000000000"],
+    [{ kind: "whatsapp", value: "+1 (415) 555-0100" }, "https://wa.me/14155550100"],
+    [{ kind: "phone", value: "+57 601 000 0000" }, "tel:+576010000000"],
+    [{ kind: "email", value: "hola@laterraza.example" }, "mailto:hola@laterraza.example"],
+    [{ kind: "url", value: "https://laterraza.example/contacto" }, "https://laterraza.example/contacto"],
+  ] as const)("opens %o at %s", (contact, href) => {
+    expect(contactHref(contact)).toBe(href);
+  });
+
+  it.each([
+    ["a page without https", { kind: "url", value: "http://laterraza.example" }],
+    ["a script", { kind: "url", value: "javascript:alert(1)" }],
+    ["an address with a query", { kind: "email", value: "hola@laterraza.example?subject=x" }],
+    ["text that isn't an address", { kind: "email", value: "escríbenos" }],
+    ["a number too short", { kind: "whatsapp", value: "+57 300" }],
+    ["a phone without digits", { kind: "phone", value: "llámanos" }],
+  ] as const)("offers no button for %s", (_case, contact) => {
+    expect(contactHref(contact)).toBeNull();
   });
 });
 

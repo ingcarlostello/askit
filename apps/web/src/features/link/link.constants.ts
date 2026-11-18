@@ -10,3 +10,7 @@ export const VISITOR_TOKEN_MAX_LENGTH = 200;
 export const PUBLIC_SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const PUBLIC_SLUG_MIN_LENGTH = 3;
 export const PUBLIC_SLUG_MAX_LENGTH = 40;
+
+// A phone or WhatsApp number's digits, as the API checks them (assistant).
+export const PHONE_MIN_DIGITS = 8;
+export const PHONE_MAX_DIGITS = 15;

@@ -148,6 +148,33 @@ describe("the sources in chatReducer", () => {
     expect(state.sources).toBeNull();
   });
 
+  it("stays on the earlier answer after a refusal, where refusals don't offer their passages", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+    const refusal = { ...answer(), answerable: false, passages: [{ ...GARDEN, cited: false }] };
+
+    const state = chatReducer(asked(showing, "q2"), {
+      type: "answered",
+      id: "q2",
+      answer: refusal,
+      passagesOnRefusal: false,
+    });
+
+    expect(state.sources).toEqual({ turnId: "q1", open: 0 });
+  });
+
+  it("moves on there too to an answer that cites a passage", () => {
+    const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: 0 });
+
+    const state = chatReducer(asked(showing, "q2"), {
+      type: "answered",
+      id: "q2",
+      answer: answer(),
+      passagesOnRefusal: false,
+    });
+
+    expect(state.sources).toEqual({ turnId: "q2", open: null });
+  });
+
   it("opens one passage at a time, and closes the open one when it's clicked again", () => {
     const showing = chatReducer(answered, { type: "sourcesShown", turnId: "q1", open: null });
 
@@ -352,10 +379,13 @@ describe("the spam pause's texts", () => {
   // ChatPause and the "not sent" caption read them under each chat the spam
   // guard watches: the demo's, until the link's (8.2f).
   it.each(["en", "es"])("has what the pause card and the caption read in %s", (locale) => {
-    const { demo } = messagesOf(locale);
+    const { demo, link } = messagesOf(locale);
 
     for (const key of ["pause.title", "pause.detail", "chat.notSent"]) {
       expect(demo).toHaveProperty(key);
+      expect(link).toHaveProperty(key);
     }
+    // Only the link stops answering mid-chat.
+    expect(link).toHaveProperty("chat.noAnswer");
   });
 });
