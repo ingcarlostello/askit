@@ -312,6 +312,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/widget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget
+         * @description The Widget & link section (design 2f): the snippet's key, the public link
+         *     and the widget's settings, with their defaults until the first save.
+         */
+        get: operations["get_widget_widget_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/widget/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Widget Settings
+         * @description Saves the widget's settings at once. Each allowed site, a domain or an
+         *     address, is kept as its origin (https://<host>), once; one that isn't
+         *     plainly a website gets INVALID_ORIGIN with its index. Refused for a demo
+         *     business, and before the business has a name.
+         */
+        put: operations["save_widget_settings_widget_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/widget/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change Link
+         * @description Sets the link's address and turns the link on or off. The address is
+         *     set once: its own address again changes nothing, and another one gets
+         *     LINK_ADDRESS_ALREADY_SET, since only support changes it. Refused for a
+         *     demo business, and before the business has a name.
+         */
+        put: operations["change_link_widget_link_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/demo": {
         parameters: {
             query?: never;
@@ -526,7 +593,7 @@ export interface components {
         /** @enum {string} */
         ContactKind: "whatsapp" | "phone" | "email" | "url";
         /** @enum {string} */
-        ConversationChannel: "test" | "demo" | "link";
+        ConversationChannel: "test" | "demo" | "link" | "widget";
         /**
          * ConversationListOut
          * @description The most recent conversations first.
@@ -813,6 +880,23 @@ export interface components {
             /** Visitor Token */
             visitor_token?: string | null;
         };
+        /**
+         * LinkSettingsIn
+         * @description A change to the public link: its address, its switch, or both.
+         */
+        LinkSettingsIn: {
+            /** Address */
+            address?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
+        /** LinkSettingsOut */
+        LinkSettingsOut: {
+            /** Address */
+            address: string | null;
+            /** Enabled */
+            enabled: boolean;
+        };
         /** @enum {string} */
         Locale: "en" | "es";
         /** MessageOut */
@@ -1008,6 +1092,45 @@ export interface components {
             locale: components["schemas"]["Locale"];
             /** Conversation Id */
             conversation_id?: string | null;
+        };
+        TypedSites: string[];
+        /**
+         * WidgetAndLinkOut
+         * @description The Widget & link section (plan, 8.3).
+         */
+        WidgetAndLinkOut: {
+            /** Public Key */
+            public_key: string;
+            /** Has Name */
+            has_name: boolean;
+            /** Is Demo */
+            is_demo: boolean;
+            link: components["schemas"]["LinkSettingsOut"];
+            widget: components["schemas"]["WidgetSettingsOut"];
+        };
+        WidgetColor: string;
+        /** @enum {string} */
+        WidgetPosition: "left" | "right";
+        /**
+         * WidgetSettingsIn
+         * @description Everything the widget's form saves at once.
+         */
+        WidgetSettingsIn: {
+            /** Enabled */
+            enabled: boolean;
+            color: components["schemas"]["WidgetColor"];
+            position: components["schemas"]["WidgetPosition"];
+            allowed_origins: components["schemas"]["TypedSites"];
+        };
+        /** WidgetSettingsOut */
+        WidgetSettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Color */
+            color: string;
+            position: components["schemas"]["WidgetPosition"];
+            /** Allowed Origins */
+            allowed_origins: string[];
         };
         /**
          * WithoutDocumentsOut
@@ -1833,6 +1956,164 @@ export interface operations {
             };
             /** @description DASHBOARD_NOT_AVAILABLE */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_widget_widget_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_widget_settings_widget_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WidgetSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS, BUSINESS_NAME_REQUIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_ORIGIN */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_link_widget_link_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS, BUSINESS_NAME_REQUIRED, LINK_ADDRESS_ALREADY_SET, LINK_ADDRESS_TAKEN, LINK_ADDRESS_REQUIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_LINK_ADDRESS */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

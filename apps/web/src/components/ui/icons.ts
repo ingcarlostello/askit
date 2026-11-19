@@ -1,5 +1,6 @@
 import {
   Activity,
+  AppWindow,
   ArrowLeft,
   ArrowRight,
   Bell,
@@ -68,6 +69,7 @@ export const appIcons = {
   preview: Eye,
   paused: Clock,
   link: Link,
+  website: AppWindow,
   chatOff: MessageCircleOff,
   phone: Phone,
   email: Mail,

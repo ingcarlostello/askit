@@ -4,6 +4,12 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.businesses import repository
+from askit_api.businesses.exceptions import (
+    InvalidLinkAddressError,
+    LinkAddressAlreadySetError,
+    LinkAddressTakenError,
+)
+from askit_api.businesses.helpers import public_slug_problem
 from askit_api.businesses.models import Business
 
 logger = logging.getLogger(__name__)
@@ -51,3 +57,27 @@ class BusinessService:
         await self._session.commit()
         logger.info("business_created business_id=%s", created.id)
         return created
+
+    async def set_link_address(self, business: Business, slug: str) -> None:
+        """Gives the business its link's address, askit.site/c/<slug>, once
+        (plan, 8.3): after that, only support changes it, as the owner role
+        (scripts/set_public_link.py). Its own address again changes nothing.
+        The session must be bound to the business, and the caller commits.
+
+        Raises InvalidLinkAddressError, LinkAddressTakenError and
+        LinkAddressAlreadySetError."""
+        if business.public_slug == slug:
+            return
+        if business.public_slug is not None:
+            raise LinkAddressAlreadySetError()
+        problem = public_slug_problem(slug, allow_reserved=False)
+        if problem is not None:
+            raise InvalidLinkAddressError(problem)
+        if await repository.is_slug_used(self._session, slug):
+            raise LinkAddressTakenError()
+        outcome = await repository.set_public_slug_once(self._session, business.id, slug)
+        if outcome == "taken":
+            raise LinkAddressTakenError()
+        if outcome == "already_set":
+            raise LinkAddressAlreadySetError()
+        logger.info("link_address_set business_id=%s", business.id)

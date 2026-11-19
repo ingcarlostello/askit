@@ -16,6 +16,7 @@ DASHBOARD_PATHS = (
     "/chat/test",
     "/conversations",
     "/suggested-questions",
+    "/widget",
 )
 
 

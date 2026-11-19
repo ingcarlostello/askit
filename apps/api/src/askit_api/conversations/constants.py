@@ -1,8 +1,8 @@
 from typing import Final, Literal
 
-# Where a conversation happened: Test my bot, the public demo or the business's
-# public link (8.2). The widget joins in 8.3.
-type ConversationChannel = Literal["test", "demo", "link"]
+# Where a conversation happened: Test my bot, the public demo, or the business's
+# public link (8.2) or widget (8.3).
+type ConversationChannel = Literal["test", "demo", "link", "widget"]
 TEST_CHANNEL: Final = "test"
 DEMO_CHANNEL: Final = "demo"
 LINK_CHANNEL: Final = "link"

@@ -41,6 +41,7 @@ from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
 from askit_api.visitor.router import router as visitor_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
+from askit_api.widget.router import router as widget_router
 
 # Room for the multipart envelope around the largest valid upload.
 UPLOAD_OVERHEAD_BYTES: Final = 64 * 1024
@@ -144,6 +145,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(chat_router)
     app.include_router(conversations_router)
     app.include_router(suggestions_router)
+    app.include_router(widget_router)
     app.include_router(demo_router)
     app.include_router(visitor_router)
     if settings.eval_endpoint_enabled:

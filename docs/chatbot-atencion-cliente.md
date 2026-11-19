@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done) and v105 (8.2e done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off) and v108 (8.3a1 and 8.3a2 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v105
-> **Last updated:** 2026-11-17
+> **Version:** v108
+> **Last updated:** 2026-11-19
 
 ---
 
@@ -849,7 +849,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|---|---|---|
 | **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
 | **8.2** Public link ✅ | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
-| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 9 | 0011 |
+| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 11 | 0011 |
 | **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
 | **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
 | **8.6** Usage and Overview | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
@@ -1190,7 +1190,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.3a** | API + web: migration 0011. `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header. Conversations' widget channel on the web, with `schema.d.ts`. Near the cap (~560 lines) |
+| **8.3a1** ✅ | API: migration 0011 and its models. `businesses.public_key`; Row-Level Security on `businesses`, so an owner sets their link's address once; the widget's settings in `channel_settings`; `widget_logos`; and the `widget` channel. Split from 8.3a, which passed the cap (v108) |
+| **8.3a2** ✅ | API + web: `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header; `WIDGET_LOCAL_ORIGINS`, development only, also allows local ones. Conversations' widget channel on the web, with `schema.d.ts` |
 | **8.3b** | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. An unknown widget key is counted as `widget:unknown`. 8.2's tests pass unchanged |
 | **8.3c** | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and a public `GET /logos/{public_key}?v=`, at 120 a minute per IP and cached a year at the current version |
 | **8.3d** | API: the embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
@@ -1258,7 +1259,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **8.4:** paying owners publish through the Public link card; access replaces the owner list; a deleted business's address is retired.
   - **8.5** records the widget's refusals, **8.6** shows its questions per channel, and **8.7** exports the logo and adds only the DELETE policy on `businesses`.
 - **Commits:** API first.
-  - 8.3a `feat(widget)`, with both apps' checks;
+  - 8.3a1 and 8.3a2 `feat(widget)`, with both apps' checks;
   - 8.3b `refactor(api)`;
   - 8.3c `feat(widget)`;
   - 8.3d `feat(api)`;
@@ -3554,6 +3555,42 @@ Prices are set after validating the scope with potential clients (they depend on
     - **Order:** 8.3a–8.3d (API), the Vercel spike, 8.3e–8.3i (web), 8.3j (legal), then the merge.
 
   Next: 8.3a (migration 0011, `GET /widget`, `PUT /widget/settings` and `PUT /widget/link`, and Conversations' widget channel), on the branch `feat/8.3-widget`. Follow-up: copy v100–v107 to the Spanish plan.
+
+- **2026-11-19 (v108)** — Sub-phase 8.3a done, on the branch `feat/8.3-widget`. It passed the cap, so it's split into 8.3a1 and 8.3a2, as the kick-off planned.
+  - **8.3a1, migration 0011 and its models:**
+    - **`businesses.public_key`:** "pk_" and 20 hexadecimal characters from `gen_random_uuid()`, filled for the existing rows, unique, and checked by format.
+    - **Row-Level Security on `businesses`:**
+      - finding and creating stay open, so the dashboard, the demo and the link still find a business before binding one;
+      - an UPDATE reaches only the bound business, only while its `public_slug` is null, and only that column (a column grant), so the address is set once and nothing else changes: not `demo_slug`, `public_key` or the owner;
+      - no DELETE.
+    - **`channel_settings`** gains `widget_enabled` (on), `widget_color` (`#c7f33c`, checked as `#rrggbb`), `widget_position` (`left` or `right`, `right` by default) and `allowed_origins` (at most 20). `askit_app` gets INSERT and UPDATE, still on the bound business only.
+    - **`widget_logos`,** for 8.3c: one row per business, PNG, JPEG or WebP up to 256 KB, with its SHA-256 digest and RLS.
+    - **`ck_conversations_channel`** adds `widget`.
+    - **Down and up:** 0011 went down and up on Docker. 8.2's test that the app role can't set an address gives way to the new rules' tests.
+  - **8.3a2, the endpoints and the web:**
+    - **`GET /widget`:** the snippet's key, whether the business has a name and whether it's a demo, the link (address and switch) and the widget's settings, with their defaults until the first save.
+    - **`PUT /widget/settings`:** everything at once.
+      - Each site is kept as its origin, `https://<host>`, once: a domain or a pasted address keeps only its host, in lowercase and ASCII (IDNA).
+      - Anything else gets 422 `INVALID_ORIGIN` with the site's index: `http`, another port, an IP, credentials, a one-word name.
+      - The color is stored in lowercase.
+    - **`PUT /widget/link`:** the address, then the switch, in one transaction.
+      - The address follows 8.2's rules (422 `INVALID_LINK_ADDRESS`, with `format` or `reserved`).
+      - It can't be another business's link or demo (409 `LINK_ADDRESS_TAKEN`, also when another request takes it first).
+      - It's set once (409 `LINK_ADDRESS_ALREADY_SET`); the same address again changes nothing.
+      - Turning the link on needs an address (409 `LINK_ADDRESS_REQUIRED`).
+      - Only the businesses service writes the address (rules 16).
+    - **Both PUTs** first answer 409 `DEMO_BUSINESS` or `BUSINESS_NAME_REQUIRED`.
+    - **`WIDGET_LOCAL_ORIGINS`,** development only and never set in production, also allows `http://localhost` and `http://127.0.0.1` with a port, for 8.3's local cross-origin check. It's in `.env.example` and `DEPLOYMENT.md`.
+    - **Web:** `schema.d.ts` regenerated, and Conversations' «Widget» channel (filter, row and detail, «Un visitante»), with 2f's app-window icon (`website` in the icon set).
+  - **Tests:**
+    - 32 for the origins and 20 for the endpoints, as `askit_app`;
+    - 9 for the RLS on `businesses`, and the race where another business takes the address first;
+    - the widget's columns in `channel_settings`: defaults, checks and RLS.
+  - **Size:** about 820 changed lines outside tests: about 260 in 8.3a1 and 560 in 8.3a2.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (693 passed). Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice, v102).
+  - **Neon dev** gets 0011 after the commit, before the API runs locally again.
+
+  Next: 8.3b (8.2's visitor path takes a channel spec, a refactor with no change in behavior). Follow-up: copy v100–v108 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

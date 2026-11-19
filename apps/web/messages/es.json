@@ -236,6 +236,7 @@
       "preview": "Vista previa",
       "paused": "En pausa",
       "link": "Enlace",
+      "website": "Sitio web",
       "chatOff": "Chat no disponible",
       "phone": "Teléfono",
       "email": "Correo",
@@ -1313,7 +1314,8 @@
         "all": "Todos los canales",
         "test": "Chats de prueba",
         "demo": "Chats de la demo",
-        "link": "Chats del enlace"
+        "link": "Chats del enlace",
+        "widget": "Chats del widget"
       },
       "answer": "Respuesta",
       "answers": {
@@ -1330,7 +1332,8 @@
     "channel": {
       "test": "Prueba",
       "demo": "Demo",
-      "link": "Enlace"
+      "link": "Enlace",
+      "widget": "Widget"
     },
     "languages": {
       "en": "Inglés",
@@ -1356,12 +1359,14 @@
       "title": {
         "test": "Chat de prueba",
         "demo": "Chat de la demo",
-        "link": "Chat del enlace"
+        "link": "Chat del enlace",
+        "widget": "Chat del widget"
       },
       "who": {
         "test": "Tú",
         "demo": "Un visitante de la demo",
-        "link": "Un visitante"
+        "link": "Un visitante",
+        "widget": "Un visitante"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",
