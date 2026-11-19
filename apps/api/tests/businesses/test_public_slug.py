@@ -1,13 +1,12 @@
 """The database's own guard on the link's address (migration 0010), whatever
-writes it: it keeps its format, a demo business never gets one, and the app
-role can't set it."""
+writes it: it keeps its format, and a demo business never gets one. What the
+app role may write is in test_rls.py (migration 0011)."""
 
 import pytest
 from sqlalchemy import text
-from sqlalchemy.exc import DBAPIError, IntegrityError
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncEngine
 
-from askit_api.core.db import bind_business
 from tests.suggestions.seed import seed_business
 
 pytestmark = pytest.mark.db
@@ -39,15 +38,3 @@ async def test_a_demo_business_cannot_get_an_address(db_engine: AsyncEngine) -> 
                 ),
                 {"id": terraza},
             )
-
-
-async def test_the_app_role_cannot_set_an_address(
-    db_engine: AsyncEngine, app_sessions: async_sessionmaker[AsyncSession]
-) -> None:
-    async with db_engine.begin() as connection:
-        business = await seed_business(connection, "user_owner_a")
-
-    async with app_sessions() as session:
-        await bind_business(session, business)
-        with pytest.raises(DBAPIError, match="permission denied"):
-            await session.execute(text("UPDATE businesses SET public_slug = 'la-esquina'"))

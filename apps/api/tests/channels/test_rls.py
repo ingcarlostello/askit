@@ -1,13 +1,14 @@
-"""Row-Level Security and grants on channel_settings (migration 0010): askit_app
-only reads the row of the business bound to the transaction, and only the owner
-role turns a link on or off (scripts/set_public_link.py). The queries here are
-deliberately unfiltered, so only the policy keeps businesses apart (rules, 16)."""
+"""Row-Level Security and grants on channel_settings (migrations 0010 and 0011):
+askit_app only reads and writes the row of the business bound to the
+transaction, from the dashboard's Widget & link section (plan, 8.3). The
+queries here are deliberately unfiltered, so only the policy keeps businesses
+apart (rules, 16)."""
 
 from uuid import UUID
 
 import pytest
 from sqlalchemy import select, text
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from askit_api.channels.models import ChannelSettings
@@ -58,23 +59,77 @@ async def test_an_unbound_session_reads_no_settings(
     assert found == []
 
 
-async def test_the_app_role_cannot_turn_a_link_on(
-    app_sessions: Sessions, two_settings: tuple[UUID, UUID]
+async def test_a_bound_session_changes_only_its_business_settings(
+    app_sessions: Sessions, db_engine: AsyncEngine, two_settings: tuple[UUID, UUID]
 ) -> None:
-    _, fogon = two_settings
+    terraza, fogon = two_settings
 
     async with app_sessions() as session:
         await bind_business(session, fogon)
-        with pytest.raises(DBAPIError, match="permission denied"):
-            await session.execute(text("UPDATE channel_settings SET link_enabled = true"))
+        updated = list(
+            await session.scalars(
+                text("UPDATE channel_settings SET link_enabled = true RETURNING business_id")
+            )
+        )
+        await session.commit()
+    async with db_engine.connect() as connection:
+        rows = await connection.execute(
+            text("SELECT business_id, link_enabled FROM channel_settings")
+        )
+        links = {row.business_id: row.link_enabled for row in rows}
+
+    assert updated == [fogon]
+    assert links == {terraza: True, fogon: True}
 
 
-async def test_a_link_is_off_until_turned_on(db_engine: AsyncEngine) -> None:
+async def test_a_bound_session_cannot_write_another_business_settings(
+    app_sessions: Sessions, db_engine: AsyncEngine, two_settings: tuple[UUID, UUID]
+) -> None:
+    _, fogon = two_settings
+    async with db_engine.begin() as connection:
+        other = await seed_business(connection, "user_owner_fogon")
+
+    async with app_sessions() as session:
+        await bind_business(session, fogon)
+        with pytest.raises(DBAPIError, match="row-level security"):
+            await session.execute(
+                text("INSERT INTO channel_settings (business_id) VALUES (:id)"), {"id": other}
+            )
+
+
+async def test_a_new_row_has_its_link_off_and_its_widget_on_in_lime_on_the_right(
+    db_engine: AsyncEngine,
+) -> None:
     async with db_engine.begin() as connection:
         business = await seed_business(connection, "user_owner_a")
         await connection.execute(
             text("INSERT INTO channel_settings (business_id) VALUES (:id)"), {"id": business}
         )
-        is_enabled = await connection.scalar(text("SELECT link_enabled FROM channel_settings"))
+        row = (
+            await connection.execute(
+                text(
+                    "SELECT link_enabled, widget_enabled, widget_color, widget_position,"
+                    " allowed_origins FROM channel_settings"
+                )
+            )
+        ).one()
 
-    assert is_enabled is False
+    assert tuple(row) == (False, True, "#c7f33c", "right", [])
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "UPDATE channel_settings SET widget_color = '#C7F33C'",
+        "UPDATE channel_settings SET widget_color = 'lime'",
+        "UPDATE channel_settings SET widget_position = 'top'",
+        "UPDATE channel_settings"
+        " SET allowed_origins = array_fill('https://laterraza.co'::varchar, ARRAY[21])",
+    ],
+)
+async def test_the_widget_settings_keep_their_shape(
+    db_engine: AsyncEngine, two_settings: tuple[UUID, UUID], statement: str
+) -> None:
+    with pytest.raises(IntegrityError, match="ck_channel_settings"):
+        async with db_engine.begin() as connection:
+            await connection.execute(text(statement))

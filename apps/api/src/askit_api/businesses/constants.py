@@ -8,6 +8,11 @@ OWNER_USER_ID_MAX_LENGTH: Final = 255
 DEMO_SLUG_MAX_LENGTH: Final = 40
 DEMO_SLUG_PATTERN: Final = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 
+# The key a widget's snippet names its business by (plan, 8.3): "pk_" and 20
+# hexadecimal characters, given by Postgres and never changed (migration 0011).
+PUBLIC_KEY_LENGTH: Final = 23
+PUBLIC_KEY_PATTERN: Final = r"^pk_[0-9a-f]{20}$"
+
 # A link's address, as in askit.site/c/la-esquina (plan, Phase 8): the same
 # words as a demo's, 3 to 40 characters.
 PUBLIC_SLUG_MIN_LENGTH: Final = 3

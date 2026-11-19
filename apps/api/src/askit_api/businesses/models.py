@@ -8,6 +8,8 @@ from askit_api.businesses.constants import (
     DEMO_SLUG_MAX_LENGTH,
     DEMO_SLUG_PATTERN,
     OWNER_USER_ID_MAX_LENGTH,
+    PUBLIC_KEY_LENGTH,
+    PUBLIC_KEY_PATTERN,
     PUBLIC_SLUG_MAX_LENGTH,
     PUBLIC_SLUG_MIN_LENGTH,
     PUBLIC_SLUG_PATTERN,
@@ -18,13 +20,15 @@ from askit_api.core.db import Base
 class Business(Base):
     """The owner's business: one per Clerk account in the MVP (plan, Phase 4).
 
-    Its id is the business_id of everything it owns. It has no business_id
-    column of its own, so it has no RLS policy: only the businesses service
-    reaches this table (rules, 16).
+    Its id is the business_id of everything it owns. Only the businesses
+    service reaches this table (rules, 16). Row-Level Security (migration 0011)
+    lets the app role find and create any business, and update only its bound
+    business's link address, while it has none.
     """
 
     __tablename__ = "businesses"
     __table_args__ = (
+        CheckConstraint(f"public_key ~ '{PUBLIC_KEY_PATTERN}'", name="public_key_format"),
         CheckConstraint(f"demo_slug ~ '{DEMO_SLUG_PATTERN}'", name="demo_slug_format"),
         CheckConstraint(
             f"public_slug ~ '{PUBLIC_SLUG_PATTERN}'"
@@ -44,6 +48,13 @@ class Business(Base):
     # Set only for a demo business, which answers anyone signed in (plan,
     # Phase 7). Only the owner role sets it (scripts/set_demo_business.py).
     demo_slug: Mapped[str | None] = mapped_column(String(DEMO_SLUG_MAX_LENGTH), unique=True)
-    # The link's address, askit.site/c/<public_slug> (plan, 8.2). Only the
-    # owner role sets it (scripts/set_public_link.py).
+    # The link's address, askit.site/c/<public_slug> (plan, 8.2). The owner sets
+    # it once, from the dashboard (8.3); support changes it as the owner role
+    # (scripts/set_public_link.py).
     public_slug: Mapped[str | None] = mapped_column(String(PUBLIC_SLUG_MAX_LENGTH), unique=True)
+    # The widget's snippet names the business by it (plan, 8.3); it never changes.
+    public_key: Mapped[str] = mapped_column(
+        String(PUBLIC_KEY_LENGTH),
+        unique=True,
+        server_default=text("'pk_' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 20)"),
+    )
