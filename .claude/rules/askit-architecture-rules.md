@@ -514,7 +514,7 @@ class StorageLimitReachedError(AppError):
 
 - The script carries only the business's **public key**, never a secret.
 - **Always** enforce allowed sites twice, so nobody can spend another business's quota ([ADR 0009](../../docs/adr/0009-the-widget.md)):
-  - in the browser, the embed page's CSP `frame-ancestors`, set by askit.site's proxy from the business's list;
+  - in the browser, the embed page's CSP `frame-ancestors`, set by askit.site's proxy: only the site the window opened on, once it's on the business's list, and `'none'` for any refusal;
   - in the API, the embed token the window gets for its site, checked against the current list on every question.
 
   An Origin/Referer check can't work from inside the iframe, where both name askit.site.

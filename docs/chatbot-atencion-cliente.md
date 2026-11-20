@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done) and v112 (the 8.3 spike's Vercel half) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half) and v113 (8.3e done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v112
+> **Version:** v113
 > **Last updated:** 2026-11-20
 
 ---
@@ -1083,7 +1083,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **The first production link** is Askit's own help assistant: Carlos's business, with Askit's FAQ as its documents.
     - Claude drafts the FAQ from the landing's FAQ and the policies, and Carlos approves it.
     - Its address may be a reserved word (`/c/help`), through the script's `--allow-reserved`.
-  - **Unknown addresses** count under one spam scope, `link:unknown`. The page is a soft 404 (200 + noindex) until 8.3 makes it a real one.
+  - **Unknown addresses** count under one spam scope, `link:unknown`. The page is a soft 404 (200 + noindex). 8.3 meant to make it a real one, which Cache Components don't allow with this page (v113).
   - **The visitor token** expires after 24 h, like its cookie.
     - Only the question's server action sets the cookie, never the page's load.
     - The page keeps the token in memory, never in browser storage.
@@ -1122,8 +1122,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
     - the composed refusals.
   - **8.3:**
     - reuses the token, the spam guard and `channel_settings`;
-    - lets the owner set the address;
-    - makes the 404 real.
+    - lets the owner set the address.
   - **8.4:**
     - replaces the owner-list check with the account's access;
     - retires deleted addresses;
@@ -1195,8 +1194,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3b** ✅ | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. 8.2's tests pass unchanged. The widget's spec, with `widget:unknown`, comes in 8.3d (v109) |
 | **8.3c** ✅ | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and `GET /logos/{public_key}?v=` for askit.site's server (the internal secret and the visitor's IP, v110), at 120 a minute per IP and cached a year at the current version |
 | **8.3d** ✅ | API: the widget's channel spec: found by its key, an unknown key counted as `widget:unknown`. The embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
-| **8.3e** | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the business up, with a 3 s timeout set by the spike (v112). On `/embed` it sets the business's own `frame-ancestors`, fails closed, and answers 403 to a top-level visit or a host off the list. On `/c`, an unknown address gets a real 404; if the lookup fails, 8.2's page answers as before. The embed page's shell, `noindex` |
-| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color. `askit.site/logos/<key>?v=` serves the logo from the API, cached by Vercel's CDN at its version (v110) |
+| **8.3e** ✅ | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the widget up, with a 3 s timeout set by the spike (v112). On `/embed` it sets `frame-ancestors` to the window's own site once it's on the business's list (v113), fails closed, and answers 403 to a top-level visit or a host off the list. The embed page's shell, `noindex`. An unknown `/c` address keeps 8.2's soft 404: with Cache Components, a real one isn't possible with its page (v113) |
+| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` and the window with the logo and color. `askit.site/logos/<key>?v=` serves the logo from the API, cached by Vercel's CDN at its version (v110) |
 | **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
 | **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
 | **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
@@ -1206,7 +1205,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **A spike:** can Next 16's `proxy.ts` import the server-only API client and make a short fetch on each `/embed` and `/c` navigation, in a production build with Turbopack and on Vercel? If not, the kick-off proposes another home for the per-business `frame-ancestors` before any code. **Local half done (v107): it can.** **Vercel half done (v112):** it can there too; the lookup takes about 35 ms warm and 1.2 s with Neon `main` waking, so 8.3e's timeout is 3 s.
   - **The legal check:** do 8.2's policies cover widget visitors, the visitor cookie inside a customer's site, and the site's address (used for the check, never stored)? If not, new versions ship here, Spanish first. Whether owners need a paragraph for their own sites' privacy notices goes to the lawyer (8.4). **Answered no (v107):** 8.3j ships them.
 - **Allowed domains, checked twice** (rules 16, reworded in 8.3d):
-  - **In the browser:** the proxy's `frame-ancestors`, which is `'none'` for an empty list or a failed lookup.
+  - **In the browser:** the proxy's `frame-ancestors`: the window's own site once it's on the list (v113), and `'none'` for an empty list, a site off it or a failed lookup.
   - **On the server:** the embed token, checked against the current list on every question, so removing a domain stops windows already open.
   - The rule's Origin/Referer check can't work from inside the iframe, so the token replaces it.
   - Only askit.site's server can call the visitor endpoints. A script with forged headers can still spend a quota, but only up to the spam block, the per-IP backup and the 2,000.
@@ -1218,6 +1217,9 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **The same path as the link:** widget questions go through 8.2's visitor path in the `widget` channel, with the same spam block, the same 2,000, DeepSeek, and 12 months of retention.
   - **No Web Analytics** on `/embed`.
   - **No widget stays on for visitors** until DeepSeek's written confirmation (8.2's gate). Carlos's own checks are the exception.
+- **Decided at 8.3e's kick-off (2026-11-20, v113):**
+  - **The window's `frame-ancestors` names only its own site,** the one in its address (`?site=`), not the whole list. The browser then checks that the page around the window is that site (ADR 0009).
+  - **An unknown `/c` address keeps 8.2's soft 404** (200 + `noindex`): a real one would lose the link's own page (see v113).
 - **Data (0011):**
   - `businesses.public_key`: unique, filled for existing rows, never updated by `askit_app`.
   - **Row-Level Security on `businesses`:**
@@ -1247,7 +1249,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - curl:
       - `/es` keeps its framing headers;
       - `/embed` has the business's `frame-ancestors` and no `X-Frame-Options`;
-      - a top-level `/embed` visit gets 403, and an unknown `/c` address gets 404;
+      - a top-level `/embed` visit gets 403, and an unknown `/c` address shows its not-found page with `noindex`;
       - `/widget.js` is cached for 5 minutes;
       - `/logos` is immutable at its version.
     - A replayed question with an altered token, and one asked after its origin is removed: both refused and not counted.
@@ -1285,7 +1287,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - an origin that isn't on the list shows no bubble;
   - a hand-made iframe and a direct `/embed` visit are refused;
   - an altered token or a removed origin is refused and not counted;
-  - an unknown `/c` address gets a 404.
+  - an unknown `/c` address shows its not-found page, with `noindex`.
 - **The dashboard and Sentry:**
   - the section works in EN and ES, light and dark, at 390, 834 and 1440 px, including copy, the QR and the link's switch;
   - `/c` shows the logo and color;
@@ -1692,7 +1694,7 @@ Phase 8's close follows this release.
     - the webhook guard and retired addresses;
     - `accounts.locale` set once, and the limited state;
     - `core/legal.py` and `customers:write`.
-  - **8.3:** RLS on `businesses`, and the real 404.
+  - **8.3:** RLS on `businesses`.
   - **8.6:** `core/time_zones.py`. Its emails follow the language Account sets.
   - **8.1–8.6:** their dashboard times move to `getOwnerTimeZone`, and the export reads their tables through their services.
 - **Commits:**
@@ -3690,6 +3692,48 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Not carried over:** none of the spike's code reaches `feat/8.3-widget`. The preview stays behind Vercel Authentication, and the branch is kept as history.
 
   Next: 8.3e. Follow-up: copy v100–v112 to the Spanish plan.
+
+- **2026-11-20 (v113)** — Sub-phase 8.3e done, on the branch `feat/8.3-widget`: the widget's window, which shows only inside a frame on its own site.
+  - **Decided by Carlos at the kick-off:**
+    - the window's `frame-ancestors` names only its own site, not the whole list (ADR 0009 and rules 16 updated);
+    - the shell is the window of 2f as it opens, plus its loading and error states. Asking, closing and the messages with the loader come in 8.3f.
+  - **The headers** (`next.config.ts`):
+    - `X-Frame-Options` and `frame-ancestors 'self'` on every path but `/<locale>/embed/…`; the other three on every path.
+    - A unit test runs the config through Next's own matcher (`unstable_getResponseFromNextConfig`).
+  - **The proxy** (`src/proxy.ts`), before Clerk and next-intl, on every path under `/<locale>/embed/`:
+    - a page load (GET or HEAD, RSC requests included) asks `GET /visitor/widget/{key}/frame`, waiting at most 3 s (v112);
+    - the window loads only when `?site=` is exactly an origin on the business's list. Its `frame-ancestors` then names that site;
+    - **otherwise no page, with `'none'`:**
+      - 403 for a top-level visit (`Sec-Fetch-Dest: document`), a missing or malformed site, a site off the list, or a widget that doesn't answer;
+      - 404 for a path that names no key, or an unknown key;
+      - 503 when the API doesn't answer in time;
+    - a server action (POST) passes without asking, with `'none'`.
+  - **The window's page,** `/[locale]/embed/[key]`, in the `(visitor)` group, so it has no Clerk, no cookie and no Web Analytics:
+    - `noindex, nofollow`;
+    - 2f's window as it opens: the header with initials, name and ES / EN; the greeting and suggested questions; the notice; and «Funciona con askit»;
+    - its skeleton, and the link's three states (not found, not available, load error).
+    - It reads `GET /visitor/widget/{key}?locale=&site=`. The embed token that comes with it is used from 8.3f.
+    - The logo comes with `askit.site/logos` in 8.3f; until then, initials.
+  - **Shared with the link:**
+    - its header, states, «Funciona con askit» and reload button moved to `components/visitor/` (`VisitorHeader`, `VisitorState`, `PoweredBy`, `ReloadButton`). The move is in this commit, since three files carry both changes.
+    - «Funciona con askit» now opens Askit in a new tab, on the link too: inside a frame the landing can't show, and the chat stays.
+  - **`/c`'s real 404 (8.2, Decided), dropped by Carlos:**
+    - In a production build, the proxy's rewrite with status 404 came back as 200. With Cache Components the page's shell is sent with its own status (Next's `app-page-runtime`: `res.statusCode = cachedData.status`).
+    - A rewrite to a path no page answers does give a real 404, but with the global bilingual page instead of the link's own.
+    - So 8.2's soft 404 stays (200 + `noindex`), and the proxy asks nothing about `/c`. The Done-when and release checks now say so.
+  - **Checked locally,** on a production build with the API on Neon `dev`:
+    - every refusal, with curl;
+    - with `http://127.0.0.1:5500` added for the test to the dev business's sites, and removed afterwards:
+      - the window answers 200, with one `frame-ancestors` and no `X-Frame-Options`;
+      - it shows in Chrome on a page on that site, and switches to English inside the frame;
+      - Chrome refuses to show it on `127.0.0.1:5501`, even with the allowed site in its address;
+      - a direct visit gets 403.
+  - **Tests:** 81 new, for the widget's helpers, the proxy (the window, the link and its matcher) and `next.config.ts`'s headers.
+  - **Size:** about 360 changed lines outside tests.
+  - **Checks:** Web: lint, type check, i18n (1113 keys), Vitest (479 tests) and the build (on its third run, past Next.js's notice twice). The API didn't change.
+  - **To check on Vercel** before the merge: on a preview of the branch, `curl` `/es/embed/…` for its headers, as the release checks do in production.
+
+  Next: 8.3f (asking from the widget, the window's messages to the loader, and `askit.site/logos`). Follow-up: copy v100–v113 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

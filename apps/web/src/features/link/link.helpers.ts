@@ -1,5 +1,6 @@
 import { canRetry } from "@/components/chat/chat.helpers";
 import type { AskError } from "@/components/chat/chat.types";
+import type { VisitorPageState } from "@/components/visitor/visitor.types";
 import { LINK_PATH } from "@/lib/site.constants";
 import { preferredLocale } from "@/utils/accept-language.utils";
 import { PHONE_MAX_DIGITS, PHONE_MIN_DIGITS, VISITOR_COOKIE } from "./link.constants";
@@ -40,10 +41,8 @@ export function linkAskErrorKey(code: string): AskError {
   }
 }
 
-export type LinkPageState = "notFound" | "unavailable" | "loadError";
-
 // What a link's page shows when the API doesn't give it its chat (design 2e).
-export function linkPageState(code: string): LinkPageState {
+export function linkPageState(code: string): VisitorPageState {
   if (code === "LINK_NOT_FOUND" || code === "VALIDATION_ERROR") return "notFound";
   if (code === "CHAT_NOT_AVAILABLE") return "unavailable";
   return "loadError";

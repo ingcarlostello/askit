@@ -14,6 +14,9 @@ export const DEMO_PATH = "/demo";
 // A business's public link, /c/<address> (plan, 8.2): src/proxy.ts serves it
 // in the browser's language.
 export const LINK_PATH = "/c";
+// A widget's window, /<locale>/embed/<key> (plan, 8.3): only inside a frame on
+// a site its business allowed, which src/proxy.ts checks.
+export const EMBED_PATH = "/embed";
 // The value of the demo's ?from= for an account the dashboard turned away
 // (plan, 7g): the businesses' page then says why (design 2c).
 export const FROM_DASHBOARD = "dashboard";

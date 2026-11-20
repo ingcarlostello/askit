@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { ChatColumns } from "@/components/chat/ChatColumns";
 import { Card, Skeleton } from "@/components/ui";
-import { PoweredBy } from "./PoweredBy";
+import { PoweredBy } from "@/components/visitor/PoweredBy";
 
 // Shaped like the header and the chat, with the sources beside it on desktop,
 // while the link's page loads (design 2e).

@@ -16,14 +16,14 @@ import { useChatPause } from "@/components/chat/use-chat-pause";
 import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { useGuardLocaleSwitch } from "@/components/LocaleSwitchGuard";
 import { appIcons, BotBubble, IconButton, SuggestedQuestions } from "@/components/ui";
+import { PoweredBy } from "@/components/visitor/PoweredBy";
+import { VisitorHeader } from "@/components/visitor/VisitorHeader";
 import { Link } from "@/i18n/navigation";
 import { LEGAL_PATHS } from "@/lib/site.constants";
 import { askLinkQuestionAction } from "../actions/ask-link-question.action";
 import { linkCanRetry } from "../link.helpers";
 import type { LinkPage } from "../link.types";
 import { ContactAction } from "./ContactAction";
-import { LinkHeader } from "./LinkHeader";
-import { PoweredBy } from "./PoweredBy";
 
 // The shared chat's texts for a link's visitor.
 const NAMESPACE = "link";
@@ -76,7 +76,7 @@ export function LinkChat({ slug, page }: { slug: string; page: LinkPage }) {
 
   return (
     <>
-      <LinkHeader business={page.name} action={<span className="sm:hidden">{newChat}</span>} />
+      <VisitorHeader business={page.name} action={<span className="sm:hidden">{newChat}</span>} />
       <ChatColumns
         fullScreenOnPhone
         chat={

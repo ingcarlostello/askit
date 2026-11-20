@@ -2,18 +2,26 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-// On every response (plan, 7n). Only this site may show a page in a frame, so
-// nobody can lay the dashboard or the demo under a page of theirs; the
-// widget's page (Phase 8) will allow its businesses' domains. Files keep their
-// declared type, links send other sites only the origin, and the camera,
-// microphone and location stay off.
+// On every response (plan, 7n): files keep their declared type, links send
+// other sites only the origin, and the camera, microphone and location stay off.
 const SECURITY_HEADERS = [
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
+
+// Only this site may show a page in a frame, so nobody can lay the dashboard
+// or the demo under a page of theirs. Not on a widget's window (plan, 8.3):
+// src/proxy.ts gives it the frame-ancestors of the site it opened on, and no
+// X-Frame-Options, which can't name another site.
+const FRAMING_HEADERS = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+];
+
+// Every path but /<locale>/embed/…, for the languages in src/i18n/routing.ts
+// (next.config.test.ts checks each one).
+const FRAMED_PATHS = "/((?!(?:en|es)/embed/).*)";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -34,7 +42,10 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      { source: FRAMED_PATHS, headers: FRAMING_HEADERS },
+    ];
   },
 };
 

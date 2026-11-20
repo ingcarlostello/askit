@@ -189,15 +189,17 @@ export async function apiPostAsVisitor<P extends PostPath>(
 
 // Calls for a visitor without a session (a business's public link, ADR 0008):
 // only our server makes them, with the internal secret, and the visitor's IP
-// for the API's limits. Never with a Clerk token.
+// for the API's limits. Never with a Clerk token. src/proxy.ts waits less.
 export async function apiGetAsServer<P extends GetPath>(
   path: P,
   request: GetRequest<P> = {},
+  options: OwnerOptions = {},
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(withParams(path, request), {
-    method: "GET",
-    headers: { "X-Internal-Secret": env.INTERNAL_API_SECRET },
-  });
+  const result = await send(
+    withParams(path, request),
+    { method: "GET", headers: { "X-Internal-Secret": env.INTERNAL_API_SECRET } },
+    options.timeoutMs,
+  );
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;

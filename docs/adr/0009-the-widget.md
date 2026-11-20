@@ -21,9 +21,10 @@
   - Each one is parsed strictly into an origin, since it ends up in a header: `https://<host>`. In development only, with `WIDGET_LOCAL_ORIGINS`, also `http://localhost` and `http://127.0.0.1` with a port.
   - No sites, no widget.
 - **Two barriers:**
-  1. **In the browser:** the embed page's Content-Security-Policy `frame-ancestors` lists the business's sites.
-     - askit.site's proxy sets it on each request (8.3e) from `GET /visitor/widget/{key}/frame`. It's `'none'` for a failed lookup or a closed widget.
-     - The proxy also answers 403 to a top-level visit and to a site off the list.
+  1. **In the browser:** the embed page's Content-Security-Policy `frame-ancestors` names only the site the window opened on.
+     - The loader puts that site in the window's address (`?site=<origin>`), and askit.site's proxy checks it on each load against `GET /visitor/widget/{key}/frame` (8.3e). Naming that site alone makes the browser check that the page around the window is that site (decided at 8.3e's kick-off).
+     - Any refusal gets `'none'` and no page: 403 for a top-level visit (`Sec-Fetch-Dest: document`), a missing site, a site off the list or a closed widget; 404 for an unknown key; 503 when the API doesn't answer within 3 s (plan, v112).
+     - `next.config.ts` keeps `X-Frame-Options` and `frame-ancestors 'self'` on every other path.
   2. **On the server, the embed token:**
      - The window's page, `GET /visitor/widget/{key}?site=<origin>`, comes with a token the API signs with `VISITOR_TOKEN_SECRET`: `e1.<key>.<site>.<issued at>.<HMAC-SHA256>`, valid 12 hours. The site has to be on the list, or the page gets 403 `SITE_NOT_ALLOWED`.
      - Every question carries the token. It's refused when the token isn't valid for this widget (403 `EMBED_TOKEN_EXPIRED`), or when its site is no longer on the list (403 `SITE_NOT_ALLOWED`). Neither refusal counts toward the month, so removing a site stops the windows already open on it.
@@ -44,6 +45,7 @@
 - **An Origin/Referer check in the API:** from inside the iframe, both name askit.site. The host site's address reaches askit.site only in the frame's own request, and a site's `Referrer-Policy` can drop it.
 - **A secret per site:** it would sit in the site's HTML, as public as the key.
 - **`frame-ancestors` alone:** it only stops a browser from showing the window. A script asking through askit.site's server would still get answers.
+- **`frame-ancestors` with the whole list:** a page on one listed site could open the window claiming another, and get a token for it.
 - **The embed token in browser storage:** the window keeps it in memory, like the visitor token, and a reload signs a new one.
 - **A 32-character key** (the plan's first wording): the key protects nothing. 0011 gives 20, and it had run on Neon `dev` before the difference was noticed; Carlos kept 20 (plan, v109 and v111).
 - **The bubble while the month is used:** it could only say the chat isn't available, and it would tell strangers that the month is used.
