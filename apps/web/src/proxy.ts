@@ -85,6 +85,8 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
 }
 
 export const config = {
-  // Everything except API routes, Next internals and files with an extension.
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // Everything except API routes, Next internals, the businesses' logos
+  // (8.3f), which next-intl would send to a language, and files with an
+  // extension.
+  matcher: "/((?!api|_next|_vercel|logos/|.*\\..*).*)",
 };

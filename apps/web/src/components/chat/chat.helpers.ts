@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import type { ApiError } from "@/lib/api/errors";
+import { isHexColor, readableOn } from "@/utils/color.utils";
 import { LOW_QUESTIONS_LEFT } from "./chat.constants";
 import type {
   AnswerMode,
@@ -10,6 +12,21 @@ import type {
   ChatTurn,
   SourcesView,
 } from "./chat.types";
+
+// The send button's colors: the dark one, or on a business's chat for its
+// visitors its own color (designs 2e and 2f), through the business token, with
+// a black or white icon. A value that isn't "#rrggbb" keeps the token's lime.
+export function sendButtonColors(businessColor: string | undefined): {
+  className: string;
+  style?: CSSProperties;
+} {
+  if (businessColor === undefined) return { className: "bg-inverse text-on-inverse" };
+  if (!isHexColor(businessColor)) return { className: "bg-business text-black" };
+  const icon = readableOn(businessColor) === "black" ? "text-black" : "text-white";
+  // Safe: CSSProperties has no custom properties; --business-color is what
+  // bg-business reads (globals.css), and the value was checked just above.
+  return { className: `bg-business ${icon}`, style: { "--business-color": businessColor } as CSSProperties };
+}
 
 // Few enough questions left to warn (design 2c). None left is the limit instead.
 export function isLowOnQuestions(left: number): boolean {

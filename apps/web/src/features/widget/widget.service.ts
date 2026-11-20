@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { apiGetAsServer, type ApiError } from "@/lib/api/client";
+import { apiGetAsServer, apiGetFileAsServer, type ApiError } from "@/lib/api/client";
 import type { Result } from "@/lib/result.types";
 import { WIDGET_LOOKUP_TIMEOUT_MS } from "./widget.constants";
 import type { WidgetFrame, WidgetLocale, WidgetPage } from "./widget.types";
@@ -12,6 +12,20 @@ export async function getWidgetFrame(key: string): Promise<Result<WidgetFrame, A
     "/visitor/widget/{key}/frame",
     { params: { key } },
     { timeoutMs: WIDGET_LOOKUP_TIMEOUT_MS },
+  );
+}
+
+// A business's logo, by its widget's key, at `version` (plan, 8.3c): the
+// visitor's IP counts toward the API's per-IP limit, as on the link.
+export async function getLogo(
+  key: string,
+  version: string | null,
+  clientIp: string | undefined,
+): Promise<Result<Response, ApiError>> {
+  return apiGetFileAsServer(
+    "/logos/{public_key}",
+    { params: { public_key: key }, query: { v: version } },
+    { clientIp },
   );
 }
 

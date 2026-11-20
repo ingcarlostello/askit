@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { ApiError } from "@/lib/api/errors";
 import type { Result } from "@/lib/result.types";
-import { embedPath, embedRefusal, embedSite, frameAncestors, siteParam, widgetPageState } from "./widget.helpers";
+import {
+  embedPath,
+  embedRefusal,
+  embedSite,
+  frameAncestors,
+  logoErrorStatus,
+  logoHeaders,
+  siteParam,
+  widgetPageState,
+} from "./widget.helpers";
 import type { WidgetFrame } from "./widget.types";
 
 const LOCALES = ["en", "es"] as const;
@@ -112,6 +121,47 @@ describe("siteParam", () => {
     expect(siteParam(SITE)).toBe(SITE);
     expect(siteParam([SITE, "https://otro.co"])).toBe("");
     expect(siteParam(undefined)).toBe("");
+  });
+});
+
+describe("logoHeaders", () => {
+  const IMMUTABLE = "public, max-age=31536000, immutable";
+
+  it("lets Vercel's CDN keep a logo at its current version for a day", () => {
+    const headers = logoHeaders("image/png", IMMUTABLE);
+
+    expect(headers && Object.fromEntries(headers)).toEqual({
+      "content-type": "image/png",
+      "cache-control": IMMUTABLE,
+      "cdn-cache-control": "max-age=86400",
+    });
+  });
+
+  it("checks a logo at any other version on every use, without the CDN", () => {
+    const headers = logoHeaders("image/webp", "no-cache");
+
+    expect(headers && Object.fromEntries(headers)).toEqual({
+      "content-type": "image/webp",
+      "cache-control": "no-cache",
+    });
+  });
+
+  it.each([null, "text/html", "image/svg+xml", "image/png; charset=utf-8"])(
+    "serves nothing as a logo with the type %s",
+    (contentType) => {
+      expect(logoHeaders(contentType, IMMUTABLE)).toBeNull();
+    },
+  );
+});
+
+describe("logoErrorStatus", () => {
+  it.each([
+    ["LOGO_NOT_FOUND", 404],
+    ["VALIDATION_ERROR", 404],
+    ["RATE_LIMITED", 429],
+    ["NETWORK_ERROR", 503],
+  ])("answers %s with %i", (code, status) => {
+    expect(logoErrorStatus(code)).toBe(status);
   });
 });
 

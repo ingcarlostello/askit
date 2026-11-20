@@ -153,7 +153,13 @@ describe("the proxy's matcher", () => {
     },
   );
 
-  it.each(["/_next/static/chunks/main.js", "/favicon.ico", "/widget.js", "/api/health"])("skips %s", (url) => {
+  it.each([
+    "/_next/static/chunks/main.js",
+    "/favicon.ico",
+    "/widget.js",
+    "/api/health",
+    `/logos/${KEY}?v=0123abcd`,
+  ])("skips %s", (url) => {
     expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
   });
 });

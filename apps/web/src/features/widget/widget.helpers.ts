@@ -2,7 +2,13 @@ import type { VisitorPageState } from "@/components/visitor/visitor.types";
 import type { ApiError } from "@/lib/api/errors";
 import type { Result } from "@/lib/result.types";
 import { EMBED_PATH } from "@/lib/site.constants";
-import { SITE_ORIGIN_PATTERN, WIDGET_KEY_PATTERN } from "./widget.constants";
+import {
+  LOGO_CDN_CACHE,
+  LOGO_CONTENT_TYPES,
+  LOGO_IMMUTABLE_CACHE,
+  SITE_ORIGIN_PATTERN,
+  WIDGET_KEY_PATTERN,
+} from "./widget.constants";
 import type { EmbedPath, EmbedRefusal, WidgetFrame } from "./widget.types";
 
 // Whether src/proxy.ts answers a path as a widget's window (plan, 8.3): any
@@ -53,6 +59,28 @@ export function frameAncestors(site: string | null): string {
 // without one, so an empty value only reaches the API to be refused.
 export function siteParam(value: string | string[] | undefined): string {
   return typeof value === "string" ? value : "";
+}
+
+// The headers askit.site/logos passes on from the API's logo (plan, 8.3f): its
+// type, only an image the API keeps, and its caching. At its current version
+// Vercel's CDN keeps it a day too (CDN-Cache-Control: max-age alone is only for
+// browsers there). Null for anything that isn't a logo.
+export function logoHeaders(contentType: string | null, cacheControl: string | null): Headers | null {
+  const type = LOGO_CONTENT_TYPES.find((allowed) => allowed === contentType);
+  if (type === undefined) return null;
+  const isImmutable = cacheControl === LOGO_IMMUTABLE_CACHE;
+  const headers = new Headers({ "Content-Type": type, "Cache-Control": isImmutable ? LOGO_IMMUTABLE_CACHE : "no-cache" });
+  if (isImmutable) headers.set("CDN-Cache-Control", LOGO_CDN_CACHE);
+  return headers;
+}
+
+// The status askit.site/logos gives a logo the API didn't send: 404 for an
+// unknown key or one without a logo, 429 past the API's per-IP limit, and 503
+// when the API didn't answer.
+export function logoErrorStatus(code: string): 404 | 429 | 503 {
+  if (code === "LOGO_NOT_FOUND" || code === "VALIDATION_ERROR") return 404;
+  if (code === "RATE_LIMITED") return 429;
+  return 503;
 }
 
 // What a widget's window shows when the API doesn't give it its page, with

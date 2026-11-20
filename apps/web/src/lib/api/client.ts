@@ -60,6 +60,19 @@ type OwnerOptions = {
 
 const TIMEOUT_MS = 10_000;
 
+// The API's response, or null when it couldn't be reached in time.
+async function fetchApi(path: string, init: RequestInit, timeoutMs: number): Promise<Response | null> {
+  try {
+    return await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
+      ...init,
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch {
+    return null;
+  }
+}
+
 // The single HTTP client to apps/api. Never throws for HTTP or network
 // failures: callers get a Result with a stable error code (rules, 15).
 async function send(
@@ -67,16 +80,8 @@ async function send(
   init: RequestInit,
   timeoutMs: number = TIMEOUT_MS,
 ): Promise<Result<unknown, ApiError>> {
-  let response: Response;
-  try {
-    response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
-      ...init,
-      cache: "no-store",
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-  } catch {
-    return { ok: false, error: NETWORK_ERROR };
-  }
+  const response = await fetchApi(path, init, timeoutMs);
+  if (response === null) return { ok: false, error: NETWORK_ERROR };
 
   // Some endpoints answer with an empty body (e.g. 202 from the waitlist).
   const data: unknown = await response.json().catch(() => null);
@@ -223,6 +228,22 @@ export async function apiPostAsServer<P extends PostPath>(
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<PostData<P>, ApiError>;
+}
+
+// A file the API serves, as it came, for a route of ours that passes it on (a
+// business's logo, 8.3f): only our server asks, with the internal secret and
+// the visitor's IP. A failure reads as the other calls' do.
+export async function apiGetFileAsServer(
+  path: keyof paths,
+  request: { params?: object; query?: object },
+  options: RequestOptions = {},
+): Promise<Result<Response, ApiError>> {
+  const headers: Record<string, string> = { "X-Internal-Secret": env.INTERNAL_API_SECRET };
+  if (options.clientIp) headers["X-Client-IP"] = options.clientIp;
+  const response = await fetchApi(withParams(path, request), { method: "GET", headers }, TIMEOUT_MS);
+  if (response === null) return { ok: false, error: NETWORK_ERROR };
+  if (response.ok) return { ok: true, value: response };
+  return { ok: false, error: errorFrom(await response.json().catch(() => null)) };
 }
 
 // `path` carries its ids already, each one URL-encoded.

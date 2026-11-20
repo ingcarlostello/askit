@@ -1,31 +1,48 @@
+import Image from "next/image";
 import { Suspense, type ReactNode } from "react";
 import { LocaleSwitcherKeepingQuery } from "@/components/LocaleSwitcher";
 import { Skeleton } from "@/components/ui";
 import { initialsOf } from "@/utils/initials.utils";
+import { logoPath } from "./visitor.helpers";
+import type { VisitorLogo } from "./visitor.types";
 
 type VisitorHeaderProps = {
   // The business, on its chat; none on a page that isn't one (design 2e).
   business?: string;
+  // Its logo, in place of its initials (designs 2e and 2f).
+  logo?: VisitorLogo | null;
   // On a phone, the chat's "New chat" (design 2e).
   action?: ReactNode;
 };
 
 // The header of a business's chat for its visitors, on its link (design 2e)
-// and in its widget's window (2f): the business's initials and name, the
-// language, and on a phone the chat's own button. Askit's tokens until 8.3
-// brings each business's logo and color.
-export function VisitorHeader({ business, action }: VisitorHeaderProps) {
+// and in its widget's window (2f): the business's logo or initials and its
+// name, the language, and on a phone the chat's own button.
+export function VisitorHeader({ business, logo, action }: VisitorHeaderProps) {
   return (
     <header className="flex items-center gap-2 border-b border-separator px-4 py-2.5 sm:gap-3 sm:border-0 sm:px-0 sm:py-3.5">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         {business && (
           <>
-            <span
-              aria-hidden
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-control text-label font-medium sm:size-11 sm:bg-card"
-            >
-              {initialsOf(business)}
-            </span>
+            {logo ? (
+              // Next to the name, which says who it is: decoration. askit.site
+              // serves it as is (unoptimized): it comes from the API at its size.
+              <Image
+                src={logoPath(logo)}
+                alt=""
+                width={44}
+                height={44}
+                unoptimized
+                className="size-9 shrink-0 rounded-full bg-control object-cover sm:size-11"
+              />
+            ) : (
+              <span
+                aria-hidden
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-control text-label font-medium sm:size-11 sm:bg-card"
+              >
+                {initialsOf(business)}
+              </span>
+            )}
             <p className="truncate font-medium sm:text-card-title sm:font-normal">{business}</p>
           </>
         )}

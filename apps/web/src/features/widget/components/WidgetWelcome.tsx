@@ -8,14 +8,14 @@ import type { WidgetPage } from "../widget.types";
 
 // A widget's window as it opens (design 2f), with the link's texts: the
 // business's name, its greeting and suggested questions, the visitor notice
-// and "Powered by askit". Asking comes with 8.3f.
+// and "Powered by askit". Asking comes with 8.3f2.
 export async function WidgetWelcome({ page }: { page: WidgetPage }) {
   const t = await getTranslations("link");
   const values = { business: page.name };
 
   return (
     <>
-      <VisitorHeader business={page.name} />
+      <VisitorHeader business={page.name} logo={page.logo} />
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
         <h1 className="sr-only">{t("chat.title", values)}</h1>
         <div role="log" aria-label={t("chat.log", values)} className="flex flex-col gap-3">

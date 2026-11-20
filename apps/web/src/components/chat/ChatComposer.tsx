@@ -3,7 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type Ref } from "react";
 import { appIcons } from "@/components/ui";
+import { cx } from "@/lib/cx";
 import { QUESTION_MAX_LENGTH } from "./chat.constants";
+import { sendButtonColors } from "./chat.helpers";
 import type { ChatNamespace, ChatTextValues } from "./chat.types";
 
 // The question box: a 52px pill with the send button inside (design 2b).
@@ -14,17 +16,21 @@ export function ChatComposer({
   inputRef,
   isPending,
   onAsk,
+  businessColor,
 }: {
   namespace: ChatNamespace;
   values?: ChatTextValues;
   inputRef: Ref<HTMLInputElement>;
   isPending: boolean;
   onAsk: (question: string) => void;
+  /** A business's chat for its visitors: its color, "#rrggbb", on the send button. */
+  businessColor?: string;
 }) {
   const t = useTranslations(`${namespace}.composer`);
   const inputId = useId();
   const [question, setQuestion] = useState("");
   const trimmed = question.trim();
+  const send = sendButtonColors(businessColor);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,7 +59,11 @@ export function ChatComposer({
         aria-label={t("send", values)}
         title={t("send", values)}
         disabled={!trimmed || isPending}
-        className="absolute right-1.5 bottom-1.5 grid size-10 cursor-pointer place-items-center rounded-full bg-inverse text-on-inverse transition-opacity duration-120 disabled:pointer-events-none disabled:opacity-40"
+        style={send.style}
+        className={cx(
+          "absolute right-1.5 bottom-1.5 grid size-10 cursor-pointer place-items-center rounded-full transition-opacity duration-120 disabled:pointer-events-none disabled:opacity-40",
+          send.className,
+        )}
       >
         <appIcons.send size={18} aria-hidden />
       </button>

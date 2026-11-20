@@ -76,7 +76,11 @@ export function LinkChat({ slug, page }: { slug: string; page: LinkPage }) {
 
   return (
     <>
-      <VisitorHeader business={page.name} action={<span className="sm:hidden">{newChat}</span>} />
+      <VisitorHeader
+        business={page.name}
+        logo={page.logo}
+        action={<span className="sm:hidden">{newChat}</span>}
+      />
       <ChatColumns
         fullScreenOnPhone
         chat={
@@ -157,6 +161,7 @@ export function LinkChat({ slug, page }: { slug: string; page: LinkPage }) {
                     inputRef={composerRef}
                     isPending={isPending}
                     onAsk={ask}
+                    businessColor={page.color}
                   />
                   <p className="px-1 text-caption text-fg-muted">
                     {t.rich("notice", {

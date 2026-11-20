@@ -9,6 +9,7 @@ import {
   EMPTY_CHAT,
   isLowOnQuestions,
   quotaAfterReset,
+  sendButtonColors,
   sourcesView,
   spamPauseEnd,
   unaskedSuggestions,
@@ -387,5 +388,27 @@ describe("the spam pause's texts", () => {
     }
     // Only the link stops answering mid-chat.
     expect(link).toHaveProperty("chat.noAnswer");
+  });
+});
+
+describe("sendButtonColors", () => {
+  it("keeps the dark button on Askit's own chats", () => {
+    expect(sendButtonColors(undefined)).toEqual({ className: "bg-inverse text-on-inverse" });
+  });
+
+  it("puts a business's color on its visitors' button, with the icon that reads best", () => {
+    expect(sendButtonColors("#c7f33c")).toEqual({
+      className: "bg-business text-black",
+      style: { "--business-color": "#c7f33c" },
+    });
+    expect(sendButtonColors("#b5502b")).toEqual({
+      className: "bg-business text-white",
+      style: { "--business-color": "#b5502b" },
+    });
+  });
+
+  // It goes into a style attribute: anything else never gets there.
+  it("keeps the token's own lime for a value that isn't #rrggbb", () => {
+    expect(sendButtonColors("red; background: url(x)")).toEqual({ className: "bg-business text-black" });
   });
 });
