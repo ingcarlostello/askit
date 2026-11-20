@@ -30,10 +30,15 @@ export type ChatNamespace = "testBot" | "demo" | "link";
 // and in Test my bot's off-topic hint.
 export type ChatTextValues = Record<string, string>;
 
+// Why a visitor's chat stops answering mid-chat: the link or the widget did
+// (plan, 8.2), or in a widget, its session expired or its site left the list
+// (8.3f2). The question shows as unanswered, and a card says why.
+export type ClosingError = "unavailable" | "sessionExpired" | "siteNotAllowed";
+
 // Why a question got no answer: a key under <namespace>.errors. The demo and
-// Test my bot have a daily limit; the demo and the public link, a per-IP
+// Test my bot have a daily limit; the demo and the visitors' chats, a per-IP
 // backup and the spam guard, whose question shows as not sent instead of as
-// an error. Only the link stops answering ("unavailable", plan 8.2).
+// an error. Only the visitors' chats close (ClosingError).
 export type AskError =
   | "signedOut"
   | "conversationLost"
@@ -42,7 +47,7 @@ export type AskError =
   | "limitReached"
   | "rateLimited"
   | "spamBlocked"
-  | "unavailable";
+  | ClosingError;
 
 // A question the spam guard turned away (plan, 10.3): not sent, not counted,
 // and no more questions until `pausedUntil`, the API's UTC time.

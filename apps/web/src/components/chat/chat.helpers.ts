@@ -6,6 +6,7 @@ import type {
   AnswerMode,
   AskError,
   ChatAnswer,
+  ClosingError,
   ChatPassage,
   ChatQuota,
   ChatState,
@@ -69,11 +70,16 @@ export function askErrorWhenActionThrows(isOnline: boolean): AskError {
   return isOnline ? "failed" : "network";
 }
 
+// Whether a question's error closes a visitor's chat (ClosingError).
+export function closesChat(error: AskError): error is ClosingError {
+  return error === "unavailable" || error === "sessionExpired" || error === "siteNotAllowed";
+}
+
 // Whether trying a question again can help: not for someone signed out, who
-// has to reload and sign in, nor past the day's limit, nor on a link that
-// stopped answering.
+// has to reload and sign in, nor past the day's limit, nor in a visitor's
+// chat that closed.
 export function canRetry(error: AskError): boolean {
-  return error !== "signedOut" && error !== "limitReached" && error !== "unavailable";
+  return error !== "signedOut" && error !== "limitReached" && !closesChat(error);
 }
 
 export const EMPTY_CHAT: ChatState<never> = { conversationId: null, turns: [], sources: null };

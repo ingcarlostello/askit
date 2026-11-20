@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Suspense, type ReactNode } from "react";
 import { LocaleSwitcherKeepingQuery } from "@/components/LocaleSwitcher";
 import { Skeleton } from "@/components/ui";
+import { cx } from "@/lib/cx";
 import { initialsOf } from "@/utils/initials.utils";
 import { logoPath } from "./visitor.helpers";
 import type { VisitorLogo } from "./visitor.types";
@@ -11,16 +12,24 @@ type VisitorHeaderProps = {
   business?: string;
   // Its logo, in place of its initials (designs 2e and 2f).
   logo?: VisitorLogo | null;
-  // On a phone, the chat's "New chat" (design 2e).
+  // On a phone, the chat's "New chat" (design 2e); in a widget's window, its
+  // close button (2f).
   action?: ReactNode;
+  // In a widget's window, it stays in view as the chat scrolls.
+  className?: string;
 };
 
 // The header of a business's chat for its visitors, on its link (design 2e)
 // and in its widget's window (2f): the business's logo or initials and its
 // name, the language, and on a phone the chat's own button.
-export function VisitorHeader({ business, logo, action }: VisitorHeaderProps) {
+export function VisitorHeader({ business, logo, action, className }: VisitorHeaderProps) {
   return (
-    <header className="flex items-center gap-2 border-b border-separator px-4 py-2.5 sm:gap-3 sm:border-0 sm:px-0 sm:py-3.5">
+    <header
+      className={cx(
+        "flex items-center gap-2 border-b border-separator px-4 py-2.5 sm:gap-3 sm:border-0 sm:px-0 sm:py-3.5",
+        className,
+      )}
+    >
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         {business && (
           <>

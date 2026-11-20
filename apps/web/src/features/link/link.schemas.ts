@@ -1,12 +1,8 @@
 import { z } from "zod";
 import { QUESTION_MAX_LENGTH } from "@/components/chat/chat.constants";
+import { VISITOR_TOKEN_MAX_LENGTH } from "@/components/visitor/visitor.constants";
 import { routing } from "@/i18n/routing";
-import {
-  PUBLIC_SLUG_MAX_LENGTH,
-  PUBLIC_SLUG_MIN_LENGTH,
-  PUBLIC_SLUG_PATTERN,
-  VISITOR_TOKEN_MAX_LENGTH,
-} from "./link.constants";
+import { PUBLIC_SLUG_MAX_LENGTH, PUBLIC_SLUG_MIN_LENGTH, PUBLIC_SLUG_PATTERN } from "./link.constants";
 
 // The same rules as the API's LinkQuestionRequest, checked before calling it.
 export const askLinkQuestionSchema = z.object({

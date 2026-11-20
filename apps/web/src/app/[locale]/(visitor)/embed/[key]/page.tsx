@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { VisitorFrame } from "@/components/visitor/VisitorFrame";
 import { WidgetOverview } from "@/features/widget/components/WidgetOverview";
 import { WidgetSkeleton } from "@/features/widget/components/WidgetSkeleton";
 import { siteParam, widgetPageState } from "@/features/widget/widget.helpers";
@@ -38,10 +39,10 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   return (
-    <div className="flex h-dvh flex-col bg-card">
+    <VisitorFrame>
       <Suspense fallback={<WidgetSkeleton />}>
         <WidgetOverview widgetKey={key} locale={localeOf(locale)} searchParams={searchParams} />
       </Suspense>
-    </div>
+    </VisitorFrame>
   );
 }

@@ -238,6 +238,7 @@
       "link": "Enlace",
       "website": "Sitio web",
       "chatOff": "Chat no disponible",
+      "siteOff": "Sitio no permitido",
       "phone": "Teléfono",
       "email": "Correo",
       "external": "Abrir afuera"
@@ -1569,6 +1570,15 @@
       "title": "El chat no está disponible en este momento",
       "detail": "Vuelve a intentarlo más tarde.",
       "detailMidChat": "Vuelve a intentarlo más tarde. Puedes seguir leyendo esta conversación."
+    },
+    "closeChat": "Cerrar el chat",
+    "sessionExpired": {
+      "title": "Tu sesión de chat venció",
+      "detail": "Recarga la página para seguir chateando."
+    },
+    "siteNotAllowed": {
+      "title": "Este chat no está disponible en este sitio",
+      "detail": "Recarga la página para continuar."
     },
     "notFound": {
       "metaTitle": "No encontramos este chat · Askit",

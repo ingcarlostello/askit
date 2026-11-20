@@ -2,7 +2,7 @@ import { VisitorState } from "@/components/visitor/VisitorState";
 import { siteParam, widgetPageState } from "../widget.helpers";
 import { getWidget } from "../widget.service";
 import type { WidgetLocale } from "../widget.types";
-import { WidgetWelcome } from "./WidgetWelcome";
+import { WidgetChat } from "./WidgetChat";
 
 type WidgetOverviewProps = {
   widgetKey: string;
@@ -14,8 +14,8 @@ type WidgetOverviewProps = {
 // A widget's window, read from the API through askit.site's server (ADR 0009),
 // or what it shows instead: not found, not available, or a load error.
 export async function WidgetOverview({ widgetKey, locale, searchParams }: WidgetOverviewProps) {
-  const { site } = await searchParams;
-  const result = await getWidget(widgetKey, locale, siteParam(site));
+  const site = siteParam((await searchParams).site);
+  const result = await getWidget(widgetKey, locale, site);
   if (!result.ok) return <VisitorState state={widgetPageState(result.error.code)} />;
-  return <WidgetWelcome page={result.value} />;
+  return <WidgetChat widgetKey={widgetKey} site={site} page={result.value} />;
 }

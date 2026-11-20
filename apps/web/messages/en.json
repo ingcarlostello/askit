@@ -238,6 +238,7 @@
       "link": "Link",
       "website": "Website",
       "chatOff": "Chat unavailable",
+      "siteOff": "Site not allowed",
       "phone": "Phone",
       "email": "Email",
       "external": "Open elsewhere"
@@ -1569,6 +1570,15 @@
       "title": "Chat isn’t available right now",
       "detail": "Please try again later.",
       "detailMidChat": "Please try again later. You can still read this conversation."
+    },
+    "closeChat": "Close the chat",
+    "sessionExpired": {
+      "title": "Your chat session expired",
+      "detail": "Reload the page to keep chatting."
+    },
+    "siteNotAllowed": {
+      "title": "This chat isn’t available on this site",
+      "detail": "Reload the page to continue."
     },
     "notFound": {
       "metaTitle": "We couldn’t find this chat · Askit",

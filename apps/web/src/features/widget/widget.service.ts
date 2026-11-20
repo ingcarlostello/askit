@@ -1,8 +1,13 @@
 import "server-only";
 import { cache } from "react";
-import { apiGetAsServer, apiGetFileAsServer, type ApiError } from "@/lib/api/client";
+import { ANSWER_TIMEOUT_MS } from "@/components/chat/chat.constants";
+import type { AskError, SpamBlocked } from "@/components/chat/chat.types";
+import { visitorAskResult } from "@/components/visitor/visitor.helpers";
+import type { VisitorAnswer, VisitorRequest } from "@/components/visitor/visitor.types";
+import { apiGetAsServer, apiGetFileAsServer, apiPostAsServer, type ApiError } from "@/lib/api/client";
 import type { Result } from "@/lib/result.types";
 import { WIDGET_LOOKUP_TIMEOUT_MS } from "./widget.constants";
+import type { AskWidgetQuestionInput } from "./widget.schemas";
 import type { WidgetFrame, WidgetLocale, WidgetPage } from "./widget.types";
 
 // The sites a widget's window may show on, for src/proxy.ts (ADR 0009): only
@@ -36,3 +41,25 @@ export const getWidget = cache(
   async (key: string, locale: WidgetLocale, site: string): Promise<Result<WidgetPage, ApiError>> =>
     apiGetAsServer("/visitor/widget/{key}", { params: { key }, query: { locale, site } }),
 );
+
+// A visitor's question from a widget's window (plan, 8.3f2), in the link's
+// order, with the window's embed token: the API checks it against the
+// widget's current sites, and counts a refused one toward nothing. Too many
+// messages in a row pause the chat instead, until the API's time.
+export async function askWidgetQuestion(
+  input: AskWidgetQuestionInput,
+  visitor: VisitorRequest,
+): Promise<Result<VisitorAnswer, AskError> | SpamBlocked> {
+  const result = await apiPostAsServer(
+    "/visitor/widget/{key}/questions",
+    {
+      question: input.question,
+      locale: input.locale,
+      conversation_id: input.conversationId,
+      visitor_token: visitor.visitorToken,
+      embed_token: input.embedToken,
+    },
+    { params: { key: input.key }, clientIp: visitor.clientIp, timeoutMs: ANSWER_TIMEOUT_MS },
+  );
+  return visitorAskResult(result);
+}

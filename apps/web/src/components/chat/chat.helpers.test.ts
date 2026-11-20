@@ -5,6 +5,7 @@ import {
   askErrorWhenActionThrows,
   canRetry,
   chatReducer,
+  closesChat,
   citedFirst,
   EMPTY_CHAT,
   isLowOnQuestions,
@@ -310,8 +311,23 @@ describe("canRetry", () => {
     expect(canRetry(error)).toBe(true);
   });
 
-  it.each(["signedOut", "limitReached", "unavailable"] as const)("doesn't offer it when %s", (error) => {
-    expect(canRetry(error)).toBe(false);
+  it.each(["signedOut", "limitReached", "unavailable", "sessionExpired", "siteNotAllowed"] as const)(
+    "doesn't offer it when %s",
+    (error) => {
+      expect(canRetry(error)).toBe(false);
+    },
+  );
+});
+
+describe("closesChat", () => {
+  // A visitor's chat that stopped answering, or a widget's whose session
+  // expired or whose site left the list (8.3f2).
+  it.each(["unavailable", "sessionExpired", "siteNotAllowed"] as const)("closes the chat for %s", (error) => {
+    expect(closesChat(error)).toBe(true);
+  });
+
+  it.each(["failed", "rateLimited", "spamBlocked", "limitReached"] as const)("keeps it open for %s", (error) => {
+    expect(closesChat(error)).toBe(false);
   });
 });
 

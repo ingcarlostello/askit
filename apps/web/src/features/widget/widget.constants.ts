@@ -7,6 +7,18 @@ export const WIDGET_KEY_PATTERN = /^pk_[0-9a-f]{20}$/;
 // database waking (v112). Past it, the window is refused.
 export const WIDGET_LOOKUP_TIMEOUT_MS = 3_000;
 
+// The same limit as the API's: an embed token is about 120 characters.
+export const EMBED_TOKEN_MAX_LENGTH = 600;
+
+// The messages between a widget's window and its loader (plan, 8.3f2), marked
+// as Askit's, and never with what was asked or answered. The window says it
+// loaded, that the visitor closed it, or that a reply arrived, which the
+// loader marks while the window is closed; the loader, that it opened the
+// window again.
+export const WIDGET_MESSAGE_SOURCE = "askit";
+export const WINDOW_MESSAGES = ["ready", "close", "unread"] as const;
+export const LOADER_MESSAGES = ["open"] as const;
+
 // The logos the API keeps (8.3c): nothing else is served as one.
 export const LOGO_CONTENT_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
 // The API's Cache-Control for a logo at its current version, which never

@@ -5,5 +5,13 @@ import type { components } from "@/lib/api/schema";
 // available, or a page that couldn't load.
 export type VisitorPageState = "notFound" | "unavailable" | "loadError";
 
-// A business's logo, from the API's OpenAPI schema (rules, 7).
+// From the API's OpenAPI schema, never described by hand (rules, 7). The
+// link's page and answer are the widget's too (plan, 8.3d).
+export type VisitorPage = components["schemas"]["LinkOut"];
+export type VisitorAnswer = components["schemas"]["LinkAnswerOut"];
 export type VisitorLogo = components["schemas"]["LogoOut"];
+export type ContactChannel = components["schemas"]["ContactChannelOut"];
+
+// Who asks, as askit.site's server tells the API (ADR 0008): the visitor's IP
+// for its limits, and the API's token for this visitor, if there's one.
+export type VisitorRequest = { clientIp: string | undefined; visitorToken: string | null };
