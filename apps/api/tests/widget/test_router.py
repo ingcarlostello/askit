@@ -45,6 +45,7 @@ async def test_starts_without_an_address_and_with_the_widget_on_in_lime_on_the_r
     body = response.json()
     assert re.fullmatch(PUBLIC_KEY_PATTERN, body.pop("public_key"))
     assert body == {
+        "logo_version": None,
         "has_name": False,
         "is_demo": False,
         "link": {"address": None, "enabled": False},

@@ -28,6 +28,11 @@ async def find_by_public_slug(session: AsyncSession, public_slug: str) -> Busine
     return (await session.execute(statement)).scalar_one_or_none()
 
 
+async def find_by_public_key(session: AsyncSession, public_key: str) -> Business | None:
+    statement = select(Business).where(Business.public_key == public_key)
+    return (await session.execute(statement)).scalar_one_or_none()
+
+
 async def list_demo_businesses(session: AsyncSession) -> list[Business]:
     statement = select(Business).where(Business.demo_slug.is_not(None)).order_by(Business.demo_slug)
     return list((await session.execute(statement)).scalars())

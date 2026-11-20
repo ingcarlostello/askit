@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done) and v109 (8.3b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done) and v110 (8.3c done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v109
-> **Last updated:** 2026-11-19
+> **Version:** v110
+> **Last updated:** 2026-11-20
 
 ---
 
@@ -1193,10 +1193,10 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3a1** ✅ | API: migration 0011 and its models. `businesses.public_key`; Row-Level Security on `businesses`, so an owner sets their link's address once; the widget's settings in `channel_settings`; `widget_logos`; and the `widget` channel. Split from 8.3a, which passed the cap (v108) |
 | **8.3a2** ✅ | API + web: `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header; `WIDGET_LOCAL_ORIGINS`, development only, also allows local ones. Conversations' widget channel on the web, with `schema.d.ts` |
 | **8.3b** ✅ | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. 8.2's tests pass unchanged. The widget's spec, with `widget:unknown`, comes in 8.3d (v109) |
-| **8.3c** | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and a public `GET /logos/{public_key}?v=`, at 120 a minute per IP and cached a year at the current version |
+| **8.3c** ✅ | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and `GET /logos/{public_key}?v=` for askit.site's server (the internal secret and the visitor's IP, v110), at 120 a minute per IP and cached a year at the current version |
 | **8.3d** | API: the widget's channel spec: found by its key, an unknown key counted as `widget:unknown`. The embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
 | **8.3e** | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the business up, with a short timeout measured in the spike (at most 8 s). On `/embed` it sets the business's own `frame-ancestors`, fails closed, and answers 403 to a top-level visit or a host off the list. On `/c`, an unknown address gets a real 404; if the lookup fails, 8.2's page answers as before. The embed page's shell, `noindex` |
-| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color |
+| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color. `askit.site/logos/<key>?v=` serves the logo from the API, cached by Vercel's CDN at its version (v110) |
 | **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
 | **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
 | **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
@@ -3612,6 +3612,35 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy and pytest against Docker (693 passed). The web didn't change.
 
   Next: 8.3c (the widget's logo). Follow-up: copy v100–v109 to the Spanish plan.
+
+- **2026-11-20 (v110)** — Sub-phase 8.3c done, on the branch `feat/8.3-widget`: the logo of the widget and the link.
+  - **`PUT /widget/logo`** takes the file as multipart, like the documents.
+    - It must be a PNG, JPEG or WebP by its extension and by its first bytes (rules 16). Anything else gets 422 `UNSUPPORTED_LOGO_FORMAT`, including SVG, GIF and a renamed file.
+    - Over 256 KB gets 422 `LOGO_TOO_LARGE` with the limit; only one byte past it is read.
+    - **A JPEG loses its metadata, with nothing re-encoded** (`widget/images.py`, by its segments):
+      - out: EXIF and XMP (APP1), IPTC (APP13), comments, every other application segment, and anything after the image's end;
+      - kept: JFIF, the ICC color profile and Adobe's color transform;
+      - one whose segments don't add up gets 422 `LOGO_UNREADABLE`.
+      - EXIF's orientation goes too, so a photo turned only by that tag shows unturned. A logo is rarely one.
+    - The version is the image's SHA-256. Refused for a demo business and before the business has a name, like the section's other changes.
+  - **`DELETE /widget/logo`** removes it, and nothing changes when there's none. `GET /widget` gains `logo_version`.
+  - **`GET /logos/{public_key}?v=`:**
+    - **Decided at the kick-off:** askit.site's server calls it, with the internal secret and the visitor's IP, as on the link. The plan said "public" without saying who calls it. This way rules 8 and ADR 0008 stand, the IP comes from our server, and visitors' IPs stay out of Railway's logs. The release check already tests `/logos` on askit.site, and 8.3f adds the route that serves it there.
+    - 120 a minute per IP (429 `RATE_LIMITED`), checked before any lookup.
+    - At the current version: `Cache-Control: public, max-age=31536000, immutable`. At any other version, or none, the current logo with `no-cache`, so no cache keeps a version under the wrong address.
+    - An unknown key, or a business without a logo, gets 404 `LOGO_NOT_FOUND`; a malformed key gets 422.
+  - **For 8.3f:** Vercel's CDN caches by `s-maxage` or `CDN-Cache-Control`, not by `max-age` alone (to confirm then), so the web route adds one at the current version.
+  - **Tests:**
+    - 17 for the formats and the JPEG segments;
+    - 18 for the endpoints: each format, the metadata, the versions and their caching, the refusals, removing, one key per business, the secret and the rate limit;
+    - 4 for Row-Level Security on `widget_logos`, which 8.3a1 didn't have.
+  - **Size:** about 415 changed lines outside tests. `schema.d.ts` regenerated.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest against Docker (732 passed); the test container had stopped and was started again.
+    - Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice).
+  - **Still open, for Carlos:** the key's length (v109).
+
+  Next: 8.3d (the widget's channel spec, the embed token and the widget's visitor endpoints; ADR 0009). Follow-up: copy v100–v110 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

@@ -73,6 +73,9 @@ class WidgetAndLinkOut(BaseModel):
 
     # The snippet's data-key. It never changes.
     public_key: str
+    # The logo's address is /logos/<public_key>?v=<logo_version>; null without
+    # a logo.
+    logo_version: str | None
     # Nothing is published before the business has a name.
     has_name: bool
     # A demo business has neither a link nor a widget.

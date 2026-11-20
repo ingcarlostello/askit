@@ -32,6 +32,11 @@ class BusinessService:
         """The business whose link has that address, whether it answers or not."""
         return await repository.find_by_public_slug(self._session, public_slug)
 
+    async def find_by_widget_key(self, public_key: str) -> Business | None:
+        """The business whose widget's snippet has that key, whether it answers
+        or not."""
+        return await repository.find_by_public_key(self._session, public_key)
+
     async def list_demo(self) -> list[Business]:
         return await repository.list_demo_businesses(self._session)
 

@@ -32,3 +32,33 @@ class LinkAddressRequiredError(AppError):
 
     code = "LINK_ADDRESS_REQUIRED"
     status_code = 409
+
+
+class UnsupportedLogoFormatError(AppError):
+    """A logo that isn't a PNG, JPEG or WebP, by its extension or by its real
+    content."""
+
+    code = "UNSUPPORTED_LOGO_FORMAT"
+    status_code = 422
+
+
+class LogoTooLargeError(AppError):
+    code = "LOGO_TOO_LARGE"
+    status_code = 422
+
+    def __init__(self, limit_bytes: int) -> None:
+        super().__init__({"limit_bytes": limit_bytes})
+
+
+class LogoUnreadableError(AppError):
+    """A JPEG whose segments don't add up to a picture: damaged or cut."""
+
+    code = "LOGO_UNREADABLE"
+    status_code = 422
+
+
+class LogoNotFoundError(AppError):
+    """No business has that key, or it has no logo."""
+
+    code = "LOGO_NOT_FOUND"
+    status_code = 404
