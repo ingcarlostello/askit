@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done) and v110 (8.3c done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done) and v111 (8.3d done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v110
+> **Version:** v111
 > **Last updated:** 2026-11-20
 
 ---
@@ -884,7 +884,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - **Who is who:**
   - **The owner:** the Clerk id from the verified session token, as today. From 8.4 the token also carries the email.
   - **The link:** named by `businesses.public_slug` (8.2). It has 3–40 characters (`a-z`, `0-9` and single hyphens). It is never a demo's slug, and never a reserved word, except for Askit's own business through the script. A demo business never gets a link or a widget.
-  - **The widget:** named by `businesses.public_key` (8.3), `pk_` plus 32 hex characters. It isn't secret: the allowed domains and the limits do the protecting.
+  - **The widget:** named by `businesses.public_key` (8.3), `pk_` plus 20 hex characters (v111). It isn't secret: the allowed domains and the limits do the protecting.
   - **The visitor:** a token the API signs (`VISITOR_TOKEN_SECRET`). It travels in a partitioned `__Host-askit_vid` cookie and comes back with each answer. It's only a spam key held in memory: never stored, never logged (8.2).
   - **The widget's embed token:** the API also signs one on each widget load, with the business's key and the host site's origin (8.3).
   - **Comp accounts:** `DASHBOARD_OWNER_IDS` keeps Carlos's two accounts. From 8.4 it means "dashboard without a subscription", with the calendar-month limit.
@@ -1194,7 +1194,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3a2** ✅ | API + web: `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header; `WIDGET_LOCAL_ORIGINS`, development only, also allows local ones. Conversations' widget channel on the web, with `schema.d.ts` |
 | **8.3b** ✅ | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. 8.2's tests pass unchanged. The widget's spec, with `widget:unknown`, comes in 8.3d (v109) |
 | **8.3c** ✅ | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and `GET /logos/{public_key}?v=` for askit.site's server (the internal secret and the visitor's IP, v110), at 120 a minute per IP and cached a year at the current version |
-| **8.3d** | API: the widget's channel spec: found by its key, an unknown key counted as `widget:unknown`. The embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
+| **8.3d** ✅ | API: the widget's channel spec: found by its key, an unknown key counted as `widget:unknown`. The embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
 | **8.3e** | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the business up, with a short timeout measured in the spike (at most 8 s). On `/embed` it sets the business's own `frame-ancestors`, fails closed, and answers 403 to a top-level visit or a host off the list. On `/c`, an unknown address gets a real 404; if the lookup fails, 8.2's page answers as before. The embed page's shell, `noindex` |
 | **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color. `askit.site/logos/<key>?v=` serves the logo from the API, cached by Vercel's CDN at its version (v110) |
 | **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
@@ -3641,6 +3641,38 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Still open, for Carlos:** the key's length (v109).
 
   Next: 8.3d (the widget's channel spec, the embed token and the widget's visitor endpoints; ADR 0009). Follow-up: copy v100–v110 to the Spanish plan.
+
+- **2026-11-20 (v111)** — Sub-phase 8.3d done, on the branch `feat/8.3-widget`: the widget's visitor path. **The API side of 8.3 is complete.**
+  - **Decided by Carlos:** the widget's key keeps its 20 hexadecimal characters (v109); "Who is who" now says so.
+  - **The embed token** (`visitor/tokens.py`):
+    - `e1.<key>.<site, base64url>.<issued at>.<HMAC-SHA256>`, signed with `VISITOR_TOKEN_SECRET` and valid 12 hours;
+    - each kind of token starts with its own version, which the signature covers, so a visitor token is never read as an embed token, nor the reverse.
+  - **The widget's channel spec** (`widget_spec`):
+    - found by its key (`BusinessService.find_by_widget_key`, from 8.3c);
+    - unknown keys counted together under `widget:unknown`, 404 `WIDGET_NOT_FOUND`;
+    - stored in the `widget` channel;
+    - open while it's on and has sites. With a site, only while that site is on the list (`SITE_NOT_ALLOWED`); a site the token couldn't vouch for gets `EMBED_TOKEN_EXPIRED`.
+  - **The spec changes from 8.3b:** each request builds its own (`link_spec(slug)`, `widget_spec(key, site)`), with the business as the visitor named it, since the widget's open check depends on the request's site. `is_on` becomes `check_open`, which can raise a reason of the channel's own.
+  - **The endpoints,** under `/visitor/widget`, internal secret only:
+    - **`GET /{key}/frame`:** the bubble's name (for its label, «Abrir el chat con …»), color and corner, and the sites. It answers only while the widget answers: on, with sites, named, owner on the list and questions left this month. Otherwise 403 `CHAT_NOT_AVAILABLE`, the same for every reason, so the loader draws no bubble and a stranger can't tell a used month from a closed widget (a decision of this kick-off).
+    - **`GET /{key}?locale=&site=`:** the window's page (the link's fields) and an embed token for that site; a site off the list gets 403 `SITE_NOT_ALLOWED`.
+    - **`POST /{key}/questions`:** the link's order, with the embed token checked where the path checks that the channel answers. A token that isn't valid for this widget (altered, expired, another widget's, a visitor token) gets 403 `EMBED_TOKEN_EXPIRED`; a site removed meanwhile gets 403 `SITE_NOT_ALLOWED`. Neither counts toward the month, and the spam guard still sees them first.
+  - **The link's page** (`GET /visitor/link/{slug}`) gains `logo` (the key and the version for `askit.site/logos/…`) and `color`, as the widget's does.
+  - **Docs:**
+    - ADR 0009, the widget: the key, the sites, the two barriers, the frame and the alternatives;
+    - rules 8 (the widget on the visitor path, and the logos) and 16 (the sites checked by `frame-ancestors` and the embed token, not by Origin/Referer).
+  - **Tests:** 29 new:
+    - 9 for the embed token;
+    - 19 for the widget's endpoints: the frame, every closed case, the page and its token, a site off the list, an answer in the widget channel, five bad tokens, a removed site, unknown keys and the spam guard, a link chat continued from the widget, and the secret;
+    - 1 for the link's logo and color.
+
+    8.2's page test now expects the two new fields.
+  - **Size:** about 380 changed lines outside tests, plus the ADR and the rules. `schema.d.ts` regenerated.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest against Docker (761 passed).
+    - Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice).
+
+  Next: the Vercel spike (Carlos pushes a throwaway branch for a preview; it measures the proxy's lookup for 8.3e's timeout), then 8.3e. Follow-up: copy v100–v111 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

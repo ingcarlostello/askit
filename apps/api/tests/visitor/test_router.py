@@ -124,12 +124,32 @@ async def test_the_page_shows_its_business_in_the_pages_language(client: AsyncCl
         "greeting": "¡Hola! Pregúntame por la carta.",
         "suggested_questions": ["¿Abren los domingos?"],
         "contact": {"kind": "whatsapp", "value": "+57 300 000 0000"},
+        "logo": None,
+        "color": "#c7f33c",
     }
     # Without an English greeting, the Spanish one shows (plan, 5.6).
     assert (english.json()["greeting"], english.json()["suggested_questions"]) == (
         "¡Hola! Pregúntame por la carta.",
         ["Do you open on Sundays?"],
     )
+
+
+async def test_the_page_shows_the_business_logo_and_color(
+    client: AsyncClient, esquina: UUID, db_engine: AsyncEngine
+) -> None:
+    await run(db_engine, "UPDATE channel_settings SET widget_color = '#9a3412'")
+    await run(
+        db_engine,
+        "INSERT INTO widget_logos (business_id, content_type, image, digest)"
+        " VALUES (:id, 'image/png', '\\x89504e47'::bytea, :digest)",
+        id=esquina,
+        digest="d" * 64,
+    )
+    [(key,)] = await rows(db_engine, "SELECT public_key FROM businesses")
+
+    body = (await page(client)).json()
+
+    assert (body["logo"], body["color"]) == ({"public_key": key, "version": "d" * 64}, "#9a3412")
 
 
 async def test_the_page_shows_askits_stored_questions_and_never_writes_them(

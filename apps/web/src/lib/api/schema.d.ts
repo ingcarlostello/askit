@@ -484,8 +484,8 @@ export interface paths {
         /**
          * Get Link
          * @description A link's page before any question (design 2e): the business's name,
-         *     greeting, suggested questions and channel, in the page's language. Never
-         *     asks the model: only questions already written show.
+         *     greeting, suggested questions and channel, in the page's language, and its
+         *     logo and color. Never asks the model: only questions already written show.
          */
         get: operations["get_link_visitor_link__slug__get"];
         put?: never;
@@ -514,6 +514,77 @@ export interface paths {
          *     data: the visitor token comes back to keep, and is never stored.
          */
         post: operations["ask_link_question_visitor_link__slug__questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}/frame": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget Frame
+         * @description What askit.site needs around a widget's window (plan, 8.3d): the bubble's
+         *     name, color and corner, and the sites the window may show on. Only while
+         *     the widget answers: on, with sites, a name, its owner on the list and
+         *     questions left this month; CHAT_NOT_AVAILABLE otherwise, the same for every
+         *     reason.
+         */
+        get: operations["get_widget_frame_visitor_widget__key__frame_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget
+         * @description The widget's window before any question (design 2f), on `site`, the
+         *     origin of the page that hosts it: the link's page, and an embed token tied
+         *     to this widget and that site, valid 12 hours. A site off the list gets
+         *     SITE_NOT_ALLOWED.
+         */
+        get: operations["get_widget_visitor_widget__key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Widget Question
+         * @description A visitor's question from a widget's window, in the link's order. Its
+         *     embed token is checked with the channel: EMBED_TOKEN_EXPIRED when it isn't
+         *     valid for this widget, SITE_NOT_ALLOWED when its site left the list.
+         *     Neither counts toward the month. Stored in the widget channel, with no
+         *     visitor data and not the site.
+         */
+        post: operations["ask_widget_question_visitor_widget__key__questions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -913,8 +984,9 @@ export interface components {
         };
         /**
          * LinkOut
-         * @description What a link's page shows before any question (design 2e), in the page's
-         *     language, or in the other one when the owner wrote only that (plan, 5.6).
+         * @description What a channel's page shows before any question (designs 2e and 2f), in
+         *     the page's language, or in the other one when the owner wrote only that
+         *     (plan, 5.6).
          */
         LinkOut: {
             /** Name */
@@ -924,6 +996,9 @@ export interface components {
             /** Suggested Questions */
             suggested_questions: string[];
             contact: components["schemas"]["ContactChannelOut"] | null;
+            logo: components["schemas"]["LogoOut"] | null;
+            /** Color */
+            color: string;
         };
         /** LinkQuestionRequest */
         LinkQuestionRequest: {
@@ -954,6 +1029,16 @@ export interface components {
         };
         /** @enum {string} */
         Locale: "en" | "es";
+        /**
+         * LogoOut
+         * @description askit.site serves it at /logos/<public_key>?v=<version> (plan, 8.3c).
+         */
+        LogoOut: {
+            /** Public Key */
+            public_key: string;
+            /** Version */
+            version: string;
+        };
         /** MessageOut */
         MessageOut: {
             /**
@@ -1166,8 +1251,59 @@ export interface components {
             widget: components["schemas"]["WidgetSettingsOut"];
         };
         WidgetColor: string;
+        /**
+         * WidgetFrameOut
+         * @description What askit.site needs around a widget's window (plan, 8.3d): the bubble's
+         *     name, color and corner for the loader, and the sites the window may show
+         *     on, for the embed page's frame-ancestors.
+         */
+        WidgetFrameOut: {
+            /** Name */
+            name: string;
+            /** Color */
+            color: string;
+            position: components["schemas"]["WidgetPosition"];
+            /** Allowed Origins */
+            allowed_origins: string[];
+        };
+        /**
+         * WidgetPageOut
+         * @description The widget's window: its page, and the embed token every question
+         *     carries, tied to this widget and the site that hosts it (plan, 8.3d).
+         */
+        WidgetPageOut: {
+            /** Name */
+            name: string;
+            /** Greeting */
+            greeting: string | null;
+            /** Suggested Questions */
+            suggested_questions: string[];
+            contact: components["schemas"]["ContactChannelOut"] | null;
+            logo: components["schemas"]["LogoOut"] | null;
+            /** Color */
+            color: string;
+            /** Embed Token */
+            embed_token: string;
+            /**
+             * Embed Token Expires At
+             * Format: date-time
+             */
+            embed_token_expires_at: string;
+        };
         /** @enum {string} */
         WidgetPosition: "left" | "right";
+        /** WidgetQuestionRequest */
+        WidgetQuestionRequest: {
+            /** Question */
+            question: string;
+            locale: components["schemas"]["Locale"];
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Visitor Token */
+            visitor_token?: string | null;
+            /** Embed Token */
+            embed_token: string;
+        };
         /**
          * WidgetSettingsIn
          * @description Everything the widget's form saves at once.
@@ -2552,6 +2688,203 @@ export interface operations {
                 };
             };
             /** @description LINK_NOT_FOUND, CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SPAM_BLOCKED, RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_widget_frame_visitor_widget__key__frame_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetFrameOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_widget_visitor_widget__key__get: {
+        parameters: {
+            query: {
+                locale: components["schemas"]["Locale"];
+                site: string;
+            };
+            header?: {
+                "x-internal-secret"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetPageOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE, SITE_NOT_ALLOWED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_widget_question_visitor_widget__key__questions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WidgetQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkAnswerOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE, SITE_NOT_ALLOWED, EMBED_TOKEN_EXPIRED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND, CONVERSATION_NOT_FOUND */
             404: {
                 headers: {
                     [name: string]: unknown;

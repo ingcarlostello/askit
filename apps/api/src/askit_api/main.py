@@ -39,6 +39,7 @@ from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
 from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
 from askit_api.visitor.router import router as visitor_router
+from askit_api.visitor.router import widget_router as visitor_widget_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
 from askit_api.widget.constants import LOGO_IP_WINDOW, LOGO_REQUESTS_PER_IP
@@ -155,6 +156,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(logos_router)
     app.include_router(demo_router)
     app.include_router(visitor_router)
+    app.include_router(visitor_widget_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for

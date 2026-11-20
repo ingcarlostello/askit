@@ -1,6 +1,7 @@
-"""The visitors' path (plan, 8.2 and 8.3; ADR 0008): a customer channel's page
-and its questions, which only askit.site's server asks for. Each channel brings
-its spec (visitor.channel_specs); the order of the checks is the same for all."""
+"""The visitors' path (plan, 8.2 and 8.3; ADRs 0008 and 0009): a customer
+channel's page and its questions, which only askit.site's server asks for.
+Each request brings its channel's spec (visitor.channel_specs); the order of
+the checks is the same for all."""
 
 import asyncio
 import logging
@@ -8,12 +9,15 @@ import math
 from dataclasses import dataclass
 from datetime import datetime
 
+from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.assistant.schemas import AssistantOut
 from askit_api.assistant.service import AssistantService
 from askit_api.businesses.models import Business
 from askit_api.businesses.service import BusinessService
+from askit_api.channels import repository as channels_repository
+from askit_api.channels.constants import DEFAULT_WIDGET_COLOR, WidgetPosition
 from askit_api.chat.answering import AnswerService
 from askit_api.chat.service import new_message
 from askit_api.conversations.helpers import refusal_kind
@@ -30,17 +34,30 @@ from askit_api.limits.exceptions import SpamBlockedError
 from askit_api.limits.helpers import utc_month
 from askit_api.limits.spam import SpamGuard, SpamMessage
 from askit_api.suggestions.service import SuggestionsService
-from askit_api.visitor.channel_specs import ChannelSpec
+from askit_api.visitor.channel_specs import ChannelSpec, WidgetSite, widget_spec
 from askit_api.visitor.exceptions import ChatNotAvailableError
-from askit_api.visitor.schemas import LinkAnswerOut, LinkOut, LinkQuestionRequest
+from askit_api.visitor.schemas import (
+    LinkAnswerOut,
+    LinkOut,
+    LinkQuestionRequest,
+    LogoOut,
+    WidgetFrameOut,
+    WidgetPageOut,
+    WidgetQuestionRequest,
+)
 from askit_api.visitor.tokens import (
     VisitorToken,
     new_visitor_id,
+    read_embed_token,
     read_visitor_token,
+    sign_embed_token,
     sign_visitor_token,
 )
+from askit_api.widget import repository as widget_repository
 
 logger = logging.getLogger(__name__)
+
+WIDGET_POSITION: TypeAdapter[WidgetPosition] = TypeAdapter(WidgetPosition)
 
 
 @dataclass(frozen=True)
@@ -50,13 +67,12 @@ class VisitorRules:
     monthly_limit: int
     # Until 8.4 brings subscriptions, only these accounts' channels answer.
     owner_ids: frozenset[str]
+    # Signs the visitor tokens and the embed tokens (visitor.tokens).
     token_secret: bytes
 
 
 class VisitorService:
-    """One customer channel's visitors, by the spec it's built with. Each
-    method takes the business as the visitor named it: the link's address,
-    or the widget's key."""
+    """The visitors of the link and the widget."""
 
     def __init__(
         self,
@@ -64,7 +80,6 @@ class VisitorService:
         answers: AnswerService,
         conversations: ConversationsService,
         *,
-        spec: ChannelSpec,
         assistant: AssistantService,
         suggestions: SuggestionsService,
         spam_guard: SpamGuard,
@@ -74,64 +89,107 @@ class VisitorService:
         self._session = session
         self._answers = answers
         self._conversations = conversations
-        self._spec = spec
         self._assistant = assistant
         self._suggestions = suggestions
         self._spam_guard = spam_guard
         self._rate_limiter = rate_limiter
         self._rules = rules
 
-    async def page(self, public_id: str, locale: Locale, now: datetime) -> LinkOut:
-        """Raises the spec's not-found error and ChatNotAvailableError, the
-        second one also when the month's questions are used."""
-        business = await self._spec.find(BusinessService(self._session), public_id)
-        if business is None:
-            raise self._spec.not_found()
-        await bind_business(self._session, business.id)
-        name = await self._open_name(business)
-        month = utc_month(now)
-        used = await limits_repository.count_monthly_questions(self._session, business.id, month)
-        if used >= self._rules.monthly_limit:
-            raise ChatNotAvailableError()
+    async def page(self, spec: ChannelSpec, locale: Locale, now: datetime) -> LinkOut:
+        """Raises the spec's not-found error and refusals, and
+        ChatNotAvailableError, also when the month's questions are used."""
+        business, name = await self._open_business(spec, now)
         assistant = await self._assistant.get(business.id)
         own = assistant.suggested_questions
         questions = own if own is not None else await self._suggestions.stored(business.id)
+        settings = await channels_repository.find_settings(self._session, business.id)
+        logo_version = await widget_repository.find_logo_version(self._session, business.id)
         return LinkOut(
             name=name,
             greeting=_greeting(assistant, locale),
             suggested_questions=[question.text(locale) for question in questions],
             contact=assistant.contact,
+            logo=(
+                None
+                if logo_version is None
+                else LogoOut(public_key=business.public_key, version=logo_version)
+            ),
+            color=DEFAULT_WIDGET_COLOR if settings is None else settings.widget_color,
         )
 
+    async def widget_frame(self, public_key: str, now: datetime) -> WidgetFrameOut:
+        """What the loader and the embed page need around the window, while the
+        widget answers (plan, 8.3d). Raises WidgetNotFoundError and
+        ChatNotAvailableError."""
+        business, name = await self._open_business(widget_spec(public_key), now)
+        settings = await channels_repository.find_settings(self._session, business.id)
+        if settings is None:
+            # An open widget always has its settings.
+            raise ChatNotAvailableError()
+        return WidgetFrameOut(
+            name=name,
+            color=settings.widget_color,
+            position=WIDGET_POSITION.validate_python(settings.widget_position),
+            allowed_origins=settings.allowed_origins,
+        )
+
+    async def widget_page(
+        self, public_key: str, site: str, locale: Locale, now: datetime
+    ) -> WidgetPageOut:
+        """The window's page on `site`, with an embed token for it. Raises
+        WidgetNotFoundError, ChatNotAvailableError and SiteNotAllowedError."""
+        page = await self.page(widget_spec(public_key, WidgetSite(site)), locale, now)
+        token = sign_embed_token(public_key, site, now, self._rules.token_secret)
+        return WidgetPageOut(
+            **page.model_dump(),
+            embed_token=token.value,
+            embed_token_expires_at=token.expires_at,
+        )
+
+    async def ask_widget(
+        self, public_key: str, client_ip: str | None, request: WidgetQuestionRequest, now: datetime
+    ) -> LinkAnswerOut:
+        """A question from a widget's window. Its embed token must be one the
+        API signed for this widget in the last 12 hours, and its site still on
+        the list; both are checked where the path checks that the channel
+        answers, so a refused question isn't counted (EMBED_TOKEN_EXPIRED,
+        SITE_NOT_ALLOWED)."""
+        embed = read_embed_token(request.embed_token, self._rules.token_secret, now)
+        site = WidgetSite(
+            embed.site if embed is not None and embed.public_key == public_key else None
+        )
+        return await self.ask(widget_spec(public_key, site), client_ip, request, now)
+
     async def ask(
-        self, public_id: str, client_ip: str | None, request: LinkQuestionRequest, now: datetime
+        self, spec: ChannelSpec, client_ip: str | None, request: LinkQuestionRequest, now: datetime
     ) -> LinkAnswerOut:
         """Before the model, in the order of the visitors' path (plan, Phase 8):
         the business, the spam guard, the per-IP backup, whether the channel
         answers, then the month's limit; the answer then applies the similarity
-        threshold. Raises SpamBlockedError, the spec's not-found error,
-        RateLimitedError, ChatNotAvailableError and ConversationNotFoundError.
-        Any other failure once the question is counted gives it back, to the
-        month and to the spam guard, before it's raised."""
+        threshold. Raises SpamBlockedError, the spec's not-found error and
+        refusals, RateLimitedError, ChatNotAvailableError and
+        ConversationNotFoundError. Any other failure once the question is
+        counted gives it back, to the month and to the spam guard, before it's
+        raised."""
         token = self._token(request.visitor_token, now)
-        business = await self._spec.find(BusinessService(self._session), public_id)
+        business = await spec.find(BusinessService(self._session), spec.public_id)
         message = SpamMessage(
-            scope=self._spec.unknown_scope if business is None else str(business.id),
+            scope=spec.unknown_scope if business is None else str(business.id),
             visitor=token.visitor_id,
             ip=client_ip,
             question=request.question,
         )
         self._check_spam(message, now)
         if business is None:
-            raise self._spec.not_found()
+            raise spec.not_found()
         decision = self._rate_limiter.hit(f"{business.id}:{client_ip or UNKNOWN_CLIENT}", now)
         if not decision.is_allowed:
             raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
         await bind_business(self._session, business.id)
-        await self._open_name(business)
+        await self._open_name(spec, business)
         if request.conversation_id is not None:
             await self._conversations.check_conversation(
-                business.id, request.conversation_id, self._spec.channel
+                business.id, request.conversation_id, spec.channel
             )
 
         month = utc_month(now)
@@ -142,7 +200,7 @@ class VisitorService:
             )
             is None
         ):
-            logger.info("%s_month_used business_id=%s", self._spec.channel, business.id)
+            logger.info("%s_month_used business_id=%s", spec.channel, business.id)
             raise ChatNotAvailableError()
         # Committed before the answer, so a question asked at the same time
         # already counts this one.
@@ -155,7 +213,7 @@ class VisitorService:
                 business.id,
                 request.conversation_id,
                 new_message(request.question, answer, None),
-                self._spec.channel,
+                spec.channel,
             )
         except Exception:
             # As in the demo: the time cap can leave the connection unusable,
@@ -167,7 +225,7 @@ class VisitorService:
             raise
         logger.info(
             "%s_answered message_id=%s total_ms=%s",
-            self._spec.channel,
+            spec.channel,
             recorded.message_id,
             answer.timings.total_ms,
         )
@@ -185,16 +243,28 @@ class VisitorService:
             visitor_token_expires_at=token.expires_at,
         )
 
-    async def _open_name(self, business: Business) -> str:
-        """The business's name, if the channel answers now (plan, 8.2c): it's
-        on, the business has a name, and its owner is on the owner list until
-        8.4. Raises ChatNotAvailableError otherwise."""
-        name = await self._assistant.business_name(business.id)
-        is_open = business.owner_user_id in self._rules.owner_ids and (
-            await self._spec.is_on(self._session, business.id)
-        )
-        if name is None or not is_open:
+    async def _open_business(self, spec: ChannelSpec, now: datetime) -> tuple[Business, str]:
+        """The business and its name, bound to the session, if its channel
+        answers now and its month has questions left."""
+        business = await spec.find(BusinessService(self._session), spec.public_id)
+        if business is None:
+            raise spec.not_found()
+        await bind_business(self._session, business.id)
+        name = await self._open_name(spec, business)
+        month = utc_month(now)
+        used = await limits_repository.count_monthly_questions(self._session, business.id, month)
+        if used >= self._rules.monthly_limit:
             raise ChatNotAvailableError()
+        return business, name
+
+    async def _open_name(self, spec: ChannelSpec, business: Business) -> str:
+        """The business's name, if the channel answers now (plan, 8.2c): the
+        business has a name, its owner is on the owner list until 8.4, and the
+        spec finds the channel open."""
+        name = await self._assistant.business_name(business.id)
+        if name is None or business.owner_user_id not in self._rules.owner_ids:
+            raise ChatNotAvailableError()
+        await spec.check_open(self._session, business.id)
         return name
 
     def _token(self, value: str | None, now: datetime) -> VisitorToken:

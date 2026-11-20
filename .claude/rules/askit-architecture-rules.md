@@ -343,8 +343,9 @@ class DocumentOut(BaseModel):
 - **Always** check, inside the service, that the business belongs to that user before reading or changing anything. Never trust a `user_id` or `business_id` sent by the client as proof of ownership.
   - The one exception is a **demo business** (plan, Phase 7): anyone signed in may ask it, because the owner role marked it so (`businesses.demo_slug`, set only by `scripts/set_demo_business.py`). The demo finds it by that slug, never by an id, so a business that isn't marked can't be reached; it only asks, never reads or changes the business's data, and binds the business for Row-Level Security like any other request.
   - **Until the Pro subscription (plan, Phase 8), the dashboard is only for the owners in `DASHBOARD_OWNER_IDS`** (plan, 7g). Every dashboard endpoint goes through `get_dashboard_owner`, before `get_current_business` creates or finds a business. Anyone else signed in gets 403 `DASHBOARD_NOT_AVAILABLE` and no business; the demo stays open to them.
-- **Always** let visitors of the public link and the widget reach the API only through askit.site's server, which calls `/visitor/…` with `INTERNAL_API_SECRET` and the visitor's IP; never with a Clerk token, never from a browser ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)). The widget adds its public key and allowed domains (section 16, 8.3).
+- **Always** let visitors of the public link and the widget reach the API only through askit.site's server, which calls `/visitor/…` with `INTERNAL_API_SECRET` and the visitor's IP; never with a Clerk token, never from a browser ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)). The logos come the same way, from `/logos/…` (8.3c).
   - The link is found by its address (`businesses.public_slug`), never by an id, and answers only while it's on, its business has a name and, until 8.4, its owner is in `DASHBOARD_OWNER_IDS`. Otherwise, and when the month's questions are used, it answers 403 `CHAT_NOT_AVAILABLE`, the same for every reason and without the business's channel.
+  - The widget is found by its key (`businesses.public_key`) and answers on the same terms, plus at least one allowed site. Every question carries its window's embed token, checked against the current sites ([ADR 0009](../../docs/adr/0009-the-widget.md)): 403 `EMBED_TOKEN_EXPIRED` or `SITE_NOT_ALLOWED`, neither counted.
 - **Always** verify the signature of every webhook (Polar with `POLAR_WEBHOOK_SECRET`, Clerk if used) before parsing it, and process each event **idempotently** by its event id.
 - **Never** call the database from a router. Routers call services; services call repositories.
 - **Never** import an external SDK (OpenAI-compatible client for DeepSeek, Voyage, the S3 client for R2, Resend, Polar, Sentry) outside its own module (`llm/`, `embeddings/`, `storage/`, `email/`, `billing/`, `core/`). The rest of the code depends on the abstraction.
@@ -512,7 +513,11 @@ class StorageLimitReachedError(AppError):
 ### Widget and public link
 
 - The script carries only the business's **public key**, never a secret.
-- **Always** enforce allowed domains twice: CSP `frame-ancestors` on the embed page and an Origin/Referer check in the API, so nobody can spend another business's quota.
+- **Always** enforce allowed sites twice, so nobody can spend another business's quota ([ADR 0009](../../docs/adr/0009-the-widget.md)):
+  - in the browser, the embed page's CSP `frame-ancestors`, set by askit.site's proxy from the business's list;
+  - in the API, the embed token the window gets for its site, checked against the current list on every question.
+
+  An Origin/Referer check can't work from inside the iframe, where both name askit.site.
 - **Always** apply the spam rules (plan 10.3) before any retrieval or LLM call, combining signed visitor id, Clerk id (demo) and IP; IP alone has a higher threshold. The spam guard keeps its state in the API's memory, each business on its own, with questions only as keyed fingerprints ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 
 ### Personal data and logs
