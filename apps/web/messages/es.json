@@ -241,7 +241,10 @@
       "siteOff": "Sitio no permitido",
       "phone": "Teléfono",
       "email": "Correo",
-      "external": "Abrir afuera"
+      "external": "Abrir afuera",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "info": "Información"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1508,6 +1511,63 @@
       "saved": "Cambios guardados.",
       "failed": "No pudimos guardar tus cambios. Inténtalo de nuevo en un momento.",
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión."
+    }
+  },
+  "widgetLink": {
+    "metaTitle": "Widget y enlace · Askit",
+    "title": "Widget y enlace",
+    "loading": "Cargando tu widget y tu enlace",
+    "loadError": "No pudimos cargar tu widget y tu enlace. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "copied": "Copiado",
+    "notices": {
+      "noName": {
+        "title": "Ponle nombre a tu negocio para publicar",
+        "body": "Tu enlace y tu widget saludan y responden con el nombre de tu negocio.",
+        "action": "Ir a Asistente"
+      },
+      "noDocuments": {
+        "title": "Tu asistente aún no tiene documentos listos",
+        "body": "Ya puedes publicar, pero hasta que alguno esté listo responde «Eso no está en mi base de datos» a todo.",
+        "action": "Ir a Documentos"
+      },
+      "demo": {
+        "title": "Este es un negocio de demo",
+        "body": "Los negocios de demo no tienen enlace público ni widget: los visitantes chatean con él en askit.site/demo."
+      }
+    },
+    "link": {
+      "title": "Enlace público",
+      "subtitle": "Compártelo donde quieras, o imprime su QR para tus mesas o tu mostrador. No necesitas página web.",
+      "copy": "Copiar",
+      "open": "Abrir el enlace",
+      "qrLabel": "Código QR de {address}",
+      "qrHint": "Imprímelo para tus mesas, tu mostrador o tu carta.",
+      "downloadQr": "Descargar QR",
+      "addressLabel": "La dirección de tu enlace",
+      "addressHint": "Minúsculas, números y guiones, de 3 a 40. Se elige una sola vez.",
+      "saveAddress": "Guardar dirección",
+      "switch": "Enlace activo",
+      "onNote": "Cualquiera con el enlace puede chatear con tu asistente.",
+      "noAddressNote": "Elige la dirección para poder activarlo.",
+      "footSet": "La dirección no cambia. Para cambiarla, escríbenos.",
+      "footNew": "Una vez guardada, la dirección no se cambia aquí.",
+      "errors": {
+        "format": "Usa minúsculas, números y guiones, de 3 a 40.",
+        "reserved": "Esa dirección está reservada. Elige otra.",
+        "taken": "Esa dirección ya la usa otro negocio. Elige otra.",
+        "save": "No pudimos guardar la dirección. Vuelve a intentarlo.",
+        "switch": "No pudimos cambiar el enlace. Vuelve a intentarlo."
+      }
+    },
+    "widget": {
+      "title": "Widget para tu página web",
+      "subtitle": "Una burbuja de chat en tu página web. Pega este código una vez, en cada página donde la quieras.",
+      "codeLabel": "Tu código",
+      "copyCode": "Copiar código",
+      "help": "Pégalo justo antes de </body>. Su clave no cambia nunca, así que lo pegas una sola vez.",
+      "cspTitle": "¿Tu sitio tiene una política de seguridad de contenido (CSP)?",
+      "cspBody": "Permite https://askit.site en script-src, connect-src y frame-src, o la burbuja no aparece."
     }
   },
   "link": {

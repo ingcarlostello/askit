@@ -9,7 +9,7 @@ export const CLIENT_NAMESPACES = {
   legal: ["LocaleSwitcher"],
   auth: ["LocaleSwitcher"],
   // The shared chat reads testBot.* and citations.
-  dashboard: ["dashboard", "documents", "conversations", "assistant", "testBot", "citations"],
+  dashboard: ["dashboard", "documents", "conversations", "assistant", "widgetLink", "testBot", "citations"],
   // The shared chat reads demo.* and citations.
   demo: ["LocaleSwitcher", "demo", "citations"],
   // A business's public link (plan, 8.2): the shared chat reads link.* and citations.

@@ -3,6 +3,7 @@
 export { Button, buttonStyles } from "./Button";
 export { Card } from "./Card";
 export { ConfirmDialog } from "./ConfirmDialog";
+export { CopyButton } from "./CopyButton";
 export { BotBubble, CitedPassage, CustomerBubble, SourceChip } from "./Chat";
 export { EmptyState } from "./EmptyState";
 export { FieldMessage } from "./FieldMessage";

@@ -41,6 +41,7 @@
 - **The loader** (8.3g) is built into `askit.site/widget.js`, cached for 5 minutes. It draws the bubble in a shadow root only when askit.site confirms the page's origin is on the list, and creates the iframe on the first click.
   - The confirmation is `askit.site/api/widget/<key>`. It reads the `Origin` header the browser sends, which no script on the page can change, and checks it against `GET /visitor/widget/{key}/frame`.
   - Only for a listed site does it answer, readable by that origin alone (CORS): the bubble's name, color, corner and texts, in the visitor's language. Anything else gets no body, and no bubble shows.
+  - Its styles go in a constructed stylesheet, which a site's own `style-src` doesn't block (8.3h). A site with a Content-Security-Policy only allows `https://askit.site` in `script-src`, `connect-src` and `frame-src`, as Widget & link says.
 
 ## Alternatives considered
 

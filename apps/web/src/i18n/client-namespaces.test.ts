@@ -44,6 +44,7 @@ describe("CLIENT_NAMESPACES", () => {
         "features/documents",
         "features/conversations",
         "features/assistant",
+        "features/widget-link",
         "features/test-bot",
         "components/chat",
       ],

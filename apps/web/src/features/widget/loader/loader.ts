@@ -37,6 +37,21 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node;
 }
 
+// A constructed stylesheet, which a site's own Content-Security-Policy
+// (style-src) doesn't block, so the owner only allows askit.site in
+// script-src, connect-src and frame-src (plan, 8.3h).
+function applyStyles(root: ShadowRoot) {
+  try {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(LOADER_STYLES);
+    root.adoptedStyleSheets = [sheet];
+  } catch {
+    // A browser without constructed stylesheets gets a <style>, which a
+    // strict style-src would block.
+    root.append(element("style", "", LOADER_STYLES));
+  }
+}
+
 // The bubble on the business's site, and on its first click the window, in a
 // closed shadow root (design 2f). The window tells the loader when it loaded,
 // when the visitor closed it and when a reply arrived (plan, 8.3f2).
@@ -74,7 +89,8 @@ function mount({ base, key, locale, config }: Widget) {
   actions.append(dismiss, retry);
   failed.append(failedText, actions);
   widget.append(bubble, frame, failed);
-  root.append(element("style", "", LOADER_STYLES), widget);
+  applyStyles(root);
+  root.append(widget);
   document.body.append(host);
 
   const state = { isOpen: false, isReady: false, hasUnread: false, hasFailed: false };

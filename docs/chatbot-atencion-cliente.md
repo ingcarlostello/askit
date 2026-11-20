@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done) and v116 (8.3g done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done) and v117 (8.3h done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v116
+> **Version:** v117
 > **Last updated:** 2026-11-20
 
 ---
@@ -1198,7 +1198,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3f1** ✅ | Web: the logo and the color. `askit.site/logos/<key>?v=` serves the logo from the API with the visitor's IP; at its current version browsers keep it a year and Vercel's CDN a day (v114). The logo, or the initials, in the header of `/c` and the window; the business's color on `/c`'s send button. Split from 8.3f (v114) |
 | **8.3f2** ✅ | Web: asking from the widget, with the embed token on each question, and 2f's two widget-only states (the chat session expired, the site removed), both asking to reload. The link's chat becomes the visitors' shared chat. The close button, and the messages between the window and the loader (open, close, unread), sent only to the window's site and never with conversation text. The window's send button in the business's color |
 | **8.3g** ✅ | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
-| **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
+| **8.3h** ✅ | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
 | **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
 | **8.3j** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
 
@@ -3842,6 +3842,49 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1127 keys), Vitest (572 tests) and the build, with its `prebuild` (on its second run, past Next.js's notice). The API didn't change.
 
   Next: 8.3h (Widget & link, part 1). Follow-up: copy v100–v116 to the Spanish plan.
+
+- **2026-11-20 (v117)** — Sub-phase **8.3h** done, on the branch `feat/8.3-widget`: Widget & link, part 1. The dashboard's tab opens.
+  - **Approved by Carlos at the kick-off:**
+    - `lean-qr` 2.7.4 (MIT, no dependencies) for the QR;
+    - the texts 2f didn't draw, Spanish first: the address's errors («Usa minúsculas, números y guiones, de 3 a 40.», «Esa dirección está reservada. Elige otra.», «Esa dirección ya la usa otro negocio. Elige otra.», «No pudimos guardar la dirección. Vuelve a intentarlo.»), the switch's («No pudimos cambiar el enlace. Vuelve a intentarlo.») and «Copiado»;
+    - **the CSP note,** which named only `script-src` and `frame-src`, now names `connect-src` too: since 8.3g the loader asks askit.site before drawing.
+      - Its styles move to a constructed stylesheet (`adoptedStyleSheets`, a `<style>` where a browser has none), which a site's `style-src` doesn't block (ADR 0009).
+  - **The page,** `/[locale]/widget`, the section's tab on, in a feature of its own, `features/widget-link/` with the `widgetLink` namespace.
+    - It's apart from `features/widget`, the visitors' side, since each part of the app sends the browser only its own namespaces (plan, 7i).
+    - Its title, skeleton and load error with «Reintentar».
+    - 2f's three notices:
+      - «Ponle nombre a tu negocio para publicar» with «Ir a Asistente»: the cards dim and their controls stay off;
+      - «Tu asistente aún no tiene documentos listos» with «Ir a Documentos», from a read of the owner's documents;
+      - «Este es un negocio de demo», without cards.
+    - Two columns from a desktop up (the widget left, the link right and in view as the page scrolls); one below, the link first.
+  - **The Public link card:**
+    - **without an address:** the field with its prefix (`askit.site/c/`), checked with the API's rules and made lowercase before asking. The API's refusals say why: the format, a reserved word, or another business's address.
+    - **with one:**
+      - the link with «Copiar» and «Abrir el enlace»;
+      - the QR drawn on the server, dark on white in both themes;
+      - «Descargar QR», a PNG of about 600 px with its quiet zone (`askit-qr-<address>.png`), made on the server and embedded in the page.
+    - **«Enlace activo»** applies at once (`PUT /widget/link`). It's off and disabled without an address; the notes and footnote follow the card's state.
+    - The address rules (`PUBLIC_SLUG_*`) moved to `lib/site.constants.ts`, shared by the link and the section.
+  - **The widget's card:** the line to paste (`askit.site/widget.js` with the key), «Copiar código», where to paste it, and the CSP note. Its switch, sites and look come with 8.3i.
+  - **New in the design system:**
+    - `CopyButton`, which says «Copiado» for two seconds, to screen readers too, and claims nothing if the browser refuses;
+    - `Toggle` gains `disabled`;
+    - the icons `copy`, `copied` and `info`, labeled on the design system's page.
+  - **Checked locally,** on a production build with the API on Neon `dev`:
+    - **the loader under a strict CSP** (`style-src 'none'`, askit.site in `script-src`, `connect-src` and `frame-src`): the bubble and the window work. Without `connect-src`, no bubble: the note is right.
+    - **The section in Chrome,** with Carlos signed in, on a desktop in ES and EN:
+      - «Copiar» says «Copiado»;
+      - the switch turned off (stored) and on again;
+      - with the dev business's address cleared for the test, «ab» got the format error and «admin» the reserved one, and «Negocio-Dev» saved as `negocio-dev`, so the card showed its QR again;
+      - «Descargar QR» gives `askit-qr-negocio-dev.png` (537 bytes).
+    - **Not checked:** phone and tablet widths, and dark mode, which the dashboard can't switch to yet (8.7). The cards use only tokens, and the QR stays dark on white.
+    - The dev business's data is as it was.
+    - **Locally,** the API takes dashboard sessions only from `localhost:3000` (`ALLOWED_ORIGINS`): a build checked on another port gets 401.
+  - **Tests:** 20 new, for the section's addresses, the snippet, the QR, the address errors, the notices and the address's rules. The dashboard's list of pages now has `/widget`.
+  - **Size:** about 610 changed lines outside tests, at the cap as planned, plus about 125 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1171 keys), Vitest (592 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3i (Widget & link, part 2: the sites, the look and the preview). Follow-up: copy v100–v117 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

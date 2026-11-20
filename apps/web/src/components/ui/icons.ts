@@ -5,10 +5,12 @@ import {
   ArrowRight,
   Bell,
   Bot,
+  Check,
   ChevronDown,
   CircleQuestionMark,
   Clock,
   Code,
+  Copy,
   CreditCard,
   Download,
   ExternalLink,
@@ -16,6 +18,7 @@ import {
   File,
   GlobeOff,
   Headphones,
+  Info,
   LayoutGrid,
   Link,
   Lock,
@@ -76,6 +79,9 @@ export const appIcons = {
   phone: Phone,
   email: Mail,
   external: ExternalLink,
+  copy: Copy,
+  copied: Check,
+  info: Info,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

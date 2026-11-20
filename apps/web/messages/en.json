@@ -241,7 +241,10 @@
       "siteOff": "Site not allowed",
       "phone": "Phone",
       "email": "Email",
-      "external": "Open elsewhere"
+      "external": "Open elsewhere",
+      "copy": "Copy",
+      "copied": "Copied",
+      "info": "Information"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1508,6 +1511,63 @@
       "saved": "Changes saved.",
       "failed": "We couldn’t save your changes. Try again in a moment.",
       "signedOut": "Your session has ended. Reload the page and sign in again."
+    }
+  },
+  "widgetLink": {
+    "metaTitle": "Widget & link · Askit",
+    "title": "Widget & link",
+    "loading": "Loading your widget and link",
+    "loadError": "We couldn’t load your widget and link. Try again in a moment.",
+    "retry": "Try again",
+    "copied": "Copied",
+    "notices": {
+      "noName": {
+        "title": "Name your business to publish",
+        "body": "Your link and your widget greet and answer with your business’s name.",
+        "action": "Go to Assistant"
+      },
+      "noDocuments": {
+        "title": "Your assistant has no ready documents yet",
+        "body": "You can publish now, but until one is ready it answers “That’s not in my database” to everything.",
+        "action": "Go to Documents"
+      },
+      "demo": {
+        "title": "This is a demo business",
+        "body": "Demo businesses have no public link or widget: visitors chat with it at askit.site/demo."
+      }
+    },
+    "link": {
+      "title": "Public link",
+      "subtitle": "Share it anywhere, or print its QR for your tables or counter. No website needed.",
+      "copy": "Copy",
+      "open": "Open the link",
+      "qrLabel": "QR code for {address}",
+      "qrHint": "Print it for your tables, your counter or your menu.",
+      "downloadQr": "Download QR",
+      "addressLabel": "Your link’s address",
+      "addressHint": "Lowercase letters, numbers and hyphens, 3 to 40. You choose it once.",
+      "saveAddress": "Save address",
+      "switch": "Link on",
+      "onNote": "Anyone with the link can chat with your assistant.",
+      "noAddressNote": "Choose the address to turn it on.",
+      "footSet": "The address doesn’t change. To change it, write to us.",
+      "footNew": "Once saved, the address can’t be changed here.",
+      "errors": {
+        "format": "Use lowercase letters, numbers and hyphens, 3 to 40.",
+        "reserved": "That address is reserved. Choose another.",
+        "taken": "Another business already uses that address. Choose another.",
+        "save": "We couldn’t save the address. Try again.",
+        "switch": "We couldn’t change the link. Try again."
+      }
+    },
+    "widget": {
+      "title": "Widget for your website",
+      "subtitle": "A chat bubble on your website. Paste this code once, on every page where you want it.",
+      "codeLabel": "Your code",
+      "copyCode": "Copy code",
+      "help": "Paste it just before </body>. Its key never changes, so you paste it only once.",
+      "cspTitle": "Does your site set a Content-Security-Policy?",
+      "cspBody": "Allow https://askit.site in script-src, connect-src and frame-src, or the bubble won’t show."
     }
   },
   "link": {
