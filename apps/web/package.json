@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "build:widget": "vite build --config vite.widget.config.ts",
+    "prebuild": "npm run build:widget",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -35,6 +37,7 @@
     "openapi-typescript": "^7.13.0",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite": "^8.3.5",
     "vitest": "^5.1.0"
   }
 }

@@ -15,3 +15,25 @@ export type EmbedRefusal = 403 | 404 | 503;
 
 // A message a widget's window sends its loader (plan, 8.3f2).
 export type WindowMessage = (typeof WINDOW_MESSAGES)[number];
+
+// The loader's texts, in the visitor's language (plan, 8.3g): the bubble's
+// labels, the window's title, and «No pudimos abrir el chat».
+export type BubbleTexts = {
+  open: string;
+  openUnread: string;
+  close: string;
+  window: string;
+  failedTitle: string;
+  failedDetail: string;
+  dismiss: string;
+  retry: string;
+};
+
+// What askit.site/api/widget/<key> answers the loader on a site of the
+// business's list: how to draw the bubble, and its texts.
+export type BubbleConfig = {
+  name: string;
+  color: string;
+  position: "left" | "right";
+  texts: BubbleTexts;
+};

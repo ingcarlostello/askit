@@ -17,11 +17,12 @@ Open http://localhost:3000. It always redirects to `/en`; Spanish is at `/es` (l
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server |
-| `npm run build` | Production build |
+| `npm run build` | Production build; first builds the widget's loader (`prebuild`) |
+| `npm run build:widget` | Builds the widget's loader into `public/widget.js`, ignored by git (`vite.widget.config.ts`). `npm run dev` doesn't: run it once to try the widget locally |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript without emitting |
 | `npm run check:i18n` | Fails if a key exists in one language and not the other |
-| `npm test` | Vitest unit tests (`src/**/*.test.ts`, next to the file they test) |
+| `npm test` | Vitest unit tests (`src/**/*.test.ts`, next to the file they test, and `next.config.test.ts`) |
 | `npm run gen:api-types` | Regenerates `src/lib/api/schema.d.ts` from the running API's OpenAPI (http://localhost:8000). Run it after any API schema change |
 
 ## Talking to the API

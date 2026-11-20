@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated from the API's OpenAPI by `npm run gen:api-types`.
     "src/lib/api/schema.d.ts",
+    // The widget's loader, built by `npm run build:widget`.
+    "public/widget.js",
   ]),
 ]);
 

@@ -1598,6 +1598,20 @@
       "cancel": "Stay here"
     }
   },
+  "widget": {
+    "bubble": {
+      "open": "Open the chat with {business}",
+      "openUnread": "Open the chat with {business}, new reply",
+      "close": "Close the chat"
+    },
+    "window": "Chat with {business}",
+    "openFailed": {
+      "title": "We couldn’t open the chat",
+      "detail": "Check your connection, or try again in a moment.",
+      "close": "Close",
+      "retry": "Try again"
+    }
+  },
   "demo": {
     "metaTitle": "{business} · Askit demo",
     "title": "Demo",

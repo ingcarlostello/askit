@@ -39,6 +39,8 @@
 - **The frame answers only while the widget answers:** on, with sites, named, its owner on the list until 8.4, and questions left this month. In every other case it's 403 `CHAT_NOT_AVAILABLE`, the same for each reason. The loader then draws no bubble, so a stranger can't tell a closed widget from a used month.
 - **The logo** reaches the browser through askit.site as well (8.3c): `GET /logos/{key}?v=` takes the internal secret and the visitor's IP, and is cached for good at its version.
 - **The loader** (8.3g) is built into `askit.site/widget.js`, cached for 5 minutes. It draws the bubble in a shadow root only when askit.site confirms the page's origin is on the list, and creates the iframe on the first click.
+  - The confirmation is `askit.site/api/widget/<key>`. It reads the `Origin` header the browser sends, which no script on the page can change, and checks it against `GET /visitor/widget/{key}/frame`.
+  - Only for a listed site does it answer, readable by that origin alone (CORS): the bubble's name, color, corner and texts, in the visitor's language. Anything else gets no body, and no bubble shows.
 
 ## Alternatives considered
 

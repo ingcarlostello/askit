@@ -23,6 +23,11 @@ const FRAMING_HEADERS = [
 // (next.config.test.ts checks each one).
 const FRAMED_PATHS = "/((?!(?:en|es)/embed/).*)";
 
+// The widget's loader (plan, 8.3g): every business's site loads it on every
+// page, so browsers and the CDN keep it 5 minutes, and a new one reaches every
+// site within them.
+const WIDGET_SCRIPT_HEADERS = [{ key: "Cache-Control", value: "public, max-age=300" }];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   // An address no page answers gets app/global-not-found.tsx, rendered on the
@@ -45,6 +50,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
       { source: FRAMED_PATHS, headers: FRAMING_HEADERS },
+      { source: "/widget.js", headers: WIDGET_SCRIPT_HEADERS },
     ];
   },
 };

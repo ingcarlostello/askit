@@ -20,6 +20,9 @@
 # production
 /build
 
+# the widget's loader, built by `npm run build:widget` (vite.widget.config.ts)
+/public/widget.js
+
 # misc
 .DS_Store
 *.pem

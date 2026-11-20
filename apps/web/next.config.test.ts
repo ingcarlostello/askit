@@ -34,6 +34,12 @@ describe("next.config's headers (plan, 7n and 8.3e)", () => {
     expect(headers.get("content-security-policy")).toBeNull();
   });
 
+  it("let browsers and the CDN keep the widget's loader 5 minutes (8.3g)", async () => {
+    const headers = await headersOf("/widget.js");
+
+    expect(headers.get("cache-control")).toBe("public, max-age=300");
+  });
+
   it.each(["/es", `/es${WINDOW}`])("send the other security headers on %s too", async (path) => {
     const headers = await headersOf(path);
 

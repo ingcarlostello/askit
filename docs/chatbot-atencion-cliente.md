@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done) and v115 (8.3f2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done) and v116 (8.3g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v115
+> **Version:** v116
 > **Last updated:** 2026-11-20
 
 ---
@@ -1197,7 +1197,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3e** ✅ | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the widget up, with a 3 s timeout set by the spike (v112). On `/embed` it sets `frame-ancestors` to the window's own site once it's on the business's list (v113), fails closed, and answers 403 to a top-level visit or a host off the list. The embed page's shell, `noindex`. An unknown `/c` address keeps 8.2's soft 404: with Cache Components, a real one isn't possible with its page (v113) |
 | **8.3f1** ✅ | Web: the logo and the color. `askit.site/logos/<key>?v=` serves the logo from the API with the visitor's IP; at its current version browsers keep it a year and Vercel's CDN a day (v114). The logo, or the initials, in the header of `/c` and the window; the business's color on `/c`'s send button. Split from 8.3f (v114) |
 | **8.3f2** ✅ | Web: asking from the widget, with the embed token on each question, and 2f's two widget-only states (the chat session expired, the site removed), both asking to reload. The link's chat becomes the visitors' shared chat. The close button, and the messages between the window and the loader (open, close, unread), sent only to the window's site and never with conversation text. The window's send button in the business's color |
-| **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
+| **8.3g** ✅ | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
 | **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
 | **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
 | **8.3j** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
@@ -3800,6 +3800,48 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1119 keys), Vitest (540 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
 
   Next: 8.3g (the loader, `askit.site/widget.js`). Follow-up: copy v100–v115 to the Spanish plan.
+
+- **2026-11-20 (v116)** — Sub-phase **8.3g** done, on the branch `feat/8.3-widget`: `askit.site/widget.js`, the loader a business pastes into its site.
+  - **Approved by Carlos at the kick-off:**
+    - askit.site confirms the site by the `Origin` its browser sends;
+    - the loader's texts come from the messages, in the visitor's language;
+    - the loader waits 10 s for the window's `ready`.
+  - **The confirmation,** `askit.site/api/widget/<key>?locale=` (ADR 0009 updated):
+    - it reads the request's `Origin`, which no script on the page can change, and checks it against `GET /visitor/widget/{key}/frame` with the proxy's 3 s wait;
+    - only for a listed site does it answer: the bubble's name, color and corner, and its texts in `en` or `es`, from a new `widget` namespace that only the server reads;
+    - the answer carries `Access-Control-Allow-Origin` for that site alone, `Vary: Origin` and `private, max-age=60`, so a reloaded page doesn't ask again and a change to the list arrives within a minute;
+    - anything else gets no body and no CORS header, and the loader draws nothing: 403 (no Origin, a site off the list, a widget that doesn't answer), 404 (a key no widget has) or 503 (the API didn't answer in time).
+      - A cold database past the 3 s leaves that one page view without a bubble; the measured worst case on Vercel is 1.2 s (v112).
+  - **The loader** (`features/widget/loader/`, 8 kB, 3.5 kB gzipped):
+    - it reads `data-key` from its own script tag, picks the visitor's language as the link reads Accept-Language, and asks askit.site;
+    - with a confirmation, it draws the bubble in a closed shadow root, so the site's styles never reach it, nor its styles the site.
+    - **2f's bubble:** 56 px in the business's color with a black or white icon, 24 px from its corner (16 on a phone).
+      - Open, it turns into the window's close control.
+      - A reply that arrives with the window closed adds the red dot, and the bubble's label says so.
+    - **The window:** created on the first click, 380 × 640 above the bubble; up to 639 px wide it fills the screen and the bubble hides.
+      - On a phone its height follows the `visualViewport`, so the question box stays above the keyboard.
+      - It focuses the window and posts `open` once the window says `ready`.
+    - **Without `ready` within 10 s:** 2f's «No pudimos abrir el chat» card, with «Cerrar» and «Reintentar», which creates the window again.
+    - Text is always set as text, never as HTML. The script leaves no global name, runs once per page, and draws nothing when askit.site is out of reach.
+    - **Rules 13:** it runs without the app's tokens, so its few colors are constants copied from `globals.css`, with a note saying so.
+  - **Built by Vite** (`vite.widget.config.ts`, now a direct devDependency, the version Vitest had):
+    - `npm run build:widget` writes `public/widget.js` as one IIFE for ES2019, and `prebuild` runs it, so CI and Vercel build it;
+    - git and ESLint ignore the file; the web README lists the script.
+  - **`/widget.js`** gets `Cache-Control: public, max-age=300` (`next.config.ts`, with its test).
+  - **Checked locally,** on a production build with the API on Neon `dev`, with test business pages pasting the snippet and the dev business's sites changed for the test and restored afterwards:
+    - **with curl:** `/widget.js` and its cache; the confirmation, for a listed site (200, CORS for it alone, Spanish texts) and another (403, no CORS).
+    - **In Chrome, on `127.0.0.1:5500`:**
+      - the lime bubble appears and opens the window above it;
+      - a reply that arrived after the window was closed shows the red dot;
+      - with the site taken off the list, opening shows the card after 10 s, and «Reintentar» opens the window once the site is back;
+      - in a 390 px frame, the window fills the screen, the bubble hides, and closing brings it back.
+    - **On `127.0.0.1:5501`,** off the list: no bubble, no element and no global.
+    - One more widget question reached DeepSeek, in the dev business.
+  - **Tests:** 32 new, for the loader's helpers (the languages match the app's), the confirmation route, and `/widget.js`'s caching.
+  - **Size:** about 520 changed lines outside tests, plus the lockfile.
+  - **Checks:** Web: lint, type check, i18n (1127 keys), Vitest (572 tests) and the build, with its `prebuild` (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3h (Widget & link, part 1). Follow-up: copy v100–v116 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
