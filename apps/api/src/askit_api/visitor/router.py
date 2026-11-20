@@ -22,8 +22,9 @@ from askit_api.limits.spam import SpamGuard
 from askit_api.llm.base import LlmProvider
 from askit_api.llm.pricing import PEAK_PRICES
 from askit_api.suggestions.service import SuggestionsService
+from askit_api.visitor.channel_specs import LINK_SPEC
 from askit_api.visitor.schemas import LinkAnswerOut, LinkOut, LinkQuestionRequest
-from askit_api.visitor.service import LinkRules, LinkService
+from askit_api.visitor.service import VisitorRules, VisitorService
 
 # Only askit.site's server calls these, with the internal secret and the
 # visitor's IP: never a browser, never with a Clerk token (ADR 0008).
@@ -57,20 +58,21 @@ def get_link_service(
     settings: Annotated[Settings, Depends(get_settings)],
     rate_limiter: Annotated[SlidingWindowRateLimiter, Depends(get_link_rate_limiter)],
     spam_guard: Annotated[SpamGuard, Depends(get_spam_guard)],
-) -> LinkService:
+) -> VisitorService:
     assistant = AssistantService(session)
     config = answer_config_from(settings)
-    return LinkService(
+    return VisitorService(
         session,
         AnswerService(session, embeddings, llm, config, voices=assistant),
         ConversationsService(session),
+        spec=LINK_SPEC,
         assistant=assistant,
         suggestions=SuggestionsService(
             session, llm, prices=PEAK_PRICES[settings.deepseek_model], owner_questions=assistant
         ),
         spam_guard=spam_guard,
         rate_limiter=rate_limiter,
-        rules=LinkRules(
+        rules=VisitorRules(
             monthly_limit=settings.monthly_question_limit,
             owner_ids=frozenset(settings.dashboard_owner_ids),
             token_secret=settings.visitor_token_secret.get_secret_value().encode(),
@@ -79,7 +81,7 @@ def get_link_service(
 
 
 Slug = Annotated[str, Path(max_length=PUBLIC_SLUG_MAX_LENGTH)]
-Service = Annotated[LinkService, Depends(get_link_service)]
+Service = Annotated[VisitorService, Depends(get_link_service)]
 Now = Annotated[datetime, Depends(get_now)]
 
 
