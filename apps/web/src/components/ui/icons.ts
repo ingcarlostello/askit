@@ -27,6 +27,7 @@ import {
   MessageCircle,
   MessageCircleOff,
   Phone,
+  Plus,
   RefreshCw,
   Search,
   SlidersHorizontal,
@@ -82,6 +83,7 @@ export const appIcons = {
   copy: Copy,
   copied: Check,
   info: Info,
+  add: Plus,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

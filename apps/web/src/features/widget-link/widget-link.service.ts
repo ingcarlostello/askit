@@ -3,7 +3,14 @@ import { apiGet, apiPutAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
 import { addressErrorKey } from "./widget-link.helpers";
-import type { LinkChangeError, WidgetAndLink } from "./widget-link.types";
+import type {
+  LinkChangeError,
+  SettingsSaveError,
+  WidgetAndLink,
+  WidgetSettings,
+  WidgetSettingsInput,
+} from "./widget-link.types";
+import { settingsSaveError } from "./widget-settings.helpers";
 
 const SIGNED_OUT: ApiError = { code: "UNAUTHORIZED" };
 
@@ -40,4 +47,15 @@ export async function setLinkEnabled(enabled: boolean): Promise<Result<WidgetAnd
   if (token === null) return { ok: false, error: "switch" };
   const result = await apiPutAsOwner("/widget/link", { enabled }, token);
   return result.ok ? result : { ok: false, error: "switch" };
+}
+
+// Saves the widget's switch, look and sites together (design 2f). The API
+// keeps each site as its origin, once.
+export async function saveWidgetSettings(
+  settings: WidgetSettingsInput,
+): Promise<Result<WidgetSettings, SettingsSaveError>> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: { reason: "save" } };
+  const result = await apiPutAsOwner("/widget/settings", settings, token);
+  return result.ok ? { ok: true, value: result.value.widget } : { ok: false, error: settingsSaveError(result.error) };
 }

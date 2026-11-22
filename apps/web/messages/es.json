@@ -244,7 +244,8 @@
       "external": "Abrir afuera",
       "copy": "Copiar",
       "copied": "Copiado",
-      "info": "Información"
+      "info": "Información",
+      "add": "Agregar"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1567,7 +1568,34 @@
       "copyCode": "Copiar código",
       "help": "Pégalo justo antes de </body>. Su clave no cambia nunca, así que lo pegas una sola vez.",
       "cspTitle": "¿Tu sitio tiene una política de seguridad de contenido (CSP)?",
-      "cspBody": "Permite https://askit.site en script-src, connect-src y frame-src, o la burbuja no aparece."
+      "cspBody": "Permite https://askit.site en script-src, connect-src y frame-src, o la burbuja no aparece.",
+      "switch": "Widget activo"
+    },
+    "sites": {
+      "title": "Sitios permitidos",
+      "subtitle": "El widget solo aparece en estos dominios. Sin ninguno, no aparece en ningún sitio.",
+      "count": "{count} de {max}",
+      "empty": "Aún no hay sitios: el widget no aparece en ninguno.",
+      "addLabel": "Agregar un dominio",
+      "placeholder": "tusitio.com",
+      "hint": "Solo el dominio: quitamos https:// y las rutas por ti.",
+      "add": "Agregar",
+      "addTwin": "Agregar también {site}",
+      "remove": "Quitar {site}",
+      "errors": {
+        "invalid": "«{value}» no es un dominio. Escríbelo así: tusitio.com.",
+        "duplicate": "Ese sitio ya está en la lista.",
+        "full": "Ya tienes {max} sitios. Quita uno para agregar otro."
+      }
+    },
+    "save": {
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "clean": "Todo está guardado.",
+      "dirty": "Tienes cambios sin guardar.",
+      "locked": "Ponle nombre a tu negocio para publicar.",
+      "saved": "Cambios guardados.",
+      "failed": "No pudimos guardar los cambios. Vuelve a intentarlo."
     }
   },
   "link": {

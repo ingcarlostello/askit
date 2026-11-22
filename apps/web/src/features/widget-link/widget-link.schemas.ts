@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { PUBLIC_SLUG_MAX_LENGTH, PUBLIC_SLUG_MIN_LENGTH, PUBLIC_SLUG_PATTERN } from "@/lib/site.constants";
+import { isHexColor } from "@/utils/color.utils";
+import { MAX_SITES, SITE_INPUT_MAX_LENGTH } from "./widget-link.constants";
 
 // The link's address as the owner types it, checked with the API's rules
 // before asking it (plan, 8.2). Capitals are made lowercase for them.
@@ -13,3 +15,12 @@ export const linkAddressSchema = z
 
 // The link's switch.
 export const linkEnabledSchema = z.boolean();
+
+// The widget's settings, saved together (design 2f). The API checks each
+// site again and keeps its origin.
+export const widgetSettingsSchema = z.object({
+  enabled: z.boolean(),
+  color: z.string().refine(isHexColor),
+  position: z.enum(["left", "right"]),
+  allowed_origins: z.array(z.string().max(SITE_INPUT_MAX_LENGTH)).max(MAX_SITES),
+});

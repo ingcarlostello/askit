@@ -244,7 +244,8 @@
       "external": "Open elsewhere",
       "copy": "Copy",
       "copied": "Copied",
-      "info": "Information"
+      "info": "Information",
+      "add": "Add"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1567,7 +1568,34 @@
       "copyCode": "Copy code",
       "help": "Paste it just before </body>. Its key never changes, so you paste it only once.",
       "cspTitle": "Does your site set a Content-Security-Policy?",
-      "cspBody": "Allow https://askit.site in script-src, connect-src and frame-src, or the bubble won’t show."
+      "cspBody": "Allow https://askit.site in script-src, connect-src and frame-src, or the bubble won’t show.",
+      "switch": "Widget on"
+    },
+    "sites": {
+      "title": "Allowed sites",
+      "subtitle": "The widget only shows on these domains. With none, it shows nowhere.",
+      "count": "{count} of {max}",
+      "empty": "No sites yet: the widget doesn’t show anywhere.",
+      "addLabel": "Add a domain",
+      "placeholder": "yoursite.com",
+      "hint": "Just the domain: we remove https:// and paths for you.",
+      "add": "Add",
+      "addTwin": "Also add {site}",
+      "remove": "Remove {site}",
+      "errors": {
+        "invalid": "“{value}” isn’t a domain. Write it like yoursite.com.",
+        "duplicate": "That site is already on the list.",
+        "full": "You already have {max} sites. Remove one to add another."
+      }
+    },
+    "save": {
+      "save": "Save changes",
+      "saving": "Saving…",
+      "clean": "All changes are saved.",
+      "dirty": "You have unsaved changes.",
+      "locked": "Name your business to publish.",
+      "saved": "Changes saved.",
+      "failed": "We couldn’t save the changes. Try again."
     }
   },
   "link": {
