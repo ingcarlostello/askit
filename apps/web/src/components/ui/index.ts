@@ -2,6 +2,7 @@
 // every label comes in through props from the messages files.
 export { Button, buttonStyles } from "./Button";
 export { Card } from "./Card";
+export { ColorField } from "./ColorField";
 export { ConfirmDialog } from "./ConfirmDialog";
 export { CopyButton } from "./CopyButton";
 export { BotBubble, CitedPassage, CustomerBubble, SourceChip } from "./Chat";

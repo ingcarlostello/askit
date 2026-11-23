@@ -245,7 +245,8 @@
       "copy": "Copiar",
       "copied": "Copiado",
       "info": "Información",
-      "add": "Agregar"
+      "add": "Agregar",
+      "image": "Imagen"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -1596,6 +1597,36 @@
       "locked": "Ponle nombre a tu negocio para publicar.",
       "saved": "Cambios guardados.",
       "failed": "No pudimos guardar los cambios. Vuelve a intentarlo."
+    },
+    "look": {
+      "title": "Apariencia",
+      "subtitle": "Cómo se ven la burbuja y el chat en tu sitio.",
+      "color": "Color",
+      "presetsLabel": "Colores sugeridos",
+      "presets": {
+        "lime": "Lima de Askit",
+        "black": "Negro",
+        "terracotta": "Terracota",
+        "blue": "Azul",
+        "green": "Verde"
+      },
+      "colorHint": "Se usa en la burbuja y en el botón de enviar. Su ícono se pone negro o blanco para que se lea.",
+      "colorError": "Escribe el color así: #c7f33c.",
+      "side": "Lado de la pantalla",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "logo": "Logo",
+      "logoAlt": "Tu logo",
+      "logoNone": "Aún sin logo: en el chat se ven tus iniciales.",
+      "logoHint": "PNG, JPG o WebP, hasta 256 KB. Se ve en el widget y en tu enlace.",
+      "chooseFile": "Elegir archivo",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "logoErrors": {
+        "format": "Usa una imagen PNG, JPG o WebP.",
+        "size": "La imagen pasa de 256 KB.",
+        "unreadable": "No pudimos leer esa imagen. Prueba con otra."
+      }
     }
   },
   "link": {

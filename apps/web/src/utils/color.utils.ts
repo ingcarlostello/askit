@@ -3,6 +3,18 @@ export function isHexColor(value: string): boolean {
   return /^#[0-9a-f]{6}$/i.test(value);
 }
 
+// A color as someone types it, "#rrggbb" or "rrggbb" in either case, as the
+// API keeps it: "#rrggbb" in lowercase. null for anything else.
+export function typedHexColor(text: string): string | null {
+  const hex = text.trim().replace(/^#/, "");
+  return /^[0-9a-f]{6}$/i.test(hex) ? `#${hex.toLowerCase()}` : null;
+}
+
+// Whether a color being typed can still become one: "#c7f" can, "#c7g" can't.
+export function isPartialHexColor(text: string): boolean {
+  return /^#?[0-9a-f]{0,6}$/i.test(text.trim());
+}
+
 // WCAG's relative luminance of a "#rrggbb" color, from 0 (black) to 1 (white).
 function relativeLuminance(hex: string): number {
   const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {

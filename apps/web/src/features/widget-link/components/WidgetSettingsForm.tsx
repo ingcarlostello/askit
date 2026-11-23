@@ -18,21 +18,23 @@ const SettingsFormContext = createContext<SettingsForm | null>(null);
 
 type WidgetSettingsFormProps = {
   saved: WidgetSettings;
+  publicKey: string;
+  logoVersion: string | null;
   canPublish: boolean;
   allowLocalSites: boolean;
   children: ReactNode;
 };
 
-// What the widget's switch, its sites and «Guardar cambios» share: one form,
-// saved at once, and the toast that says how it went (design 2f). A context
-// for this section only (rules, 11).
-export function WidgetSettingsForm({ saved, canPublish, allowLocalSites, children }: WidgetSettingsFormProps) {
+// What the widget's cards and «Guardar cambios» share: one form, saved at
+// once, and the toast that says how it went (design 2f). A context for this
+// section only (rules, 11).
+export function WidgetSettingsForm({ saved, publicKey, logoVersion, children, ...section }: WidgetSettingsFormProps) {
   const t = useTranslations("widgetLink");
-  const settings = useWidgetSettingsForm(saved);
+  const settings = useWidgetSettingsForm({ settings: saved, publicKey, logoVersion });
   const { notice, closeNotice } = settings;
 
   return (
-    <SettingsFormContext value={{ ...settings, canPublish, allowLocalSites }}>
+    <SettingsFormContext value={{ ...settings, ...section }}>
       {children}
       <Toast
         open={notice !== null}
@@ -42,7 +44,9 @@ export function WidgetSettingsForm({ saved, canPublish, allowLocalSites, childre
       >
         {notice?.kind === "siteRefused"
           ? t("sites.errors.invalid", { value: shownSite(notice.site) })
-          : notice && t(`save.${notice.kind}`)}
+          : notice?.kind === "logoRefused"
+            ? t(`look.logoErrors.${notice.error}`)
+            : notice && t(`save.${notice.kind}`)}
       </Toast>
     </SettingsFormContext>
   );

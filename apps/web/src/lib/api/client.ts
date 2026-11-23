@@ -30,6 +30,15 @@ type PutBody<P extends PutPath> = paths[P] extends JsonPut<infer Body> ? Body : 
 type PutData<P extends PutPath> = paths[P] extends { put: { responses: { 200: JsonContent<infer Data> } } }
   ? Data
   : never;
+// A PUT of one file, as a form sends it, on a path without {placeholders}.
+type FilePut = { put: { requestBody: { content: { "multipart/form-data": { file: string } } } } };
+type FilePutPath = Exclude<
+  { [P in keyof paths]: paths[P] extends FilePut ? P : never }[keyof paths],
+  `${string}{${string}`
+>;
+type FilePutData<P extends FilePutPath> = paths[P] extends { put: { responses: { 200: JsonContent<infer Data> } } }
+  ? Data
+  : never;
 
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
@@ -169,6 +178,22 @@ export async function apiPutAsOwner<P extends PutPath>(
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<PutData<P>, ApiError>;
+}
+
+// Replaces the file a path holds with `file`, as the owner (the widget's
+// logo). Only small files pass through the web's server, since server actions
+// take at most 1 MB; documents go straight from the browser (upload.ts).
+export async function apiPutFileAsOwner<P extends FilePutPath>(
+  path: P,
+  file: File,
+  token: string,
+): Promise<Result<FilePutData<P>, ApiError>> {
+  const body = new FormData();
+  body.set("file", file);
+  const result = await send(path, { method: "PUT", headers: { Authorization: `Bearer ${token}` }, body });
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<FilePutData<P>, ApiError>;
 }
 
 // Calls for a signed-in visitor (the demo): their Clerk session token, and

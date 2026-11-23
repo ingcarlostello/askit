@@ -245,7 +245,8 @@
       "copy": "Copy",
       "copied": "Copied",
       "info": "Information",
-      "add": "Add"
+      "add": "Add",
+      "image": "Image"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1596,6 +1597,36 @@
       "locked": "Name your business to publish.",
       "saved": "Changes saved.",
       "failed": "We couldn’t save the changes. Try again."
+    },
+    "look": {
+      "title": "Appearance",
+      "subtitle": "How the bubble and the chat look on your site.",
+      "color": "Color",
+      "presetsLabel": "Suggested colors",
+      "presets": {
+        "lime": "Askit lime",
+        "black": "Black",
+        "terracotta": "Terracotta",
+        "blue": "Blue",
+        "green": "Green"
+      },
+      "colorHint": "Used on the bubble and the send button. Their icon turns black or white so it reads.",
+      "colorError": "Write the color like #c7f33c.",
+      "side": "Side of the screen",
+      "left": "Left",
+      "right": "Right",
+      "logo": "Logo",
+      "logoAlt": "Your logo",
+      "logoNone": "No logo yet: your initials show in the chat.",
+      "logoHint": "PNG, JPG or WebP, up to 256 KB. It shows in the widget and on your link.",
+      "chooseFile": "Choose a file",
+      "change": "Change",
+      "remove": "Remove",
+      "logoErrors": {
+        "format": "Use a PNG, JPG or WebP image.",
+        "size": "The image is over 256 KB.",
+        "unreadable": "We couldn’t read that image. Try another one."
+      }
     }
   },
   "link": {

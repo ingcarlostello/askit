@@ -16,6 +16,10 @@ export const linkAddressSchema = z
 // The link's switch.
 export const linkEnabledSchema = z.boolean();
 
+// A logo the form sends (design 2f): a file. Its format and size are checked
+// next, to say which is wrong, and the API checks its real content.
+export const logoFileSchema = z.file();
+
 // The widget's settings, saved together (design 2f). The API checks each
 // site again and keeps its origin.
 export const widgetSettingsSchema = z.object({

@@ -1,16 +1,23 @@
 import "server-only";
-import { apiGet, apiPutAsOwner, type ApiError } from "@/lib/api/client";
+import {
+  apiDeleteAsOwner,
+  apiGet,
+  apiPutAsOwner,
+  apiPutFileAsOwner,
+  type ApiError,
+} from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
 import { addressErrorKey } from "./widget-link.helpers";
 import type {
   LinkChangeError,
+  LogoSaveError,
   SettingsSaveError,
   WidgetAndLink,
   WidgetSettings,
   WidgetSettingsInput,
 } from "./widget-link.types";
-import { settingsSaveError } from "./widget-settings.helpers";
+import { logoSaveError, settingsSaveError } from "./widget-settings.helpers";
 
 const SIGNED_OUT: ApiError = { code: "UNAUTHORIZED" };
 
@@ -58,4 +65,21 @@ export async function saveWidgetSettings(
   if (token === null) return { ok: false, error: { reason: "save" } };
   const result = await apiPutAsOwner("/widget/settings", settings, token);
   return result.ok ? { ok: true, value: result.value.widget } : { ok: false, error: settingsSaveError(result.error) };
+}
+
+// The logo of the widget and the link (design 2f), with its version, which
+// its address carries. The API checks its format by its real content too.
+export async function uploadWidgetLogo(file: File): Promise<Result<string | null, LogoSaveError>> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: "save" };
+  const result = await apiPutFileAsOwner("/widget/logo", file, token);
+  return result.ok ? { ok: true, value: result.value.logo_version } : { ok: false, error: logoSaveError(result.error) };
+}
+
+// Removes the logo: the business's initials show instead.
+export async function removeWidgetLogo(): Promise<Result<null, LogoSaveError>> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: "save" };
+  const result = await apiDeleteAsOwner("/widget/logo", token);
+  return result.ok ? { ok: true, value: null } : { ok: false, error: "save" };
 }

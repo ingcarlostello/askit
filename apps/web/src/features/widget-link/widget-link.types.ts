@@ -18,8 +18,22 @@ export type SiteError = "invalid" | "duplicate" | "full";
 // place in the list, or anything else.
 export type SettingsSaveError = { reason: "site"; index: number } | { reason: "save" };
 
+// Why a logo can't be the widget's: a key under widgetLink.look.logoErrors.
+export type LogoError = "format" | "size" | "unreadable";
+// Why the logo didn't change on saving: the image, or anything else.
+export type LogoSaveError = LogoError | "save";
+
+// The logo in the form (design 2f): the saved one, if any; a new file, shown
+// from the browser until «Guardar cambios» uploads it; or the saved one, to
+// remove.
+export type LogoChange = { kind: "keep" } | { kind: "upload"; file: File; url: string } | { kind: "remove" };
+
 // What «Guardar cambios» said (design 2f), in a toast.
-export type SettingsNotice = { kind: "saved" } | { kind: "failed" } | { kind: "siteRefused"; site: string };
+export type SettingsNotice =
+  | { kind: "saved" }
+  | { kind: "failed" }
+  | { kind: "siteRefused"; site: string }
+  | { kind: "logoRefused"; error: LogoError };
 
 // The notice above the section's cards (design 2f).
 export type WidgetLinkNotice = "noName" | "noDocuments" | "demo";

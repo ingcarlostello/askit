@@ -5,9 +5,17 @@ import {
   DNS_LABEL_PATTERN,
   HOST_MAX_LENGTH,
   LOCAL_HOSTS,
+  LOGO_EXTENSIONS,
+  LOGO_MAX_BYTES,
   MAX_SITES,
 } from "./widget-link.constants";
-import type { SettingsSaveError, SiteError, WidgetSettings } from "./widget-link.types";
+import type {
+  LogoError,
+  LogoSaveError,
+  SettingsSaveError,
+  SiteError,
+  WidgetSettings,
+} from "./widget-link.types";
 
 // Kept apart from widget-link.helpers.ts, which draws the QR with node:zlib:
 // the widget's form uses these in the browser.
@@ -103,4 +111,20 @@ export function settingsSaveError(error: ApiError): SettingsSaveError {
 // then does the form take local sites, which only a development API accepts.
 export function isLocalUrl(url: string): boolean {
   return LOCAL_HOSTS.has(new URL(url).hostname);
+}
+
+// What's wrong with a file chosen as the logo, before reading it (design 2f):
+// its format, by its extension as the API checks it, or its size. null if
+// neither.
+export function logoFileError(file: { name: string; size: number }): LogoError | null {
+  const name = file.name.toLowerCase();
+  if (!LOGO_EXTENSIONS.some((extension) => name.endsWith(extension))) return "format";
+  return file.size > LOGO_MAX_BYTES ? "size" : null;
+}
+
+// The API's refusal of a logo (plan, 8.3c), as the form says it.
+export function logoSaveError(error: ApiError): LogoSaveError {
+  if (error.code === "UNSUPPORTED_LOGO_FORMAT") return "format";
+  if (error.code === "LOGO_TOO_LARGE") return "size";
+  return error.code === "LOGO_UNREADABLE" ? "unreadable" : "save";
 }

@@ -5,6 +5,8 @@ import type { WidgetSettings } from "./widget-link.types";
 import {
   hasUnsavedChanges,
   isLocalUrl,
+  logoFileError,
+  logoSaveError,
   newSite,
   settingsSaveError,
   shownSite,
@@ -164,6 +166,35 @@ describe("isLocalUrl", () => {
     ["https://askit.site", false],
   ])("%s runs on this machine: %s", (url, isLocal) => {
     expect(isLocalUrl(url)).toBe(isLocal);
+  });
+});
+
+describe("logoFileError", () => {
+  const KB = 1024;
+
+  it.each(["logo.png", "LOGO.JPG", "logo.jpeg", "logo.webp"])("takes %s up to 256 KB", (name) => {
+    expect(logoFileError({ name, size: 256 * KB })).toBeNull();
+  });
+
+  it.each([
+    [{ name: "logo.gif", size: KB }, "format"],
+    [{ name: "logo.svg", size: KB }, "format"],
+    [{ name: "logo", size: KB }, "format"],
+    [{ name: "logo.png", size: 256 * KB + 1 }, "size"],
+  ])("refuses %o for its %s", (file, error) => {
+    expect(logoFileError(file)).toBe(error);
+  });
+});
+
+describe("logoSaveError", () => {
+  it.each([
+    [{ code: "UNSUPPORTED_LOGO_FORMAT" }, "format"],
+    [{ code: "LOGO_TOO_LARGE", params: { limit_bytes: 262144 } }, "size"],
+    [{ code: "LOGO_UNREADABLE" }, "unreadable"],
+    [{ code: "BUSINESS_NAME_REQUIRED" }, "save"],
+    [{ code: "NETWORK_ERROR" }, "save"],
+  ])("says %o as %s", (error, key) => {
+    expect(logoSaveError(error)).toBe(key);
   });
 });
 

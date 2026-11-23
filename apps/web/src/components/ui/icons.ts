@@ -18,6 +18,7 @@ import {
   File,
   GlobeOff,
   Headphones,
+  Image,
   Info,
   LayoutGrid,
   Link,
@@ -84,6 +85,7 @@ export const appIcons = {
   copied: Check,
   info: Info,
   add: Plus,
+  image: Image,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

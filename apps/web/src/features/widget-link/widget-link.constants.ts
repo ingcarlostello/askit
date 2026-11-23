@@ -15,3 +15,20 @@ export const LOCAL_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1
 // Second levels under a country's domain, as in laterraza.com.co: a domain
 // there has three labels, and its twin with "www" is offered too.
 export const COUNTRY_SECOND_LEVELS: ReadonlySet<string> = new Set(["ac", "co", "com", "edu", "gob", "gov", "net", "org"]);
+
+// The colors one tap away (design 2f), as the API keeps them, each with its
+// name under widgetLink.look.presets.
+export const COLOR_PRESETS = [
+  { value: "#c7f33c", name: "lime" },
+  { value: "#262626", name: "black" },
+  { value: "#9a3412", name: "terracotta" },
+  { value: "#1d4ed8", name: "blue" },
+  { value: "#047857", name: "green" },
+] as const;
+
+// The logo, as the API takes it (plan, 8.3c): PNG, JPEG or WebP by its
+// extension, up to 256 KB.
+export const LOGO_MAX_BYTES = 256 * 1024;
+export const LOGO_EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp"] as const;
+// What the file picker offers.
+export const LOGO_ACCEPT = [...LOGO_EXTENSIONS, "image/png", "image/jpeg", "image/webp"].join(",");

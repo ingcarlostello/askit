@@ -1,5 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { isHexColor, readableOn } from "./color.utils";
+import { isHexColor, isPartialHexColor, readableOn, typedHexColor } from "./color.utils";
+
+describe("typedHexColor", () => {
+  it.each([
+    ["#c7f33c", "#c7f33c"],
+    ["#C7F33C", "#c7f33c"],
+    ["c7f33c", "#c7f33c"],
+    ["  #1D4ED8 ", "#1d4ed8"],
+  ])("takes %s as %s", (text, color) => {
+    expect(typedHexColor(text)).toBe(color);
+  });
+
+  it.each(["", "#c7f", "#c7f33c0", "##c7f33c", "lima", "#c7f33g"])("refuses %s", (text) => {
+    expect(typedHexColor(text)).toBeNull();
+  });
+});
+
+describe("isPartialHexColor", () => {
+  it.each(["", "#", "#c7f", "c7f33c", "#C7F33C"])("lets %s grow into a color", (text) => {
+    expect(isPartialHexColor(text)).toBe(true);
+  });
+
+  it.each(["#c7g", "lima", "#c7f33c0", "rgb(0,0,0)"])("knows %s can't become one", (text) => {
+    expect(isPartialHexColor(text)).toBe(false);
+  });
+});
 
 describe("isHexColor", () => {
   it.each(["#c7f33c", "#C7F33C", "#000000"])("takes %s", (value) => {

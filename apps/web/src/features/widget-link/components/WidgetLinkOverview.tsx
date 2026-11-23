@@ -4,6 +4,7 @@ import { env } from "@/lib/env";
 import { linkQr, linkUrl, shownUrl, widgetLinkNotice, widgetSnippet } from "../widget-link.helpers";
 import { getWidgetAndLink, hasReadyDocuments } from "../widget-link.service";
 import { isLocalUrl } from "../widget-settings.helpers";
+import { AppearanceCard } from "./AppearanceCard";
 import { LinkCard } from "./LinkCard";
 import { SaveBar, SaveCard } from "./SaveBar";
 import { SitesCard } from "./SitesCard";
@@ -45,6 +46,8 @@ export async function WidgetLinkOverview() {
       {notice !== "demo" && (
         <WidgetSettingsForm
           saved={settings.widget}
+          publicKey={settings.public_key}
+          logoVersion={settings.logo_version}
           canPublish={settings.has_name}
           allowLocalSites={isLocalUrl(env.NEXT_PUBLIC_APP_URL)}
         >
@@ -64,6 +67,7 @@ export async function WidgetLinkOverview() {
                 canPublish={settings.has_name}
               />
               <SitesCard />
+              <AppearanceCard />
             </div>
           </div>
           <SaveBar />
