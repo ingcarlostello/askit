@@ -1249,7 +1249,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Release:**
   - **Variables:** none new in production; the embed token uses 8.2's secret.
   - **The migration:** 0011. No script and no platform setting.
-  - **Legal dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` are dated 2026-11-22 (8.3j). If 8.3 merges on another day, all three move to that day, the API first.
+  - **Legal dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` are dated 2026-11-23, the merge day (moved from 8.3j's 2026-11-22). If 8.3 merges on another day, all three move to that day, the API first.
   - **Before the merge:** 8.2 in production, with Carlos's business named and its address set, and Carlos's two test origins ready.
   - Claude says 8.3 is ready to merge into `main` and deploy.
   - **After the deploy:**
