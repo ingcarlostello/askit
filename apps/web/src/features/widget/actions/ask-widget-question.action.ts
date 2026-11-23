@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import type { AskError, SpamBlocked } from "@/components/chat/chat.types";
 import { VISITOR_COOKIE } from "@/components/visitor/visitor.constants";
-import { visitorCookie } from "@/components/visitor/visitor.helpers";
+import { visitorCookieToSet } from "@/components/visitor/visitor.helpers";
 import type { VisitorAnswer } from "@/components/visitor/visitor.types";
 import type { Result } from "@/lib/result.types";
 import { getClientIp } from "@/utils/client-ip.utils";
@@ -26,6 +26,9 @@ export async function askWidgetQuestionAction(
     clientIp: getClientIp(await headers()),
     visitorToken,
   });
-  if (result.ok) cookieStore.set(visitorCookie(result.value));
+  // Only a new token: setting the cookie renders the window again (8.3k),
+  // and a browser that drops it would otherwise do so on every answer.
+  const cookie = result.ok ? visitorCookieToSet(visitorToken, result.value) : null;
+  if (cookie) cookieStore.set(cookie);
   return result;
 }

@@ -6,6 +6,7 @@ import {
   visitorAskResult,
   visitorCanRetry,
   visitorCookie,
+  visitorCookieToSet,
 } from "./visitor.helpers";
 
 describe("logoPath", () => {
@@ -97,6 +98,26 @@ describe("contactHref", () => {
     ["a phone without digits", { kind: "phone", value: "llámanos" }],
   ] as const)("offers no button for %s", (_case, contact) => {
     expect(contactHref(contact)).toBeNull();
+  });
+});
+
+describe("visitorCookieToSet", () => {
+  const answer = {
+    visitor_token: "v1.visitor.1763391600.signature",
+    visitor_token_expires_at: "2026-11-18T15:00:00Z",
+  };
+
+  // Setting it makes Next.js render the chat's page again: if that fails,
+  // the visitor loses the conversation (plan, 8.3k).
+  it("leaves the cookie alone when the answer brings the token the question carried", () => {
+    expect(visitorCookieToSet("v1.visitor.1763391600.signature", answer)).toBeNull();
+  });
+
+  it.each([
+    ["a new visitor, without a token", null],
+    ["a visitor whose token ran out", "v1.visitor.1763300000.signature"],
+  ])("sets it for %s", (_case, sent) => {
+    expect(visitorCookieToSet(sent, answer)).toEqual(visitorCookie(answer));
   });
 });
 

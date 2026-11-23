@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) v119 (8.3i2 split, 8.3i2a done) and v120 (8.3i2b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete) and v122 (the end-to-end check, 8.3k done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v120
+> **Version:** v122
 > **Last updated:** 2026-11-20
 
 ---
@@ -1202,7 +1202,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3i1** ✅ | Web: Widget & link, part 2a. The widget's form, saved at once with «Guardar cambios» (`PUT /widget/settings`): the switch; the allowed sites (normalized with the API's rules, the "www" twin offered, at most 20); the save card on a desktop and the bar at the bottom below it. Split from 8.3i (v118) |
 | **8.3i2a** ✅ | Web: Widget & link, part 2b. The «Apariencia» card: color with a new `ColorField` and five suggested, side, and the logo, checked in the browser and uploaded by «Guardar cambios» before the rest. Split from 8.3i2, which passed the cap (v119) |
 | **8.3i2b** ✅ | Web: Widget & link, part 2c. The static preview, always light: a card on a desktop, with «Guardar cambios» kept in view under it, and a sheet from the bar below it |
-| **8.3j** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
+| **8.3j** ✅ | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
+| **8.3k** ✅ | Web: a fix from the end-to-end check before the merge. The visitor cookie is set only when the API gives a new token, since setting it renders the chat's page again, and a failure there replaced the conversation with an error. On the link and in the widget (v122) |
 
 - **Kick-off, before any code:**
   - **A spike:** can Next 16's `proxy.ts` import the server-only API client and make a short fetch on each `/embed` and `/c` navigation, in a production build with Turbopack and on Vercel? If not, the kick-off proposes another home for the per-business `frame-ancestors` before any code. **Local half done (v107): it can.** **Vercel half done (v112):** it can there too; the lookup takes about 35 ms warm and 1.2 s with Neon `main` waking, so 8.3e's timeout is 3 s.
@@ -1248,7 +1249,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Release:**
   - **Variables:** none new in production; the embed token uses 8.2's secret.
   - **The migration:** 0011. No script and no platform setting.
-  - **Legal dates:** only if the kick-off changed the texts.
+  - **Legal dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` are dated 2026-11-22 (8.3j). If 8.3 merges on another day, all three move to that day, the API first.
   - **Before the merge:** 8.2 in production, with Carlos's business named and its address set, and Carlos's two test origins ready.
   - Claude says 8.3 is ready to merge into `main` and deploy.
   - **After the deploy:**
@@ -1273,7 +1274,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - 8.3d `feat(api)`;
   - 8.3e–8.3g `feat(widget)`;
   - 8.3h, 8.3i1, 8.3i2a and 8.3i2b `feat(web)`;
-  - 8.3j `chore(api)` (the policy's version) and `feat(legal)`.
+  - 8.3j `chore(api)` (the policy's version) and `feat(legal)`;
+  - 8.3k `fix(web)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
   - approving 2f;
@@ -3970,6 +3972,70 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (691 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
 
   Next: 8.3j (legal: the policies, Spanish first and approved before the code). Follow-up: copy v100–v120 to the Spanish plan.
+
+- **2026-11-22 (v121)** — Sub-phase **8.3j** done, on the branch `feat/8.3-widget`: the widget's legal texts. Carlos approved the Spanish drafts on 2026-11-22; Claude translated them. **8.3 is complete** and ready to merge with its release steps (8.3, Release).
+  - **The privacy policy:**
+    - What we collect: the chats bullet names the widget, and neither the chat pages nor the widget load Web Analytics;
+    - Chats with a business's assistant (`#chats`, where the notice leads):
+      - the opening paragraph presents the widget, a chat bubble on the business's own website;
+      - What we keep: in the widget, not the website you wrote from either;
+      - Who sees them: the business, split between its link and its widget;
+      - **a new bullet, «En la página web de un negocio»:** askit.site loads the bubble; the browser tells it which site you're on, it checks the business allowed it, and doesn't keep the address. The window's permit, signed by Askit for that site, lives only in its memory for up to 12 hours, and each question checks the site again. The widget sets no cookies on the business's page;
+      - To stop abuse: in the widget the browser keeps the cookie apart for each website; some browsers block it, the chat still answers, and abuse is stopped with the IP alone;
+      - the deletion request names the link or the business's website;
+    - What we use it for: in the widget, also to check the website is allowed;
+    - Cookies: `__Host-askit_vid` is kept apart per website in the widget, may be blocked without breaking the chat, and is the only cookie of a business's chat, on its link or in its widget.
+  - **The data policy:**
+    - Scope: askit.site and Askit's widget on businesses' websites; until Pro, only Askit publishes assistants on a link or in a widget;
+    - Data we process: the chats on the link or in the widget, not the website you wrote from; the cookie in the widget; and a new paragraph, «Widget en la página web de un negocio», on the site's address and the permit;
+    - Authorization: writing after the notice, on the link or in the widget;
+    - Processing and purposes: checking, in the widget, that the website is allowed;
+    - Processors: Vercel hosts the website and the widget, and counts visits to the site;
+    - Security: the widget's permit is signed by Askit and only works for the allowed site, and the window only opens inside those sites.
+  - **Unchanged:** retention, sharing, rights, minors and changes, which already speak of businesses' chats in general.
+  - **Dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` (API, first) are dated 2026-11-22. If 8.3 merges on another day, all three move to that day (8.3, Release).
+  - **Checked in code before writing:** «Más información» in the notice opens in a new tab from the widget; the cookie is `Partitioned` and `SameSite=None` there; showing the bubble sends the API no IP, which only the logo and the questions carry, as on the link.
+  - **Checked:** the built pages carry the new texts and the date in both languages (`/es/privacy`, `/en/privacy`, `/es/data-policy`, `/en/data-policy`).
+  - **For the lawyer, before 8.4:** loading a business's page sends askit.site the site's address (and the IP, as any request) before any notice, technically and without storing it; and whether each business must mention Askit in its own site's privacy notice.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (761 passed). Web: lint, type check, i18n (1223 keys), Vitest (691 tests) and the build (on its second run, past Next.js's notice).
+
+  Next: the 8.3 merge with its release steps (8.3, Release), then 8.4. Follow-up: copy v100–v121 to the Spanish plan.
+
+- **2026-11-23 (v122)** — Before the merge, at Carlos's request, an end-to-end check of 8.3 in his Chrome, and sub-phase **8.3k**, the fix it called for, on the branch `feat/8.3-widget`.
+  - **The check** (2026-11-22), on a production build with the API on Neon `dev`, test pages on `127.0.0.1:5500` (on the list) and `:5501` (off it), and the dev business's data restored afterwards:
+    - **Dashboard:** «Copiar código» put the exact snippet on the clipboard; sites, Terracota, «Izquierda», a logo, saving and the preview worked.
+    - **Headers, with curl:** `/es` keeps its framing headers; `/embed` gets 200 with `frame-ancestors` naming only the site, 403 for a top-level visit or a site off the list, and 404 for an unknown key; an unknown `/c` address keeps `noindex`; `/widget.js` is cached 5 minutes; the loader's confirmation carries CORS for the listed site alone; `/logos` is immutable at its version and `no-cache` at another.
+    - **A visitor on 5500:**
+      - the bubble in terracotta, on the left;
+      - the window with the logo, the greeting, the suggested questions and the notice;
+      - an answer with its source and the cited passage highlighted;
+      - a refusal with «Escribir por WhatsApp»;
+      - the unread dot with the window closed;
+      - «Más información» in a new tab, on the new texts;
+      - English after the warning;
+      - a 390 px frame filled by the window;
+      - the window working under a strict CSP.
+    - **Refusals, none counted** (the month rose only with the 4 answered questions, 18 to 22):
+      - no bubble on 5501;
+      - both hand-made iframes blocked;
+      - a site removed from a two-site list → «Este chat no está disponible en este sitio»;
+      - an emptied list → «El chat no está disponible en este momento», since the widget stops answering before the site is checked;
+      - a cached bubble without the site → the loader's «No pudimos abrir el chat» after 10 s;
+      - an altered or made-up embed token → 403 `EMBED_TOKEN_EXPIRED`;
+      - the widget off → 403 and no bubble.
+    - **Conversations:** the widget's chats under «Widget», with no visitor data and not the site. `/c` shows the logo and the color.
+  - **What it found:**
+    - **A bug, fixed in 8.3k:** the window lost a conversation. Each answer set the visitor cookie, and setting a cookie in a Server Action makes Next.js render the page again, which asks the API for the window's data once more. That request failed once (a stale connection: it never reached the API), so the window showed «No pudimos cargar el chat» and the visitor lost the chat (the business still had it in Conversations). The link (8.2, in production) did the same, and a browser that drops the cookie inside a frame would render the window again on every answer.
+    - **Not a bug:** two of about nine saves in the dashboard got a 500 (`DBAPIError`) from the API on the laptop to Neon `dev`, slow that day (each save took 6 to 10 s); one after the change was committed. Sentry shows none in production in 30 days, the API's tests pass, and saving again worked.
+  - **8.3k, the fix:**
+    - a new helper, `visitorCookieToSet`: the cookie only when the answer's token differs from the one the question carried. The API returns a valid token unchanged, so only a new visitor's first answer, or one after the token's 24 hours, sets it, and a browser that drops the cookie no longer renders the window again on each answer;
+    - the link's and the widget's actions use it;
+    - its test came first and failed before the fix.
+  - **Checked again:** on the link, the first answer (a new token) rendered the page once and the second didn't; in the widget, with a token still valid, neither answer did. The dev business's data is as it was.
+  - **Tests:** 3 new.
+  - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (694 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: the 8.3 merge with its release steps (8.3, Release), then 8.4. Follow-up: copy v100–v122 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

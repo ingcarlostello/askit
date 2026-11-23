@@ -67,6 +67,19 @@ export function contactHref({ kind, value }: ContactChannel): string | null {
   }
 }
 
+// The visitor's cookie to set after an answer, or null when the question
+// already carried the answer's token (plan, 8.3k). Setting a cookie in a
+// Server Action makes Next.js render the chat's page again, which asks the
+// API for its data once more: if that fails, the visitor loses the
+// conversation. So only a new token sets it: a new visitor's, or one whose
+// token ran out. The API returns a valid token unchanged.
+export function visitorCookieToSet(
+  sent: string | null,
+  answer: Pick<VisitorAnswer, "visitor_token" | "visitor_token_expires_at">,
+) {
+  return answer.visitor_token === sent ? null : visitorCookie(answer);
+}
+
 // The visitor's cookie (ADR 0008): the API's token until it expires.
 // HttpOnly: no script sees it. SameSite=None and Partitioned: the widget's
 // frame keeps it too, in the host site's partition (8.3).
