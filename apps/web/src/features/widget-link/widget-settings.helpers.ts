@@ -10,6 +10,7 @@ import {
   MAX_SITES,
 } from "./widget-link.constants";
 import type {
+  Assistant,
   LogoError,
   LogoSaveError,
   SettingsSaveError,
@@ -127,4 +128,15 @@ export function logoSaveError(error: ApiError): LogoSaveError {
   if (error.code === "UNSUPPORTED_LOGO_FORMAT") return "format";
   if (error.code === "LOGO_TOO_LARGE") return "size";
   return error.code === "LOGO_UNREADABLE" ? "unreadable" : "save";
+}
+
+// The owner's greeting for visitors in `locale` (plan, 5.6): in that
+// language, or else in the other one; null when there's none, and Askit's
+// greets instead.
+export function ownerGreeting(
+  assistant: Pick<Assistant, "greeting_en" | "greeting_es">,
+  locale: "en" | "es",
+): string | null {
+  const { greeting_en: english, greeting_es: spanish } = assistant;
+  return (locale === "es" ? spanish || english : english || spanish) || null;
 }

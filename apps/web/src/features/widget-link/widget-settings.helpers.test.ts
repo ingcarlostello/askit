@@ -8,6 +8,7 @@ import {
   logoFileError,
   logoSaveError,
   newSite,
+  ownerGreeting,
   settingsSaveError,
   shownSite,
   siteOrigin,
@@ -195,6 +196,22 @@ describe("logoSaveError", () => {
     [{ code: "NETWORK_ERROR" }, "save"],
   ])("says %o as %s", (error, key) => {
     expect(logoSaveError(error)).toBe(key);
+  });
+});
+
+describe("ownerGreeting", () => {
+  const both = { greeting_en: "Hello from La Terraza", greeting_es: "Hola desde La Terraza" };
+
+  it("greets in the dashboard's language", () => {
+    expect([ownerGreeting(both, "en"), ownerGreeting(both, "es")]).toEqual(["Hello from La Terraza", "Hola desde La Terraza"]);
+  });
+
+  it("uses the other language when one is missing, as the widget does", () => {
+    expect(ownerGreeting({ greeting_en: null, greeting_es: "Hola" }, "en")).toBe("Hola");
+  });
+
+  it("leaves the greeting to Askit without one", () => {
+    expect(ownerGreeting({ greeting_en: null, greeting_es: "" }, "es")).toBeNull();
   });
 });
 

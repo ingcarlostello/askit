@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { createContext, use, type ReactNode } from "react";
+import { createContext, use, useState, type ReactNode } from "react";
 import { Toast } from "@/components/ui";
 import { useWidgetSettingsForm } from "../hooks/use-widget-settings-form";
-import type { WidgetSettings } from "../widget-link.types";
+import type { WidgetPreviewContent, WidgetSettings } from "../widget-link.types";
 import { shownSite } from "../widget-settings.helpers";
 
 type SettingsForm = ReturnType<typeof useWidgetSettingsForm> & {
@@ -12,6 +12,7 @@ type SettingsForm = ReturnType<typeof useWidgetSettingsForm> & {
   canPublish: boolean;
   // Local sites too, as on a development machine.
   allowLocalSites: boolean;
+  preview: WidgetPreviewContent;
 };
 
 const SettingsFormContext = createContext<SettingsForm | null>(null);
@@ -22,19 +23,30 @@ type WidgetSettingsFormProps = {
   logoVersion: string | null;
   canPublish: boolean;
   allowLocalSites: boolean;
+  preview: WidgetPreviewContent;
   children: ReactNode;
 };
 
-// What the widget's cards and «Guardar cambios» share: one form, saved at
-// once, and the toast that says how it went (design 2f). A context for this
-// section only (rules, 11).
-export function WidgetSettingsForm({ saved, publicKey, logoVersion, children, ...section }: WidgetSettingsFormProps) {
+// What the widget's cards, its preview and «Guardar cambios» share: one form,
+// saved at once, and the toast that says how it went (design 2f). A context
+// for this section only (rules, 11).
+export function WidgetSettingsForm({
+  saved,
+  publicKey,
+  logoVersion,
+  preview,
+  children,
+  ...section
+}: WidgetSettingsFormProps) {
   const t = useTranslations("widgetLink");
   const settings = useWidgetSettingsForm({ settings: saved, publicKey, logoVersion });
   const { notice, closeNotice } = settings;
+  // Saving refreshes the page, which asks for the questions again; they don't
+  // change with the widget, so the first answer stays and nothing reloads.
+  const [questions] = useState(preview.questions);
 
   return (
-    <SettingsFormContext value={{ ...settings, ...section }}>
+    <SettingsFormContext value={{ ...settings, ...section, preview: { ...preview, questions } }}>
       {children}
       <Toast
         open={notice !== null}

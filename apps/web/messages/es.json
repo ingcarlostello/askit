@@ -1627,6 +1627,13 @@
         "size": "La imagen pasa de 256 KB.",
         "unreadable": "No pudimos leer esa imagen. Prueba con otra."
       }
+    },
+    "preview": {
+      "title": "Vista previa",
+      "subtitle": "Así se ve en tu sitio. Para probar respuestas, usa Probar mi bot.",
+      "alt": "Vista previa del widget abierto en una página web",
+      "light": "Siempre en modo claro, como el widget.",
+      "close": "Cerrar vista previa"
     }
   },
   "link": {

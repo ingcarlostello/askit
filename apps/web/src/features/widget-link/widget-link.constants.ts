@@ -26,6 +26,10 @@ export const COLOR_PRESETS = [
   { value: "#047857", name: "green" },
 ] as const;
 
+// The preview's suggested questions: the model may write Askit's first, as in
+// Test my bot.
+export const SUGGESTIONS_TIMEOUT_MS = 30_000;
+
 // The logo, as the API takes it (plan, 8.3c): PNG, JPEG or WebP by its
 // extension, up to 256 KB.
 export const LOGO_MAX_BYTES = 256 * 1024;

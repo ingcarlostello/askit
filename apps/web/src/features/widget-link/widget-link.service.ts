@@ -8,8 +8,10 @@ import {
 } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
+import { SUGGESTIONS_TIMEOUT_MS } from "./widget-link.constants";
 import { addressErrorKey } from "./widget-link.helpers";
 import type {
+  Assistant,
   LinkChangeError,
   LogoSaveError,
   SettingsSaveError,
@@ -82,4 +84,28 @@ export async function removeWidgetLogo(): Promise<Result<null, LogoSaveError>> {
   if (token === null) return { ok: false, error: "save" };
   const result = await apiDeleteAsOwner("/widget/logo", token);
   return result.ok ? { ok: true, value: null } : { ok: false, error: "save" };
+}
+
+// The business's name and greetings, for the widget's preview (design 2f).
+// Not knowing them shows Askit's greeting.
+export async function getAssistant(): Promise<Assistant | null> {
+  const token = await getSessionToken();
+  if (token === null) return null;
+  const result = await apiGet("/assistant", token);
+  return result.ok ? result.value : null;
+}
+
+// The questions the widget's visitors can ask with a click, in `locale`, for
+// its preview (design 2f): the owner's, or else Askit's, as Test my bot gets
+// them. None when they couldn't load.
+export async function listSuggestedQuestions(locale: "en" | "es"): Promise<string[]> {
+  const token = await getSessionToken();
+  if (token === null) return [];
+  const result = await apiGet(
+    "/suggested-questions",
+    token,
+    { query: { locale } },
+    { timeoutMs: SUGGESTIONS_TIMEOUT_MS },
+  );
+  return result.ok ? result.value.questions : [];
 }

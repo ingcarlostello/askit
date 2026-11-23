@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) and v119 (8.3i2 split, 8.3i2a done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) v119 (8.3i2 split, 8.3i2a done) and v120 (8.3i2b done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v119
+> **Version:** v120
 > **Last updated:** 2026-11-20
 
 ---
@@ -1201,7 +1201,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.3h** ✅ | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
 | **8.3i1** ✅ | Web: Widget & link, part 2a. The widget's form, saved at once with «Guardar cambios» (`PUT /widget/settings`): the switch; the allowed sites (normalized with the API's rules, the "www" twin offered, at most 20); the save card on a desktop and the bar at the bottom below it. Split from 8.3i (v118) |
 | **8.3i2a** ✅ | Web: Widget & link, part 2b. The «Apariencia» card: color with a new `ColorField` and five suggested, side, and the logo, checked in the browser and uploaded by «Guardar cambios» before the rest. Split from 8.3i2, which passed the cap (v119) |
-| **8.3i2b** | Web: Widget & link, part 2c. The static preview, always light: a card on a desktop, with «Guardar cambios» kept in view under it, and a sheet from the bar below it |
+| **8.3i2b** ✅ | Web: Widget & link, part 2c. The static preview, always light: a card on a desktop, with «Guardar cambios» kept in view under it, and a sheet from the bar below it |
 | **8.3j** | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
 
 - **Kick-off, before any code:**
@@ -3947,6 +3947,29 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1218 keys), Vitest (688 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
 
   Next: 8.3i2b (the preview). Follow-up: copy v100–v119 to the Spanish plan.
+
+- **2026-11-22 (v120)** — Sub-phase **8.3i2b** done, on the branch `feat/8.3-widget`: the widget's static preview. With it, the Widget & link section is complete.
+  - **What it shows** (2f), as the form is set, saved or not, always light (`data-theme="light"`), and as an image for screen readers:
+    - a sketch of a site, with the first allowed site on top, or «tusitio.com»;
+    - the window, on the chosen side: the logo (or the file just chosen) or the initials, and the business's name;
+    - the greeting the widget's visitors get, in the dashboard's language: the owner's, or in its other language, or Askit's (`GET /assistant`);
+    - **their first two suggested questions,** from `GET /suggested-questions`, as Test my bot gets them. The model may write Askit's first, so only they wait, in a Suspense boundary, and saving doesn't ask again. 2f's miniature showed two; the window shows up to four.
+    - the send button and the bubble in the business's color, with a black or white icon.
+  - **Where it shows:**
+    - on a desktop, a card under the link's. «Guardar cambios» goes under it and stays at the bottom of the screen until the page reaches it; on the way, it covers the preview's lower part;
+    - below a desktop, a sheet opened by «Vista previa» in the tablet's bar and in the phone's bottom bar, as the Assistant's (design 2d).
+  - **Texts:** 2f's title, subtitle («Para probar respuestas, usa Probar mi bot.») and «Siempre en modo claro, como el widget.», plus «Cerrar vista previa».
+  - **Checked locally,** on a production build with the API on Neon `dev`, in Chrome with Carlos signed in, nothing saved:
+    - the preview showed La Terraza's own greeting and its first two suggested questions, in lime on the right;
+    - Terracota, «Izquierda», a logo and `laterraza.co` changed it at once: the site on top, the window on the left with the logo, the send button and the bubble in terracotta;
+    - in 834 and 390 px frames, «Vista previa» opened the sheet, with its close button;
+    - with the dashboard forced dark, the sheet turned dark and the preview stayed light;
+    - the dev business's data is as it was.
+  - **Tests:** 3 new, for the greeting's languages.
+  - **Size:** about 265 changed lines outside tests, plus about 15 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (691 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3j (legal: the policies, Spanish first and approved before the code). Follow-up: copy v100–v120 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

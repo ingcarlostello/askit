@@ -1627,6 +1627,13 @@
         "size": "The image is over 256 KB.",
         "unreadable": "We couldn’t read that image. Try another one."
       }
+    },
+    "preview": {
+      "title": "Preview",
+      "subtitle": "How it looks on your site. To try answers, use Test my bot.",
+      "alt": "Preview of the widget open on a website",
+      "light": "Always light, like the widget.",
+      "close": "Close preview"
     }
   },
   "link": {

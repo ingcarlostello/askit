@@ -5,6 +5,7 @@ export type WidgetAndLink = components["schemas"]["WidgetAndLinkOut"];
 export type LinkSettings = components["schemas"]["LinkSettingsOut"];
 export type WidgetSettings = components["schemas"]["WidgetSettingsOut"];
 export type WidgetSettingsInput = components["schemas"]["WidgetSettingsIn"];
+export type Assistant = components["schemas"]["AssistantOut"];
 
 // Why the link's address or switch didn't change: a key under
 // widgetLink.link.errors.
@@ -34,6 +35,11 @@ export type SettingsNotice =
   | { kind: "failed" }
   | { kind: "siteRefused"; site: string }
   | { kind: "logoRefused"; error: LogoError };
+
+// Who greets in the widget's preview (design 2f): the business, if it has a
+// name, the greeting its visitors get, and the questions they can click,
+// which may take a few seconds.
+export type WidgetPreviewContent = { name: string | null; greeting: string; questions: Promise<string[]> };
 
 // The notice above the section's cards (design 2f).
 export type WidgetLinkNotice = "noName" | "noDocuments" | "demo";

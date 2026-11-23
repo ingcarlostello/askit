@@ -13,9 +13,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-// Design 2f (plan, 8.3h to 8.3i2a): the Public link card, and the widget's
-// code, switch, sites and look, saved with «Guardar cambios». Its preview
-// comes with 8.3i2b.
+// Design 2f (plan, 8.3h to 8.3i2b): the Public link card, and the widget's
+// code, switch, sites and look with its preview, saved with «Guardar
+// cambios».
 export default async function WidgetLinkPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
