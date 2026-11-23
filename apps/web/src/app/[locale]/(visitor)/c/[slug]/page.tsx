@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { LinkFrame } from "@/features/link/components/LinkFrame";
+import { VisitorFrame } from "@/components/visitor/VisitorFrame";
 import { LinkOverview } from "@/features/link/components/LinkOverview";
 import { LinkSkeleton } from "@/features/link/components/LinkSkeleton";
 import { linkPageState } from "@/features/link/link.helpers";
@@ -43,10 +43,10 @@ export default async function LinkPage({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <LinkFrame>
+    <VisitorFrame>
       <Suspense fallback={<LinkSkeleton />}>
         <LinkOverview slug={slug} locale={localeOf(locale)} />
       </Suspense>
-    </LinkFrame>
+    </VisitorFrame>
   );
 }

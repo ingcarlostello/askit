@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done) and v105 (8.2e done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete) and v122 (the end-to-end check, 8.3k done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v105
-> **Last updated:** 2026-11-17
+> **Version:** v122
+> **Last updated:** 2026-11-20
 
 ---
 
@@ -562,8 +562,8 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2b** ✅ | Chat with the sources panel (the one Test my bot uses in Phase 5, and the demo and the widget later); "not in the documents" and off-topic states; Test my bot with the with / without RAG comparison (moved from 2c on 2026-11-05); Conversations, list and detail (added on 2026-11-05) | Phase 5 |
 | **2c** ✅ | Demo business selector, and the demo around it (added 2026-11-11): the La Terraza chat (2b's chat and sources panel, without relevance or cost), its counter and daily limit, the sign-up asked for to enter, and the dashboard not available to non-owners | Phase 7 |
 | **2d** ✅ | Assistant (name, greeting, contact channel, suggested-question editor, live preview); the refusals with the business's name and the contact line; Test my bot's daily cap; the business chip in the header (re-scoped 2026-11-13: the widget and the switchers moved to 2e, 2f and 2j) | 8.1 |
-| **2e** | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
-| **2f** | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
+| **2e** ✅ | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
+| **2f** ✅ | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
 | **2g** | The payment flow, which has no design yet: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing | 8.4 |
 | **2h** | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet | 8.5 |
 | **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
@@ -849,7 +849,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|---|---|---|
 | **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
 | **8.2** Public link ✅ | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
-| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 9 | 0011 |
+| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 11 | 0011 |
 | **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
 | **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
 | **8.6** Usage and Overview | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
@@ -884,7 +884,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - **Who is who:**
   - **The owner:** the Clerk id from the verified session token, as today. From 8.4 the token also carries the email.
   - **The link:** named by `businesses.public_slug` (8.2). It has 3–40 characters (`a-z`, `0-9` and single hyphens). It is never a demo's slug, and never a reserved word, except for Askit's own business through the script. A demo business never gets a link or a widget.
-  - **The widget:** named by `businesses.public_key` (8.3), `pk_` plus 32 hex characters. It isn't secret: the allowed domains and the limits do the protecting.
+  - **The widget:** named by `businesses.public_key` (8.3), `pk_` plus 20 hex characters (v111). It isn't secret: the allowed domains and the limits do the protecting.
   - **The visitor:** a token the API signs (`VISITOR_TOKEN_SECRET`). It travels in a partitioned `__Host-askit_vid` cookie and comes back with each answer. It's only a spam key held in memory: never stored, never logged (8.2).
   - **The widget's embed token:** the API also signs one on each widget load, with the business's key and the host site's origin (8.3).
   - **Comp accounts:** `DASHBOARD_OWNER_IDS` keeps Carlos's two accounts. From 8.4 it means "dashboard without a subscription", with the calendar-month limit.
@@ -1083,7 +1083,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - **The first production link** is Askit's own help assistant: Carlos's business, with Askit's FAQ as its documents.
     - Claude drafts the FAQ from the landing's FAQ and the policies, and Carlos approves it.
     - Its address may be a reserved word (`/c/help`), through the script's `--allow-reserved`.
-  - **Unknown addresses** count under one spam scope, `link:unknown`. The page is a soft 404 (200 + noindex) until 8.3 makes it a real one.
+  - **Unknown addresses** count under one spam scope, `link:unknown`. The page is a soft 404 (200 + noindex). 8.3 meant to make it a real one, which Cache Components don't allow with this page (v113).
   - **The visitor token** expires after 24 h, like its cookie.
     - Only the question's server action sets the cookie, never the page's load.
     - The page keeps the token in memory, never in browser storage.
@@ -1122,8 +1122,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
     - the composed refusals.
   - **8.3:**
     - reuses the token, the spam guard and `channel_settings`;
-    - lets the owner set the address;
-    - makes the 404 real.
+    - lets the owner set the address.
   - **8.4:**
     - replaces the owner-list check with the account's access;
     - retires deleted addresses;
@@ -1172,7 +1171,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - It draws a bubble in the business's color. The bubble opens the chat in an iframe to `askit.site/{en|es}/embed/<public_key>`, in the visitor's browser language, and only on the domains the owner allowed.
 - The owner sets it up in the dashboard's Widget & link section, and `/c` gets the business's logo and color too.
 
-**Design 2f (approved before any code):** in EN and ES, light mode (dark checked in code).
+**Design 2f (approved on 2026-11-19, before any code; its decisions in v107):** in EN and ES, light mode (dark checked in code).
 - **The bubble** on a sample customer page, at 1440 and 390 px: lime and custom colors, left and right, its states and the unread dot.
 - **The window:**
   - about 380 px wide on desktop and tablet, and full screen on a phone with the keyboard open;
@@ -1190,21 +1189,27 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.3a** | API + web: migration 0011. `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header. Conversations' widget channel on the web, with `schema.d.ts`. Near the cap (~560 lines) |
-| **8.3b** | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. An unknown widget key is counted as `widget:unknown`. 8.2's tests pass unchanged |
-| **8.3c** | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and a public `GET /logos/{public_key}?v=`, at 120 a minute per IP and cached a year at the current version |
-| **8.3d** | API: the embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
-| **8.3e** | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the business up, with a short timeout measured in the spike (at most 8 s). On `/embed` it sets the business's own `frame-ancestors`, fails closed, and answers 403 to a top-level visit or a host off the list. On `/c`, an unknown address gets a real 404; if the lookup fails, 8.2's page answers as before. The embed page's shell, `noindex` |
-| **8.3f** | Web: asking from the widget, with the embed token on each question. Messages between the iframe and the loader (open, close, unread), never with conversation text. `/c` with the logo and color |
-| **8.3g** | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
-| **8.3h** | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
-| **8.3i** | Web: Widget & link, part 2. Allowed domains (normalized, "add www", at most 20); appearance (color with a new `ColorField`, side, logo, widget on and off); the static preview. Near the cap (~560 lines) |
+| **8.3a1** ✅ | API: migration 0011 and its models. `businesses.public_key`; Row-Level Security on `businesses`, so an owner sets their link's address once; the widget's settings in `channel_settings`; `widget_logos`; and the `widget` channel. Split from 8.3a, which passed the cap (v108) |
+| **8.3a2** ✅ | API + web: `GET /widget`, `PUT /widget/settings` and `PUT /widget/link` (the address, set once, and the link on or off), refused for a demo business or one without a name. Origins are parsed strictly, since they go into a header; `WIDGET_LOCAL_ORIGINS`, development only, also allows local ones. Conversations' widget channel on the web, with `schema.d.ts` |
+| **8.3b** ✅ | API: a refactor with no change in behavior. 8.2's visitor path takes a channel spec, so the link (by address) and the widget (by key) run the same order. 8.2's tests pass unchanged. The widget's spec, with `widget:unknown`, comes in 8.3d (v109) |
+| **8.3c** ✅ | API: the logo. PNG, JPEG or WebP checked by magic bytes, at most 256 KB, with JPEG metadata removed; stored in Postgres, never in R2. `PUT` and `DELETE /widget/logo`, and `GET /logos/{public_key}?v=` for askit.site's server (the internal secret and the visitor's IP, v110), at 120 a minute per IP and cached a year at the current version |
+| **8.3d** ✅ | API: the widget's channel spec: found by its key, an unknown key counted as `widget:unknown`. The embed token, signed with `VISITOR_TOKEN_SECRET`, valid 12 h, and tied to the key and the host site. `GET /visitor/widget/{key}/frame`, `GET /visitor/widget/{key}` and `POST /visitor/widget/{key}/questions`; the POST checks the token's host against the current list on every question. The logo and color go in `GET /visitor/link/{slug}`. ADR 0009; rules 8 and 16 reworded |
+| **8.3e** ✅ | Web: the framing headers stay on every path except `/embed`, with a unit test of that pattern. A proxy branch looks the widget up, with a 3 s timeout set by the spike (v112). On `/embed` it sets `frame-ancestors` to the window's own site once it's on the business's list (v113), fails closed, and answers 403 to a top-level visit or a host off the list. The embed page's shell, `noindex`. An unknown `/c` address keeps 8.2's soft 404: with Cache Components, a real one isn't possible with its page (v113) |
+| **8.3f1** ✅ | Web: the logo and the color. `askit.site/logos/<key>?v=` serves the logo from the API with the visitor's IP; at its current version browsers keep it a year and Vercel's CDN a day (v114). The logo, or the initials, in the header of `/c` and the window; the business's color on `/c`'s send button. Split from 8.3f (v114) |
+| **8.3f2** ✅ | Web: asking from the widget, with the embed token on each question, and 2f's two widget-only states (the chat session expired, the site removed), both asking to reload. The link's chat becomes the visitors' shared chat. The close button, and the messages between the window and the loader (open, close, unread), sent only to the window's site and never with conversation text. The window's send button in the business's color |
+| **8.3g** ✅ | Web: the loader, built by Vite into `public/widget.js` in `prebuild`, which CI and Vercel run; git and ESLint ignore the file. The bubble lives in a shadow root, the iframe is created on the first click, the window is full screen below 640 px, and the fallback texts come from the messages |
+| **8.3h** ✅ | Web: Widget & link, part 1. The page; the Public link card (the address chosen once, copy, a QR drawn on the server with `lean-qr`, on and off); the snippet with install help, including what a site's own CSP must allow; a new `CopyButton`. Near the cap (~560 lines) |
+| **8.3i1** ✅ | Web: Widget & link, part 2a. The widget's form, saved at once with «Guardar cambios» (`PUT /widget/settings`): the switch; the allowed sites (normalized with the API's rules, the "www" twin offered, at most 20); the save card on a desktop and the bar at the bottom below it. Split from 8.3i (v118) |
+| **8.3i2a** ✅ | Web: Widget & link, part 2b. The «Apariencia» card: color with a new `ColorField` and five suggested, side, and the logo, checked in the browser and uploaded by «Guardar cambios» before the rest. Split from 8.3i2, which passed the cap (v119) |
+| **8.3i2b** ✅ | Web: Widget & link, part 2c. The static preview, always light: a card on a desktop, with «Guardar cambios» kept in view under it, and a sheet from the bar below it |
+| **8.3j** ✅ | Legal: `DATA_POLICY_VERSION` first (API), then new privacy and data-policy versions, Spanish first and approved before the code. They cover the widget's visitors; the visitor cookie inside a business's site (kept apart per site, blocked by some browsers, and the chat answers without it); and the site's address, used for the check and never stored |
+| **8.3k** ✅ | Web: a fix from the end-to-end check before the merge. The visitor cookie is set only when the API gives a new token, since setting it renders the chat's page again, and a failure there replaced the conversation with an error. On the link and in the widget (v122) |
 
 - **Kick-off, before any code:**
-  - **A spike:** can Next 16's `proxy.ts` import the server-only API client and make a short fetch on each `/embed` and `/c` navigation, in a production build with Turbopack and on Vercel? If not, the kick-off proposes another home for the per-business `frame-ancestors` before any code.
-  - **The legal check:** do 8.2's policies cover widget visitors, the visitor cookie inside a customer's site, and the site's address (used for the check, never stored)? If not, new versions ship here, Spanish first. Whether owners need a paragraph for their own sites' privacy notices goes to the lawyer (8.4).
+  - **A spike:** can Next 16's `proxy.ts` import the server-only API client and make a short fetch on each `/embed` and `/c` navigation, in a production build with Turbopack and on Vercel? If not, the kick-off proposes another home for the per-business `frame-ancestors` before any code. **Local half done (v107): it can.** **Vercel half done (v112):** it can there too; the lookup takes about 35 ms warm and 1.2 s with Neon `main` waking, so 8.3e's timeout is 3 s.
+  - **The legal check:** do 8.2's policies cover widget visitors, the visitor cookie inside a customer's site, and the site's address (used for the check, never stored)? If not, new versions ship here, Spanish first. Whether owners need a paragraph for their own sites' privacy notices goes to the lawyer (8.4). **Answered no (v107):** 8.3j ships them.
 - **Allowed domains, checked twice** (rules 16, reworded in 8.3d):
-  - **In the browser:** the proxy's `frame-ancestors`, which is `'none'` for an empty list or a failed lookup.
+  - **In the browser:** the proxy's `frame-ancestors`: the window's own site once it's on the list (v113), and `'none'` for an empty list, a site off it or a failed lookup.
   - **On the server:** the embed token, checked against the current list on every question, so removing a domain stops windows already open.
   - The rule's Origin/Referer check can't work from inside the iframe, so the token replaces it.
   - Only askit.site's server can call the visitor endpoints. A script with forged headers can still spend a quota, but only up to the spam block, the per-IP backup and the 2,000.
@@ -1216,6 +1221,12 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **The same path as the link:** widget questions go through 8.2's visitor path in the `widget` channel, with the same spam block, the same 2,000, DeepSeek, and 12 months of retention.
   - **No Web Analytics** on `/embed`.
   - **No widget stays on for visitors** until DeepSeek's written confirmation (8.2's gate). Carlos's own checks are the exception.
+- **Decided at 8.3e's kick-off (2026-11-20, v113):**
+  - **The window's `frame-ancestors` names only its own site,** the one in its address (`?site=`), not the whole list. The browser then checks that the page around the window is that site (ADR 0009).
+  - **An unknown `/c` address keeps 8.2's soft 404** (200 + `noindex`): a real one would lose the link's own page (see v113).
+- **Decided at 8.3i's kick-off (2026-11-20, v118):**
+  - **8.3i splits in two** (8.3i1 and 8.3i2): with 2f's bar and the preview's dialog it came to about 950 lines.
+  - **The logo is saved with «Guardar cambios»,** like the rest of the widget: the preview shows the chosen file, and saving uploads it first, then the settings. Uploading it as soon as it's chosen was simpler, but the same card would mix changes that wait for the button with one that doesn't.
 - **Data (0011):**
   - `businesses.public_key`: unique, filled for existing rows, never updated by `askit_app`.
   - **Row-Level Security on `businesses`:**
@@ -1238,14 +1249,14 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Release:**
   - **Variables:** none new in production; the embed token uses 8.2's secret.
   - **The migration:** 0011. No script and no platform setting.
-  - **Legal dates:** only if the kick-off changed the texts.
+  - **Legal dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` are dated 2026-11-23, the merge day (moved from 8.3j's 2026-11-22). If 8.3 merges on another day, all three move to that day, the API first.
   - **Before the merge:** 8.2 in production, with Carlos's business named and its address set, and Carlos's two test origins ready.
   - Claude says 8.3 is ready to merge into `main` and deploy.
   - **After the deploy:**
     - curl:
       - `/es` keeps its framing headers;
       - `/embed` has the business's `frame-ancestors` and no `X-Frame-Options`;
-      - a top-level `/embed` visit gets 403, and an unknown `/c` address gets 404;
+      - a top-level `/embed` visit gets 403, and an unknown `/c` address shows its not-found page with `noindex`;
       - `/widget.js` is cached for 5 minutes;
       - `/logos` is immutable at its version.
     - A replayed question with an altered token, and one asked after its origin is removed: both refused and not counted.
@@ -1257,13 +1268,14 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **8.4:** paying owners publish through the Public link card; access replaces the owner list; a deleted business's address is retired.
   - **8.5** records the widget's refusals, **8.6** shows its questions per channel, and **8.7** exports the logo and adds only the DELETE policy on `businesses`.
 - **Commits:** API first.
-  - 8.3a `feat(widget)`, with both apps' checks;
+  - 8.3a1 and 8.3a2 `feat(widget)`, with both apps' checks;
   - 8.3b `refactor(api)`;
   - 8.3c `feat(widget)`;
   - 8.3d `feat(api)`;
   - 8.3e–8.3g `feat(widget)`;
-  - 8.3h and 8.3i `feat(web)`;
-  - plus `chore(api)` and `feat(legal)` if the legal check changes the texts.
+  - 8.3h, 8.3i1, 8.3i2a and 8.3i2b `feat(web)`;
+  - 8.3j `chore(api)` (the policy's version) and `feat(legal)`;
+  - 8.3k `fix(web)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
   - approving 2f;
@@ -1283,7 +1295,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - an origin that isn't on the list shows no bubble;
   - a hand-made iframe and a direct `/embed` visit are refused;
   - an altered token or a removed origin is refused and not counted;
-  - an unknown `/c` address gets a 404.
+  - an unknown `/c` address shows its not-found page, with `noindex`.
 - **The dashboard and Sentry:**
   - the section works in EN and ES, light and dark, at 390, 834 and 1440 px, including copy, the QR and the link's switch;
   - `/c` shows the logo and color;
@@ -1690,7 +1702,7 @@ Phase 8's close follows this release.
     - the webhook guard and retired addresses;
     - `accounts.locale` set once, and the limited state;
     - `core/legal.py` and `customers:write`.
-  - **8.3:** RLS on `businesses`, and the real 404.
+  - **8.3:** RLS on `businesses`.
   - **8.6:** `core/time_zones.py`. Its emails follow the language Account sets.
   - **8.1–8.6:** their dashboard times move to `getOwnerTimeZone`, and the export reads their tables through their services.
 - **Commits:**
@@ -3498,6 +3510,532 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Dev data:** the link stays on in Neon dev (`/c/negocio-dev`); the test chats are in Conversations, on the Link channel.
 
   Next: merge 8.2 into `main` and deploy, with the release steps of 8.2, Release; then 8.3. Follow-up: copy v100–v106 to the Spanish plan.
+
+- **2026-11-19 (v107)** — 8.2 in production, design 2f approved, and the 8.3 kick-off.
+  - **8.2 in production:**
+    - Railway got `MONTHLY_QUESTION_LIMIT`, `SPAM_BLOCK_MINUTES` and `VISITOR_TOKEN_SECRET` before the merge; 0010 ran in the pre-deploy.
+    - Checks after the deploy: `/c` answers 200 with no redirect, cookie or Web Analytics, and an unknown address shows its page with `noindex`; a visitor call without the secret gets 401; `/docs` and `/redoc` give 404.
+    - **Askit's help assistant** is the business of Carlos's main account (his other account owns the demo's La Terraza, which can't have a link).
+      - Its documents are the FAQ in ES and EN, approved by Carlos (`docs/help-assistant/`, 19 questions each).
+      - Name Askit, greetings in ES and EN, the email channel, four suggested questions, and the address `/c/help` (`--allow-reserved`).
+    - **Checked on `/c/help`:** an answer with its source, the undocumented question with «Escribir un correo», off topic, and the spam pause.
+    - **Then turned off** until DeepSeek confirms in writing (8.2, Decided).
+  - **Design 2f approved** by Carlos: canvas "Askit · Fase 2f · Widget", 42 boards in ES and EN, at 1440, 834 and 390 px plus the 380 px window.
+    - **Decided by Carlos, in the brief:**
+      - the bubble is only a chat icon, in a 56 px circle;
+      - the business's color goes only on the bubble and the send button, with the icon black or white for contrast;
+      - the link's QR comes with «Descargar QR» (PNG), for printing.
+    - **Drawn in the canvas, approved with it:**
+      - **The window:**
+        - 380 × 640 above the bubble, which turns into its close control;
+        - its header: logo or initials, name, ES / EN and close;
+        - sources open in a sheet inside the window;
+        - below 640 px it fills the screen and the bubble hides, with the question box right above the keyboard.
+      - **The bubble:** 24 px from the corner, 16 px on a phone. A red dot marks a reply that came in with the window closed, and the bubble's label says so.
+      - **The loader:** if the window doesn't load, the loader shows its own «No pudimos abrir el chat» with Try again.
+      - **Two states only the widget has,** both asking to reload the page, the question not counted:
+        - «Este chat no está disponible en este sitio»: the site was removed while the window was open;
+        - «Tu sesión de chat venció»: the 12 h embed token expired.
+      - **The panel's layout:** desktop puts the widget on the left (code, allowed sites, appearance) and the link with its QR and the preview on the right. Tablet and phone use one column, with the link first.
+      - **Saving:**
+        - the widget's settings save with «Guardar cambios»;
+        - the address is saved once, with its own button;
+        - the link's switch applies at once.
+      - **Allowed sites:** a pasted address keeps only its domain, a "www" twin is offered, at most 20, and with none the widget shows nowhere.
+      - **Appearance:**
+        - the color is any hex, with five suggestions (Askit's lime, black, terracotta, blue, green);
+        - the logo is PNG, JPG or WebP up to 256 KB, with initials until there's one.
+      - **A business that can't be set up:**
+        - without a name, nothing can be published;
+        - without ready documents, it can, under a warning that it will answer «Eso no está en mi base de datos»;
+        - a demo business only gets a notice.
+      - **Elsewhere:**
+        - `/c` shows the logo in its header and the color on the send button;
+        - Conversations gets a «Widget» channel, with no visitor data and not the host site.
+    - **Texts:** approved as drawn, Spanish first, with the English on its boards. The legal texts come in 8.3j.
+    - **Modes:** light only on the canvas, and dark mode is checked in code. The widget and its preview are light only.
+  - **The 8.3 kick-off:**
+    - **The spike, local half:**
+      - in a production build with Turbopack, `proxy.ts` (Node.js runtime in Next 16) imports the server-only API client and calls the API on each `/embed` navigation;
+      - a `Content-Security-Policy` set by the proxy replaces `next.config.ts`'s;
+      - `next.config.ts` still adds `X-Frame-Options` there, so 8.3e excludes `/embed` from those headers, as planned.
+      - The throwaway code was reverted.
+      - The Vercel half, which measures the lookup's time for its timeout, runs on a throwaway preview right before 8.3e.
+    - **The legal check answers no:** 8.2's policies only name the link. A new sub-phase, **8.3j**, ships the new versions, Spanish first.
+    - **Order:** 8.3a–8.3d (API), the Vercel spike, 8.3e–8.3i (web), 8.3j (legal), then the merge.
+
+  Next: 8.3a (migration 0011, `GET /widget`, `PUT /widget/settings` and `PUT /widget/link`, and Conversations' widget channel), on the branch `feat/8.3-widget`. Follow-up: copy v100–v107 to the Spanish plan.
+
+- **2026-11-19 (v108)** — Sub-phase 8.3a done, on the branch `feat/8.3-widget`. It passed the cap, so it's split into 8.3a1 and 8.3a2, as the kick-off planned.
+  - **8.3a1, migration 0011 and its models:**
+    - **`businesses.public_key`:** "pk_" and 20 hexadecimal characters from `gen_random_uuid()`, filled for the existing rows, unique, and checked by format.
+    - **Row-Level Security on `businesses`:**
+      - finding and creating stay open, so the dashboard, the demo and the link still find a business before binding one;
+      - an UPDATE reaches only the bound business, only while its `public_slug` is null, and only that column (a column grant), so the address is set once and nothing else changes: not `demo_slug`, `public_key` or the owner;
+      - no DELETE.
+    - **`channel_settings`** gains `widget_enabled` (on), `widget_color` (`#c7f33c`, checked as `#rrggbb`), `widget_position` (`left` or `right`, `right` by default) and `allowed_origins` (at most 20). `askit_app` gets INSERT and UPDATE, still on the bound business only.
+    - **`widget_logos`,** for 8.3c: one row per business, PNG, JPEG or WebP up to 256 KB, with its SHA-256 digest and RLS.
+    - **`ck_conversations_channel`** adds `widget`.
+    - **Down and up:** 0011 went down and up on Docker. 8.2's test that the app role can't set an address gives way to the new rules' tests.
+  - **8.3a2, the endpoints and the web:**
+    - **`GET /widget`:** the snippet's key, whether the business has a name and whether it's a demo, the link (address and switch) and the widget's settings, with their defaults until the first save.
+    - **`PUT /widget/settings`:** everything at once.
+      - Each site is kept as its origin, `https://<host>`, once: a domain or a pasted address keeps only its host, in lowercase and ASCII (IDNA).
+      - Anything else gets 422 `INVALID_ORIGIN` with the site's index: `http`, another port, an IP, credentials, a one-word name.
+      - The color is stored in lowercase.
+    - **`PUT /widget/link`:** the address, then the switch, in one transaction.
+      - The address follows 8.2's rules (422 `INVALID_LINK_ADDRESS`, with `format` or `reserved`).
+      - It can't be another business's link or demo (409 `LINK_ADDRESS_TAKEN`, also when another request takes it first).
+      - It's set once (409 `LINK_ADDRESS_ALREADY_SET`); the same address again changes nothing.
+      - Turning the link on needs an address (409 `LINK_ADDRESS_REQUIRED`).
+      - Only the businesses service writes the address (rules 16).
+    - **Both PUTs** first answer 409 `DEMO_BUSINESS` or `BUSINESS_NAME_REQUIRED`.
+    - **`WIDGET_LOCAL_ORIGINS`,** development only and never set in production, also allows `http://localhost` and `http://127.0.0.1` with a port, for 8.3's local cross-origin check. It's in `.env.example` and `DEPLOYMENT.md`.
+    - **Web:** `schema.d.ts` regenerated, and Conversations' «Widget» channel (filter, row and detail, «Un visitante»), with 2f's app-window icon (`website` in the icon set).
+  - **Tests:**
+    - 32 for the origins and 20 for the endpoints, as `askit_app`;
+    - 9 for the RLS on `businesses`, and the race where another business takes the address first;
+    - the widget's columns in `channel_settings`: defaults, checks and RLS.
+  - **Size:** about 820 changed lines outside tests: about 260 in 8.3a1 and 560 in 8.3a2.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (693 passed). Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice, v102).
+  - **Neon dev** gets 0011 after the commit, before the API runs locally again.
+
+  Next: 8.3b (8.2's visitor path takes a channel spec, a refactor with no change in behavior). Follow-up: copy v100–v108 to the Spanish plan.
+
+- **2026-11-19 (v109)** — Sub-phase 8.3b done, on the branch `feat/8.3-widget`: a refactor with no change in behavior. Before it, 0011 ran on Neon `dev`: its two businesses got their keys.
+  - **The channel spec** (`visitor/channel_specs.py`) holds what sets a customer channel apart on the visitors' path:
+    - the channel its chats are stored in, which also names its log lines;
+    - the spam guard's scope for an unknown address or key;
+    - how the business is found: the link, by its address;
+    - whether the owner has the channel on;
+    - its not-found error.
+  - **The service:** `LinkService` becomes `VisitorService`, built with a spec, and `LinkRules` becomes `VisitorRules`. The link passes `LINK_SPEC`, and the order of the checks stays ADR 0008's.
+  - **No change in behavior:**
+    - 8.2's tests pass unchanged (27 for the link);
+    - the exported OpenAPI is byte-identical before and after, so the web's types don't change;
+    - the link's log lines keep their names.
+  - **Moved to 8.3d:** `widget:unknown` comes with the widget's spec (found by key, with its site check), so a widget spec never exists without that check.
+  - **Found, for Carlos to decide:** "Who is who" (Phase 8, shared design) names the widget's key as `pk_` plus 32 hexadecimal characters, but 0011 (8.3a1) gives 20. That was a slip, not a decision, and 0011 has run on Neon `dev`, so it isn't edited (rules 5).
+    - **Proposal:** keep 20 and update "Who is who". The key isn't secret (the allowed sites and the limits protect the widget), the first 20 characters of a v4 UUID hold 74 random bits, and the column is unique.
+    - **The alternative:** a new migration with 32 characters, taking the next free number.
+  - **Size:** about 90 changed lines outside tests.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (693 passed). The web didn't change.
+
+  Next: 8.3c (the widget's logo). Follow-up: copy v100–v109 to the Spanish plan.
+
+- **2026-11-20 (v110)** — Sub-phase 8.3c done, on the branch `feat/8.3-widget`: the logo of the widget and the link.
+  - **`PUT /widget/logo`** takes the file as multipart, like the documents.
+    - It must be a PNG, JPEG or WebP by its extension and by its first bytes (rules 16). Anything else gets 422 `UNSUPPORTED_LOGO_FORMAT`, including SVG, GIF and a renamed file.
+    - Over 256 KB gets 422 `LOGO_TOO_LARGE` with the limit; only one byte past it is read.
+    - **A JPEG loses its metadata, with nothing re-encoded** (`widget/images.py`, by its segments):
+      - out: EXIF and XMP (APP1), IPTC (APP13), comments, every other application segment, and anything after the image's end;
+      - kept: JFIF, the ICC color profile and Adobe's color transform;
+      - one whose segments don't add up gets 422 `LOGO_UNREADABLE`.
+      - EXIF's orientation goes too, so a photo turned only by that tag shows unturned. A logo is rarely one.
+    - The version is the image's SHA-256. Refused for a demo business and before the business has a name, like the section's other changes.
+  - **`DELETE /widget/logo`** removes it, and nothing changes when there's none. `GET /widget` gains `logo_version`.
+  - **`GET /logos/{public_key}?v=`:**
+    - **Decided at the kick-off:** askit.site's server calls it, with the internal secret and the visitor's IP, as on the link. The plan said "public" without saying who calls it. This way rules 8 and ADR 0008 stand, the IP comes from our server, and visitors' IPs stay out of Railway's logs. The release check already tests `/logos` on askit.site, and 8.3f adds the route that serves it there.
+    - 120 a minute per IP (429 `RATE_LIMITED`), checked before any lookup.
+    - At the current version: `Cache-Control: public, max-age=31536000, immutable`. At any other version, or none, the current logo with `no-cache`, so no cache keeps a version under the wrong address.
+    - An unknown key, or a business without a logo, gets 404 `LOGO_NOT_FOUND`; a malformed key gets 422.
+  - **For 8.3f:** Vercel's CDN caches by `s-maxage` or `CDN-Cache-Control`, not by `max-age` alone (to confirm then), so the web route adds one at the current version.
+  - **Tests:**
+    - 17 for the formats and the JPEG segments;
+    - 18 for the endpoints: each format, the metadata, the versions and their caching, the refusals, removing, one key per business, the secret and the rate limit;
+    - 4 for Row-Level Security on `widget_logos`, which 8.3a1 didn't have.
+  - **Size:** about 415 changed lines outside tests. `schema.d.ts` regenerated.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest against Docker (732 passed); the test container had stopped and was started again.
+    - Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice).
+  - **Still open, for Carlos:** the key's length (v109).
+
+  Next: 8.3d (the widget's channel spec, the embed token and the widget's visitor endpoints; ADR 0009). Follow-up: copy v100–v110 to the Spanish plan.
+
+- **2026-11-20 (v111)** — Sub-phase 8.3d done, on the branch `feat/8.3-widget`: the widget's visitor path. **The API side of 8.3 is complete.**
+  - **Decided by Carlos:** the widget's key keeps its 20 hexadecimal characters (v109); "Who is who" now says so.
+  - **The embed token** (`visitor/tokens.py`):
+    - `e1.<key>.<site, base64url>.<issued at>.<HMAC-SHA256>`, signed with `VISITOR_TOKEN_SECRET` and valid 12 hours;
+    - each kind of token starts with its own version, which the signature covers, so a visitor token is never read as an embed token, nor the reverse.
+  - **The widget's channel spec** (`widget_spec`):
+    - found by its key (`BusinessService.find_by_widget_key`, from 8.3c);
+    - unknown keys counted together under `widget:unknown`, 404 `WIDGET_NOT_FOUND`;
+    - stored in the `widget` channel;
+    - open while it's on and has sites. With a site, only while that site is on the list (`SITE_NOT_ALLOWED`); a site the token couldn't vouch for gets `EMBED_TOKEN_EXPIRED`.
+  - **The spec changes from 8.3b:** each request builds its own (`link_spec(slug)`, `widget_spec(key, site)`), with the business as the visitor named it, since the widget's open check depends on the request's site. `is_on` becomes `check_open`, which can raise a reason of the channel's own.
+  - **The endpoints,** under `/visitor/widget`, internal secret only:
+    - **`GET /{key}/frame`:** the bubble's name (for its label, «Abrir el chat con …»), color and corner, and the sites. It answers only while the widget answers: on, with sites, named, owner on the list and questions left this month. Otherwise 403 `CHAT_NOT_AVAILABLE`, the same for every reason, so the loader draws no bubble and a stranger can't tell a used month from a closed widget (a decision of this kick-off).
+    - **`GET /{key}?locale=&site=`:** the window's page (the link's fields) and an embed token for that site; a site off the list gets 403 `SITE_NOT_ALLOWED`.
+    - **`POST /{key}/questions`:** the link's order, with the embed token checked where the path checks that the channel answers. A token that isn't valid for this widget (altered, expired, another widget's, a visitor token) gets 403 `EMBED_TOKEN_EXPIRED`; a site removed meanwhile gets 403 `SITE_NOT_ALLOWED`. Neither counts toward the month, and the spam guard still sees them first.
+  - **The link's page** (`GET /visitor/link/{slug}`) gains `logo` (the key and the version for `askit.site/logos/…`) and `color`, as the widget's does.
+  - **Docs:**
+    - ADR 0009, the widget: the key, the sites, the two barriers, the frame and the alternatives;
+    - rules 8 (the widget on the visitor path, and the logos) and 16 (the sites checked by `frame-ancestors` and the embed token, not by Origin/Referer).
+  - **Tests:** 29 new:
+    - 9 for the embed token;
+    - 19 for the widget's endpoints: the frame, every closed case, the page and its token, a site off the list, an answer in the widget channel, five bad tokens, a removed site, unknown keys and the spam guard, a link chat continued from the widget, and the secret;
+    - 1 for the link's logo and color.
+
+    8.2's page test now expects the two new fields.
+  - **Size:** about 380 changed lines outside tests, plus the ADR and the rules. `schema.d.ts` regenerated.
+  - **Checks:**
+    - API: ruff, format, mypy and pytest against Docker (761 passed).
+    - Web: lint, type check, i18n (1113 keys), Vitest (398 tests) and the build (on its second run, past Next.js's notice).
+
+  Next: the Vercel spike (Carlos pushes a throwaway branch for a preview; it measures the proxy's lookup for 8.3e's timeout), then 8.3e. Follow-up: copy v100–v111 to the Spanish plan.
+
+- **2026-11-20 (v112)** — The 8.3 spike's Vercel half, on a throwaway preview (branch `chore/8.3-vercel-spike`, never merged).
+  - **What ran:**
+    - A `/spike-lookup` branch in `proxy.ts` timed, inside the function, one lookup through the server-only API client: `GET /visitor/link/{slug}` for an address no business has, so one read, with nothing written or counted. It also timed the API's `/health` on its own.
+    - Previews use the production API, so the calls reached it and Neon `main`, read only, with Carlos's approval.
+  - **Where:** the function ran in `iad1` (Washington, D.C.), the same US East region as Railway and Neon `main` (`aws-us-east-1`).
+  - **Results, the lookup as timed inside the function:**
+    - **warm, 20 calls in a row:** median 35 ms, p90 57 ms, at most 88 ms; `/health`, median 19 ms;
+    - **the first call after the deploy:** 845 ms; Neon `main` probably woke with it;
+    - **with Neon `main` suspended** (checked idle first) **and the function cold:** 1,207 ms, then 59, 45 and 31 ms for the next three calls.
+      - Seen from Carlos's browser, that first call took 2.6 s in all. The function's own cold start adds about 1.2 s, which no timeout in the proxy can cover.
+  - **Decided: 3 s for 8.3e's lookup,** about 2.5 times the worst one measured and under the 8 s cap.
+    - On a timeout, `/embed` fails closed and `/c` answers as 8.2's page does.
+    - In the widget, the loader's check (8.3g) reads the database before the window opens, so the window's lookup usually finds Neon awake.
+  - **Not carried over:** none of the spike's code reaches `feat/8.3-widget`. The preview stays behind Vercel Authentication, and the branch is kept as history.
+
+  Next: 8.3e. Follow-up: copy v100–v112 to the Spanish plan.
+
+- **2026-11-20 (v113)** — Sub-phase 8.3e done, on the branch `feat/8.3-widget`: the widget's window, which shows only inside a frame on its own site.
+  - **Decided by Carlos at the kick-off:**
+    - the window's `frame-ancestors` names only its own site, not the whole list (ADR 0009 and rules 16 updated);
+    - the shell is the window of 2f as it opens, plus its loading and error states. Asking, closing and the messages with the loader come in 8.3f.
+  - **The headers** (`next.config.ts`):
+    - `X-Frame-Options` and `frame-ancestors 'self'` on every path but `/<locale>/embed/…`; the other three on every path.
+    - A unit test runs the config through Next's own matcher (`unstable_getResponseFromNextConfig`).
+  - **The proxy** (`src/proxy.ts`), before Clerk and next-intl, on every path under `/<locale>/embed/`:
+    - a page load (GET or HEAD, RSC requests included) asks `GET /visitor/widget/{key}/frame`, waiting at most 3 s (v112);
+    - the window loads only when `?site=` is exactly an origin on the business's list. Its `frame-ancestors` then names that site;
+    - **otherwise no page, with `'none'`:**
+      - 403 for a top-level visit (`Sec-Fetch-Dest: document`), a missing or malformed site, a site off the list, or a widget that doesn't answer;
+      - 404 for a path that names no key, or an unknown key;
+      - 503 when the API doesn't answer in time;
+    - a server action (POST) passes without asking, with `'none'`.
+  - **The window's page,** `/[locale]/embed/[key]`, in the `(visitor)` group, so it has no Clerk, no cookie and no Web Analytics:
+    - `noindex, nofollow`;
+    - 2f's window as it opens: the header with initials, name and ES / EN; the greeting and suggested questions; the notice; and «Funciona con askit»;
+    - its skeleton, and the link's three states (not found, not available, load error).
+    - It reads `GET /visitor/widget/{key}?locale=&site=`. The embed token that comes with it is used from 8.3f.
+    - The logo comes with `askit.site/logos` in 8.3f; until then, initials.
+  - **Shared with the link:**
+    - its header, states, «Funciona con askit» and reload button moved to `components/visitor/` (`VisitorHeader`, `VisitorState`, `PoweredBy`, `ReloadButton`). The move is in this commit, since three files carry both changes.
+    - «Funciona con askit» now opens Askit in a new tab, on the link too: inside a frame the landing can't show, and the chat stays.
+  - **`/c`'s real 404 (8.2, Decided), dropped by Carlos:**
+    - In a production build, the proxy's rewrite with status 404 came back as 200. With Cache Components the page's shell is sent with its own status (Next's `app-page-runtime`: `res.statusCode = cachedData.status`).
+    - A rewrite to a path no page answers does give a real 404, but with the global bilingual page instead of the link's own.
+    - So 8.2's soft 404 stays (200 + `noindex`), and the proxy asks nothing about `/c`. The Done-when and release checks now say so.
+  - **Checked locally,** on a production build with the API on Neon `dev`:
+    - every refusal, with curl;
+    - with `http://127.0.0.1:5500` added for the test to the dev business's sites, and removed afterwards:
+      - the window answers 200, with one `frame-ancestors` and no `X-Frame-Options`;
+      - it shows in Chrome on a page on that site, and switches to English inside the frame;
+      - Chrome refuses to show it on `127.0.0.1:5501`, even with the allowed site in its address;
+      - a direct visit gets 403.
+  - **Tests:** 81 new, for the widget's helpers, the proxy (the window, the link and its matcher) and `next.config.ts`'s headers.
+  - **Size:** about 360 changed lines outside tests.
+  - **Checks:** Web: lint, type check, i18n (1113 keys), Vitest (479 tests) and the build (on its third run, past Next.js's notice twice). The API didn't change.
+  - **To check on Vercel** before the merge: on a preview of the branch, `curl` `/es/embed/…` for its headers, as the release checks do in production.
+
+  Next: 8.3f (asking from the widget, the window's messages to the loader, and `askit.site/logos`). Follow-up: copy v100–v113 to the Spanish plan.
+
+- **2026-11-20 (v114)** — 8.3f split in two at its kick-off, and **8.3f1** done, on the branch `feat/8.3-widget`: the business's logo and color.
+  - **Approved by Carlos at the kick-off:**
+    - the split. Turning the link's chat into the visitors' shared chat, plus everything else, passed the cap: 8.3f1 is the logo and the color, 8.3f2 asking and the messages;
+    - the window's messages go only to its own site, the origin in `?site=` that the proxy checked, never to `*`;
+    - 2f's two widget-only states keep their approved texts.
+  - **`askit.site/logos/<key>?v=`** (`app/logos/[key]/route.ts`):
+    - it reads the logo from the API with the internal secret and the visitor's IP (ADR 0008), through a new `apiGetFileAsServer`;
+    - it passes on only a PNG, JPEG or WebP (502 otherwise);
+    - at its current version: `Cache-Control: public, max-age=31536000, immutable` for browsers, and `CDN-Cache-Control: max-age=86400` for Vercel's CDN.
+      - Confirmed in Vercel's docs (v110 left it open): its CDN keeps a function's response only by `s-maxage` or `CDN-Cache-Control`, not by `max-age` alone.
+      - A day, not a year: a removed logo, or a deleted account's (8.7), leaves the CDN within a day.
+    - at any other version, or none, `no-cache` and nothing at the CDN;
+    - 404 for an unknown key or a business without a logo, 429 past the API's per-IP limit, 503 when the API doesn't answer; never cached;
+    - the proxy's matcher leaves `/logos/` out, since next-intl would send it to a language.
+  - **The logo** in `VisitorHeader`, so on `/c` and in the window: round, at 36 px (44 from a tablet up), next to the name, which says who it is, so the image is decorative. Without one, the initials as before.
+  - **The color:**
+    - a new token, `bg-business`, reads `--business-color`, with Askit's lime when it's missing (rules 13: theming through tokens, never fixed values);
+    - `ChatComposer` takes the business's color for the send button, with a black or white icon, whichever has the higher contrast (`utils/color.utils.ts`). A value that isn't `#rrggbb` never reaches the style attribute;
+    - the demo and Test my bot keep their dark button. The window's send button arrives with its composer in 8.3f2.
+  - **Checked locally,** on a production build with the API on Neon `dev`, with a test PNG and the color `#b5502b` added for the test to the dev business, and removed afterwards:
+    - with curl, `/logos` at its version (same bytes, both cache headers), at another version and without one (`no-cache`), and for an unknown key (404);
+    - in Chrome, `/c` showing the logo in its header and the send button in terracotta with a white arrow.
+  - **Tests:** 34 new, for the logo's route, its headers and statuses, its address, the send button's colors, the contrast, and the proxy's matcher.
+  - **Size:** about 185 changed lines outside tests.
+  - **Checks:** Web: lint, type check, i18n (1113 keys), Vitest (513 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3f2 (asking from the widget, the window's messages to the loader). Follow-up: copy v100–v114 to the Spanish plan.
+
+- **2026-11-20 (v115)** — Sub-phase **8.3f2** done, on the branch `feat/8.3-widget`: the widget answers, and its window talks to its loader.
+  - **The visitors' shared chat:** the link's chat moved to `components/visitor/VisitorChat.tsx` and asks through the channel's server action, which it takes as a prop.
+    - The link's page passes its action bound to its address (`askLinkQuestionAction.bind(null, slug)`); the action checks the address with the rest.
+    - The window's `WidgetChat` passes the widget's, with its key and the window's embed token, which stays in the page's memory (ADR 0009).
+    - What both channels share moved to `components/visitor/` (rules 4): the contact button, the frame with the language warning, the cookie, the contact links, retrying, and the API's errors as the chat's keys (`visitorAskErrorKey`, `visitorAskResult`).
+  - **Asking from the widget:** `askWidgetQuestionAction` checks the key, the question and the embed token, then asks `POST /visitor/widget/{key}/questions` with the visitor's IP. Like the link's action, it sets the visitor cookie.
+  - **Two more ways the chat closes** (`ClosingError`, with the link's "not available"): `EMBED_TOKEN_EXPIRED` and `SITE_NOT_ALLOWED`.
+    - The question shows «Sin respuesta», with nothing to retry.
+    - The card in place of the question box shows 2f's texts: «Tu sesión de chat venció · Recarga la página para seguir chateando» (clock) and «Este chat no está disponible en este sitio · Recarga la página para continuar». The second uses a new icon, `siteOff` (Lucide `GlobeOff`), labeled on the design system's page.
+  - **The window, as in 2f:**
+    - its header stays in view as the chat scrolls, with the close button («Cerrar el chat») in place of «Nuevo chat»;
+    - the send button takes the business's color;
+    - the rest is the link's phone layout, which a 380 px frame always gets.
+  - **The messages with the loader** (`use-loader-messages.ts`), marked `{ source: "askit", type }`, never with what was asked or answered:
+    - the window posts only to its own site, the origin in `?site=` that the proxy checked, never to `*`;
+    - it takes only its parent's messages from that origin, and only in the expected shape (`loaderMessageSchema`);
+    - **window → loader:**
+      - `ready` when it loads. Added to the plan's three, for 2f's «No pudimos abrir el chat»: a refused window has no page, so the loader only knows by the missing `ready`;
+      - `close` from the close button;
+      - `unread` with each reply. The loader marks it while the window is closed;
+    - **loader → window:** `open`, which focuses the question box.
+    - **For 8.3g:** the loader focuses the iframe before it posts `open`.
+  - **Checked locally,** on a production build with the API on Neon `dev`:
+    - **in Chrome,** on a host page on `127.0.0.1:5500` that logs the window's messages, with the dev business's sites changed for the test and restored afterwards:
+      - the window loads and posts `ready`;
+      - a suggested question gets its answer with its source, and `unread`;
+      - the close button posts `close`;
+      - `open` from the host puts the typing in the window's question box;
+      - with the site taken off the list, the next question shows «Sin respuesta» and the «no disponible en este sitio» card.
+    - **On `/c`:** the page looks as before. With the link turned off for a moment, a question gets the «no disponible» card, through the bound action.
+    - One widget question reached DeepSeek, and it stays in the dev business's widget chats and month.
+  - **Tests:** 27 new: the visitors' helpers (the widget's error codes, the result, retrying), `closesChat`, and the widget's schemas, the loader's messages among them. The link's moved tests went with their helpers.
+  - **Size:** about 590 changed lines outside tests. The helpers moved out of the link count twice; the chat itself is a rename with about 50 changed lines.
+  - **Checks:** Web: lint, type check, i18n (1119 keys), Vitest (540 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3g (the loader, `askit.site/widget.js`). Follow-up: copy v100–v115 to the Spanish plan.
+
+- **2026-11-20 (v116)** — Sub-phase **8.3g** done, on the branch `feat/8.3-widget`: `askit.site/widget.js`, the loader a business pastes into its site.
+  - **Approved by Carlos at the kick-off:**
+    - askit.site confirms the site by the `Origin` its browser sends;
+    - the loader's texts come from the messages, in the visitor's language;
+    - the loader waits 10 s for the window's `ready`.
+  - **The confirmation,** `askit.site/api/widget/<key>?locale=` (ADR 0009 updated):
+    - it reads the request's `Origin`, which no script on the page can change, and checks it against `GET /visitor/widget/{key}/frame` with the proxy's 3 s wait;
+    - only for a listed site does it answer: the bubble's name, color and corner, and its texts in `en` or `es`, from a new `widget` namespace that only the server reads;
+    - the answer carries `Access-Control-Allow-Origin` for that site alone, `Vary: Origin` and `private, max-age=60`, so a reloaded page doesn't ask again and a change to the list arrives within a minute;
+    - anything else gets no body and no CORS header, and the loader draws nothing: 403 (no Origin, a site off the list, a widget that doesn't answer), 404 (a key no widget has) or 503 (the API didn't answer in time).
+      - A cold database past the 3 s leaves that one page view without a bubble; the measured worst case on Vercel is 1.2 s (v112).
+  - **The loader** (`features/widget/loader/`, 8 kB, 3.5 kB gzipped):
+    - it reads `data-key` from its own script tag, picks the visitor's language as the link reads Accept-Language, and asks askit.site;
+    - with a confirmation, it draws the bubble in a closed shadow root, so the site's styles never reach it, nor its styles the site.
+    - **2f's bubble:** 56 px in the business's color with a black or white icon, 24 px from its corner (16 on a phone).
+      - Open, it turns into the window's close control.
+      - A reply that arrives with the window closed adds the red dot, and the bubble's label says so.
+    - **The window:** created on the first click, 380 × 640 above the bubble; up to 639 px wide it fills the screen and the bubble hides.
+      - On a phone its height follows the `visualViewport`, so the question box stays above the keyboard.
+      - It focuses the window and posts `open` once the window says `ready`.
+    - **Without `ready` within 10 s:** 2f's «No pudimos abrir el chat» card, with «Cerrar» and «Reintentar», which creates the window again.
+    - Text is always set as text, never as HTML. The script leaves no global name, runs once per page, and draws nothing when askit.site is out of reach.
+    - **Rules 13:** it runs without the app's tokens, so its few colors are constants copied from `globals.css`, with a note saying so.
+  - **Built by Vite** (`vite.widget.config.ts`, now a direct devDependency, the version Vitest had):
+    - `npm run build:widget` writes `public/widget.js` as one IIFE for ES2019, and `prebuild` runs it, so CI and Vercel build it;
+    - git and ESLint ignore the file; the web README lists the script.
+  - **`/widget.js`** gets `Cache-Control: public, max-age=300` (`next.config.ts`, with its test).
+  - **Checked locally,** on a production build with the API on Neon `dev`, with test business pages pasting the snippet and the dev business's sites changed for the test and restored afterwards:
+    - **with curl:** `/widget.js` and its cache; the confirmation, for a listed site (200, CORS for it alone, Spanish texts) and another (403, no CORS).
+    - **In Chrome, on `127.0.0.1:5500`:**
+      - the lime bubble appears and opens the window above it;
+      - a reply that arrived after the window was closed shows the red dot;
+      - with the site taken off the list, opening shows the card after 10 s, and «Reintentar» opens the window once the site is back;
+      - in a 390 px frame, the window fills the screen, the bubble hides, and closing brings it back.
+    - **On `127.0.0.1:5501`,** off the list: no bubble, no element and no global.
+    - One more widget question reached DeepSeek, in the dev business.
+  - **Tests:** 32 new, for the loader's helpers (the languages match the app's), the confirmation route, and `/widget.js`'s caching.
+  - **Size:** about 520 changed lines outside tests, plus the lockfile.
+  - **Checks:** Web: lint, type check, i18n (1127 keys), Vitest (572 tests) and the build, with its `prebuild` (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3h (Widget & link, part 1). Follow-up: copy v100–v116 to the Spanish plan.
+
+- **2026-11-20 (v117)** — Sub-phase **8.3h** done, on the branch `feat/8.3-widget`: Widget & link, part 1. The dashboard's tab opens.
+  - **Approved by Carlos at the kick-off:**
+    - `lean-qr` 2.7.4 (MIT, no dependencies) for the QR;
+    - the texts 2f didn't draw, Spanish first: the address's errors («Usa minúsculas, números y guiones, de 3 a 40.», «Esa dirección está reservada. Elige otra.», «Esa dirección ya la usa otro negocio. Elige otra.», «No pudimos guardar la dirección. Vuelve a intentarlo.»), the switch's («No pudimos cambiar el enlace. Vuelve a intentarlo.») and «Copiado»;
+    - **the CSP note,** which named only `script-src` and `frame-src`, now names `connect-src` too: since 8.3g the loader asks askit.site before drawing.
+      - Its styles move to a constructed stylesheet (`adoptedStyleSheets`, a `<style>` where a browser has none), which a site's `style-src` doesn't block (ADR 0009).
+  - **The page,** `/[locale]/widget`, the section's tab on, in a feature of its own, `features/widget-link/` with the `widgetLink` namespace.
+    - It's apart from `features/widget`, the visitors' side, since each part of the app sends the browser only its own namespaces (plan, 7i).
+    - Its title, skeleton and load error with «Reintentar».
+    - 2f's three notices:
+      - «Ponle nombre a tu negocio para publicar» with «Ir a Asistente»: the cards dim and their controls stay off;
+      - «Tu asistente aún no tiene documentos listos» with «Ir a Documentos», from a read of the owner's documents;
+      - «Este es un negocio de demo», without cards.
+    - Two columns from a desktop up (the widget left, the link right and in view as the page scrolls); one below, the link first.
+  - **The Public link card:**
+    - **without an address:** the field with its prefix (`askit.site/c/`), checked with the API's rules and made lowercase before asking. The API's refusals say why: the format, a reserved word, or another business's address.
+    - **with one:**
+      - the link with «Copiar» and «Abrir el enlace»;
+      - the QR drawn on the server, dark on white in both themes;
+      - «Descargar QR», a PNG of about 600 px with its quiet zone (`askit-qr-<address>.png`), made on the server and embedded in the page.
+    - **«Enlace activo»** applies at once (`PUT /widget/link`). It's off and disabled without an address; the notes and footnote follow the card's state.
+    - The address rules (`PUBLIC_SLUG_*`) moved to `lib/site.constants.ts`, shared by the link and the section.
+  - **The widget's card:** the line to paste (`askit.site/widget.js` with the key), «Copiar código», where to paste it, and the CSP note. Its switch, sites and look come with 8.3i.
+  - **New in the design system:**
+    - `CopyButton`, which says «Copiado» for two seconds, to screen readers too, and claims nothing if the browser refuses;
+    - `Toggle` gains `disabled`;
+    - the icons `copy`, `copied` and `info`, labeled on the design system's page.
+  - **Checked locally,** on a production build with the API on Neon `dev`:
+    - **the loader under a strict CSP** (`style-src 'none'`, askit.site in `script-src`, `connect-src` and `frame-src`): the bubble and the window work. Without `connect-src`, no bubble: the note is right.
+    - **The section in Chrome,** with Carlos signed in, on a desktop in ES and EN:
+      - «Copiar» says «Copiado»;
+      - the switch turned off (stored) and on again;
+      - with the dev business's address cleared for the test, «ab» got the format error and «admin» the reserved one, and «Negocio-Dev» saved as `negocio-dev`, so the card showed its QR again;
+      - «Descargar QR» gives `askit-qr-negocio-dev.png` (537 bytes).
+    - **Not checked:** phone and tablet widths, and dark mode, which the dashboard can't switch to yet (8.7). The cards use only tokens, and the QR stays dark on white.
+    - The dev business's data is as it was.
+    - **Locally,** the API takes dashboard sessions only from `localhost:3000` (`ALLOWED_ORIGINS`): a build checked on another port gets 401.
+  - **Tests:** 20 new, for the section's addresses, the snippet, the QR, the address errors, the notices and the address's rules. The dashboard's list of pages now has `/widget`.
+  - **Size:** about 610 changed lines outside tests, at the cap as planned, plus about 125 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1171 keys), Vitest (592 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3i (Widget & link, part 2: the sites, the look and the preview). Follow-up: copy v100–v117 to the Spanish plan.
+
+- **2026-11-20 (v118)** — 8.3i split in two, and sub-phase **8.3i1** done, on the branch `feat/8.3-widget`: the widget's form, with its switch and its sites, saved with «Guardar cambios».
+  - **Approved by Carlos at the kick-off:**
+    - the split (8.3i1, the sites and saving; 8.3i2, the look and the preview) and the logo saved with «Guardar cambios» (Phase 8, 8.3, "Decided at 8.3i's kick-off");
+    - the texts 2f didn't draw, Spanish first: the domain error generalizes 2f's (the typed value in «», and «tusitio.com» as the example); «Ese sitio ya está en la lista.», «Ya tienes 20 sitios. Quita uno para agregar otro.» and «No pudimos guardar los cambios. Vuelve a intentarlo.»
+  - **One form for the widget** (`WidgetSettingsForm`, a context for the section only, rules 11): the switch, the sites, and color and side, which pass through unchanged until 8.3i2. «Guardar cambios» sends them together to `PUT /widget/settings` and the page takes back what the API kept.
+  - **«Widget activo»** in the widget card's header, saved with the rest.
+  - **The «Sitios permitidos» card:**
+    - the sites without `https://`, each with «Quitar» (its label names the site); the focus moves to the next site, or to the field once none is left;
+    - «0 de 20», and without sites 2f's amber dot: «Aún no hay sitios: el widget no aparece en ninguno.»;
+    - **the field** takes a domain or a whole address and keeps its origin, with the API's rules (`allowed_origin`) and the same cases in its tests: «laterraza.co/carta?mesa=4» becomes `https://laterraza.co`, and an IP, `http://`, another port, credentials or a single word are refused. Its errors: not a domain, already on the list, the list full.
+    - **«Agregar también www…»** after a domain added without it, for two labels or a country's second level (`laterraza.com.co`), never for a subdomain.
+    - **Local sites:** only when askit.site itself runs on `localhost`, the field also takes `http://localhost` and `http://127.0.0.1` with a port, which only an API with `WIDGET_LOCAL_ORIGINS` accepts.
+  - **Saving:**
+    - on a desktop, a card under the link's; on a tablet, a bar at the bottom of the screen; on a phone, above the sections in the bottom bar, as the Assistant's;
+    - its status: «Todo está guardado.», «Tienes cambios sin guardar.» with the amber dot, or «Ponle nombre a tu negocio para publicar.» with the button off;
+    - «Guardando…», then the toast «Cambios guardados.» or the error. A site the API turns down (`INVALID_ORIGIN`, by its place in the list) is named in the toast.
+  - **The skeleton** gains the sites card. **New in the design system:** the `add` icon (Lucide's `Plus`), labeled on its page.
+  - **Checked locally,** on a production build with the API on Neon `dev`, in Chrome with Carlos signed in:
+    - «laterraza» got the domain error; «laterraza.co/carta?mesa=4» was added as `laterraza.co`, with «Agregar también www.laterraza.co», which added it; «https://LaTerraza.co» got «Ese sitio ya está en la lista.»; «127.0.0.1:5500/index.html» was added as `http://127.0.0.1:5500`;
+    - saving stored the three origins in Neon `dev`, with the toast, and a reload showed them;
+    - **end to end:** the bubble appeared on a test page on `127.0.0.1:5500`, added from the card, and not on `127.0.0.1:5501`;
+    - the switch off showed «Tienes cambios sin guardar.» and on again «Todo está guardado.»;
+    - with the API restarted without `WIDGET_LOCAL_ORIGINS`, saving named «http://127.0.0.1:5500» in the error toast, for 4 s;
+    - in same-origin frames of 834, 390 and 360 px: the tablet's bar and the phone's bottom bar with the amber status; in English, the twin of `mi-negocio.com.co` wraps on a 360 px phone;
+    - **not checked live:** the state without a name, which needs the dev business's name cleared; it uses the same `has_name` as 8.3h's notice.
+    - The dev business's data is as it was: the widget on, no sites, `#c7f33c`, right.
+  - **Tests:** 64 new, for the sites' origins (the API's cases, and the local ones), how a site is listed, a new site's errors, the "www" twin, unsaved changes, the API's refusal and the form's schema.
+  - **Size:** about 570 changed lines outside tests, plus about 60 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1193 keys), Vitest (656 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3i2 (the look and the preview). Follow-up: copy v100–v118 to the Spanish plan.
+
+- **2026-11-22 (v119)** — 8.3i2 split in two, and sub-phase **8.3i2a** done, on the branch `feat/8.3-widget`: the «Apariencia» card.
+  - **The split:** written whole, 8.3i2 came to about 680 changed lines outside tests, past the cap. Carlos chose two sub-phases: 8.3i2a, the look; 8.3i2b, the preview, already written and set aside.
+  - **The «Apariencia» card** (2f), under the sites, saved with «Guardar cambios» like the rest; without a name, a disabled fieldset turns off all its controls.
+    - **Color:** a new `ColorField` in the design system: the swatch, the code to type and the five suggested (Lima de Askit, Negro, Terracota, Azul, Verde) as radio buttons.
+      - What's typed applies once it's a whole color, with or without `#`, in either case, kept in lowercase as the API keeps it.
+      - What can't become a color shows «Escribe el color así: #c7f33c.»; leaving the field puts the current color back.
+    - **Side:** «Izquierda» or «Derecha», with the existing `SegmentedControl`.
+    - **Logo:** «Elegir archivo» in 2f's dashed box, then the image with «Cambiar» and «Quitar».
+      - The browser checks the file before taking it: its extension, as the API does (PNG, JPG or WebP), its size (256 KB) and that it decodes. Each has its approved error.
+      - The chosen file shows from the browser until it's saved.
+  - **Saving:** «Guardar cambios» uploads the new logo (`PUT /widget/logo`, multipart, through a server action) or removes it (`DELETE /widget/logo`) first; if the API refuses it, nothing else is saved and the toast says why. Then it saves the settings, only if they changed.
+    - A new `apiPutFileAsOwner` in the API client, for files a server action can carry (under 1 MB).
+  - **New in the design system:** `ColorField`, and the `image` icon (Lucide's `Image`), labeled on its page.
+  - **Checked locally,** on a production build with the API on Neon `dev`, in Chrome with Carlos signed in:
+    - Terracota from the suggested, «lima» typed (the error), «1D4ED8» typed (kept as `#1d4ed8`, with Azul marked), and «Izquierda»: «Tienes cambios sin guardar.»;
+    - the logo: a GIF got the format error, a 300 KB PNG the size one, a damaged PNG «No pudimos leer esa imagen. Prueba con otra.», and a valid PNG showed with «Cambiar» and «Quitar»;
+    - saving stored the color, the side, `http://127.0.0.1:5500` and the logo in Neon `dev`, and the card showed the logo from `/logos/<key>?v=`;
+    - **end to end:** on `127.0.0.1:5500` the bubble showed blue on the left, and its window the logo and the blue send button;
+    - removing the logo and the site, Lima and «Derecha» saved the dev business back as it was, the logo deleted.
+  - **Tests:** 32 new, for typed colors, the logo's checks and the API's logo refusals.
+  - **Size:** about 470 changed lines outside tests, plus about 50 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1218 keys), Vitest (688 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3i2b (the preview). Follow-up: copy v100–v119 to the Spanish plan.
+
+- **2026-11-22 (v120)** — Sub-phase **8.3i2b** done, on the branch `feat/8.3-widget`: the widget's static preview. With it, the Widget & link section is complete.
+  - **What it shows** (2f), as the form is set, saved or not, always light (`data-theme="light"`), and as an image for screen readers:
+    - a sketch of a site, with the first allowed site on top, or «tusitio.com»;
+    - the window, on the chosen side: the logo (or the file just chosen) or the initials, and the business's name;
+    - the greeting the widget's visitors get, in the dashboard's language: the owner's, or in its other language, or Askit's (`GET /assistant`);
+    - **their first two suggested questions,** from `GET /suggested-questions`, as Test my bot gets them. The model may write Askit's first, so only they wait, in a Suspense boundary, and saving doesn't ask again. 2f's miniature showed two; the window shows up to four.
+    - the send button and the bubble in the business's color, with a black or white icon.
+  - **Where it shows:**
+    - on a desktop, a card under the link's. «Guardar cambios» goes under it and stays at the bottom of the screen until the page reaches it; on the way, it covers the preview's lower part;
+    - below a desktop, a sheet opened by «Vista previa» in the tablet's bar and in the phone's bottom bar, as the Assistant's (design 2d).
+  - **Texts:** 2f's title, subtitle («Para probar respuestas, usa Probar mi bot.») and «Siempre en modo claro, como el widget.», plus «Cerrar vista previa».
+  - **Checked locally,** on a production build with the API on Neon `dev`, in Chrome with Carlos signed in, nothing saved:
+    - the preview showed La Terraza's own greeting and its first two suggested questions, in lime on the right;
+    - Terracota, «Izquierda», a logo and `laterraza.co` changed it at once: the site on top, the window on the left with the logo, the send button and the bubble in terracotta;
+    - in 834 and 390 px frames, «Vista previa» opened the sheet, with its close button;
+    - with the dashboard forced dark, the sheet turned dark and the preview stayed light;
+    - the dev business's data is as it was.
+  - **Tests:** 3 new, for the greeting's languages.
+  - **Size:** about 265 changed lines outside tests, plus about 15 lines of texts.
+  - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (691 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: 8.3j (legal: the policies, Spanish first and approved before the code). Follow-up: copy v100–v120 to the Spanish plan.
+
+- **2026-11-22 (v121)** — Sub-phase **8.3j** done, on the branch `feat/8.3-widget`: the widget's legal texts. Carlos approved the Spanish drafts on 2026-11-22; Claude translated them. **8.3 is complete** and ready to merge with its release steps (8.3, Release).
+  - **The privacy policy:**
+    - What we collect: the chats bullet names the widget, and neither the chat pages nor the widget load Web Analytics;
+    - Chats with a business's assistant (`#chats`, where the notice leads):
+      - the opening paragraph presents the widget, a chat bubble on the business's own website;
+      - What we keep: in the widget, not the website you wrote from either;
+      - Who sees them: the business, split between its link and its widget;
+      - **a new bullet, «En la página web de un negocio»:** askit.site loads the bubble; the browser tells it which site you're on, it checks the business allowed it, and doesn't keep the address. The window's permit, signed by Askit for that site, lives only in its memory for up to 12 hours, and each question checks the site again. The widget sets no cookies on the business's page;
+      - To stop abuse: in the widget the browser keeps the cookie apart for each website; some browsers block it, the chat still answers, and abuse is stopped with the IP alone;
+      - the deletion request names the link or the business's website;
+    - What we use it for: in the widget, also to check the website is allowed;
+    - Cookies: `__Host-askit_vid` is kept apart per website in the widget, may be blocked without breaking the chat, and is the only cookie of a business's chat, on its link or in its widget.
+  - **The data policy:**
+    - Scope: askit.site and Askit's widget on businesses' websites; until Pro, only Askit publishes assistants on a link or in a widget;
+    - Data we process: the chats on the link or in the widget, not the website you wrote from; the cookie in the widget; and a new paragraph, «Widget en la página web de un negocio», on the site's address and the permit;
+    - Authorization: writing after the notice, on the link or in the widget;
+    - Processing and purposes: checking, in the widget, that the website is allowed;
+    - Processors: Vercel hosts the website and the widget, and counts visits to the site;
+    - Security: the widget's permit is signed by Askit and only works for the allowed site, and the window only opens inside those sites.
+  - **Unchanged:** retention, sharing, rights, minors and changes, which already speak of businesses' chats in general.
+  - **Dates:** the privacy policy, the data policy and `DATA_POLICY_VERSION` (API, first) are dated 2026-11-22. If 8.3 merges on another day, all three move to that day (8.3, Release).
+  - **Checked in code before writing:** «Más información» in the notice opens in a new tab from the widget; the cookie is `Partitioned` and `SameSite=None` there; showing the bubble sends the API no IP, which only the logo and the questions carry, as on the link.
+  - **Checked:** the built pages carry the new texts and the date in both languages (`/es/privacy`, `/en/privacy`, `/es/data-policy`, `/en/data-policy`).
+  - **For the lawyer, before 8.4:** loading a business's page sends askit.site the site's address (and the IP, as any request) before any notice, technically and without storing it; and whether each business must mention Askit in its own site's privacy notice.
+  - **Checks:** API: ruff, format, mypy and pytest against Docker (761 passed). Web: lint, type check, i18n (1223 keys), Vitest (691 tests) and the build (on its second run, past Next.js's notice).
+
+  Next: the 8.3 merge with its release steps (8.3, Release), then 8.4. Follow-up: copy v100–v121 to the Spanish plan.
+
+- **2026-11-23 (v122)** — Before the merge, at Carlos's request, an end-to-end check of 8.3 in his Chrome, and sub-phase **8.3k**, the fix it called for, on the branch `feat/8.3-widget`.
+  - **The check** (2026-11-22), on a production build with the API on Neon `dev`, test pages on `127.0.0.1:5500` (on the list) and `:5501` (off it), and the dev business's data restored afterwards:
+    - **Dashboard:** «Copiar código» put the exact snippet on the clipboard; sites, Terracota, «Izquierda», a logo, saving and the preview worked.
+    - **Headers, with curl:** `/es` keeps its framing headers; `/embed` gets 200 with `frame-ancestors` naming only the site, 403 for a top-level visit or a site off the list, and 404 for an unknown key; an unknown `/c` address keeps `noindex`; `/widget.js` is cached 5 minutes; the loader's confirmation carries CORS for the listed site alone; `/logos` is immutable at its version and `no-cache` at another.
+    - **A visitor on 5500:**
+      - the bubble in terracotta, on the left;
+      - the window with the logo, the greeting, the suggested questions and the notice;
+      - an answer with its source and the cited passage highlighted;
+      - a refusal with «Escribir por WhatsApp»;
+      - the unread dot with the window closed;
+      - «Más información» in a new tab, on the new texts;
+      - English after the warning;
+      - a 390 px frame filled by the window;
+      - the window working under a strict CSP.
+    - **Refusals, none counted** (the month rose only with the 4 answered questions, 18 to 22):
+      - no bubble on 5501;
+      - both hand-made iframes blocked;
+      - a site removed from a two-site list → «Este chat no está disponible en este sitio»;
+      - an emptied list → «El chat no está disponible en este momento», since the widget stops answering before the site is checked;
+      - a cached bubble without the site → the loader's «No pudimos abrir el chat» after 10 s;
+      - an altered or made-up embed token → 403 `EMBED_TOKEN_EXPIRED`;
+      - the widget off → 403 and no bubble.
+    - **Conversations:** the widget's chats under «Widget», with no visitor data and not the site. `/c` shows the logo and the color.
+  - **What it found:**
+    - **A bug, fixed in 8.3k:** the window lost a conversation. Each answer set the visitor cookie, and setting a cookie in a Server Action makes Next.js render the page again, which asks the API for the window's data once more. That request failed once (a stale connection: it never reached the API), so the window showed «No pudimos cargar el chat» and the visitor lost the chat (the business still had it in Conversations). The link (8.2, in production) did the same, and a browser that drops the cookie inside a frame would render the window again on every answer.
+    - **Not a bug:** two of about nine saves in the dashboard got a 500 (`DBAPIError`) from the API on the laptop to Neon `dev`, slow that day (each save took 6 to 10 s); one after the change was committed. Sentry shows none in production in 30 days, the API's tests pass, and saving again worked.
+  - **8.3k, the fix:**
+    - a new helper, `visitorCookieToSet`: the cookie only when the answer's token differs from the one the question carried. The API returns a valid token unchanged, so only a new visitor's first answer, or one after the token's 24 hours, sets it, and a browser that drops the cookie no longer renders the window again on each answer;
+    - the link's and the widget's actions use it;
+    - its test came first and failed before the fix.
+  - **Checked again:** on the link, the first answer (a new token) rendered the page once and the second didn't; in the widget, with a token still valid, neither answer did. The dev business's data is as it was.
+  - **Tests:** 3 new.
+  - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (694 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
+
+  Next: the 8.3 merge with its release steps (8.3, Release), then 8.4. Follow-up: copy v100–v122 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

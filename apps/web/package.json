@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "build:widget": "vite build --config vite.widget.config.ts",
+    "prebuild": "npm run build:widget",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -17,6 +19,7 @@
     "@clerk/nextjs": "^7.9.24",
     "@sentry/nextjs": "^11.12.0",
     "@vercel/analytics": "^2.0.1",
+    "lean-qr": "^2.7.4",
     "lucide-react": "^1.67.0",
     "next": "16.4.4",
     "next-intl": "^4.14.9",
@@ -35,6 +38,7 @@
     "openapi-typescript": "^7.13.0",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite": "^8.3.5",
     "vitest": "^5.1.0"
   }
 }

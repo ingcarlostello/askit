@@ -236,10 +236,17 @@
       "preview": "Vista previa",
       "paused": "En pausa",
       "link": "Enlace",
+      "website": "Sitio web",
       "chatOff": "Chat no disponible",
+      "siteOff": "Sitio no permitido",
       "phone": "Teléfono",
       "email": "Correo",
-      "external": "Abrir afuera"
+      "external": "Abrir afuera",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "info": "Información",
+      "add": "Agregar",
+      "image": "Imagen"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -754,15 +761,15 @@
         },
         "collect": {
           "title": "Qué datos recogemos",
-          "body": "<p>Depende de lo que hagas en askit.site:</p><ul><li><strong>Si creas una cuenta</strong> para probar la demo: tu correo y tu contraseña. Los guarda Clerk, nuestro proveedor de cuentas, que verifica tu correo con un código y guarda la contraseña de forma que nadie puede leerla. Clerk también registra la dirección IP y el navegador de tus sesiones, para protegerlas. Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</li><li><strong>Si usas la demo:</strong> tus preguntas y sus respuestas, sin tu correo, tu IP ni tu cuenta: no sabemos quién hizo cada pregunta. Aparte, contamos cuántas preguntas hace tu cuenta cada día, para aplicar el límite de {perDay}.</li><li><strong>Si chateas con el asistente de un negocio en su enlace:</strong> tus preguntas y sus respuestas, sin saber quién las hizo. Lo explicamos en la sección siguiente.</li><li><strong>Si te uniste a la lista de espera:</strong> tu nombre, tu correo y, si lo indicaste, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</li></ul><p>No guardamos tu dirección IP en nuestra base de datos. Nuestra API solo la usa en memoria, como máximo alrededor de una hora, para frenar inscripciones, preguntas repetidas o mensajes en masa desde una misma conexión.</p><p>También contamos las visitas al sitio con Vercel Web Analytics: qué páginas se ven y desde qué país, dispositivo, navegador y sitio web llegan. No usa cookies ni guarda tu dirección IP, y solo nos muestra cifras agregadas que no te identifican. Las páginas de chat de los negocios no lo cargan.</p><p>Si algo falla en el sitio o en la API, Sentry recibe un reporte del error: su tipo, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe tus preguntas ni tus datos de contacto, y no guarda tu dirección IP.</p>"
+          "body": "<p>Depende de lo que hagas en askit.site:</p><ul><li><strong>Si creas una cuenta</strong> para probar la demo: tu correo y tu contraseña. Los guarda Clerk, nuestro proveedor de cuentas, que verifica tu correo con un código y guarda la contraseña de forma que nadie puede leerla. Clerk también registra la dirección IP y el navegador de tus sesiones, para protegerlas. Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</li><li><strong>Si usas la demo:</strong> tus preguntas y sus respuestas, sin tu correo, tu IP ni tu cuenta: no sabemos quién hizo cada pregunta. Aparte, contamos cuántas preguntas hace tu cuenta cada día, para aplicar el límite de {perDay}.</li><li><strong>Si chateas con el asistente de un negocio, en su enlace o en el widget de su página web:</strong> tus preguntas y sus respuestas, sin saber quién las hizo. Lo explicamos en la sección siguiente.</li><li><strong>Si te uniste a la lista de espera:</strong> tu nombre, tu correo y, si lo indicaste, el tipo de negocio. También guardamos el idioma en que te inscribiste y la fecha, la hora y la versión de la política que aceptaste.</li></ul><p>No guardamos tu dirección IP en nuestra base de datos. Nuestra API solo la usa en memoria, como máximo alrededor de una hora, para frenar inscripciones, preguntas repetidas o mensajes en masa desde una misma conexión.</p><p>También contamos las visitas al sitio con Vercel Web Analytics: qué páginas se ven y desde qué país, dispositivo, navegador y sitio web llegan. No usa cookies ni guarda tu dirección IP, y solo nos muestra cifras agregadas que no te identifican. Ni las páginas de chat de los negocios ni su widget lo cargan.</p><p>Si algo falla en el sitio o en la API, Sentry recibe un reporte del error: su tipo, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe tus preguntas ni tus datos de contacto, y no guarda tu dirección IP.</p>"
         },
         "chats": {
           "title": "Chats con el asistente de un negocio",
-          "body": "<p>Un negocio puede compartir su asistente en un enlace, como askit.site/c/su-negocio. Ahí te responde una inteligencia artificial, solo con la información que ese negocio cargó en Askit, y te muestra de dónde sale cada respuesta. No necesitas una cuenta.</p><ul><li><strong>Quién procesa tus mensajes:</strong> Voyage AI, en Estados Unidos, prepara tu pregunta para encontrar los pasajes que la responden, y DeepSeek, en China, escribe la respuesta con ellos. Reciben tu pregunta y esos pasajes, nunca tu IP ni nada que te identifique. Les pedimos que no usen tus mensajes para entrenar sus modelos.</li><li><strong>Tu autorización:</strong> el aviso bajo la caja de pregunta te dice que responde una IA y que tus mensajes se procesan con DeepSeek, en China. Si escribes después de leerlo, autorizas ese tratamiento y ese envío. Si no estás de acuerdo, no escribas.</li><li><strong>Qué guardamos:</strong> tus preguntas y sus respuestas, con sus fuentes, el idioma y la fecha, durante 12 meses. No guardamos quién las hizo: ni tu IP, ni tu navegador, ni ningún identificador tuyo.</li><li><strong>Quién las ve:</strong> el negocio, en su panel de Askit, sin saber quién escribió. Las preguntas que su asistente no pudo responder se le muestran agrupadas, para que complete su información.</li><li><strong>Para frenar el abuso:</strong> cuando envías tu primer mensaje te damos un identificador al azar, firmado por Askit, que tu navegador guarda 24 horas en la cookie <code>__Host-askit_vid</code>. Con él y con tu IP, nuestra API cuenta en memoria tus mensajes recientes y frena el envío en masa. No los guarda en la base de datos y los olvida como máximo alrededor de una hora después de tu último mensaje.</li></ul><p>No escribas datos personales en tus preguntas: el asistente no los necesita. Si escribiste alguno y quieres que lo borremos, escríbenos a <mail>{email}</mail> y dinos qué escribiste, en qué enlace y más o menos cuándo.</p>"
+          "body": "<p>Un negocio puede compartir su asistente en un enlace, como askit.site/c/su-negocio, o en un widget: una burbuja de chat en su propia página web. En los dos te responde una inteligencia artificial, solo con la información que ese negocio cargó en Askit, y te muestra de dónde sale cada respuesta. No necesitas una cuenta.</p><ul><li><strong>Quién procesa tus mensajes:</strong> Voyage AI, en Estados Unidos, prepara tu pregunta para encontrar los pasajes que la responden, y DeepSeek, en China, escribe la respuesta con ellos. Reciben tu pregunta y esos pasajes, nunca tu IP ni nada que te identifique. Les pedimos que no usen tus mensajes para entrenar sus modelos.</li><li><strong>Tu autorización:</strong> el aviso bajo la caja de pregunta te dice que responde una IA y que tus mensajes se procesan con DeepSeek, en China. Si escribes después de leerlo, autorizas ese tratamiento y ese envío. Si no estás de acuerdo, no escribas.</li><li><strong>Qué guardamos:</strong> tus preguntas y sus respuestas, con sus fuentes, el idioma y la fecha, durante 12 meses. No guardamos quién las hizo: ni tu IP, ni tu navegador, ni ningún identificador tuyo. En el widget tampoco guardamos en qué página web escribiste.</li><li><strong>Quién las ve:</strong> el negocio, en su panel de Askit, separadas entre su enlace y su widget, sin saber quién escribió. Las preguntas que su asistente no pudo responder se le muestran agrupadas, para que complete su información.</li><li><strong>En la página web de un negocio:</strong> la burbuja del widget la carga askit.site. Para mostrarla, tu navegador nos dice en qué sitio web estás, como https://su-negocio.com, y comprobamos que el negocio lo haya permitido. No guardamos esa dirección: la ventana del chat recibe un permiso firmado por Askit para ese sitio, que guarda solo en su memoria hasta 12 horas, y en cada pregunta comprobamos que el sitio siga permitido. El widget no pone cookies en la página del negocio.</li><li><strong>Para frenar el abuso:</strong> cuando envías tu primer mensaje te damos un identificador al azar, firmado por Askit, que tu navegador guarda 24 horas en la cookie <code>__Host-askit_vid</code>. Con él y con tu IP, nuestra API cuenta en memoria tus mensajes recientes y frena el envío en masa. No los guarda en la base de datos y los olvida como máximo alrededor de una hora después de tu último mensaje. En el widget, tu navegador guarda esa cookie aparte para cada página web en la que lo uses. Algunos navegadores la bloquean: el chat responde igual, y frenamos el abuso solo con tu IP.</li></ul><p>No escribas datos personales en tus preguntas: el asistente no los necesita. Si escribiste alguno y quieres que lo borremos, escríbenos a <mail>{email}</mail> y dinos qué escribiste, en qué enlace o en la página web de qué negocio, y más o menos cuándo.</p>"
         },
         "use": {
           "title": "Para qué los usamos",
-          "body": "<ul><li><strong>Tu cuenta:</strong> para que entres a la demo y para aplicar su límite diario.</li><li><strong>Tus preguntas en la demo:</strong> para responderlas y, después, para ver qué pregunta la gente y mejorar Askit.</li><li><strong>Tus mensajes en el chat de un negocio:</strong> para responderlos, para frenar el abuso y para que el negocio vea qué le preguntan y qué falta en su información.</li><li><strong>La lista de espera:</strong> para enviarte un solo correo, el día que abra la demo, en el idioma en que te inscribiste, y para contar, de forma anónima, cuántos negocios de cada tipo se inscribieron.</li><li><strong>Los reportes de errores:</strong> para encontrar y corregir fallas.</li></ul><p>No vendemos tus datos ni los usamos para publicidad. Además del correo de la lista de espera, solo recibirás los correos que tu cuenta necesita, como el código para verificar tu correo, que envía Clerk.</p>"
+          "body": "<ul><li><strong>Tu cuenta:</strong> para que entres a la demo y para aplicar su límite diario.</li><li><strong>Tus preguntas en la demo:</strong> para responderlas y, después, para ver qué pregunta la gente y mejorar Askit.</li><li><strong>Tus mensajes en el chat de un negocio:</strong> para responderlos, para frenar el abuso y para que el negocio vea qué le preguntan y qué falta en su información. En el widget, también para comprobar que la página web sea una de las que el negocio permitió.</li><li><strong>La lista de espera:</strong> para enviarte un solo correo, el día que abra la demo, en el idioma en que te inscribiste, y para contar, de forma anónima, cuántos negocios de cada tipo se inscribieron.</li><li><strong>Los reportes de errores:</strong> para encontrar y corregir fallas.</li></ul><p>No vendemos tus datos ni los usamos para publicidad. Además del correo de la lista de espera, solo recibirás los correos que tu cuenta necesita, como el código para verificar tu correo, que envía Clerk.</p>"
         },
         "share": {
           "title": "Con quién los compartimos",
@@ -770,7 +777,7 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "<p>No usamos cookies de analítica ni de publicidad. Solo usamos cookies técnicas, necesarias para que el sitio funcione:</p><ul><li><code>NEXT_LOCALE</code> guarda el idioma del sitio cuando no coincide con el de tu navegador o cuando lo cambias. Es una cookie de sesión: se borra al cerrar el navegador.</li><li><code>askit_tz</code> guarda la zona horaria de tu navegador, para mostrarte en tu hora local cuándo se reinician tus preguntas de la demo. Dura un año.</li><li>Las cookies de Clerk, como <code>__session</code> y <code>__client_uat</code>, mantienen tu sesión iniciada y la protegen. Clerk las crea cuando inicias sesión.</li><li><code>__Host-askit_vid</code> guarda durante 24 horas el identificador al azar que te damos al escribir en el chat de un negocio, para frenar el envío de mensajes en masa. Solo la crea el chat al enviar tu mensaje, y no te identifica. En el chat de un negocio es la única cookie.</li></ul>"
+          "body": "<p>No usamos cookies de analítica ni de publicidad. Solo usamos cookies técnicas, necesarias para que el sitio funcione:</p><ul><li><code>NEXT_LOCALE</code> guarda el idioma del sitio cuando no coincide con el de tu navegador o cuando lo cambias. Es una cookie de sesión: se borra al cerrar el navegador.</li><li><code>askit_tz</code> guarda la zona horaria de tu navegador, para mostrarte en tu hora local cuándo se reinician tus preguntas de la demo. Dura un año.</li><li>Las cookies de Clerk, como <code>__session</code> y <code>__client_uat</code>, mantienen tu sesión iniciada y la protegen. Clerk las crea cuando inicias sesión.</li><li><code>__Host-askit_vid</code> guarda durante 24 horas el identificador al azar que te damos al escribir en el chat de un negocio, para frenar el envío de mensajes en masa. Solo la crea el chat al enviar tu mensaje, y no te identifica. En el widget, tu navegador la guarda aparte para cada página web, y si la bloquea, el chat funciona igual. Es la única cookie del chat de un negocio, en su enlace o en su widget.</li></ul>"
         },
         "retention": {
           "title": "Cuánto tiempo los guardamos",
@@ -802,23 +809,23 @@
         },
         "scope": {
           "title": "Alcance",
-          "body": "<p>Esta política aplica a los datos personales que recogemos en askit.site: los de la lista de espera, los de las cuentas, los de la demo y los de los chats con el asistente de un negocio en su enlace (askit.site/c/…). Mientras el plan Pro no esté abierto, solo Askit publica asistentes en un enlace, como su asistente de ayuda. El plan Pro, con pagos y asistentes de negocios reales, llegará con una nueva versión de esta política.</p>"
+          "body": "<p>Esta política aplica a los datos personales que recogemos en askit.site y en el widget de Askit en las páginas web de los negocios: los de la lista de espera, los de las cuentas, los de la demo y los de los chats con el asistente de un negocio, en su enlace (askit.site/c/…) o en su widget. Mientras el plan Pro no esté abierto, solo Askit publica asistentes en un enlace o en un widget, como su asistente de ayuda. El plan Pro, con pagos y asistentes de negocios reales, llegará con una nueva versión de esta política.</p>"
         },
         "data": {
           "title": "Datos que tratamos",
-          "body": "<p><strong>Lista de espera.</strong> Cuando te unes guardamos:</p><ul><li>Tu nombre.</li><li>Tu correo electrónico, en minúsculas. Si te inscribes dos veces con el mismo correo, conservamos un solo registro.</li><li>El tipo de negocio, si decides indicarlo: restaurante o café, tienda en línea, servicios u otro.</li><li>El idioma en que te inscribiste: español o inglés.</li><li>La fecha y la hora en que aceptaste esta política y la versión que aceptaste.</li></ul><p><strong>Cuentas.</strong> Para que pruebes la demo, Clerk, nuestro proveedor de cuentas, guarda:</p><ul><li>Tu correo electrónico, que verifica con un código.</li><li>Tu contraseña, guardada de forma que nadie puede leerla, ni Clerk ni nosotros.</li><li>La fecha y la hora en que aceptaste esta política.</li><li>Datos técnicos de tus sesiones, como la dirección IP y el navegador, para mantenerlas abiertas y protegerlas.</li></ul><p>Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</p><p><strong>Demo.</strong> Cuando le preguntas a un negocio de la demo guardamos:</p><ul><li>Tu pregunta y su respuesta, con sus fuentes, el idioma y la fecha. No guardamos quién la hizo: ni tu cuenta, ni tu correo, ni tu IP. Las vemos en el panel del negocio de la demo.</li><li>Cuántas preguntas hizo tu cuenta cada día, en hora UTC, para aplicar el límite de {perDay} al día.</li></ul><p><strong>Chats con el asistente de un negocio.</strong> Cuando escribes en el enlace de un negocio guardamos:</p><ul><li>Tu pregunta y su respuesta, con sus fuentes, el idioma y la fecha. No guardamos quién la hizo: ni tu IP, ni tu navegador, ni ningún identificador tuyo. Las ve el negocio en su panel de Askit.</li><li>En tu navegador, durante 24 horas, la cookie <code>__Host-askit_vid</code>, con un identificador al azar firmado por Askit, para frenar el envío de mensajes en masa. Nuestra API lo usa solo en memoria, junto con tu IP, y no lo guarda en la base de datos.</li></ul><p><strong>Reportes de errores.</strong> Si algo falla en el sitio o en la API, Sentry recibe el tipo de error, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe el texto de tus preguntas, tu correo ni los datos de tu cuenta, y lo configuramos para que no guarde tu dirección IP ni la ubicación que deduce de ella.</p><p>No pedimos datos sensibles, y te pedimos que no escribas datos personales en tus preguntas de la demo ni en los chats de los negocios.</p><p>Tu dirección IP no se guarda en nuestra base de datos. Nuestra API la usa solo en memoria, como máximo alrededor de una hora, para limitar inscripciones, preguntas repetidas y mensajes en masa desde una misma conexión. Los proveedores de alojamiento pueden registrarla en sus registros técnicos por seguridad.</p>"
+          "body": "<p><strong>Lista de espera.</strong> Cuando te unes guardamos:</p><ul><li>Tu nombre.</li><li>Tu correo electrónico, en minúsculas. Si te inscribes dos veces con el mismo correo, conservamos un solo registro.</li><li>El tipo de negocio, si decides indicarlo: restaurante o café, tienda en línea, servicios u otro.</li><li>El idioma en que te inscribiste: español o inglés.</li><li>La fecha y la hora en que aceptaste esta política y la versión que aceptaste.</li></ul><p><strong>Cuentas.</strong> Para que pruebes la demo, Clerk, nuestro proveedor de cuentas, guarda:</p><ul><li>Tu correo electrónico, que verifica con un código.</li><li>Tu contraseña, guardada de forma que nadie puede leerla, ni Clerk ni nosotros.</li><li>La fecha y la hora en que aceptaste esta política.</li><li>Datos técnicos de tus sesiones, como la dirección IP y el navegador, para mantenerlas abiertas y protegerlas.</li></ul><p>Nosotros solo guardamos el identificador que Clerk le da a tu cuenta.</p><p><strong>Demo.</strong> Cuando le preguntas a un negocio de la demo guardamos:</p><ul><li>Tu pregunta y su respuesta, con sus fuentes, el idioma y la fecha. No guardamos quién la hizo: ni tu cuenta, ni tu correo, ni tu IP. Las vemos en el panel del negocio de la demo.</li><li>Cuántas preguntas hizo tu cuenta cada día, en hora UTC, para aplicar el límite de {perDay} al día.</li></ul><p><strong>Chats con el asistente de un negocio.</strong> Cuando escribes en el enlace o en el widget de un negocio guardamos:</p><ul><li>Tu pregunta y su respuesta, con sus fuentes, el idioma y la fecha. No guardamos quién la hizo: ni tu IP, ni tu navegador, ni ningún identificador tuyo, ni, en el widget, la página web desde la que escribiste. Las ve el negocio en su panel de Askit.</li><li>En tu navegador, durante 24 horas, la cookie <code>__Host-askit_vid</code>, con un identificador al azar firmado por Askit, para frenar el envío de mensajes en masa. Nuestra API lo usa solo en memoria, junto con tu IP, y no lo guarda en la base de datos. En el widget, tu navegador la guarda aparte para cada página web; si la bloquea, el chat funciona igual y frenamos el abuso solo con tu IP.</li></ul><p><strong>Widget en la página web de un negocio.</strong> Cuando visitas una página web con el widget de Askit, tu navegador carga la burbuja desde askit.site y nos indica la dirección de ese sitio web, como https://su-negocio.com. La usamos solo para comprobar que el negocio la permitió, al mostrar la burbuja y en cada pregunta, y no la guardamos: viaja en un permiso firmado por Askit que la ventana del chat conserva solo en memoria, 12 horas como máximo. El widget no pone cookies en la página del negocio.</p><p><strong>Reportes de errores.</strong> Si algo falla en el sitio o en la API, Sentry recibe el tipo de error, la parte del código donde ocurrió, la página sin sus parámetros, y tu navegador y tu sistema operativo. No recibe el texto de tus preguntas, tu correo ni los datos de tu cuenta, y lo configuramos para que no guarde tu dirección IP ni la ubicación que deduce de ella.</p><p>No pedimos datos sensibles, y te pedimos que no escribas datos personales en tus preguntas de la demo ni en los chats de los negocios.</p><p>Tu dirección IP no se guarda en nuestra base de datos. Nuestra API la usa solo en memoria, como máximo alrededor de una hora, para limitar inscripciones, preguntas repetidas y mensajes en masa desde una misma conexión. Los proveedores de alojamiento pueden registrarla en sus registros técnicos por seguridad.</p>"
         },
         "authorization": {
           "title": "Autorización",
-          "body": "<p>Nos das tu autorización previa e informada para tratar tus datos según esta política, de forma expresa o con una conducta inequívoca:</p><ul><li><strong>En la lista de espera</strong>, al marcar la casilla del formulario. Guardamos la fecha, la hora y la versión de la política que aceptaste como prueba de esa autorización.</li><li><strong>Al crear tu cuenta</strong>, al marcar la casilla en la que aceptas los términos y esta política. Clerk guarda la fecha y la hora, y como cada versión de esta política lleva su fecha, con ellas sabemos cuál aceptaste.</li><li><strong>En el chat de un negocio</strong>, al escribir después de leer el aviso bajo la caja de pregunta, que te dice que responde una inteligencia artificial y que tus mensajes se procesan con DeepSeek, en China, con un enlace a esta información. Es una conducta inequívoca (artículo 7 del Decreto 1377 de 2013): si no estás de acuerdo, no escribas.</li></ul><p>Tu autorización incluye enviar tus preguntas de la demo y de los chats de los negocios a los Encargados de la sección siguiente, también a DeepSeek, en China.</p>"
+          "body": "<p>Nos das tu autorización previa e informada para tratar tus datos según esta política, de forma expresa o con una conducta inequívoca:</p><ul><li><strong>En la lista de espera</strong>, al marcar la casilla del formulario. Guardamos la fecha, la hora y la versión de la política que aceptaste como prueba de esa autorización.</li><li><strong>Al crear tu cuenta</strong>, al marcar la casilla en la que aceptas los términos y esta política. Clerk guarda la fecha y la hora, y como cada versión de esta política lleva su fecha, con ellas sabemos cuál aceptaste.</li><li><strong>En el chat de un negocio</strong>, en su enlace o en su widget, al escribir después de leer el aviso bajo la caja de pregunta, que te dice que responde una inteligencia artificial y que tus mensajes se procesan con DeepSeek, en China, con un enlace a esta información. Es una conducta inequívoca (artículo 7 del Decreto 1377 de 2013): si no estás de acuerdo, no escribas.</li></ul><p>Tu autorización incluye enviar tus preguntas de la demo y de los chats de los negocios a los Encargados de la sección siguiente, también a DeepSeek, en China.</p>"
         },
         "purposes": {
           "title": "Tratamiento y finalidades",
-          "body": "<p>Recogemos, guardamos, consultamos, usamos y, al final, borramos tus datos solo para:</p><ul><li>Administrar la lista de espera y enviarte <strong>un solo correo</strong> el día que abra la demo de Askit, en el idioma en que te inscribiste.</li><li>Hacer estadísticas agregadas y anónimas de los tipos de negocio inscritos.</li><li>Crear y mantener tu cuenta, verificar tu correo y proteger tu acceso.</li><li>Responder tus preguntas en la demo y aplicar su límite diario y sus controles contra el abuso.</li><li>Responder tus preguntas en el chat de un negocio y frenar el envío de mensajes en masa.</li><li>Mostrarle a cada negocio, sin saber quién las hizo, las preguntas de sus chats y, agrupadas, las que su asistente no pudo responder, para que complete su información.</li><li>Revisar las preguntas de la demo, sin saber quién las hizo, para mejorar Askit.</li><li>Encontrar y corregir errores del sitio y de la API.</li><li>Atender tus consultas, reclamos y solicitudes sobre tus datos.</li></ul><p>No vendemos tus datos ni los compartimos con terceros para publicidad. No te enviaremos correos de marketing: solo el de la lista de espera, si te inscribiste, y los que tu cuenta necesita, como el código de verificación, que envía Clerk.</p>"
+          "body": "<p>Recogemos, guardamos, consultamos, usamos y, al final, borramos tus datos solo para:</p><ul><li>Administrar la lista de espera y enviarte <strong>un solo correo</strong> el día que abra la demo de Askit, en el idioma en que te inscribiste.</li><li>Hacer estadísticas agregadas y anónimas de los tipos de negocio inscritos.</li><li>Crear y mantener tu cuenta, verificar tu correo y proteger tu acceso.</li><li>Responder tus preguntas en la demo y aplicar su límite diario y sus controles contra el abuso.</li><li>Responder tus preguntas en el chat de un negocio y frenar el envío de mensajes en masa.</li><li>En el widget, comprobar que la página web donde aparece sea una de las que el negocio permitió.</li><li>Mostrarle a cada negocio, sin saber quién las hizo, las preguntas de sus chats y, agrupadas, las que su asistente no pudo responder, para que complete su información.</li><li>Revisar las preguntas de la demo, sin saber quién las hizo, para mejorar Askit.</li><li>Encontrar y corregir errores del sitio y de la API.</li><li>Atender tus consultas, reclamos y solicitudes sobre tus datos.</li></ul><p>No vendemos tus datos ni los compartimos con terceros para publicidad. No te enviaremos correos de marketing: solo el de la lista de espera, si te inscribiste, y los que tu cuenta necesita, como el código de verificación, que envía Clerk.</p>"
         },
         "processors": {
           "title": "Encargados y transmisión internacional",
-          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y cuenta las visitas.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo y de los chats de los negocios para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo y de los chats de los negocios. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li><li><strong>ImprovMX</strong>, en Estados Unidos: reenvía a nuestro buzón los correos que nos escribes a <mail>{email}</mail>, incluidas tus solicitudes sobre tus datos.</li><li><strong>Google</strong>, en Estados Unidos: Gmail, el buzón donde recibimos y guardamos esos correos.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones; en el chat de un negocio, autorizas la transmisión a DeepSeek al escribir después del aviso.</p>"
+          "body": "<p>Estos proveedores tratan tus datos por cuenta nuestra, como Encargados del Tratamiento, y solo para prestarnos su servicio:</p><ul><li><strong>Vercel</strong>, en Estados Unidos: aloja el sitio web y el widget, y cuenta las visitas al sitio.</li><li><strong>Railway</strong>, en Estados Unidos: aloja la API.</li><li><strong>Neon</strong>, en Estados Unidos: aloja la base de datos.</li><li><strong>Clerk</strong>, en Estados Unidos: gestiona las cuentas y el inicio de sesión, y envía los correos de la cuenta. Al registrarte, comprueba con Cloudflare que no seas un bot.</li><li><strong>Voyage AI</strong>, en Estados Unidos: procesa tus preguntas de la demo y de los chats de los negocios para encontrar los pasajes que las responden.</li><li><strong>DeepSeek</strong>, en China: escribe las respuestas de la demo y de los chats de los negocios. Recibe tu pregunta y los pasajes encontrados, nunca tu cuenta, tu correo ni tu IP.</li><li><strong>Sentry</strong>, en Estados Unidos: recibe los reportes de errores.</li><li><strong>Resend</strong>, en Estados Unidos: envía el correo de la lista de espera.</li><li><strong>ImprovMX</strong>, en Estados Unidos: reenvía a nuestro buzón los correos que nos escribes a <mail>{email}</mail>, incluidas tus solicitudes sobre tus datos.</li><li><strong>Google</strong>, en Estados Unidos: Gmail, el buzón donde recibimos y guardamos esos correos.</li></ul><p>Les pedimos a Voyage AI y a DeepSeek que no usen tus preguntas para entrenar sus modelos.</p><p>Por eso tus datos se envían fuera de Colombia. Estados Unidos es un país que la Superintendencia de Industria y Comercio (SIC) considera con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). China no está en esa lista: por eso te lo decimos aquí, te pedimos no escribir datos personales en tus preguntas y solo enviamos a DeepSeek el texto de la pregunta. Al aceptar esta política autorizas, de forma expresa, estas transmisiones; en el chat de un negocio, autorizas la transmisión a DeepSeek al escribir después del aviso.</p>"
         },
         "retention": {
           "title": "Tiempo de conservación",
@@ -838,7 +845,7 @@
         },
         "security": {
           "title": "Seguridad",
-          "body": "<p>Usamos conexiones cifradas (HTTPS/TLS). Solo el Responsable tiene acceso a la base de datos, y sus credenciales se guardan en secreto. El sitio web nunca se conecta directamente a la base de datos: solo lo hace nuestra API. Los registros técnicos de la API y los reportes de errores no llevan el texto de tus preguntas ni tus datos de contacto. El identificador del chat lo firma Askit, así que nadie puede fabricar uno, y nunca llega a nuestra base de datos.</p>"
+          "body": "<p>Usamos conexiones cifradas (HTTPS/TLS). Solo el Responsable tiene acceso a la base de datos, y sus credenciales se guardan en secreto. El sitio web nunca se conecta directamente a la base de datos: solo lo hace nuestra API. Los registros técnicos de la API y los reportes de errores no llevan el texto de tus preguntas ni tus datos de contacto. El identificador del chat lo firma Askit, así que nadie puede fabricar uno, y nunca llega a nuestra base de datos. El permiso del widget también lo firma Askit y solo sirve para el sitio que el negocio permitió, y la ventana del chat solo se abre dentro de esos sitios.</p>"
         },
         "minors": {
           "title": "Menores de edad",
@@ -1313,7 +1320,8 @@
         "all": "Todos los canales",
         "test": "Chats de prueba",
         "demo": "Chats de la demo",
-        "link": "Chats del enlace"
+        "link": "Chats del enlace",
+        "widget": "Chats del widget"
       },
       "answer": "Respuesta",
       "answers": {
@@ -1330,7 +1338,8 @@
     "channel": {
       "test": "Prueba",
       "demo": "Demo",
-      "link": "Enlace"
+      "link": "Enlace",
+      "widget": "Widget"
     },
     "languages": {
       "en": "Inglés",
@@ -1356,12 +1365,14 @@
       "title": {
         "test": "Chat de prueba",
         "demo": "Chat de la demo",
-        "link": "Chat del enlace"
+        "link": "Chat del enlace",
+        "widget": "Chat del widget"
       },
       "who": {
         "test": "Tú",
         "demo": "Un visitante de la demo",
-        "link": "Un visitante"
+        "link": "Un visitante",
+        "widget": "Un visitante"
       },
       "when": "{day}, {time}",
       "meta": "{who} · {when} · {languages} · {count, plural, one {# pregunta} other {# preguntas}}",
@@ -1504,6 +1515,127 @@
       "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión."
     }
   },
+  "widgetLink": {
+    "metaTitle": "Widget y enlace · Askit",
+    "title": "Widget y enlace",
+    "loading": "Cargando tu widget y tu enlace",
+    "loadError": "No pudimos cargar tu widget y tu enlace. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "copied": "Copiado",
+    "notices": {
+      "noName": {
+        "title": "Ponle nombre a tu negocio para publicar",
+        "body": "Tu enlace y tu widget saludan y responden con el nombre de tu negocio.",
+        "action": "Ir a Asistente"
+      },
+      "noDocuments": {
+        "title": "Tu asistente aún no tiene documentos listos",
+        "body": "Ya puedes publicar, pero hasta que alguno esté listo responde «Eso no está en mi base de datos» a todo.",
+        "action": "Ir a Documentos"
+      },
+      "demo": {
+        "title": "Este es un negocio de demo",
+        "body": "Los negocios de demo no tienen enlace público ni widget: los visitantes chatean con él en askit.site/demo."
+      }
+    },
+    "link": {
+      "title": "Enlace público",
+      "subtitle": "Compártelo donde quieras, o imprime su QR para tus mesas o tu mostrador. No necesitas página web.",
+      "copy": "Copiar",
+      "open": "Abrir el enlace",
+      "qrLabel": "Código QR de {address}",
+      "qrHint": "Imprímelo para tus mesas, tu mostrador o tu carta.",
+      "downloadQr": "Descargar QR",
+      "addressLabel": "La dirección de tu enlace",
+      "addressHint": "Minúsculas, números y guiones, de 3 a 40. Se elige una sola vez.",
+      "saveAddress": "Guardar dirección",
+      "switch": "Enlace activo",
+      "onNote": "Cualquiera con el enlace puede chatear con tu asistente.",
+      "noAddressNote": "Elige la dirección para poder activarlo.",
+      "footSet": "La dirección no cambia. Para cambiarla, escríbenos.",
+      "footNew": "Una vez guardada, la dirección no se cambia aquí.",
+      "errors": {
+        "format": "Usa minúsculas, números y guiones, de 3 a 40.",
+        "reserved": "Esa dirección está reservada. Elige otra.",
+        "taken": "Esa dirección ya la usa otro negocio. Elige otra.",
+        "save": "No pudimos guardar la dirección. Vuelve a intentarlo.",
+        "switch": "No pudimos cambiar el enlace. Vuelve a intentarlo."
+      }
+    },
+    "widget": {
+      "title": "Widget para tu página web",
+      "subtitle": "Una burbuja de chat en tu página web. Pega este código una vez, en cada página donde la quieras.",
+      "codeLabel": "Tu código",
+      "copyCode": "Copiar código",
+      "help": "Pégalo justo antes de </body>. Su clave no cambia nunca, así que lo pegas una sola vez.",
+      "cspTitle": "¿Tu sitio tiene una política de seguridad de contenido (CSP)?",
+      "cspBody": "Permite https://askit.site en script-src, connect-src y frame-src, o la burbuja no aparece.",
+      "switch": "Widget activo"
+    },
+    "sites": {
+      "title": "Sitios permitidos",
+      "subtitle": "El widget solo aparece en estos dominios. Sin ninguno, no aparece en ningún sitio.",
+      "count": "{count} de {max}",
+      "empty": "Aún no hay sitios: el widget no aparece en ninguno.",
+      "addLabel": "Agregar un dominio",
+      "placeholder": "tusitio.com",
+      "hint": "Solo el dominio: quitamos https:// y las rutas por ti.",
+      "add": "Agregar",
+      "addTwin": "Agregar también {site}",
+      "remove": "Quitar {site}",
+      "errors": {
+        "invalid": "«{value}» no es un dominio. Escríbelo así: tusitio.com.",
+        "duplicate": "Ese sitio ya está en la lista.",
+        "full": "Ya tienes {max} sitios. Quita uno para agregar otro."
+      }
+    },
+    "save": {
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "clean": "Todo está guardado.",
+      "dirty": "Tienes cambios sin guardar.",
+      "locked": "Ponle nombre a tu negocio para publicar.",
+      "saved": "Cambios guardados.",
+      "failed": "No pudimos guardar los cambios. Vuelve a intentarlo."
+    },
+    "look": {
+      "title": "Apariencia",
+      "subtitle": "Cómo se ven la burbuja y el chat en tu sitio.",
+      "color": "Color",
+      "presetsLabel": "Colores sugeridos",
+      "presets": {
+        "lime": "Lima de Askit",
+        "black": "Negro",
+        "terracotta": "Terracota",
+        "blue": "Azul",
+        "green": "Verde"
+      },
+      "colorHint": "Se usa en la burbuja y en el botón de enviar. Su ícono se pone negro o blanco para que se lea.",
+      "colorError": "Escribe el color así: #c7f33c.",
+      "side": "Lado de la pantalla",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "logo": "Logo",
+      "logoAlt": "Tu logo",
+      "logoNone": "Aún sin logo: en el chat se ven tus iniciales.",
+      "logoHint": "PNG, JPG o WebP, hasta 256 KB. Se ve en el widget y en tu enlace.",
+      "chooseFile": "Elegir archivo",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "logoErrors": {
+        "format": "Usa una imagen PNG, JPG o WebP.",
+        "size": "La imagen pasa de 256 KB.",
+        "unreadable": "No pudimos leer esa imagen. Prueba con otra."
+      }
+    },
+    "preview": {
+      "title": "Vista previa",
+      "subtitle": "Así se ve en tu sitio. Para probar respuestas, usa Probar mi bot.",
+      "alt": "Vista previa del widget abierto en una página web",
+      "light": "Siempre en modo claro, como el widget.",
+      "close": "Cerrar vista previa"
+    }
+  },
   "link": {
     "metaTitle": "Chatea con {business}",
     "metaDescription": "Pregúntale a su asistente: responde con su información y te muestra de dónde sale cada respuesta.",
@@ -1565,6 +1697,15 @@
       "detail": "Vuelve a intentarlo más tarde.",
       "detailMidChat": "Vuelve a intentarlo más tarde. Puedes seguir leyendo esta conversación."
     },
+    "closeChat": "Cerrar el chat",
+    "sessionExpired": {
+      "title": "Tu sesión de chat venció",
+      "detail": "Recarga la página para seguir chateando."
+    },
+    "siteNotAllowed": {
+      "title": "Este chat no está disponible en este sitio",
+      "detail": "Recarga la página para continuar."
+    },
     "notFound": {
       "metaTitle": "No encontramos este chat · Askit",
       "title": "No encontramos este chat",
@@ -1581,6 +1722,20 @@
       "detail": "La conversación de esta página se borra.",
       "confirm": "Cambiar idioma",
       "cancel": "Quedarme aquí"
+    }
+  },
+  "widget": {
+    "bubble": {
+      "open": "Abrir el chat con {business}",
+      "openUnread": "Abrir el chat con {business}, respuesta nueva",
+      "close": "Cerrar el chat"
+    },
+    "window": "Chat con {business}",
+    "openFailed": {
+      "title": "No pudimos abrir el chat",
+      "detail": "Revisa tu conexión o vuelve a intentarlo en un momento.",
+      "close": "Cerrar",
+      "retry": "Reintentar"
     }
   },
   "demo": {

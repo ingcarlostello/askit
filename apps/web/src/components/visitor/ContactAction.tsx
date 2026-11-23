@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { appIcons, buttonStyles, type AppIconName } from "@/components/ui";
-import { contactHref } from "../link.helpers";
-import type { ContactChannel } from "../link.types";
+import { contactHref } from "./visitor.helpers";
+import type { ContactChannel } from "./visitor.types";
 
 const ICONS = {
   whatsapp: "conversations",

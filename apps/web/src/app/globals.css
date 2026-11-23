@@ -68,6 +68,10 @@
   --color-inverse-raised: light-dark(#3a3a3a, #dcdcdc);
   /* Example business theme (La Terraza's widget) */
   --color-demo-brand: #b5502b;
+  /* A business's own color (plan, 8.3): only on its chats' send button and its
+     widget's bubble. The element sets --business-color, checked as #rrggbb;
+     Askit's lime otherwise. Its icon is black or white, whichever reads best */
+  --color-business: var(--business-color, #c7f33c);
 }
 
 @theme {

@@ -33,7 +33,7 @@ class Conversation(Base):
 
     __tablename__ = "conversations"
     __table_args__ = (
-        CheckConstraint("channel IN ('test', 'demo', 'link')", name="channel"),
+        CheckConstraint("channel IN ('test', 'demo', 'link', 'widget')", name="channel"),
         # Target of the messages' foreign key, so a message can only belong to
         # a conversation of its own business.
         UniqueConstraint("business_id", "id"),

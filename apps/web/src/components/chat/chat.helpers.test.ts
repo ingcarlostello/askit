@@ -5,10 +5,12 @@ import {
   askErrorWhenActionThrows,
   canRetry,
   chatReducer,
+  closesChat,
   citedFirst,
   EMPTY_CHAT,
   isLowOnQuestions,
   quotaAfterReset,
+  sendButtonColors,
   sourcesView,
   spamPauseEnd,
   unaskedSuggestions,
@@ -309,8 +311,23 @@ describe("canRetry", () => {
     expect(canRetry(error)).toBe(true);
   });
 
-  it.each(["signedOut", "limitReached", "unavailable"] as const)("doesn't offer it when %s", (error) => {
-    expect(canRetry(error)).toBe(false);
+  it.each(["signedOut", "limitReached", "unavailable", "sessionExpired", "siteNotAllowed"] as const)(
+    "doesn't offer it when %s",
+    (error) => {
+      expect(canRetry(error)).toBe(false);
+    },
+  );
+});
+
+describe("closesChat", () => {
+  // A visitor's chat that stopped answering, or a widget's whose session
+  // expired or whose site left the list (8.3f2).
+  it.each(["unavailable", "sessionExpired", "siteNotAllowed"] as const)("closes the chat for %s", (error) => {
+    expect(closesChat(error)).toBe(true);
+  });
+
+  it.each(["failed", "rateLimited", "spamBlocked", "limitReached"] as const)("keeps it open for %s", (error) => {
+    expect(closesChat(error)).toBe(false);
   });
 });
 
@@ -387,5 +404,27 @@ describe("the spam pause's texts", () => {
     }
     // Only the link stops answering mid-chat.
     expect(link).toHaveProperty("chat.noAnswer");
+  });
+});
+
+describe("sendButtonColors", () => {
+  it("keeps the dark button on Askit's own chats", () => {
+    expect(sendButtonColors(undefined)).toEqual({ className: "bg-inverse text-on-inverse" });
+  });
+
+  it("puts a business's color on its visitors' button, with the icon that reads best", () => {
+    expect(sendButtonColors("#c7f33c")).toEqual({
+      className: "bg-business text-black",
+      style: { "--business-color": "#c7f33c" },
+    });
+    expect(sendButtonColors("#b5502b")).toEqual({
+      className: "bg-business text-white",
+      style: { "--business-color": "#b5502b" },
+    });
+  });
+
+  // It goes into a style attribute: anything else never gets there.
+  it("keeps the token's own lime for a value that isn't #rrggbb", () => {
+    expect(sendButtonColors("red; background: url(x)")).toEqual({ className: "bg-business text-black" });
   });
 });

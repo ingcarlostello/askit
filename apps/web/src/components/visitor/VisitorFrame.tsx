@@ -2,10 +2,10 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { LocaleSwitchGuard } from "@/components/LocaleSwitchGuard";
 
-// A link's page (design 2e): full screen on a phone, on the canvas from a
-// tablet up. A new language clears the chat, so the switcher warns first
-// while it has answers.
-export async function LinkFrame({ children }: { children: ReactNode }) {
+// A business's chat page for its visitors (designs 2e and 2f): full screen on
+// a phone and in a widget's window, on the canvas from a tablet up. A new
+// language clears the chat, so the switcher warns first while it has answers.
+export async function VisitorFrame({ children }: { children: ReactNode }) {
   const t = await getTranslations("link");
 
   return (

@@ -29,12 +29,12 @@ describe("conversationFiltersSchema", () => {
     expect(conversationFiltersSchema.parse({ answer })).toEqual({ answer });
   });
 
-  it.each(["test", "demo", "link"])("accepts the channel %s", (channel) => {
+  it.each(["test", "demo", "link", "widget"])("accepts the channel %s", (channel) => {
     expect(conversationFiltersSchema.parse({ channel })).toEqual({ channel });
   });
 
   it.each([
-    ["a channel that doesn't exist yet", { channel: "widget" }],
+    ["a channel the API doesn't have", { channel: "email" }],
     ["an answer filter the API doesn't have", { answer: "refused" }],
     ["a filter given twice", { answer: ["answered", "off_topic"] }],
     ["the option for every conversation", { channel: "all", answer: "all" }],

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { DESKTOP_MEDIA_QUERY } from "./chat.constants";
 
@@ -11,9 +11,14 @@ type Sources = {
 
 // Where a chat opens its sources and where the focus goes: beside the chat on
 // desktop and in a sheet below it, with the focus on what just opened; back to
-// the question box after a button that sends, retries or starts over.
-export function useChatFocus({ showSources, closeSources }: Sources) {
-  const composerRef = useRef<HTMLInputElement>(null);
+// the question box after a button that sends, retries or starts over. A
+// widget's window shares its question box's ref, to focus it when it opens.
+export function useChatFocus(
+  { showSources, closeSources }: Sources,
+  sharedComposerRef?: RefObject<HTMLInputElement | null>,
+) {
+  const ownComposerRef = useRef<HTMLInputElement>(null);
+  const composerRef = sharedComposerRef ?? ownComposerRef;
   const panelRef = useRef<HTMLElement>(null);
   const [isSheetOpen, setSheetOpen] = useState(false);
 

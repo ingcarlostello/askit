@@ -39,8 +39,12 @@ from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
 from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
 from askit_api.visitor.router import router as visitor_router
+from askit_api.visitor.router import widget_router as visitor_widget_router
 from askit_api.waitlist.constants import SIGNUP_WINDOW, SIGNUPS_PER_IP
 from askit_api.waitlist.router import router as waitlist_router
+from askit_api.widget.constants import LOGO_IP_WINDOW, LOGO_REQUESTS_PER_IP
+from askit_api.widget.router import logos_router
+from askit_api.widget.router import router as widget_router
 
 # Room for the multipart envelope around the largest valid upload.
 UPLOAD_OVERHEAD_BYTES: Final = 64 * 1024
@@ -62,12 +66,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     demo_rate_limiter = SlidingWindowRateLimiter(QUESTIONS_PER_IP, IP_WINDOW)
     # Keyed by the business and the visitor's IP.
     link_rate_limiter = SlidingWindowRateLimiter(LINK_QUESTIONS_PER_IP, LINK_IP_WINDOW)
+    # Keyed by the visitor's IP, as askit.site's server forwards it.
+    logo_rate_limiter = SlidingWindowRateLimiter(LOGO_REQUESTS_PER_IP, LOGO_IP_WINDOW)
     # Holds visitors and IPs only while they can still be blocked (plan, 10.3).
     spam_guard = SpamGuard(timedelta(minutes=settings.spam_block_minutes))
     limiters: list[ForgetsIdleKeys] = [
         waitlist_rate_limiter,
         demo_rate_limiter,
         link_rate_limiter,
+        logo_rate_limiter,
         spam_guard,
     ]
 
@@ -93,6 +100,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.waitlist_rate_limiter = waitlist_rate_limiter
     app.state.demo_rate_limiter = demo_rate_limiter
     app.state.link_rate_limiter = link_rate_limiter
+    app.state.logo_rate_limiter = logo_rate_limiter
     app.state.spam_guard = spam_guard
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
@@ -144,8 +152,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(chat_router)
     app.include_router(conversations_router)
     app.include_router(suggestions_router)
+    app.include_router(widget_router)
+    app.include_router(logos_router)
     app.include_router(demo_router)
     app.include_router(visitor_router)
+    app.include_router(visitor_widget_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for

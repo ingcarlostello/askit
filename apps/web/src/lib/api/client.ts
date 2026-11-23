@@ -30,6 +30,15 @@ type PutBody<P extends PutPath> = paths[P] extends JsonPut<infer Body> ? Body : 
 type PutData<P extends PutPath> = paths[P] extends { put: { responses: { 200: JsonContent<infer Data> } } }
   ? Data
   : never;
+// A PUT of one file, as a form sends it, on a path without {placeholders}.
+type FilePut = { put: { requestBody: { content: { "multipart/form-data": { file: string } } } } };
+type FilePutPath = Exclude<
+  { [P in keyof paths]: paths[P] extends FilePut ? P : never }[keyof paths],
+  `${string}{${string}`
+>;
+type FilePutData<P extends FilePutPath> = paths[P] extends { put: { responses: { 200: JsonContent<infer Data> } } }
+  ? Data
+  : never;
 
 type JsonGet<Data> = { get: { responses: { 200: { content: { "application/json": Data } } } } };
 type GetPath = { [P in keyof paths]: paths[P] extends JsonGet<unknown> ? P : never }[keyof paths];
@@ -60,6 +69,19 @@ type OwnerOptions = {
 
 const TIMEOUT_MS = 10_000;
 
+// The API's response, or null when it couldn't be reached in time.
+async function fetchApi(path: string, init: RequestInit, timeoutMs: number): Promise<Response | null> {
+  try {
+    return await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
+      ...init,
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch {
+    return null;
+  }
+}
+
 // The single HTTP client to apps/api. Never throws for HTTP or network
 // failures: callers get a Result with a stable error code (rules, 15).
 async function send(
@@ -67,16 +89,8 @@ async function send(
   init: RequestInit,
   timeoutMs: number = TIMEOUT_MS,
 ): Promise<Result<unknown, ApiError>> {
-  let response: Response;
-  try {
-    response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
-      ...init,
-      cache: "no-store",
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-  } catch {
-    return { ok: false, error: NETWORK_ERROR };
-  }
+  const response = await fetchApi(path, init, timeoutMs);
+  if (response === null) return { ok: false, error: NETWORK_ERROR };
 
   // Some endpoints answer with an empty body (e.g. 202 from the waitlist).
   const data: unknown = await response.json().catch(() => null);
@@ -166,6 +180,22 @@ export async function apiPutAsOwner<P extends PutPath>(
   return result as Result<PutData<P>, ApiError>;
 }
 
+// Replaces the file a path holds with `file`, as the owner (the widget's
+// logo). Only small files pass through the web's server, since server actions
+// take at most 1 MB; documents go straight from the browser (upload.ts).
+export async function apiPutFileAsOwner<P extends FilePutPath>(
+  path: P,
+  file: File,
+  token: string,
+): Promise<Result<FilePutData<P>, ApiError>> {
+  const body = new FormData();
+  body.set("file", file);
+  const result = await send(path, { method: "PUT", headers: { Authorization: `Bearer ${token}` }, body });
+  // Safe: a successful body has the shape the API's OpenAPI declares for
+  // this path, the single source of truth for the types (rules, 7).
+  return result as Result<FilePutData<P>, ApiError>;
+}
+
 // Calls for a signed-in visitor (the demo): their Clerk session token, and
 // their IP for the API's per-IP limit, which the API only trusts from us,
 // with the internal secret.
@@ -189,15 +219,17 @@ export async function apiPostAsVisitor<P extends PostPath>(
 
 // Calls for a visitor without a session (a business's public link, ADR 0008):
 // only our server makes them, with the internal secret, and the visitor's IP
-// for the API's limits. Never with a Clerk token.
+// for the API's limits. Never with a Clerk token. src/proxy.ts waits less.
 export async function apiGetAsServer<P extends GetPath>(
   path: P,
   request: GetRequest<P> = {},
+  options: OwnerOptions = {},
 ): Promise<Result<GetData<P>, ApiError>> {
-  const result = await send(withParams(path, request), {
-    method: "GET",
-    headers: { "X-Internal-Secret": env.INTERNAL_API_SECRET },
-  });
+  const result = await send(
+    withParams(path, request),
+    { method: "GET", headers: { "X-Internal-Secret": env.INTERNAL_API_SECRET } },
+    options.timeoutMs,
+  );
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<GetData<P>, ApiError>;
@@ -221,6 +253,22 @@ export async function apiPostAsServer<P extends PostPath>(
   // Safe: a successful body has the shape the API's OpenAPI declares for
   // this path, the single source of truth for the types (rules, 7).
   return result as Result<PostData<P>, ApiError>;
+}
+
+// A file the API serves, as it came, for a route of ours that passes it on (a
+// business's logo, 8.3f): only our server asks, with the internal secret and
+// the visitor's IP. A failure reads as the other calls' do.
+export async function apiGetFileAsServer(
+  path: keyof paths,
+  request: { params?: object; query?: object },
+  options: RequestOptions = {},
+): Promise<Result<Response, ApiError>> {
+  const headers: Record<string, string> = { "X-Internal-Secret": env.INTERNAL_API_SECRET };
+  if (options.clientIp) headers["X-Client-IP"] = options.clientIp;
+  const response = await fetchApi(withParams(path, request), { method: "GET", headers }, TIMEOUT_MS);
+  if (response === null) return { ok: false, error: NETWORK_ERROR };
+  if (response.ok) return { ok: true, value: response };
+  return { ok: false, error: errorFrom(await response.json().catch(() => null)) };
 }
 
 // `path` carries its ids already, each one URL-encoded.

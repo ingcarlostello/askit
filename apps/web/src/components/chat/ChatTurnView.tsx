@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { appIcons, BotBubble, Button, CustomerBubble, SourceChip } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { locationLabel } from "@/utils/citations.helpers";
-import { canRetry } from "./chat.helpers";
+import { canRetry, closesChat } from "./chat.helpers";
 import type {
   AnswerMode,
   AskError,
@@ -78,7 +78,7 @@ export function ChatTurnView<A extends ChatAnswer>({
       {turn.status === "pending" && <Searching namespace={namespace} values={values} />}
       {answer}
       {turn.status === "failed" &&
-        (turn.error === "spamBlocked" || turn.error === "unavailable" ? (
+        (turn.error === "spamBlocked" || closesChat(turn.error) ? (
           <Unanswered
             namespace={namespace}
             values={values}
@@ -96,9 +96,9 @@ export function ChatTurnView<A extends ChatAnswer>({
   );
 }
 
-// A question turned away by the spam guard, or by a link that stopped
-// answering (design 2e): no reply and nothing to retry. The card in place of
-// the question box says why.
+// A question turned away by the spam guard, or by a visitor's chat that
+// closed (designs 2e and 2f): no reply and nothing to retry. The card in
+// place of the question box says why.
 function Unanswered({ namespace, values, caption }: Texts & { caption: "notSent" | "noAnswer" }) {
   const t = useTranslations(`${namespace}.chat`);
   return <p className="self-end text-caption text-fg-muted">{t(caption, values)}</p>;

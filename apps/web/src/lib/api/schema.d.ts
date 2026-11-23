@@ -312,6 +312,123 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/widget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget
+         * @description The Widget & link section (design 2f): the snippet's key, the public link
+         *     and the widget's settings, with their defaults until the first save.
+         */
+        get: operations["get_widget_widget_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/widget/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Widget Settings
+         * @description Saves the widget's settings at once. Each allowed site, a domain or an
+         *     address, is kept as its origin (https://<host>), once; one that isn't
+         *     plainly a website gets INVALID_ORIGIN with its index. Refused for a demo
+         *     business, and before the business has a name.
+         */
+        put: operations["save_widget_settings_widget_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/widget/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change Link
+         * @description Sets the link's address and turns the link on or off. The address is
+         *     set once: its own address again changes nothing, and another one gets
+         *     LINK_ADDRESS_ALREADY_SET, since only support changes it. Refused for a
+         *     demo business, and before the business has a name.
+         */
+        put: operations["change_link_widget_link_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/widget/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Logo
+         * @description The logo of the widget and the link: a PNG, JPEG or WebP up to 256 KB,
+         *     by its extension and its real content. A JPEG is kept without its metadata
+         *     (location, camera, comments), and nothing is re-encoded. Refused for a demo
+         *     business, and before the business has a name.
+         */
+        put: operations["save_logo_widget_logo_put"];
+        post?: never;
+        /**
+         * Delete Logo
+         * @description Removes the logo, if there is one: the business's initials show instead.
+         */
+        delete: operations["delete_logo_widget_logo_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/logos/{public_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Logo
+         * @description A business's logo, by the key in its widget's snippet, at 120 a minute
+         *     per visitor IP. At its current version (`v`, from GET /widget) it may be
+         *     cached for good; at any other, it's the current logo, checked again on
+         *     every use.
+         */
+        get: operations["get_logo_logos__public_key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/demo": {
         parameters: {
             query?: never;
@@ -367,8 +484,8 @@ export interface paths {
         /**
          * Get Link
          * @description A link's page before any question (design 2e): the business's name,
-         *     greeting, suggested questions and channel, in the page's language. Never
-         *     asks the model: only questions already written show.
+         *     greeting, suggested questions and channel, in the page's language, and its
+         *     logo and color. Never asks the model: only questions already written show.
          */
         get: operations["get_link_visitor_link__slug__get"];
         put?: never;
@@ -397,6 +514,77 @@ export interface paths {
          *     data: the visitor token comes back to keep, and is never stored.
          */
         post: operations["ask_link_question_visitor_link__slug__questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}/frame": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget Frame
+         * @description What askit.site needs around a widget's window (plan, 8.3d): the bubble's
+         *     name, color and corner, and the sites the window may show on. Only while
+         *     the widget answers: on, with sites, a name, its owner on the list and
+         *     questions left this month; CHAT_NOT_AVAILABLE otherwise, the same for every
+         *     reason.
+         */
+        get: operations["get_widget_frame_visitor_widget__key__frame_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Widget
+         * @description The widget's window before any question (design 2f), on `site`, the
+         *     origin of the page that hosts it: the link's page, and an embed token tied
+         *     to this widget and that site, valid 12 hours. A site off the list gets
+         *     SITE_NOT_ALLOWED.
+         */
+        get: operations["get_widget_visitor_widget__key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visitor/widget/{key}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Widget Question
+         * @description A visitor's question from a widget's window, in the link's order. Its
+         *     embed token is checked with the channel: EMBED_TOKEN_EXPIRED when it isn't
+         *     valid for this widget, SITE_NOT_ALLOWED when its site left the list.
+         *     Neither counts toward the month. Stored in the widget channel, with no
+         *     visitor data and not the site.
+         */
+        post: operations["ask_widget_question_visitor_widget__key__questions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -444,6 +632,11 @@ export interface components {
         BlockLocation: components["schemas"]["PageLocation"] | components["schemas"]["SlideLocation"] | components["schemas"]["RowLocation"] | components["schemas"]["SectionLocation"] | components["schemas"]["DocumentLocation"];
         /** Body_replace_document_documents__document_id__file_put */
         Body_replace_document_documents__document_id__file_put: {
+            /** File */
+            file: string;
+        };
+        /** Body_save_logo_widget_logo_put */
+        Body_save_logo_widget_logo_put: {
             /** File */
             file: string;
         };
@@ -526,7 +719,7 @@ export interface components {
         /** @enum {string} */
         ContactKind: "whatsapp" | "phone" | "email" | "url";
         /** @enum {string} */
-        ConversationChannel: "test" | "demo" | "link";
+        ConversationChannel: "test" | "demo" | "link" | "widget";
         /**
          * ConversationListOut
          * @description The most recent conversations first.
@@ -791,8 +984,9 @@ export interface components {
         };
         /**
          * LinkOut
-         * @description What a link's page shows before any question (design 2e), in the page's
-         *     language, or in the other one when the owner wrote only that (plan, 5.6).
+         * @description What a channel's page shows before any question (designs 2e and 2f), in
+         *     the page's language, or in the other one when the owner wrote only that
+         *     (plan, 5.6).
          */
         LinkOut: {
             /** Name */
@@ -802,6 +996,9 @@ export interface components {
             /** Suggested Questions */
             suggested_questions: string[];
             contact: components["schemas"]["ContactChannelOut"] | null;
+            logo: components["schemas"]["LogoOut"] | null;
+            /** Color */
+            color: string;
         };
         /** LinkQuestionRequest */
         LinkQuestionRequest: {
@@ -813,8 +1010,35 @@ export interface components {
             /** Visitor Token */
             visitor_token?: string | null;
         };
+        /**
+         * LinkSettingsIn
+         * @description A change to the public link: its address, its switch, or both.
+         */
+        LinkSettingsIn: {
+            /** Address */
+            address?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
+        /** LinkSettingsOut */
+        LinkSettingsOut: {
+            /** Address */
+            address: string | null;
+            /** Enabled */
+            enabled: boolean;
+        };
         /** @enum {string} */
         Locale: "en" | "es";
+        /**
+         * LogoOut
+         * @description askit.site serves it at /logos/<public_key>?v=<version> (plan, 8.3c).
+         */
+        LogoOut: {
+            /** Public Key */
+            public_key: string;
+            /** Version */
+            version: string;
+        };
         /** MessageOut */
         MessageOut: {
             /**
@@ -1008,6 +1232,98 @@ export interface components {
             locale: components["schemas"]["Locale"];
             /** Conversation Id */
             conversation_id?: string | null;
+        };
+        TypedSites: string[];
+        /**
+         * WidgetAndLinkOut
+         * @description The Widget & link section (plan, 8.3).
+         */
+        WidgetAndLinkOut: {
+            /** Public Key */
+            public_key: string;
+            /** Logo Version */
+            logo_version: string | null;
+            /** Has Name */
+            has_name: boolean;
+            /** Is Demo */
+            is_demo: boolean;
+            link: components["schemas"]["LinkSettingsOut"];
+            widget: components["schemas"]["WidgetSettingsOut"];
+        };
+        WidgetColor: string;
+        /**
+         * WidgetFrameOut
+         * @description What askit.site needs around a widget's window (plan, 8.3d): the bubble's
+         *     name, color and corner for the loader, and the sites the window may show
+         *     on, for the embed page's frame-ancestors.
+         */
+        WidgetFrameOut: {
+            /** Name */
+            name: string;
+            /** Color */
+            color: string;
+            position: components["schemas"]["WidgetPosition"];
+            /** Allowed Origins */
+            allowed_origins: string[];
+        };
+        /**
+         * WidgetPageOut
+         * @description The widget's window: its page, and the embed token every question
+         *     carries, tied to this widget and the site that hosts it (plan, 8.3d).
+         */
+        WidgetPageOut: {
+            /** Name */
+            name: string;
+            /** Greeting */
+            greeting: string | null;
+            /** Suggested Questions */
+            suggested_questions: string[];
+            contact: components["schemas"]["ContactChannelOut"] | null;
+            logo: components["schemas"]["LogoOut"] | null;
+            /** Color */
+            color: string;
+            /** Embed Token */
+            embed_token: string;
+            /**
+             * Embed Token Expires At
+             * Format: date-time
+             */
+            embed_token_expires_at: string;
+        };
+        /** @enum {string} */
+        WidgetPosition: "left" | "right";
+        /** WidgetQuestionRequest */
+        WidgetQuestionRequest: {
+            /** Question */
+            question: string;
+            locale: components["schemas"]["Locale"];
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Visitor Token */
+            visitor_token?: string | null;
+            /** Embed Token */
+            embed_token: string;
+        };
+        /**
+         * WidgetSettingsIn
+         * @description Everything the widget's form saves at once.
+         */
+        WidgetSettingsIn: {
+            /** Enabled */
+            enabled: boolean;
+            color: components["schemas"]["WidgetColor"];
+            position: components["schemas"]["WidgetPosition"];
+            allowed_origins: components["schemas"]["TypedSites"];
+        };
+        /** WidgetSettingsOut */
+        WidgetSettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Color */
+            color: string;
+            position: components["schemas"]["WidgetPosition"];
+            /** Allowed Origins */
+            allowed_origins: string[];
         };
         /**
          * WithoutDocumentsOut
@@ -1842,6 +2158,336 @@ export interface operations {
             };
         };
     };
+    get_widget_widget_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_widget_settings_widget_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WidgetSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS, BUSINESS_NAME_REQUIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_ORIGIN */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_link_widget_link_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS, BUSINESS_NAME_REQUIRED, LINK_ADDRESS_ALREADY_SET, LINK_ADDRESS_TAKEN, LINK_ADDRESS_REQUIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_LINK_ADDRESS */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_logo_widget_logo_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_save_logo_widget_logo_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS, BUSINESS_NAME_REQUIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request larger than any valid upload */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, UNSUPPORTED_LOGO_FORMAT, LOGO_TOO_LARGE or LOGO_UNREADABLE */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_logo_widget_logo_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetAndLinkOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_logo_logos__public_key__get: {
+        parameters: {
+            query?: {
+                v?: string | null;
+            };
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path: {
+                public_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": unknown;
+                    "image/jpeg": unknown;
+                    "image/webp": unknown;
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description LOGO_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     get_demo_demo_get: {
         parameters: {
             query?: never;
@@ -2042,6 +2688,203 @@ export interface operations {
                 };
             };
             /** @description LINK_NOT_FOUND, CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SPAM_BLOCKED, RATE_LIMITED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_widget_frame_visitor_widget__key__frame_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetFrameOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_widget_visitor_widget__key__get: {
+        parameters: {
+            query: {
+                locale: components["schemas"]["Locale"];
+                site: string;
+            };
+            header?: {
+                "x-internal-secret"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WidgetPageOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE, SITE_NOT_ALLOWED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_widget_question_visitor_widget__key__questions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WidgetQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkAnswerOut"];
+                };
+            };
+            /** @description Missing internal secret */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHAT_NOT_AVAILABLE, SITE_NOT_ALLOWED, EMBED_TOKEN_EXPIRED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description WIDGET_NOT_FOUND, CONVERSATION_NOT_FOUND */
             404: {
                 headers: {
                     [name: string]: unknown;

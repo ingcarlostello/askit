@@ -2,8 +2,13 @@ import type { AppIconName } from "@/components/ui";
 import type { AnswerFilter, ConversationChannel } from "./conversations.types";
 
 // The API's channels and answer filters; `satisfies` keeps them its own. Test
-// chats, the public demo's and the public link's (8.2); the widget joins in 8.3.
-export const CONVERSATION_CHANNELS = ["test", "demo", "link"] as const satisfies readonly ConversationChannel[];
+// chats, the public demo's, the public link's (8.2) and the widget's (8.3).
+export const CONVERSATION_CHANNELS = [
+  "test",
+  "demo",
+  "link",
+  "widget",
+] as const satisfies readonly ConversationChannel[];
 export const ANSWER_FILTERS = ["answered", "not_documented", "off_topic"] as const satisfies readonly AnswerFilter[];
 
 // Each filter's label under conversations.filters.answers.
@@ -17,4 +22,5 @@ export const CHANNEL_ICONS: Record<ConversationChannel, AppIconName> = {
   test: "test",
   demo: "conversations",
   link: "link",
+  widget: "website",
 };

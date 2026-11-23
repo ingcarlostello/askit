@@ -8,6 +8,8 @@ type ToggleProps = {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
+  /** Can't change now; dimmed, as the other controls (design 2f). */
+  disabled?: boolean;
   className?: string;
 };
 
@@ -17,6 +19,7 @@ export function Toggle({
   checked,
   defaultChecked = false,
   onCheckedChange,
+  disabled = false,
   className,
 }: ToggleProps) {
   const [internal, setInternal] = useState(defaultChecked);
@@ -24,20 +27,22 @@ export function Toggle({
   const labelId = useId();
 
   function toggle() {
+    if (disabled) return;
     setInternal(!on);
     onCheckedChange?.(!on);
   }
 
   return (
-    <span className={cx("inline-flex items-center gap-3", className)}>
+    <span className={cx("inline-flex items-center gap-3", disabled && "opacity-40", className)}>
       <button
         type="button"
         role="switch"
         aria-checked={on}
         aria-labelledby={labelId}
+        disabled={disabled}
         onClick={toggle}
         className={cx(
-          "relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-out",
+          "relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-out disabled:cursor-default",
           on ? "bg-lime" : "bg-neutral",
         )}
       >

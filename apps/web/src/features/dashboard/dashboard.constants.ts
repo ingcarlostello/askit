@@ -19,7 +19,7 @@ export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
   { key: "documents", icon: "documents", href: "/documents" },
   { key: "conversations", icon: "conversations", href: "/conversations" },
   { key: "assistant", icon: "assistant", href: "/assistant" },
-  { key: "widget", icon: "widget", href: null },
+  { key: "widget", icon: "widget", href: "/widget" },
 ];
 
 // Tools 6–10: the side rail on desktop, the side menu on tablet and mobile.

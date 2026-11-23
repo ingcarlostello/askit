@@ -75,6 +75,10 @@ class Settings(BaseSettings):
     # Development only: serves /docs and /redoc. Never set in production, where
     # they don't exist; /openapi.json stays, for the web's types.
     api_docs_enabled: bool = False
+    # Development only: lets an owner allow http://localhost and
+    # http://127.0.0.1, with any port, as sites for the widget, so a local page
+    # can host it (plan, 8.3). Never set in production.
+    widget_local_origins: bool = False
     # Sentry, where unexpected errors are reported (rules, 15). Unset or empty,
     # nothing is sent: local development and tests.
     sentry_dsn: str | None = Field(default=None, pattern=r"^https://\S+$")
