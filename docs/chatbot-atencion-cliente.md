@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done) v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete) and v122 (the end-to-end check, 8.3k done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done) and v123 (8.3 in production, 2g approved, the 8.4 kick-off) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v122
-> **Last updated:** 2026-11-20
+> **Version:** v123
+> **Last updated:** 2026-11-23
 
 ---
 
@@ -546,7 +546,7 @@ Screens:
 - [x] Chat with the sources panel. *(2b, approved 2026-11-05: canvas "Askit · Fase 2b · Chat"; the demo and the widget reuse the panel without relevance or cost)*
 - [x] With / without RAG comparison view. *(2b, 2026-11-05)*
 - [x] Conversations, list and detail. *(2b, 2026-11-05)*
-- [ ] Widget: floating bubble + chat window (desktop and mobile browser). *(2f)*
+- [x] Widget: floating bubble + chat window (desktop and mobile browser). *(2f, approved 2026-11-19: canvas "Askit · Fase 2f · Widget")*
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [x] Business settings (includes the contact channel). *(2d, approved 2026-11-13: canvas "Askit · Fase 2d · Asistente", with Test my bot's daily cap and the business chip)*
 - [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
@@ -564,7 +564,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2d** ✅ | Assistant (name, greeting, contact channel, suggested-question editor, live preview); the refusals with the business's name and the contact line; Test my bot's daily cap; the business chip in the header (re-scoped 2026-11-13: the widget and the switchers moved to 2e, 2f and 2j) | 8.1 |
 | **2e** ✅ | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
 | **2f** ✅ | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
-| **2g** | The payment flow, which has no design yet: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing | 8.4 |
+| **2g** ✅ | The payment flow: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing. Approved on 2026-11-23: canvas "Askit · Fase 2g · Pagos" | 8.4 |
 | **2h** | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet | 8.5 |
 | **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
 | **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
@@ -849,7 +849,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 |---|---|---|---|---|
 | **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
 | **8.2** Public link ✅ | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
-| **8.3** Widget | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 11 | 0011 |
+| **8.3** Widget ✅ | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 11 | 0011 |
 | **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
 | **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
 | **8.6** Usage and Overview | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
@@ -1310,7 +1310,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Polar is the source of truth.** Askit keeps a copy of each subscription from Polar's signed webhooks, and that copy opens and closes the dashboard, the link and the widget.
 - **Two steps:** 8.4 is merged with billing off, and billing opens once Polar approves.
 
-**Design 2g (approved before any code):** the payment flow, which had no design.
+**Design 2g (approved before any code; approved on 2026-11-23, canvas "Askit · Fase 2g · Pagos", v123):** the payment flow, which had no design.
 - **The way in:**
   - the demo's "Create your assistant" card, in place of the lock notice;
   - its header button ("Create your assistant" or "Your dashboard") and its limit card;
@@ -1355,6 +1355,13 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - the operator is named by NIT, address and phone;
     - claims go by email now, and through a form if the lawyer requires one;
     - Polar's receipts in English are an exception, recorded in `DEPLOYMENT.md`.
+- **Decided in design 2g (2026-11-23, v123):**
+  - **The demo's card** shows for every account without Pro, not only when the dashboard sends it there (Carlos).
+  - **The limited dashboard** keeps its sections in the navigation, each with a lock. Opening one shows a card that says the plan ended and until when the data is kept, and leads to Billing (Carlos).
+  - **After paying,** a new owner lands in Documents, whose empty state (2a) guides the first upload.
+  - **Polar's portal** opens from "Keep my plan", "Manage billing" and "Update payment". 8.4c checks in the sandbox that the portal can undo a cancellation.
+  - **"Reactivate"** leads to `/pro`, which asks for the consent box again.
+  - **"Your dashboard"** takes each account to its state: the dashboard, "Setting up your assistant" or Billing.
 - **Data (0012):** five tables with no `business_id` and no RLS, each reached only through its own package (rules 16):
   - `accounts`: the email; the language, set once; the consent's version and time.
   - `subscriptions`: Polar's ids, the status, the period, the cancel and past-due dates, `modified_at`. No email, name or address. The period is nullable if a status can leave it out, checked on the payloads in 8.4a.
@@ -4036,6 +4043,49 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1223 keys), Vitest (694 tests) and the build (on its second run, past Next.js's notice). The API didn't change.
 
   Next: the 8.3 merge with its release steps (8.3, Release), then 8.4. Follow-up: copy v100–v122 to the Spanish plan.
+
+- **2026-11-23 (v123)** — 8.3 in production, design 2g approved, and the 8.4 kick-off.
+  - **8.3 in production:**
+    - Carlos merged it on 2026-11-23. 0011 ran in the pre-deploy: the dashboard shows the business's `public_key`.
+    - **Checked after the deploy, read-only:**
+      - the API answers `/health`, and `openapi.json` lists 8.3's routes; `/widget.js` is served with `public, max-age=300` and an ETag;
+      - **curl:** `/es` keeps `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`. `/embed` opened top-level gets 403, an unknown key 404, and Carlos's key from a site off its list 403, each with `frame-ancestors 'none'` and no `X-Frame-Options`. An unknown `/c` address keeps `noindex`. `/logos` without a logo gives 404 with `no-store`. The loader's config refuses a site off the list (403, no CORS). A visitor call without the secret gets 401, and `/docs` and `/redoc` give 404;
+      - **the Widget & link section** in Carlos's dashboard, in ES and EN, light and dark, at 390, 834 and 1440 px: 2f's layout, the link first on tablet and phone, the preview light in dark mode, no sideways scroll. The window was maximized, so the three widths were drawn in same-origin frames;
+      - the privacy and data policies show 2026-11-23 in both languages;
+      - Sentry: no unresolved issues in 24 hours.
+    - **Carlos's business:** the widget is on with no allowed sites, so it shows nowhere, and the link stays off until DeepSeek confirms in writing.
+    - **Left pending (Carlos's decision),** for when there is an https test page:
+      - the widget on a real site: the bubble, an answer with its source, `frame-ancestors` naming the site, and an altered token and a removed site refused without counting;
+      - `/logos` immutable at its version (the business has no logo);
+      - the browser matrix.
+    - **Seen, not a bug:** Vercel's CDN keeps `widget.js` until the next deploy and sends its `Age`. Once that copy is older than 5 minutes, browsers revalidate it with its ETag (a 304) instead of reusing it; a new deploy still reaches every site at once.
+    - **Follow-up:** in dark mode, the black color suggestion barely stands out from its card.
+    - **Fixed in the plan:** 2f's screen checked, and 8.3 marked done.
+  - **Design 2g approved** by Carlos: canvas "Askit · Fase 2g · Pagos", 39 boards in ES and EN, at 1440, 834 and 390 px.
+    - **Decided by Carlos, in the brief:**
+      - the demo's "Create your assistant" card shows for every account without Pro;
+      - the limited dashboard keeps its sections in the navigation with a lock, and opening one leads to Billing.
+    - **Proposed in the brief and approved with it:** Documents after paying; Polar's portal behind "Keep my plan", "Manage billing" and "Update payment"; "Reactivate" to `/pro`; `/pro`'s two columns, one on tablet and phone with the summary first; "Your dashboard" to each account's state (8.4, "Decided in design 2g").
+    - **Drawn in the canvas, approved with it:**
+      - **the demo:** the card is the view's dark card, with the bot on lime, a white «Crea tu asistente» and the price. The header gets «Crea tu asistente», or «Tu panel» for an account that has one; on a phone, only «Tu panel»'s icon fits. The daily limit card's «Volver a Askit» becomes «Crea tu asistente», or «Ir a tu panel»;
+      - **the sign-up with Pro:** «Crea tu cuenta para activar Pro», with the price, and «¿Prefieres probar antes? Chatea gratis con La Terraza»;
+      - **`/pro`:** «Qué incluye» (the landing's five, with «Pronto» on uncovered questions), «Cómo sigue» in three steps, and the summary: the final price with taxes, monthly billing, the refund, the box for the three texts with their date, «Continuar al pago» and a line on Polar. Its states: the box's red ring with «Marca la casilla para continuar.», «Abriendo el pago…», a red dot with «No pudimos abrir el pago…», «El plan Pro abre pronto» without asking for an email, and «Reactiva tu plan Pro» with the date the data is kept until;
+      - **`/pro/setup`:** «Preparando tu asistente»; after about 20 s, «Está tardando más de lo normal», with «Revisar de nuevo» and the support email; «El pago no se completó», with «Volver a intentarlo»;
+      - **Billing:** «Tu plan», with its status (an amber dot when it ends, a red one when a payment failed), the price, two dates and its buttons, beside «Recibos y reembolsos», or «Tus datos» once it ended. Comp shows «Incluido» alone. Loading, error, and «No pudimos abrir el portal de pagos…»;
+      - **the dashboard:** a lime-pale «Pro» badge beside the business chip (on a phone, beside the name above the title), gone once the plan ended; the payment-failed notice at the top of every section, with «Ir a Facturación»; the limited dashboard's tabs with a lock, and its locked tools with a small lock badge;
+      - **the landing in `pro` mode:** «Crea tu asistente» to `/pro` and «o prueba la demo gratis»; the billing line with taxes, Polar and the refund; the two new questions, «¿Cómo pago?» and «¿Puedo cancelar cuando quiera?»; and the agreement and the SIC in the footer.
+    - **Texts:** approved as drawn, Spanish first, with the English on its boards. The agreement's final name comes from 8.4g's legal texts.
+    - **Not drawn:** Polar's checkout and portal. Their sandbox screenshots join the canvas once the sandbox exists.
+    - As in 2a–2f, the canvas is drawn in light mode only, and dark mode is checked in code.
+  - **The 8.4 kick-off:**
+    - **The legal check answers no,** as planned: 8.4g ships the Pro terms, both policies, refunds and the processing agreement, Spanish first.
+    - **Order:** 8.4a–8.4d (API), 8.4e–8.4f (web), 8.4g (legal), 8.4h (the landing), then the merge with billing off.
+    - **Needs from Carlos:**
+      - before 8.4a, Polar's sandbox: an organization, the Pro product and a daily test product, a token in `apps/api/.env`, and the CLI signed in with `--sandbox`. 8.4a checks the real webhook payloads;
+      - before 8.4b, the email claim in Clerk's development instance.
+    - **Found:** Polar's seller application is still unchecked (Phase 3). Its review takes up to 14 days, and it gates opening billing.
+
+  Next: 8.4a (migration 0012 and the webhook), once Polar's sandbox exists, on the branch `feat/8.4-billing`. Follow-ups: 8.3's pending checks; copy v100–v123 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
