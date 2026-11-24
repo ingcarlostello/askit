@@ -5,12 +5,15 @@ import json
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi import FastAPI
 from pydantic import SecretStr
 
+from askit_api.billing.polar import NewCheckout, PaymentsError, PolarCheckout
+from askit_api.billing.router import get_payments
+from askit_api.billing.schemas import PolarSubscription
 from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.main import create_app
@@ -25,8 +28,12 @@ CUSTOMER_ID = UUID("7ce42c82-1807-4e8c-b5bf-992dc9e9c616")
 BUYER = "user_buyer"
 
 
+TESTER = "user_tester"
+
+
 def polar_settings(database_url: str | None = None) -> Settings:
-    """The test settings with Polar's four set, as the environment gives them."""
+    """The test settings with Polar's four set, as the environment gives them,
+    billing closed, and one tester."""
     return Settings(
         **{
             **make_settings(database_url).model_dump(),
@@ -34,14 +41,70 @@ def polar_settings(database_url: str | None = None) -> Settings:
             "polar_access_token": SecretStr("polar_oat_test"),
             "polar_webhook_secret": SecretStr(POLAR_SECRET),
             "polar_product_id": PRO_PRODUCT_ID,
+            "billing_tester_ids": [TESTER],
         }
     )
 
 
+class FakePayments:
+    """Stands in for Polar (rules, 18): records each call, and answers with
+    what a test sets."""
+
+    def __init__(self) -> None:
+        self.checkouts: list[NewCheckout] = []
+        self.portals: list[tuple[str, str]] = []
+        self.checkout: PolarCheckout | None = None
+        self.subscription: PolarSubscription | None = None
+        # Set by a test: raised by every call, as if Polar were down.
+        self.error: PaymentsError | None = None
+
+    async def create_checkout(self, checkout: NewCheckout) -> PolarCheckout:
+        self._fail_if_set()
+        self.checkouts.append(checkout)
+        return PolarCheckout(
+            id=uuid4(),
+            url="https://sandbox.polar.sh/checkout/polar_c_test",
+            status="open",
+            external_customer_id=checkout.user_id,
+            product_id=checkout.product_id,
+        )
+
+    async def find_checkout(self, checkout_id: UUID) -> PolarCheckout | None:
+        self._fail_if_set()
+        return self.checkout if self.checkout and self.checkout.id == checkout_id else None
+
+    async def find_checkout_subscription(
+        self, checkout_id: UUID, user_id: str
+    ) -> PolarSubscription | None:
+        self._fail_if_set()
+        subscription = self.subscription
+        is_match = (
+            subscription is not None
+            and subscription.checkout_id == checkout_id
+            and subscription.customer.external_id == user_id
+        )
+        return subscription if is_match else None
+
+    async def portal_url(self, user_id: str, return_url: str) -> str:
+        self._fail_if_set()
+        self.portals.append((user_id, return_url))
+        return "https://sandbox.polar.sh/askit/portal?customer_session_token=test"
+
+    def _fail_if_set(self) -> None:
+        if self.error is not None:
+            raise self.error
+
+
 @pytest.fixture
-async def app() -> AsyncIterator[FastAPI]:
+def payments() -> FakePayments:
+    return FakePayments()
+
+
+@pytest.fixture
+async def app(payments: FakePayments) -> AsyncIterator[FastAPI]:
     app = create_app(polar_settings(TEST_APP_DATABASE_URL))
     app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
+    app.dependency_overrides[get_payments] = lambda: payments
     async with app.router.lifespan_context(app):
         yield app
 

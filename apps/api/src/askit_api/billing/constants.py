@@ -20,6 +20,9 @@ DATA_KEPT_FOR: Final = timedelta(days=30)
 # checkout shouldn't keep the account waiting for a day.
 CHECKOUT_WAIT: Final = timedelta(hours=1)
 
+# The longest return address Polar takes.
+URL_MAX_LENGTH: Final = 2083
+
 # The columns that keep a webhook-id and a Clerk user id (migration 0012).
 WEBHOOK_ID_MAX_LENGTH: Final = 255
 USER_ID_MAX_LENGTH: Final = 255

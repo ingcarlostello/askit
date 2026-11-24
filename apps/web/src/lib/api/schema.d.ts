@@ -613,6 +613,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/billing/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Checkout
+         * @description Polar's hosted checkout of Pro for the signed-in account (design 2g's
+         *     "Continue to payment"). Only askit.site's server calls it, with the
+         *     internal secret, the buyer's session and IP: Polar sets the tax country
+         *     from the IP, which Askit never stores. The consent is recorded with its
+         *     version. Until billing opens, only testers may buy (BILLING_NOT_OPEN).
+         */
+        post: operations["start_checkout_billing_checkout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/checkout/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Checkout
+         * @description "Setting up your assistant" asks it when the webhook is late: a paid
+         *     checkout of the signed-in account has its subscription copied at once.
+         */
+        post: operations["confirm_checkout_billing_checkout_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/portal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Portal
+         * @description Polar's customer portal for the signed-in account's subscription:
+         *     Billing's "Manage billing", "Keep my plan" and "Update payment".
+         */
+        post: operations["open_portal_billing_portal_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -665,6 +731,8 @@ export interface components {
             access: "open" | "pending" | "limited" | "none";
             /** Is Comp */
             is_comp: boolean;
+            /** Can Subscribe */
+            can_subscribe: boolean;
             subscription: components["schemas"]["SubscriptionOut"] | null;
             /** Grace Ends At */
             grace_ends_at: string | null;
@@ -722,6 +790,50 @@ export interface components {
             cost_micro_usd: number;
             /** Latency Ms */
             latency_ms: number;
+        };
+        /**
+         * CheckoutConfirmOut
+         * @description What "Setting up your assistant" shows: `paid` once the subscription is
+         *     copied, `processing` while the payment is on its way, `not_paid` for a
+         *     checkout that ended without one.
+         */
+        CheckoutConfirmOut: {
+            /**
+             * Payment
+             * @enum {string}
+             */
+            payment: "paid" | "processing" | "not_paid";
+            /**
+             * Access
+             * @enum {string}
+             */
+            access: "open" | "pending" | "limited" | "none";
+        };
+        /** CheckoutConfirmRequest */
+        CheckoutConfirmRequest: {
+            /**
+             * Checkout Id
+             * Format: uuid
+             */
+            checkout_id: string;
+        };
+        /** CheckoutOut */
+        CheckoutOut: {
+            /** Url */
+            url: string;
+        };
+        /** CheckoutRequest */
+        CheckoutRequest: {
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+            locale: components["schemas"]["Locale"];
+            /** Success Url */
+            success_url: string;
+            /** Return Url */
+            return_url: string;
         };
         /**
          * CitationOut
@@ -1164,6 +1276,16 @@ export interface components {
             text: string;
         };
         PersonName: string;
+        /** PortalOut */
+        PortalOut: {
+            /** Url */
+            url: string;
+        };
+        /** PortalRequest */
+        PortalRequest: {
+            /** Return Url */
+            return_url: string;
+        };
         /** @enum {string} */
         RefusalKind: "not_documented" | "off_topic";
         /** RepliesByLocaleOut */
@@ -3006,6 +3128,189 @@ export interface operations {
                 };
             };
             /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    start_checkout_billing_checkout_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-internal-secret"?: string | null;
+                "x-client-ip"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description BILLING_NOT_OPEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SUBSCRIPTION_ACTIVE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_RETURN_URL */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    confirm_checkout_billing_checkout_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutConfirmOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description BILLING_NOT_OPEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description CHECKOUT_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    open_portal_billing_portal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description BILLING_NOT_OPEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SUBSCRIPTION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR, INVALID_RETURN_URL */
             422: {
                 headers: {
                     [name: string]: unknown;

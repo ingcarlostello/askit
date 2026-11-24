@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.assistant.service import AssistantService
-from askit_api.billing.service import BillingService
+from askit_api.billing.service import BillingRules, BillingService
 from askit_api.businesses.constants import PUBLIC_KEY_LENGTH, PUBLIC_SLUG_MAX_LENGTH
 from askit_api.channels.constants import ORIGIN_MAX_LENGTH
 from askit_api.chat.answering import AnswerService, answer_config_from
@@ -98,7 +98,7 @@ def get_visitor_service(
         suggestions=SuggestionsService(
             session, llm, prices=PEAK_PRICES[settings.deepseek_model], owner_questions=assistant
         ),
-        billing=BillingService(session, frozenset(settings.dashboard_owner_ids)),
+        billing=BillingService(session, BillingRules.from_settings(settings)),
         spam_guard=spam_guard,
         rate_limiter=rate_limiter,
         rules=VisitorRules(

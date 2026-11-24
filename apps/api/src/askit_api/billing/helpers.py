@@ -1,9 +1,11 @@
 """Billing's rules in time (rules, 9 and 14): pure, with "now" as a parameter."""
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import TypeGuard
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from askit_api.billing.constants import (
@@ -15,6 +17,13 @@ from askit_api.billing.constants import (
 from askit_api.billing.schemas import Access
 from askit_api.core.config import CLERK_USER_ID_PATTERN
 from askit_api.limits.helpers import Period, utc_month
+
+
+def is_allowed_return_url(url: str, allowed_origins: Collection[str]) -> bool:
+    """Whether Polar may send someone back to `url`: its origin is one of the
+    API's allowed origins exactly, so a checkout never leads off askit.site."""
+    parts = urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}" in allowed_origins
 
 
 def is_clerk_user_id(value: str | None) -> TypeGuard[str]:

@@ -61,6 +61,25 @@ async def find_checkout_started_at(session: AsyncSession, user_id: str) -> datet
     return await session.scalar(select(Account.consented_at).where(Account.user_id == user_id))
 
 
+async def save_consent(
+    session: AsyncSession, user_id: str, version: str, consented_at: datetime
+) -> None:
+    """Keeps the account's consent to the Pro texts at a checkout's start: the
+    latest one, with its version (Ley 1581)."""
+    insertion = insert(Account).values(
+        user_id=user_id, consent_version=version, consented_at=consented_at
+    )
+    await session.execute(
+        insertion.on_conflict_do_update(
+            index_elements=[Account.user_id],
+            set_={
+                "consent_version": insertion.excluded.consent_version,
+                "consented_at": insertion.excluded.consented_at,
+            },
+        )
+    )
+
+
 async def save_contact(session: AsyncSession, user_id: str, email: str, locale: Locale) -> None:
     """Keeps the account's current email, and its language the first time
     only (8.4b): from 8.7 the account changes it in Account."""

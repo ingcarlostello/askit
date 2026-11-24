@@ -5,7 +5,7 @@ from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing.exceptions import SubscriptionEndedError, SubscriptionPendingError
-from askit_api.billing.service import BillingService
+from askit_api.billing.service import BillingRules, BillingService
 from askit_api.businesses.exceptions import DashboardNotAvailableError
 from askit_api.businesses.models import Business
 from askit_api.businesses.service import BusinessService
@@ -37,7 +37,7 @@ async def get_dashboard_owner(
     DASHBOARD_OWNER_IDS, or one whose subscription gives access. Anyone else
     is turned away before a business is created for them: a payment on its
     way, a plan that ended (only Billing stays open), or the demo."""
-    access = await BillingService(session, frozenset(settings.dashboard_owner_ids)).access_for(
+    access = await BillingService(session, BillingRules.from_settings(settings)).access_for(
         user.user_id, now
     )
     if access.state == "pending":

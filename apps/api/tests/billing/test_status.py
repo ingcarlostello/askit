@@ -62,6 +62,7 @@ async def test_a_comp_account_is_open_and_keeps_its_email_and_language(
     assert body == {
         "access": "open",
         "is_comp": True,
+        "can_subscribe": False,
         "subscription": None,
         "grace_ends_at": None,
         "data_kept_until": None,
