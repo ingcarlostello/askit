@@ -1,13 +1,18 @@
 import type { ApiError } from "@/lib/api/errors";
 import type { Result } from "@/lib/result.types";
 
-export type DashboardAccess = "open" | "notOwner";
+export type DashboardAccess = "open" | "notOwner" | "pending";
 
-// What the API's answer to GET /businesses/me means for the dashboard (plan,
-// 7g). Only its "not on the owner list" closes it: on any other failure the
-// dashboard opens, and each page says what it couldn't load.
+// What the API's answer to GET /businesses/me means for the dashboard (plans
+// 7g and 8.4): an account without access goes to the demo, and one whose
+// payment is on its way to "Setting up your assistant". On any other failure
+// the dashboard opens, and each page says what it couldn't load. An ended
+// plan's limited dashboard comes with 8.4f.
 export function dashboardAccess(result: Result<unknown, ApiError>): DashboardAccess {
-  return !result.ok && result.error.code === "DASHBOARD_NOT_AVAILABLE" ? "notOwner" : "open";
+  if (result.ok) return "open";
+  if (result.error.code === "DASHBOARD_NOT_AVAILABLE") return "notOwner";
+  if (result.error.code === "SUBSCRIPTION_PENDING") return "pending";
+  return "open";
 }
 
 // Whether a dashboard link points at the open page or one under it

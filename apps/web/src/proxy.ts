@@ -1,6 +1,7 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { PRO_PATH } from "./features/billing/billing.constants";
 import { DASHBOARD_PATHS } from "./features/dashboard/dashboard.constants";
 import { dashboardPathLocale } from "./features/dashboard/dashboard.helpers";
 import { linkPagePath } from "./features/link/link.helpers";
@@ -24,7 +25,8 @@ const handleI18nRouting = createMiddleware(routing);
 const withClerk = clerkMiddleware(async (auth, request) => {
   const { pathname } = request.nextUrl;
   const dashboardLocale = dashboardPathLocale(pathname, routing.locales, DASHBOARD_PATHS);
-  const demoLocale = dashboardPathLocale(pathname, routing.locales, [DEMO_PATH]);
+  // /pro and its setup page, like the demo's, ask a signed-out visitor to sign up first.
+  const demoLocale = dashboardPathLocale(pathname, routing.locales, [DEMO_PATH, PRO_PATH]);
   if (dashboardLocale === null && demoLocale === null) return handleI18nRouting(request);
   if ((await auth()).userId) return handleI18nRouting(request);
 

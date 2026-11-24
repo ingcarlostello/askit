@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { PageViews } from "@/components/PageViews";
+import { PRO_SETUP_PATH } from "@/features/billing/billing.constants";
 import { DashboardShell } from "@/features/dashboard/components/DashboardShell";
 import { NOT_OWNER_HREF } from "@/features/dashboard/dashboard.constants";
 import { getDashboardAccess } from "@/features/dashboard/dashboard.service";
@@ -18,15 +19,20 @@ export const metadata: Metadata = { robots: { index: false } };
 // is normally sent to sign-in with a 307 by src/proxy.ts; this check is the
 // protection, and redirects in-page for any path the proxy doesn't cover
 // (ADRs 0004 and 0005). Then the API says whether the dashboard is this
-// account's (plan, 7g): anyone else goes to the demo, which says why.
+// account's (plans 7g and 8.4): anyone without access goes to the demo, which
+// says why, and a payment on its way to "Setting up your assistant".
 export const instant = false;
 
 export default async function DashboardLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   await requireSignedIn(locale);
-  if ((await getDashboardAccess()) === "notOwner") {
+  const access = await getDashboardAccess();
+  if (access === "notOwner") {
     redirect({ href: NOT_OWNER_HREF, locale });
+  }
+  if (access === "pending") {
+    redirect({ href: PRO_SETUP_PATH, locale });
   }
 
   return (

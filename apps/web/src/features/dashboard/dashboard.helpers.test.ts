@@ -51,8 +51,12 @@ describe("dashboardAccess", () => {
     expect(dashboardAccess({ ok: true, value: {} })).toBe("open");
   });
 
-  it("turns away an account off the owner list", () => {
+  it("turns away an account without access", () => {
     expect(dashboardAccess({ ok: false, error: { code: "DASHBOARD_NOT_AVAILABLE" } })).toBe("notOwner");
+  });
+
+  it("sends a payment on its way to setup", () => {
+    expect(dashboardAccess({ ok: false, error: { code: "SUBSCRIPTION_PENDING" } })).toBe("pending");
   });
 
   it.each(["NETWORK_ERROR", "UNAUTHORIZED", "UNEXPECTED_ERROR"])(

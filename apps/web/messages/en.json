@@ -1860,6 +1860,61 @@
       "footnote": "All the data here is fictional. We keep the questions asked, never who asked them."
     }
   },
+  "pro": {
+    "metaTitle": "Pro plan · Askit",
+    "breadcrumb": "Breadcrumb",
+    "crumbDemo": "Demo",
+    "crumbPro": "Pro plan",
+    "crumbBilling": "Billing",
+    "crumbReactivate": "Reactivate",
+    "title": "Create your business’s assistant",
+    "lead": "Answer your customers around the clock from your own documents, and show where every answer comes from. When something isn’t there, it says so.",
+    "reTitle": "Reactivate your Pro plan",
+    "reLead": "Your assistant and your data are kept until {date}. Once you pay, everything comes back as it was.",
+    "single": "Single plan",
+    "priceLabel": "{price} a month",
+    "lineTaxes": "Final price, taxes included.",
+    "lineMonthly": "Billed monthly. Cancel anytime from Billing.",
+    "lineRefund": "Ask within 5 business days and we’ll refund your first payment in full.",
+    "consent": "I accept the <terms>Pro terms</terms>, <policy>the Data processing policy</policy> and the <agreement>Data processing agreement</agreement>, in force since {date}.",
+    "consentError": "Tick the box to continue.",
+    "cta": "Continue to payment",
+    "opening": "Opening the payment…",
+    "openFailed": "We couldn’t open the payment. Try again in a moment.",
+    "polarNote": "We’ll take you to Polar’s payment page; Polar processes the payment and emails your receipt. When you’re done, you come back here.",
+    "soonTitle": "The Pro plan opens soon",
+    "soonBody": "We’re putting the finishing touches on it. Meanwhile, keep trying Askit with La Terraza.",
+    "backDemo": "Back to the demo",
+    "includesTitle": "What’s included",
+    "soonBadge": "Coming soon",
+    "stepsTitle": "What happens next",
+    "steps": {
+      "pay": {
+        "title": "You pay through Polar",
+        "body": "Our payment processor. It emails you the receipt."
+      },
+      "setup": {
+        "title": "We set up your assistant",
+        "body": "It takes a few seconds, on this same account."
+      },
+      "documents": {
+        "title": "You give it your documents",
+        "body": "Upload your files, name it, and share it with a link or a widget."
+      }
+    },
+    "setup": {
+      "metaTitle": "Setting up your assistant · Askit",
+      "waitTitle": "Setting up your assistant",
+      "waitBody": "We’re confirming your payment with Polar. It takes a few seconds.",
+      "slowTitle": "This is taking longer than usual",
+      "slowBody": "We’re still waiting for Polar to confirm. You can stay here or come back later: your dashboard opens as soon as it arrives.",
+      "checkAgain": "Check again",
+      "slowHelp": "If it’s still the same in 10 minutes, write to us at {email}.",
+      "failTitle": "The payment wasn’t completed",
+      "failBody": "You weren’t charged. You can try again whenever you like.",
+      "tryAgain": "Try again"
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Something went wrong",

@@ -1860,6 +1860,61 @@
       "footnote": "Todos los datos de aquí son ficticios. Guardamos las preguntas, nunca quién las hizo."
     }
   },
+  "pro": {
+    "metaTitle": "Plan Pro · Askit",
+    "breadcrumb": "Ruta",
+    "crumbDemo": "Demo",
+    "crumbPro": "Plan Pro",
+    "crumbBilling": "Facturación",
+    "crumbReactivate": "Reactivar",
+    "title": "Crea el asistente de tu negocio",
+    "lead": "Responde a tus clientes las 24 horas con tus propios documentos, y muestra de dónde sale cada respuesta. Si algo no está, lo dice.",
+    "reTitle": "Reactiva tu plan Pro",
+    "reLead": "Tu asistente y tus datos siguen guardados hasta el {date}. Al pagar, todo vuelve como estaba.",
+    "single": "Plan único",
+    "priceLabel": "{price} al mes",
+    "lineTaxes": "Precio final, impuestos incluidos.",
+    "lineMonthly": "Cobro mensual. Cancelas cuando quieras desde Facturación.",
+    "lineRefund": "Si lo pides en los primeros 5 días hábiles, te devolvemos el primer pago completo.",
+    "consent": "Acepto los <terms>Términos del plan Pro</terms>, <policy>la Política de tratamiento de datos</policy> y el <agreement>Acuerdo de procesamiento de datos</agreement>, vigentes desde el {date}.",
+    "consentError": "Marca la casilla para continuar.",
+    "cta": "Continuar al pago",
+    "opening": "Abriendo el pago…",
+    "openFailed": "No pudimos abrir el pago. Inténtalo de nuevo en un momento.",
+    "polarNote": "Te llevamos a la página de pago de Polar, que procesa el pago y te envía el recibo. Al terminar, vuelves aquí.",
+    "soonTitle": "El plan Pro abre pronto",
+    "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit con La Terraza.",
+    "backDemo": "Volver a la demo",
+    "includesTitle": "Qué incluye",
+    "soonBadge": "Pronto",
+    "stepsTitle": "Cómo sigue",
+    "steps": {
+      "pay": {
+        "title": "Pagas en Polar",
+        "body": "Nuestro procesador de pagos. Te envía el recibo por correo."
+      },
+      "setup": {
+        "title": "Preparamos tu asistente",
+        "body": "Toma unos segundos, con esta misma cuenta."
+      },
+      "documents": {
+        "title": "Le das tus documentos",
+        "body": "Subes tus archivos, le pones nombre y lo compartes con un enlace o un widget."
+      }
+    },
+    "setup": {
+      "metaTitle": "Preparando tu asistente · Askit",
+      "waitTitle": "Preparando tu asistente",
+      "waitBody": "Estamos confirmando tu pago con Polar. Toma unos segundos.",
+      "slowTitle": "Está tardando más de lo normal",
+      "slowBody": "Seguimos esperando la confirmación de Polar. Puedes quedarte aquí o volver más tarde: tu panel se abre en cuanto llegue.",
+      "checkAgain": "Revisar de nuevo",
+      "slowHelp": "Si en 10 minutos sigue igual, escríbenos a {email}.",
+      "failTitle": "El pago no se completó",
+      "failBody": "No se hizo ningún cobro. Puedes intentarlo de nuevo cuando quieras.",
+      "tryAgain": "Volver a intentarlo"
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Algo salió mal",
