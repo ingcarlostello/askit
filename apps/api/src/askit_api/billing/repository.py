@@ -56,6 +56,20 @@ async def find_latest_subscription(session: AsyncSession, user_id: str) -> Subsc
     )
 
 
+async def find_account(session: AsyncSession, user_id: str) -> Account | None:
+    return await session.get(Account, user_id)
+
+
+async def list_subscriptions(session: AsyncSession, user_id: str) -> list[Subscription]:
+    """Every copy of the account's subscriptions, the oldest first."""
+    statement = (
+        select(Subscription)
+        .where(Subscription.user_id == user_id)
+        .order_by(Subscription.current_period_start)
+    )
+    return list((await session.scalars(statement)).all())
+
+
 async def is_known_account(session: AsyncSession, user_id: str) -> bool:
     """Whether the account started a checkout through Askit and wasn't
     deleted since: the only accounts whose subscriptions the webhook keeps."""

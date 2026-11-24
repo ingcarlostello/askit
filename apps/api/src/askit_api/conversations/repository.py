@@ -192,6 +192,26 @@ async def list_conversations(
     ]
 
 
+async def list_all_messages(
+    session: AsyncSession, business_id: UUID
+) -> list[tuple[Conversation, Message]]:
+    """Every message of the business with its conversation, conversation by
+    conversation in the order they started, for an export."""
+    statement = (
+        select(Conversation, Message)
+        .join(
+            Message,
+            and_(
+                Message.business_id == Conversation.business_id,
+                Message.conversation_id == Conversation.id,
+            ),
+        )
+        .where(Conversation.business_id == business_id)
+        .order_by(Conversation.created_at, Conversation.id, Message.position)
+    )
+    return [(row.Conversation, row.Message) for row in await session.execute(statement)]
+
+
 async def list_messages(
     session: AsyncSession, business_id: UUID, conversation_id: UUID
 ) -> Sequence[Message]:

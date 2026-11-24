@@ -101,6 +101,14 @@ MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delet
 - With `--with-account`, it prints what's left by hand: Polar's customer, Clerk's user and `DASHBOARD_OWNER_IDS`.
 - It refuses a demo business: take its mark off first.
 
+A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, and its customers' conversations. CSV cells a spreadsheet would run as formulas start with `'`.
+
+```bash
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx
+```
+
+The ZIP lands in `apps/api/exports/`, which git ignores: send it to the person, then delete it.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.

@@ -64,10 +64,10 @@ async def delete_one(owner_url: str, settings: Settings, owner: str, *, with_acc
     if deletion.business_id is None:
         print(f"{owner} had no business.")
     else:
-        address = deletion.retired_slug or "(no address)"
+        slug = deletion.retired_slug
+        address = "no link address" if slug is None else f"/c/{slug} retired for 12 months"
         print(
-            f"Business {deletion.business_id} deleted: {deletion.originals} originals,"
-            f" /c/{address} retired."
+            f"Business {deletion.business_id} deleted: {deletion.originals} originals, {address}."
         )
     if with_account:
         print("Account rows deleted and its tombstone written.")

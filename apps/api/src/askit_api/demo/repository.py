@@ -34,6 +34,16 @@ async def reserve_question(
     return await session.scalar(statement)
 
 
+async def list_counts(session: AsyncSession, user_id: str) -> list[DemoQuestionCount]:
+    """The account's questions to the demo, per day, the oldest first."""
+    statement = (
+        select(DemoQuestionCount)
+        .where(DemoQuestionCount.user_id == user_id)
+        .order_by(DemoQuestionCount.day)
+    )
+    return list((await session.scalars(statement)).all())
+
+
 async def delete_counts(session: AsyncSession, user_id: str) -> None:
     """An account's daily counts, deleted with the account (plan, 8.4d). As
     the owner role until 8.7."""
