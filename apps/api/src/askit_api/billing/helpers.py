@@ -65,7 +65,8 @@ class AccountAccess:
     period: Period
     # After a failed renewal: when the link and the widget stop answering.
     grace_ends_at: datetime | None = None
-    # Once the plan ended: until when its data is kept.
+    # Once the plan ended, or is canceled for its period's end: until when its
+    # data is kept.
     data_kept_until: datetime | None = None
 
 
@@ -111,7 +112,7 @@ def _subscription_access(subscription: SubscriptionCopy, now: datetime) -> Accou
         state: Access = "limited" if now < kept_until else "none"
         return AccountAccess(state, period, data_kept_until=kept_until)
     if status in ("active", "trialing"):
-        return AccountAccess("open", period)
+        return AccountAccess("open", period, data_kept_until=_kept_after_its_end(subscription))
     if status == "past_due":
         failed_at = subscription.past_due_at or subscription.current_period_start
         grace_ends_at = failed_at + PAYMENT_GRACE
@@ -121,6 +122,14 @@ def _subscription_access(subscription: SubscriptionCopy, now: datetime) -> Accou
         return AccountAccess("pending", period)
     # Unpaid or paused: billing stopped, and the data stays.
     return AccountAccess("limited", period)
+
+
+def _kept_after_its_end(subscription: SubscriptionCopy) -> datetime | None:
+    """A plan canceled for its period's end: until when its data will be kept,
+    so Billing says it before the end comes (design 2g)."""
+    if subscription.cancel_at_period_end and subscription.ends_at is not None:
+        return subscription.ends_at + DATA_KEPT_FOR
+    return None
 
 
 def _ended_at(subscription: SubscriptionCopy, now: datetime) -> datetime | None:

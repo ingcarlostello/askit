@@ -81,6 +81,18 @@ def test_a_canceled_plan_stays_open_until_its_period_ends() -> None:
     assert (ended.state, ended.data_kept_until) == ("limited", END + timedelta(days=30))
 
 
+def test_a_canceled_plan_already_says_until_when_its_data_will_be_kept() -> None:
+    canceling = replace(ACTIVE, cancel_at_period_end=True, canceled_at=NOW, ends_at=END)
+
+    assert access(canceling) == AccountAccess(
+        "open", POLAR_PERIOD, data_kept_until=END + timedelta(days=30)
+    )
+    # Kept again in Polar's portal: no end, so no date.
+    assert (
+        access(replace(canceling, cancel_at_period_end=False, ends_at=None)).data_kept_until is None
+    )
+
+
 def test_an_ended_plan_is_limited_while_its_data_is_kept_then_like_never_paid() -> None:
     ended = replace(ACTIVE, status="canceled", ended_at=NOW, canceled_at=NOW, ends_at=NOW)
     kept_until = NOW + timedelta(days=30)

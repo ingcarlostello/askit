@@ -88,7 +88,8 @@ class BillingStatusOut(BaseModel):
     subscription: SubscriptionOut | None
     # After a failed renewal: when the link and the widget stop answering.
     grace_ends_at: datetime | None
-    # Once the plan ended: until when its data is kept.
+    # Once the plan ended, or is canceled for its period's end: until when its
+    # data is kept.
     data_kept_until: datetime | None
 
 

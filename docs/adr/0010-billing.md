@@ -26,7 +26,7 @@ Phase 8.4 lets any signed-up account buy Pro (USD 19.99 a month) in Polar's host
   - **`pending`:** a checkout started in the last hour (8.4c records it with the consent) that no subscription came from yet, or Polar's `incomplete`. Polar's webhook arrives seconds after paying; the hour keeps an abandoned checkout from waiting longer.
   - **`none`:** never paid, Polar's `incomplete_expired`, or an ended plan whose 30 days passed.
 
-  The newest subscription decides: Polar allows one at a time, so an older one has ended.
+  The newest subscription decides: Polar allows one at a time, so an older one has ended. The helper also says until when the data is kept: once the plan ended, and already while it's canceled for its period's end, so Billing can say it before the end (8.4f).
 - **The period** comes with the access and is never empty: Polar's current period with a subscription, the calendar month in UTC otherwise. When Polar's period has passed and the renewal hasn't arrived by webhook, the next period of the same length starts at its end, which is where Polar's will.
 - **Who uses it:**
   - **The dashboard** (`get_dashboard_owner`): `open` passes; otherwise 403 `SUBSCRIPTION_PENDING`, `SUBSCRIPTION_ENDED` (limited) or `DASHBOARD_NOT_AVAILABLE`. The business is created by the first dashboard request with access, never by the webhook.
