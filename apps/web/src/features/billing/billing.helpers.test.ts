@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { billingPlan, checkoutError, checkoutUrls, portalReturnUrl, proPage, setupOutcome } from "./billing.helpers";
+import {
+  billingPlan,
+  checkoutError,
+  checkoutUrls,
+  portalReturnUrl,
+  proPage,
+  sectionPlan,
+  setupOutcome,
+} from "./billing.helpers";
 import type { BillingStatus } from "./billing.types";
 
 const STATUS: BillingStatus = {
@@ -90,6 +98,27 @@ describe("billingPlan", () => {
   it("has no plan for an account the dashboard sends elsewhere", () => {
     expect(billingPlan(STATUS)).toBeNull();
     expect(billingPlan(subscribed({ status: "incomplete" }, { access: "pending" }))).toBeNull();
+  });
+});
+
+describe("sectionPlan", () => {
+  it("leaves a section as it is while the plan is open, comp included", () => {
+    expect(sectionPlan(subscribed({}))).toEqual({ kind: "open" });
+    expect(sectionPlan({ ...STATUS, access: "open", is_comp: true })).toEqual({ kind: "open" });
+  });
+
+  it("puts the payment-failed notice above it during the grace", () => {
+    const pastDue = subscribed({ status: "past_due" }, { grace_ends_at: "2026-12-30T10:00:00Z" });
+
+    expect(sectionPlan(pastDue)).toEqual({ kind: "paymentFailed", answersUntil: "2026-12-30T10:00:00Z" });
+  });
+
+  it("locks it once only Billing is open, with the date an ended plan's data is kept until", () => {
+    const ended = subscribed({ status: "canceled" }, { access: "limited", data_kept_until: "2027-01-29T10:00:00Z" });
+    const unpaid = subscribed({ status: "unpaid" }, { access: "limited" });
+
+    expect(sectionPlan(ended)).toEqual({ kind: "locked", dataKeptUntil: "2027-01-29T10:00:00Z" });
+    expect(sectionPlan(unpaid)).toEqual({ kind: "locked", dataKeptUntil: null });
   });
 });
 

@@ -1024,7 +1024,8 @@
       "tools": "Herramientas",
       "openMenu": "Abrir menú",
       "closeMenu": "Cerrar menú",
-      "soon": "Próximamente"
+      "soon": "Próximamente",
+      "locked": "Bloqueado"
     },
     "sections": {
       "overview": {
@@ -1969,6 +1970,19 @@
       "title": "Tus datos",
       "copy": "Hasta el {date} puedes pedirnos una copia de tus datos en {email}.",
       "deletion": "Después los borramos, con tus archivos originales."
+    },
+    "badge": "Plan Pro activo",
+    "notice": {
+      "title": "No pudimos cobrar tu plan",
+      "body": "Tu enlace y tu widget siguen respondiendo hasta el {date}. Actualiza tu pago para que no se detengan.",
+      "action": "Ir a Facturación"
+    },
+    "locked": {
+      "endedTitle": "Tu plan Pro terminó",
+      "endedBody": "Tus documentos, conversaciones y ajustes siguen guardados hasta el {date}. Reactiva tu plan para volver a usarlos.",
+      "unpaidTitle": "No pudimos cobrar tu plan",
+      "unpaidBody": "Tu panel queda cerrado hasta que actualices tu pago en Facturación. Tus documentos, conversaciones y ajustes siguen guardados.",
+      "action": "Ir a Facturación"
     }
   },
   "errorPages": {

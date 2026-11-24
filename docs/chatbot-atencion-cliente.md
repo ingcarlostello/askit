@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done) and v130 (8.4f split, 8.4f1 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done) and v131 (8.4f2 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v130
+> **Version:** v131
 > **Last updated:** 2026-11-24
 
 ---
@@ -1342,7 +1342,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.4e1** ✅ | Web: the billing feature's base (its service, helpers, types and the `pro` copy in both languages, `/pro`'s parts included) and `/pro/setup`, which waits for the copy and confirms the checkout if the webhook is late. `/pro` and its setup are protected like `/demo`. The dashboard routes by access: `none` to the demo, `pending` to setup. The checkout call goes through the demo's `apiPostAsVisitor` (session, secret and IP). Split from 8.4e at the cap (v129) |
 | **8.4e2** ✅ | Web: `/pro`, the page before Polar's checkout: the consent and its error, "Pro opens soon" while billing isn't open, Resubscribe while an ended plan's data is kept. Its price moves to a shared `PlanPrice`, which the landing's pricing uses too |
 | **8.4f1** ✅ | API + web: Billing in each state (active, ends on, payment failed, ended, included; loading, error, the portal couldn't open), with "Manage billing", "Keep my plan" and "Update payment" to Polar's portal and "Reactivate" to `/pro`; Billing opens in the navigation. The API's status also says until when a plan canceled for its period's end keeps its data. Split from 8.4f at the cap (v130) |
-| **8.4f2** | Web: the dashboard by plan: the payment-failed notice above each section; the limited dashboard, with every section and tool locked except Billing, each section showing a card that leads to Billing; the Pro badge beside the business |
+| **8.4f2** ✅ | Web: the dashboard by plan: the payment-failed notice above each section; the limited dashboard, with every section and tool locked except Billing, each section showing a card that leads to Billing; the Pro badge beside the business. Each section's content goes through `PlanGate` |
 | **8.4f3** | Web: the ways in: the demo's dark card in place of the lock notice; the header's "Create your assistant" or "Your dashboard", and the limit card's; the sign-up's Pro intro when it comes from `/pro` |
 | **8.4g** | Legal: the Pro terms, both policies, refunds, and a new processing agreement page, Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
 | **8.4h** | Web: the buyable pricing, in a new `pro` mode of `LANDING_MODE`: the CTA to `/pro`, uncovered questions "coming soon" until 8.5, two FAQ items on paying and canceling, and footer links to the agreement and the SIC |
@@ -1429,6 +1429,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **8.2:** the monthly counter (8.4 adds Polar's period), `CHAT_NOT_AVAILABLE` and `set_public_link.py`.
   - **8.3:** the Public link card, which gains the retired-address check.
   - **8.5** takes the "coming soon" off.
+  - **8.5 and 8.6:** their sections wrap their content in `PlanGate` (8.4f2), so the limited dashboard locks them too.
   - **8.6** uses `accounts.email`, `accounts.locale` and `AccountAccess.period`. The period is never null: the calendar month for comp, Polar's period otherwise.
   - **8.7** uses the deletion core, the tombstone, the webhook guard, retired addresses, `customers:write`, Clerk's self-deletion off, and the limited state.
   - **Until 8.7,** Ley 1581 requests are served with the two scripts.
@@ -4243,6 +4244,34 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Size:** about 556 lines outside tests, 112 of them copy.
 
   Next: 8.4f2 (the dashboard by plan).
+
+- **2026-11-24 (v131)** — 8.4f2 done: the dashboard by plan.
+  - **Approved by Carlos:** the limited dashboard without the business chip (the API gives an ended plan no business, ADR 0010), and the locked card's text when a failed payment limits the dashboard, which 2g didn't draw.
+  - **`PlanGate`** wraps the content of every section but Billing, inside its `Suspense`, so the skeleton still shows at once:
+    - once only Billing is open, the section's title and the locked card, without asking the API for the section's data;
+    - during a failed renewal's grace, the notice above the page.
+
+    The layout reads the plan alongside the access, once per request. The sections of 8.5 and 8.6 wrap theirs too.
+  - **The notice** (in the grace): until when the link and the widget answer, and "Go to Billing".
+  - **The locked card:** "Your Pro plan ended", with until when the data is kept; or, for a renewal not charged past its grace (or unpaid), the approved text.
+  - **The navigation:** `SUBSCRIPTION_ENDED` limits the dashboard. The tabs, the bottom bar, the rail and the side menu lock every built page but Billing (and Account, from 8.7); pages still to come keep "Coming soon". A locked page still opens, to say why. `SideMenu` now shows a hint on a link too ("Locked").
+  - **The Pro badge** beside the business while the plan is open, comp included.
+  - **Checked in Chrome,** with a test API on the Docker database:
+    - in the grace, the notice on Documents, Conversations and Test my bot, and none on Billing;
+    - ended and unpaid: the locked cards and the locks, no badge, no chip, and Billing open inside the limited dashboard;
+    - active: the badge, no notice;
+    - English, 390 and 834 px, dark mode, and the side menu.
+  - **Deviations:**
+    - the notice sits above the page's title, not below it: each page draws its own title;
+    - the badge shows from tablet up. On a phone the header has no room left for the business's name; 2g puts it on a name line our pages don't have;
+    - pages still to come keep "Coming soon" in the limited dashboard instead of a lock;
+    - no business chip in the limited dashboard (approved).
+  - **Found, not 8.4's:** 8.3's `widgetLink.widget.help` writes `</body>`, which next-intl reads as an unmatched closing tag, so Widget & link shows the message's key in both languages. A `fix(widget)` follows apart: the text escaped, and a test that parses every message.
+  - **Tests:** 6 new (`sectionPlan`, `isLockedLink`, the limited access).
+  - **Checks:** Web: lint, type check, i18n (1318 keys), Vitest (720 tests) and the build. The API didn't change.
+  - **Size:** about 280 lines outside tests.
+
+  Next: 8.4f3 (the ways in).
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

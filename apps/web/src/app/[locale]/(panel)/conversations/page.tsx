@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PlanGate } from "@/features/billing/components/PlanGate";
 import { ConversationsOverview } from "@/features/conversations/components/ConversationsOverview";
 import { ConversationsSkeleton } from "@/features/conversations/components/ConversationsSkeleton";
 import { ConversationsTitle } from "@/features/conversations/components/ConversationsTitle";
@@ -27,7 +28,9 @@ export default async function ConversationsPage({ params, searchParams }: Props)
         </div>
       }
     >
-      <ConversationsOverview searchParams={searchParams} />
+      <PlanGate title={<ConversationsTitle />}>
+        <ConversationsOverview searchParams={searchParams} />
+      </PlanGate>
     </Suspense>
   );
 }

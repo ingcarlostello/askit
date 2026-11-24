@@ -14,10 +14,11 @@ const LABEL = "whitespace-nowrap";
 
 // Mobile: the five main sections in a bar fixed to the bottom of the screen.
 // The open one has a pale lime pill behind its icon. A page can put its own
-// actions above them, in the same bar (the Assistant's Save, design 2d).
-export function BottomBar({ className }: { className?: string }) {
+// actions above them, in the same bar (the Assistant's Save, design 2d). In
+// the limited dashboard each one shows a lock (design 2g).
+export function BottomBar({ isLimited, className }: { isLimited: boolean; className?: string }) {
   const t = useTranslations("dashboard.nav");
-  const sections = useDashboardSections();
+  const sections = useDashboardSections(isLimited);
 
   return (
     <div className={cx("sticky bottom-0 z-10 mt-3 rounded-t-xl bg-card shadow-bottom-bar", className)}>
@@ -27,7 +28,7 @@ export function BottomBar({ className }: { className?: string }) {
         className="px-2 pt-2 pb-[max(--spacing(3.5),env(safe-area-inset-bottom))]"
       >
         <ul className="flex">
-          {sections.map(({ key, shortLabel, icon: Icon, href, isActive }) => (
+          {sections.map(({ key, shortLabel, icon: Icon, href, isActive, isLocked }) => (
             <li key={key} className="min-w-0 flex-1">
               {href === null ? (
                 <span aria-disabled title={t("soon")} className={cx(ITEM, "text-fg-muted opacity-40")}>
@@ -47,6 +48,7 @@ export function BottomBar({ className }: { className?: string }) {
                     <Icon size={20} aria-hidden />
                   </span>
                   <span className={LABEL}>{shortLabel}</span>
+                  {isLocked && <span className="sr-only">, {t("locked")}</span>}
                 </Link>
               )}
             </li>

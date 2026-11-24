@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PlanGate } from "@/features/billing/components/PlanGate";
 import { DocumentsOverview } from "@/features/documents/components/DocumentsOverview";
 import { DocumentsSkeleton } from "@/features/documents/components/DocumentsSkeleton";
 import { DocumentsTitle } from "@/features/documents/components/DocumentsTitle";
@@ -27,7 +28,9 @@ export default async function DocumentsPage({ params }: Props) {
         </div>
       }
     >
-      <DocumentsOverview />
+      <PlanGate title={<DocumentsTitle />}>
+        <DocumentsOverview />
+      </PlanGate>
     </Suspense>
   );
 }

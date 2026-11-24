@@ -1,5 +1,5 @@
 import { BILLING_PATH, CHECKOUT_ID_PLACEHOLDER, PRO_PATH, PRO_SETUP_PATH } from "./billing.constants";
-import type { BillingPlan, BillingStatus, CheckoutError, ProPage, SetupCheck } from "./billing.types";
+import type { BillingPlan, BillingStatus, CheckoutError, ProPage, SectionPlan, SetupCheck } from "./billing.types";
 
 // What /pro does for an account, from its billing status (design 2g). One
 // that has the dashboard goes there, an ended plan reactivates while its data
@@ -58,6 +58,17 @@ export function billingPlan(status: BillingStatus): BillingPlan | null {
     return { kind: "ending", worksUntil: subscription.ends_at, dataKeptUntil: status.data_kept_until };
   }
   return { kind: "active", nextChargeAt: subscription.current_period_end };
+}
+
+// What each dashboard section shows of the plan (design 2g). The API decides
+// the access and its dates (ADR 0010): an open plan with a grace end is a
+// failed renewal still answering; a limited one keeps only Billing open.
+export function sectionPlan(status: BillingStatus): SectionPlan {
+  if (status.access === "limited") return { kind: "locked", dataKeptUntil: status.data_kept_until };
+  if (status.access === "open" && status.grace_ends_at !== null) {
+    return { kind: "paymentFailed", answersUntil: status.grace_ends_at };
+  }
+  return { kind: "open" };
 }
 
 // The API's refusal of a checkout, as /pro tells it.

@@ -1024,7 +1024,8 @@
       "tools": "Tools",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
-      "soon": "Coming soon"
+      "soon": "Coming soon",
+      "locked": "Locked"
     },
     "sections": {
       "overview": {
@@ -1969,6 +1970,19 @@
       "title": "Your data",
       "copy": "Until {date} you can ask us for a copy of your data at {email}.",
       "deletion": "After that we delete them, along with your original files."
+    },
+    "badge": "Pro plan active",
+    "notice": {
+      "title": "We couldn’t charge your plan",
+      "body": "Your link and your widget keep answering until {date}. Update your payment so they don’t stop.",
+      "action": "Go to Billing"
+    },
+    "locked": {
+      "endedTitle": "Your Pro plan ended",
+      "endedBody": "Your documents, conversations and settings are kept until {date}. Reactivate your plan to use them again.",
+      "unpaidTitle": "We couldn’t charge your plan",
+      "unpaidBody": "Your dashboard stays closed until you update your payment in Billing. Your documents, conversations and settings are still saved.",
+      "action": "Go to Billing"
     }
   },
   "errorPages": {

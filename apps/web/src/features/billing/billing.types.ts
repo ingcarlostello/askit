@@ -20,6 +20,14 @@ export type BillingPlan =
   | { kind: "ended"; endedAt: string | null; dataKeptUntil: string }
   | { kind: "comp" };
 
+// What a dashboard section shows of the plan (design 2g): the section as it
+// is, the payment-failed notice above it during the grace, or the locked card
+// once only Billing is open. A locked plan without a date stopped paying.
+export type SectionPlan =
+  | { kind: "open" }
+  | { kind: "paymentFailed"; answersUntil: string }
+  | { kind: "locked"; dataKeptUntil: string | null };
+
 // Why "Continue to payment" didn't open Polar's checkout.
 export type CheckoutError = "notOpen" | "subscribed" | "failed";
 
