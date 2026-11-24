@@ -2,8 +2,8 @@
 turns the link on or off (plan, 8.2). A link starts off.
 
 Run it as the owner role, once the account's first dashboard visit created its
-business. A link answers only while it's on and its business has a name, and
-until 8.4 only for the accounts in DASHBOARD_OWNER_IDS:
+business. A link answers only while it's on, its business has a name, and its
+owner has access (comp, or a subscription; plan, 8.4):
 
     uv run --env-file .env python scripts/set_public_link.py \\
         --owner-user-id user_xxx --slug la-esquina
@@ -38,6 +38,7 @@ REFUSALS: dict[LinkRefusal, str] = {
     "reserved": "--slug: that address is reserved for Askit; add --allow-reserved for Askit's own.",
     "demo_slug": "--slug: a demo business uses that address.",
     "taken": "--slug: another business's link has that address.",
+    "retired": "--slug: a deleted business had that address in the last 12 months.",
     "no_address": "The link needs an address before it can be on: add --slug.",
 }
 

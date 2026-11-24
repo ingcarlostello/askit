@@ -64,6 +64,17 @@ class Account(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class DeletedAccount(Base):
+    """The tombstone of an account deleted with its data (plan, 8.4d): the
+    webhook ignores its later events. Purged after DATA_KEPT_FOR. The app role
+    reads it; the owner role writes it until 8.7."""
+
+    __tablename__ = "deleted_accounts"
+
+    user_id: Mapped[str] = mapped_column(String(USER_ID_MAX_LENGTH), primary_key=True)
+    deleted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class ProcessedWebhookEvent(Base):
     """One webhook delivery already processed, by its webhook-id, so a repeated
     one changes nothing (rules, 8). No business_id, as for Subscription."""

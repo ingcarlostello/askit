@@ -1,6 +1,6 @@
 from datetime import date
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -32,6 +32,12 @@ async def reserve_question(
         .returning(DemoQuestionCount.questions)
     )
     return await session.scalar(statement)
+
+
+async def delete_counts(session: AsyncSession, user_id: str) -> None:
+    """An account's daily counts, deleted with the account (plan, 8.4d). As
+    the owner role until 8.7."""
+    await session.execute(delete(DemoQuestionCount).where(DemoQuestionCount.user_id == user_id))
 
 
 async def give_back_question(session: AsyncSession, user_id: str, day: date) -> None:

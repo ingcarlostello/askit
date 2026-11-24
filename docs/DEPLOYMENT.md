@@ -83,6 +83,24 @@ MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_public_link.py --
 
 The app role can change neither the address nor the link: only this script, as the owner.
 
+### Deleting a business's data (8.4)
+
+Until the owner can do it from Account (8.7), a Ley 1581 deletion request is served by hand, and so is the weekly cleanup of ended plans. The script runs the deletion core in its order (ADR 0010): the business's originals in R2 first, under its storage lock, then its rows in one commit, with its link's address retired for 12 months. If it fails halfway, run it again.
+
+```bash
+cd apps/api
+# One account; --with-account also deletes its billing and demo rows and leaves a tombstone
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/delete_business.py --owner-user-id user_xxx --with-account
+# Every week: list the businesses whose plan ended more than 30 days ago, then delete them
+MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delete_business.py --list-ended
+MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delete_business.py --list-ended --apply
+```
+
+- It uses the env file's bucket, `DASHBOARD_OWNER_IDS` and Polar's product, so the env file must be the same environment's as `MIGRATIONS_DATABASE_URL`.
+- `--list-ended --apply` never deletes accounts, so a returning customer can pay again, and it forgets the tombstones older than 30 days. Run weekly, data goes within 7 days after the 30 the policies promise.
+- With `--with-account`, it prints what's left by hand: Polar's customer, Clerk's user and `DASHBOARD_OWNER_IDS`.
+- It refuses a demo business: take its mark off first.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.

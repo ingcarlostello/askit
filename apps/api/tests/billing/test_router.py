@@ -20,6 +20,7 @@ from tests.billing.conftest import (
     signed,
     subscription_event,
 )
+from tests.billing.seed import seed_checkout
 from tests.conftest import make_settings
 
 URL = "/billing/webhooks/polar"
@@ -29,6 +30,14 @@ async def subscriptions(db_engine: AsyncEngine) -> list[dict[str, object]]:
     async with db_engine.connect() as connection:
         rows = await connection.execute(text("SELECT * FROM subscriptions"))
         return [dict(row) for row in rows.mappings()]
+
+
+@pytest.fixture
+async def buyer(db_engine: AsyncEngine) -> None:
+    """The buyer started its checkout through Askit (8.4c), which the webhook
+    requires (8.4d)."""
+    async with db_engine.begin() as connection:
+        await seed_checkout(connection, BUYER, datetime(2026, 11, 24, 9, 58, tzinfo=UTC))
 
 
 async def deliveries(db_engine: AsyncEngine) -> list[tuple[str, str]]:
@@ -87,6 +96,7 @@ async def test_refuses_a_body_over_one_mib_before_reading_its_signature(
 
 
 @pytest.mark.db
+@pytest.mark.usefixtures("buyer")
 async def test_keeps_a_copy_of_the_subscription_without_personal_data(
     client: AsyncClient, db_engine: AsyncEngine
 ) -> None:
@@ -117,6 +127,7 @@ async def test_keeps_a_copy_of_the_subscription_without_personal_data(
 
 
 @pytest.mark.db
+@pytest.mark.usefixtures("buyer")
 async def test_a_subscription_never_changed_takes_its_creation_as_its_version(
     client: AsyncClient, db_engine: AsyncEngine
 ) -> None:
@@ -129,6 +140,7 @@ async def test_a_subscription_never_changed_takes_its_creation_as_its_version(
 
 
 @pytest.mark.db
+@pytest.mark.usefixtures("buyer")
 async def test_a_repeated_delivery_changes_nothing(
     client: AsyncClient, db_engine: AsyncEngine
 ) -> None:
@@ -152,6 +164,7 @@ async def test_a_repeated_delivery_changes_nothing(
 
 
 @pytest.mark.db
+@pytest.mark.usefixtures("buyer")
 async def test_an_older_state_that_arrives_late_never_overwrites_a_newer_one(
     client: AsyncClient, db_engine: AsyncEngine
 ) -> None:
@@ -177,6 +190,7 @@ async def test_an_older_state_that_arrives_late_never_overwrites_a_newer_one(
 
 
 @pytest.mark.db
+@pytest.mark.usefixtures("buyer")
 async def test_a_newer_state_replaces_the_copy(client: AsyncClient, db_engine: AsyncEngine) -> None:
     for webhook_id, event in (
         ("msg_1", subscription_event("subscription.active")),
@@ -215,6 +229,26 @@ async def test_any_other_delivery_is_only_recorded(
     assert response.status_code == 202
     assert await subscriptions(db_engine) == []
     assert len(await deliveries(db_engine)) == 1
+
+
+@pytest.mark.db
+@pytest.mark.parametrize("is_deleted", [False, True], ids=["never-checked-out", "deleted"])
+async def test_an_account_askit_doesnt_know_is_only_recorded(
+    client: AsyncClient, db_engine: AsyncEngine, is_deleted: bool
+) -> None:
+    if is_deleted:
+        async with db_engine.begin() as connection:
+            await seed_checkout(connection, BUYER, datetime(2026, 11, 24, 9, 58, tzinfo=UTC))
+            await connection.execute(
+                text("INSERT INTO deleted_accounts (user_id) VALUES (:user)"), {"user": BUYER}
+            )
+    body, headers = signed(subscription_event("subscription.active"))
+
+    response = await client.post(URL, content=body, headers=headers)
+
+    assert response.status_code == 202
+    assert await subscriptions(db_engine) == []
+    assert await deliveries(db_engine) == [("msg_1", "subscription.active")]
 
 
 @pytest.mark.db

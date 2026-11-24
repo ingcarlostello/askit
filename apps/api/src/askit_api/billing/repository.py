@@ -4,12 +4,12 @@ reaches them (rules, 16)."""
 from dataclasses import asdict
 from datetime import datetime
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import delete, exists, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing.helpers import SubscriptionCopy
-from askit_api.billing.models import Account, ProcessedWebhookEvent, Subscription
+from askit_api.billing.models import Account, DeletedAccount, ProcessedWebhookEvent, Subscription
 from askit_api.core.i18n import Locale
 
 
@@ -54,6 +54,41 @@ async def find_latest_subscription(session: AsyncSession, user_id: str) -> Subsc
     return SubscriptionCopy(
         **{column: getattr(row, column) for column in SubscriptionCopy.__dataclass_fields__}
     )
+
+
+async def is_known_account(session: AsyncSession, user_id: str) -> bool:
+    """Whether the account started a checkout through Askit and wasn't
+    deleted since: the only accounts whose subscriptions the webhook keeps."""
+    known = exists().where(Account.user_id == user_id)
+    deleted = exists().where(DeletedAccount.user_id == user_id)
+    return await session.scalar(select(known & ~deleted)) is True
+
+
+async def delete_account(session: AsyncSession, user_id: str) -> None:
+    """The account's billing rows: its subscriptions' copy and the account.
+    As the owner role until 8.7."""
+    await session.execute(delete(Subscription).where(Subscription.user_id == user_id))
+    await session.execute(delete(Account).where(Account.user_id == user_id))
+
+
+async def write_tombstone(session: AsyncSession, user_id: str, deleted_at: datetime) -> None:
+    insertion = insert(DeletedAccount).values(user_id=user_id, deleted_at=deleted_at)
+    await session.execute(
+        insertion.on_conflict_do_update(
+            index_elements=[DeletedAccount.user_id],
+            set_={"deleted_at": insertion.excluded.deleted_at},
+        )
+    )
+
+
+async def purge_tombstones(session: AsyncSession, deleted_before: datetime) -> int:
+    """Forgets the accounts deleted before `deleted_before`; how many."""
+    result = await session.execute(
+        delete(DeletedAccount)
+        .where(DeletedAccount.deleted_at < deleted_before)
+        .returning(DeletedAccount.user_id)
+    )
+    return len(result.all())
 
 
 async def find_checkout_started_at(session: AsyncSession, user_id: str) -> datetime | None:

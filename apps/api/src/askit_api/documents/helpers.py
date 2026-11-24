@@ -11,7 +11,12 @@ _SPACES: Final = re.compile(r"\s+")
 
 def storage_key(business_id: UUID, document_id: UUID) -> str:
     """Where a document's original lives in R2: by ids, never by file name (rules, 16)."""
-    return f"businesses/{business_id}/documents/{document_id}"
+    return f"{storage_prefix(business_id)}documents/{document_id}"
+
+
+def storage_prefix(business_id: UUID) -> str:
+    """Everything a business keeps in R2, which deleting it empties (rules, 16)."""
+    return f"businesses/{business_id}/"
 
 
 def clean_file_name(raw: str | None) -> str | None:

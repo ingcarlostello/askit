@@ -126,6 +126,12 @@ class InMemoryStorage:
     async def delete(self, key: str) -> None:
         self.objects.pop(key, None)
 
+    async def delete_prefix(self, prefix: str) -> int:
+        keys = [key for key in self.objects if key.startswith(prefix)]
+        for key in keys:
+            del self.objects[key]
+        return len(keys)
+
 
 class FakeEmbeddings:
     """Stands in for Voyage (rules, 18). A text's vector repeats the text's

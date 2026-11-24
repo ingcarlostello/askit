@@ -135,7 +135,7 @@ def _subscription_out(subscription: SubscriptionCopy) -> SubscriptionOut:
 
 
 type WebhookOutcome = Literal[
-    "repeated", "ignored", "other_product", "no_clerk_id", "stale", "applied"
+    "repeated", "ignored", "other_product", "no_clerk_id", "unknown_account", "stale", "applied"
 ]
 
 
@@ -174,6 +174,10 @@ class PolarWebhookService:
         user_id = subscription.customer.external_id
         if not is_clerk_user_id(user_id):
             return "no_clerk_id"
+        # Only accounts that started a checkout through Askit, and never one
+        # deleted since: its subscription ends in Polar after it (plan, 8.4d).
+        if not await repository.is_known_account(self._session, user_id):
+            return "unknown_account"
         is_newer = await repository.save_subscription(
             self._session, _copy_of(subscription, user_id)
         )

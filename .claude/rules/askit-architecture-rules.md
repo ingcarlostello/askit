@@ -510,7 +510,8 @@ class StorageLimitReachedError(AppError):
   - The API sets that value per transaction with `SET LOCAL`, or `set_config(..., true)`, its form with bind parameters (never a plain `SET` or `set_config(..., false)`, which would leak to the next request through the connection pool). How it is wired: [ADR 0001](../../docs/adr/0001-business-scoped-sessions-for-rls.md).
   - The app connects with a database role that does **not** own the tables and cannot bypass RLS; migrations run with a separate owner role.
   - RLS never replaces the `business_id` filter in the query: both are required, and the isolation test checks each one on its own.
-  - Tables without `business_id` are only reached by their own package: the waitlist's, the demo's daily count per account, and billing's five (accounts, subscriptions, processed webhook events, deleted accounts, retired link addresses; migration 0012). Their barrier is the grants: `askit_app` reads billing's five, writes the first three and deletes from none; 8.4d's scripts delete as the owner role.
+  - Tables without `business_id` are only reached by their own package: the waitlist's, the demo's daily count per account, billing's accounts, subscriptions, processed webhook events and deleted accounts, and the businesses package's retired link addresses (migration 0012). Their barrier is the grants: `askit_app` reads migration 0012's five, writes the first three and deletes from none; 8.4d's deletion core deletes as the owner role until 8.7.
+  - **Deleting a business** always goes through the deletion core (`businesses.service.delete_owner_data`, [ADR 0010](../../docs/adr/0010-billing.md)): R2 first under the business's storage lock, then the rows in one commit, and a rerun repeats both. Never a hand-written `DELETE`.
 
 ### Widget and public link
 

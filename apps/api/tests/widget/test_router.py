@@ -3,6 +3,7 @@ with Row-Level Security."""
 
 import re
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -186,6 +187,24 @@ async def test_refuses_an_address_another_business_uses(
         (409, "LINK_ADDRESS_TAKEN"),
         (409, "LINK_ADDRESS_TAKEN"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("retired_ago", "status_code"), [(timedelta(days=364), 409), (timedelta(days=366), 200)]
+)
+async def test_a_deleted_business_address_is_taken_for_twelve_months(
+    client: AsyncClient, db_engine: AsyncEngine, retired_ago: timedelta, status_code: int
+) -> None:
+    async with db_engine.begin() as connection:
+        await connection.execute(
+            text("INSERT INTO retired_public_slugs (slug, retired_at) VALUES ('la-terraza', :at)"),
+            {"at": datetime.now(UTC) - retired_ago},
+        )
+    await name_business(client)
+
+    response = await client.put("/widget/link", json={"address": "la-terraza"}, headers=bearer())
+
+    assert response.status_code == status_code
 
 
 @pytest.mark.parametrize(

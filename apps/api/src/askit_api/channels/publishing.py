@@ -4,16 +4,25 @@ off. The app role can do neither (migration 0010), so this runs on an owner
 connection, outside the API's request path."""
 
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from askit_api.businesses.constants import RETIRED_SLUG_FOR
 from askit_api.businesses.helpers import public_slug_problem
 
 type LinkRefusal = Literal[
-    "no_business", "demo_business", "format", "reserved", "demo_slug", "taken", "no_address"
+    "no_business",
+    "demo_business",
+    "format",
+    "reserved",
+    "demo_slug",
+    "taken",
+    "retired",
+    "no_address",
 ]
 
 
@@ -93,7 +102,8 @@ async def _lock_business(
 
 async def _check_address(connection: AsyncConnection, slug: str, *, allow_reserved: bool) -> None:
     """The address's own rules, then that no other business uses it, as a
-    demo's address or as a link's."""
+    demo's address or as a link's, and that no deleted business had it in the
+    last 12 months (plan, 8.4d)."""
     problem = public_slug_problem(slug, allow_reserved=allow_reserved)
     if problem is not None:
         raise LinkRefusedError(problem)
@@ -108,6 +118,14 @@ async def _check_address(connection: AsyncConnection, slug: str, *, allow_reserv
     ).one_or_none()
     if used_by is not None:
         raise LinkRefusedError("demo_slug" if used_by.is_demo else "taken")
+    retired = (
+        await connection.execute(
+            text("SELECT 1 FROM retired_public_slugs WHERE slug = :slug AND retired_at > :since"),
+            {"slug": slug, "since": datetime.now(UTC) - RETIRED_SLUG_FOR},
+        )
+    ).one_or_none()
+    if retired is not None:
+        raise LinkRefusedError("retired")
 
 
 async def _state(connection: AsyncConnection, business_id: UUID, slug: str | None) -> LinkState:
