@@ -10,14 +10,15 @@ const dot: Record<Status, string> = {
   error: "bg-danger",
 };
 
-// Color never goes alone: the dot always comes with a text label.
+// Color never goes alone: the dot always comes with a text label. Without a
+// status, only the label (Billing's "Active").
 export function StatusBadge({
   status,
   on = "card",
   children,
   className,
 }: {
-  status: Status;
+  status?: Status;
   /** Control color on a card; raised (white) on an inset block, like a list row. */
   on?: "card" | "inset";
   children: ReactNode;
@@ -31,7 +32,7 @@ export function StatusBadge({
         className,
       )}
     >
-      <span aria-hidden className={cx("size-2 rounded-full", dot[status])} />
+      {status && <span aria-hidden className={cx("size-2 rounded-full", dot[status])} />}
       {children}
     </span>
   );

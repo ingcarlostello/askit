@@ -1915,6 +1915,62 @@
       "tryAgain": "Try again"
     }
   },
+  "billing": {
+    "metaTitle": "Billing",
+    "title": "Billing",
+    "loading": "Loading your billing",
+    "loadError": "We couldn’t load your billing. Try again in a moment.",
+    "retry": "Try again",
+    "yourPlan": "Your plan",
+    "price": "{price} a month, taxes included",
+    "priceComp": "No charge: Pro comes included with your account.",
+    "status": {
+      "active": "Active",
+      "ending": "Ends {date}",
+      "pastDue": "Payment failed",
+      "ended": "Ended",
+      "comp": "Included"
+    },
+    "rows": {
+      "nextCharge": "Next charge",
+      "questions": "Customer questions",
+      "questionsPaid": "{count} a month, renewed with each charge",
+      "questionsComp": "{count} a month, renewed on the 1st",
+      "worksUntil": "Works until",
+      "dataKeptUntil": "We keep your data until",
+      "failedCharge": "Failed charge",
+      "answersUntil": "Your link and widget answer until",
+      "answeredUntil": "Your link and widget answered until",
+      "endedOn": "Ended on"
+    },
+    "message": {
+      "ending": "You canceled your plan. Everything keeps working until {date}; after that only Billing stays open, and we keep your data for 30 days.",
+      "pastDue": "We couldn’t charge your renewal. Update your payment before {date} so your link and your widget keep answering.",
+      "stopped": "We couldn’t charge your renewal, and your link and your widget stopped on {date}. Update your payment so they answer again.",
+      "stoppedUndated": "We couldn’t charge your renewal, and your link and your widget stopped. Update your payment so they answer again.",
+      "ended": "Your plan ended. Your documents, conversations and settings are kept until {date}: reactivate it before then and everything comes back as it was.",
+      "comp": "Your account has the Pro plan included, with no charges to manage."
+    },
+    "actions": {
+      "manage": "Manage billing",
+      "keep": "Keep my plan",
+      "update": "Update payment",
+      "reactivate": "Reactivate",
+      "opening": "Opening the portal…"
+    },
+    "portalCaption": "Opens Polar’s portal: your card, your receipts and cancellation.",
+    "portalFailed": "We couldn’t open the billing portal. Try again in a moment.",
+    "receipts": {
+      "title": "Receipts and refunds",
+      "polar": "Polar processes your payments and emails every receipt. You’ll also find them in its portal.",
+      "refund": "Ask within 5 business days of your first payment and we’ll refund it in full. Write to us at {email}."
+    },
+    "data": {
+      "title": "Your data",
+      "copy": "Until {date} you can ask us for a copy of your data at {email}.",
+      "deletion": "After that we delete them, along with your original files."
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Something went wrong",

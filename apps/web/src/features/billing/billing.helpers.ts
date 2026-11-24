@@ -1,5 +1,5 @@
-import { CHECKOUT_ID_PLACEHOLDER, PRO_PATH, PRO_SETUP_PATH } from "./billing.constants";
-import type { BillingStatus, CheckoutError, ProPage, SetupCheck } from "./billing.types";
+import { BILLING_PATH, CHECKOUT_ID_PLACEHOLDER, PRO_PATH, PRO_SETUP_PATH } from "./billing.constants";
+import type { BillingPlan, BillingStatus, CheckoutError, ProPage, SetupCheck } from "./billing.types";
 
 // What /pro does for an account, from its billing status (design 2g). One
 // that has the dashboard goes there, an ended plan reactivates while its data
@@ -23,6 +23,41 @@ export function checkoutUrls(appUrl: string, locale: string): { successUrl: stri
     successUrl: `${page(PRO_SETUP_PATH)}?checkout_id=${CHECKOUT_ID_PLACEHOLDER}`,
     returnUrl: page(PRO_PATH),
   };
+}
+
+// Where Polar's portal brings the owner back: Billing, in the page's language.
+export function portalReturnUrl(appUrl: string, locale: string): string {
+  return new URL(`/${locale}${BILLING_PATH}`, appUrl).toString();
+}
+
+// The plan Billing shows (design 2g). The API decides the access and its
+// dates (ADR 0010); this only picks the state to draw. An account with neither
+// a plan nor comp has none here: the dashboard sends it elsewhere first.
+export function billingPlan(status: BillingStatus): BillingPlan | null {
+  if (status.is_comp) return { kind: "comp" };
+  const { subscription, access } = status;
+  if (subscription === null || access === "pending" || access === "none") return null;
+  if (access === "limited" && status.data_kept_until !== null) {
+    return {
+      kind: "ended",
+      endedAt: subscription.ended_at ?? subscription.ends_at,
+      dataKeptUntil: status.data_kept_until,
+    };
+  }
+  // A failed renewal in its 7 days of grace, or past them (or unpaid), when
+  // the link and the widget stopped.
+  if (access === "limited" || subscription.status === "past_due") {
+    return {
+      kind: "pastDue",
+      failedAt: subscription.past_due_at,
+      answersUntil: status.grace_ends_at,
+      isStopped: access === "limited",
+    };
+  }
+  if (subscription.cancel_at_period_end && subscription.ends_at !== null) {
+    return { kind: "ending", worksUntil: subscription.ends_at, dataKeptUntil: status.data_kept_until };
+  }
+  return { kind: "active", nextChargeAt: subscription.current_period_end };
 }
 
 // The API's refusal of a checkout, as /pro tells it.

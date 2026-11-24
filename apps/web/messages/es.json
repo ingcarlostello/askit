@@ -1915,6 +1915,62 @@
       "tryAgain": "Volver a intentarlo"
     }
   },
+  "billing": {
+    "metaTitle": "Facturación",
+    "title": "Facturación",
+    "loading": "Cargando tu facturación",
+    "loadError": "No pudimos cargar tu facturación. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "yourPlan": "Tu plan",
+    "price": "{price} al mes, impuestos incluidos",
+    "priceComp": "Sin cobro: Pro viene incluido en tu cuenta.",
+    "status": {
+      "active": "Activo",
+      "ending": "Termina el {date}",
+      "pastDue": "Pago fallido",
+      "ended": "Terminado",
+      "comp": "Incluido"
+    },
+    "rows": {
+      "nextCharge": "Próximo cobro",
+      "questions": "Preguntas de clientes",
+      "questionsPaid": "{count} al mes, se renuevan con cada cobro",
+      "questionsComp": "{count} al mes, se renuevan el día 1",
+      "worksUntil": "Funciona hasta",
+      "dataKeptUntil": "Guardamos tus datos hasta",
+      "failedCharge": "Cobro fallido",
+      "answersUntil": "Tu enlace y tu widget responden hasta",
+      "answeredUntil": "Tu enlace y tu widget respondieron hasta",
+      "endedOn": "Terminó"
+    },
+    "message": {
+      "ending": "Cancelaste tu plan. Todo sigue funcionando hasta el {date}; después solo queda abierta Facturación, y guardamos tus datos 30 días.",
+      "pastDue": "No pudimos cobrar la renovación. Actualiza tu pago antes del {date} para que tu enlace y tu widget sigan respondiendo.",
+      "stopped": "No pudimos cobrar la renovación y tu enlace y tu widget se detuvieron el {date}. Actualiza tu pago para que vuelvan a responder.",
+      "stoppedUndated": "No pudimos cobrar la renovación y tu enlace y tu widget se detuvieron. Actualiza tu pago para que vuelvan a responder.",
+      "ended": "Tu plan terminó. Tus documentos, conversaciones y ajustes siguen guardados hasta el {date}: si lo reactivas antes, todo vuelve como estaba.",
+      "comp": "Tu cuenta tiene el plan Pro incluido, sin cobros que gestionar."
+    },
+    "actions": {
+      "manage": "Gestionar pago",
+      "keep": "Mantener mi plan",
+      "update": "Actualizar el pago",
+      "reactivate": "Reactivar",
+      "opening": "Abriendo el portal…"
+    },
+    "portalCaption": "Abre el portal de Polar: tu tarjeta, tus recibos y la cancelación.",
+    "portalFailed": "No pudimos abrir el portal de pagos. Inténtalo de nuevo en un momento.",
+    "receipts": {
+      "title": "Recibos y reembolsos",
+      "polar": "Polar procesa tus pagos y te envía cada recibo por correo. También los encuentras en su portal.",
+      "refund": "Si lo pides en los primeros 5 días hábiles desde tu primer pago, te lo devolvemos completo. Escríbenos a {email}."
+    },
+    "data": {
+      "title": "Tus datos",
+      "copy": "Hasta el {date} puedes pedirnos una copia de tus datos en {email}.",
+      "deletion": "Después los borramos, con tus archivos originales."
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Algo salió mal",

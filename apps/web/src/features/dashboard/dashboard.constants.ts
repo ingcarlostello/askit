@@ -1,4 +1,5 @@
 import type { AppIconName } from "@/components/ui";
+import { BILLING_PATH } from "@/features/billing/billing.constants";
 import { DEMO_PATH, FROM_DASHBOARD } from "@/lib/site.constants";
 
 // Where the dashboard sends an account that isn't on its owner list (plan,
@@ -27,7 +28,7 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "test", icon: "test", href: "/test" },
   { key: "uncovered", icon: "uncovered", href: null },
   { key: "usage", icon: "usage", href: null },
-  { key: "billing", icon: "billing", href: null },
+  { key: "billing", icon: "billing", href: BILLING_PATH },
   { key: "account", icon: "account", href: null },
 ];
 

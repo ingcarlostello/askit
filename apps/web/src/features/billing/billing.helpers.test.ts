@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutError, checkoutUrls, proPage, setupOutcome } from "./billing.helpers";
+import { billingPlan, checkoutError, checkoutUrls, portalReturnUrl, proPage, setupOutcome } from "./billing.helpers";
 import type { BillingStatus } from "./billing.types";
 
 const STATUS: BillingStatus = {
@@ -10,6 +10,94 @@ const STATUS: BillingStatus = {
   grace_ends_at: null,
   data_kept_until: null,
 };
+
+type Subscription = NonNullable<BillingStatus["subscription"]>;
+
+const SUBSCRIPTION: Subscription = {
+  status: "active",
+  current_period_end: "2026-12-23T10:00:00Z",
+  cancel_at_period_end: false,
+  ends_at: null,
+  past_due_at: null,
+  ended_at: null,
+};
+
+function subscribed(subscription: Partial<Subscription>, status: Partial<BillingStatus> = {}): BillingStatus {
+  return { ...STATUS, access: "open", subscription: { ...SUBSCRIPTION, ...subscription }, ...status };
+}
+
+describe("billingPlan", () => {
+  it("shows an active plan with its next charge", () => {
+    expect(billingPlan(subscribed({}))).toEqual({ kind: "active", nextChargeAt: "2026-12-23T10:00:00Z" });
+  });
+
+  it("shows a canceled plan until its end, with until when its data will be kept", () => {
+    const canceling = subscribed(
+      { cancel_at_period_end: true, ends_at: "2026-12-23T10:00:00Z" },
+      { data_kept_until: "2027-01-22T10:00:00Z" },
+    );
+
+    expect(billingPlan(canceling)).toEqual({
+      kind: "ending",
+      worksUntil: "2026-12-23T10:00:00Z",
+      dataKeptUntil: "2027-01-22T10:00:00Z",
+    });
+  });
+
+  it("shows a failed renewal in its grace, with until when the link and the widget answer", () => {
+    const pastDue = subscribed(
+      { status: "past_due", past_due_at: "2026-12-23T10:00:00Z" },
+      { grace_ends_at: "2026-12-30T10:00:00Z" },
+    );
+
+    expect(billingPlan(pastDue)).toEqual({
+      kind: "pastDue",
+      failedAt: "2026-12-23T10:00:00Z",
+      answersUntil: "2026-12-30T10:00:00Z",
+      isStopped: false,
+    });
+  });
+
+  it("shows a failed renewal past its grace, or unpaid, as stopped", () => {
+    const pastGrace = subscribed(
+      { status: "past_due", past_due_at: "2026-12-23T10:00:00Z" },
+      { access: "limited", grace_ends_at: "2026-12-30T10:00:00Z" },
+    );
+    const unpaid = subscribed({ status: "unpaid" }, { access: "limited" });
+
+    expect(billingPlan(pastGrace)).toMatchObject({ kind: "pastDue", isStopped: true });
+    expect(billingPlan(unpaid)).toEqual({ kind: "pastDue", failedAt: null, answersUntil: null, isStopped: true });
+  });
+
+  it("shows an ended plan with until when its data is kept, its end from Polar's or the scheduled one", () => {
+    const ended = { access: "limited" as const, data_kept_until: "2027-01-29T10:00:00Z" };
+
+    expect(billingPlan(subscribed({ status: "canceled", ended_at: "2026-12-30T10:00:00Z" }, ended))).toEqual({
+      kind: "ended",
+      endedAt: "2026-12-30T10:00:00Z",
+      dataKeptUntil: "2027-01-29T10:00:00Z",
+    });
+    expect(billingPlan(subscribed({ cancel_at_period_end: true, ends_at: "2026-12-30T10:00:00Z" }, ended))).toMatchObject(
+      { kind: "ended", endedAt: "2026-12-30T10:00:00Z" },
+    );
+  });
+
+  it("shows Pro included for a comp account, whatever its subscription says", () => {
+    expect(billingPlan({ ...STATUS, access: "open", is_comp: true })).toEqual({ kind: "comp" });
+    expect(billingPlan(subscribed({ status: "canceled" }, { is_comp: true }))).toEqual({ kind: "comp" });
+  });
+
+  it("has no plan for an account the dashboard sends elsewhere", () => {
+    expect(billingPlan(STATUS)).toBeNull();
+    expect(billingPlan(subscribed({ status: "incomplete" }, { access: "pending" }))).toBeNull();
+  });
+});
+
+describe("portalReturnUrl", () => {
+  it("brings the owner back to Billing in the page's language", () => {
+    expect(portalReturnUrl("https://askit.site", "es")).toBe("https://askit.site/es/billing");
+  });
+});
 
 describe("proPage", () => {
   it("offers Pro to an account that never paid, once billing is open for it", () => {

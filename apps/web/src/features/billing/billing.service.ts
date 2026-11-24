@@ -4,7 +4,7 @@ import { apiGet, apiPostAsOwner, apiPostAsVisitor, type ApiError } from "@/lib/a
 import { getSessionToken } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 import type { Result } from "@/lib/result.types";
-import { checkoutError, checkoutUrls } from "./billing.helpers";
+import { checkoutError, checkoutUrls, portalReturnUrl } from "./billing.helpers";
 import type { CheckSetupInput, StartCheckoutInput } from "./billing.schemas";
 import type { BillingStatus, CheckoutError, SetupCheck } from "./billing.types";
 
@@ -37,6 +37,19 @@ export async function startCheckout(
   );
   if (result.ok) return { ok: true, value: result.value.url };
   return { ok: false, error: checkoutError(result.error.code) };
+}
+
+// Polar's portal for the signed-in account's subscription (design 2g): the
+// card, the receipts, canceling and keeping the plan, back to Billing.
+export async function openPortal(locale: string): Promise<Result<string, "failed">> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: "failed" };
+  const result = await apiPostAsOwner(
+    "/billing/portal",
+    { return_url: portalReturnUrl(env.NEXT_PUBLIC_APP_URL, locale) },
+    token,
+  );
+  return result.ok ? { ok: true, value: result.value.url } : { ok: false, error: "failed" };
 }
 
 // Whether the payment came through: the checkout Polar sent the buyer back

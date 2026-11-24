@@ -11,6 +11,15 @@ export type ProPage =
   | { kind: "soon" }
   | { kind: "dashboard" };
 
+// What Billing shows of the plan (design 2g), with the dates each state names.
+// A null date is one Polar didn't send.
+export type BillingPlan =
+  | { kind: "active"; nextChargeAt: string }
+  | { kind: "ending"; worksUntil: string; dataKeptUntil: string | null }
+  | { kind: "pastDue"; failedAt: string | null; answersUntil: string | null; isStopped: boolean }
+  | { kind: "ended"; endedAt: string | null; dataKeptUntil: string }
+  | { kind: "comp" };
+
 // Why "Continue to payment" didn't open Polar's checkout.
 export type CheckoutError = "notOpen" | "subscribed" | "failed";
 
