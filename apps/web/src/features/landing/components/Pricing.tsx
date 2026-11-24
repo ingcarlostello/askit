@@ -1,38 +1,12 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { PlanPrice } from "@/components/PlanPrice";
 import { buttonStyles } from "@/components/ui/Button";
 import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
 import { SECTION_IDS } from "../landing.constants";
 import { ctaHref } from "../landing.helpers";
 import { SectionHeading } from "./SectionHeading";
-
-// Big number with the currency code small beside it, in each locale's order:
-// "19,99 USD" in Spanish, "USD 19.99" in English.
-function Price() {
-  const locale = useLocale();
-  const t = useTranslations("landing.pricing");
-  const parts = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency: PRO_PLAN.currency,
-    currencyDisplay: "code",
-  }).formatToParts(PRO_PLAN.priceMinor / 100);
-
-  return (
-    <p className="text-kpi-hero tabular-nums">
-      {parts.map((part, i) =>
-        part.type === "currency" ? (
-          <span key={i} className="text-[0.32em] tracking-normal">
-            {part.value}
-          </span>
-        ) : (
-          <span key={i}>{part.value}</span>
-        ),
-      )}
-      <span className="ml-1.5 text-[0.32em] tracking-normal">{t("perMonth")}</span>
-    </p>
-  );
-}
 
 export function Pricing({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.pricing");
@@ -65,7 +39,7 @@ export function Pricing({ mode }: { mode: LandingMode }) {
               {t("single")}
             </span>
           </div>
-          <Price />
+          <PlanPrice perMonth={t("perMonth")} />
           <ul className="flex flex-col gap-3 text-body">
             {includes.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
