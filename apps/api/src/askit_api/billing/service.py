@@ -1,15 +1,92 @@
 import logging
+from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
+from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing import repository
-from askit_api.billing.helpers import is_clerk_user_id
-from askit_api.billing.repository import SubscriptionCopy
-from askit_api.billing.schemas import PolarSubscription
+from askit_api.billing.helpers import (
+    AccountAccess,
+    SubscriptionCopy,
+    account_access,
+    is_clerk_user_id,
+)
+from askit_api.billing.schemas import (
+    BillingStatusOut,
+    PolarSubscription,
+    SubscriptionOut,
+    SubscriptionStatus,
+)
+from askit_api.core.auth import AuthenticatedUser
+from askit_api.core.i18n import Locale
 
 logger = logging.getLogger(__name__)
+
+STATUS: TypeAdapter[SubscriptionStatus] = TypeAdapter(SubscriptionStatus)
+
+
+class BillingService:
+    """Each account's access, from Askit's copy of its subscription (plan,
+    8.4; ADR 0010). `comp_ids` are DASHBOARD_OWNER_IDS: the dashboard without
+    a subscription."""
+
+    def __init__(self, session: AsyncSession, comp_ids: frozenset[str]) -> None:
+        self._session = session
+        self._comp_ids = comp_ids
+
+    async def access_for(self, user_id: str, now: datetime) -> AccountAccess:
+        access, _ = await self._access_and_subscription(user_id, now)
+        return access
+
+    async def status(
+        self, user: AuthenticatedUser, locale: Locale, now: datetime
+    ) -> BillingStatusOut:
+        """The account's plan, for Billing and for the web's routing. Once the
+        account has access, it also keeps its email and, the first time, its
+        language (8.6's warnings): an abandoned checkout leaves no email."""
+        access, subscription = await self._access_and_subscription(user.user_id, now)
+        if access.state == "open" and user.email is not None:
+            await repository.save_contact(self._session, user.user_id, user.email, locale)
+            await self._session.commit()
+        return BillingStatusOut(
+            access=access.state,
+            is_comp=user.user_id in self._comp_ids,
+            subscription=None if subscription is None else _subscription_out(subscription),
+            grace_ends_at=access.grace_ends_at,
+            data_kept_until=access.data_kept_until,
+        )
+
+    async def _access_and_subscription(
+        self, user_id: str, now: datetime
+    ) -> tuple[AccountAccess, SubscriptionCopy | None]:
+        if user_id in self._comp_ids:
+            comp = account_access(
+                is_comp=True, subscription=None, checkout_started_at=None, now=now
+            )
+            return comp, None
+        subscription = await repository.find_latest_subscription(self._session, user_id)
+        checkout_started_at = await repository.find_checkout_started_at(self._session, user_id)
+        access = account_access(
+            is_comp=False,
+            subscription=subscription,
+            checkout_started_at=checkout_started_at,
+            now=now,
+        )
+        return access, subscription
+
+
+def _subscription_out(subscription: SubscriptionCopy) -> SubscriptionOut:
+    return SubscriptionOut(
+        status=STATUS.validate_python(subscription.status),
+        current_period_end=subscription.current_period_end,
+        cancel_at_period_end=subscription.cancel_at_period_end,
+        ends_at=subscription.ends_at,
+        past_due_at=subscription.past_due_at,
+        ended_at=subscription.ended_at,
+    )
+
 
 type WebhookOutcome = Literal[
     "repeated", "ignored", "other_product", "no_clerk_id", "stale", "applied"

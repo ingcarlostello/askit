@@ -7,11 +7,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.core.errors import RateLimitedError
 from askit_api.core.i18n import Locale
+from askit_api.core.legal import DATA_POLICY_VERSION
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.email.base import EmailError, EmailMessage, EmailSender
 from askit_api.email.launch import render_launch_email
 from askit_api.waitlist import repository
-from askit_api.waitlist.constants import DATA_POLICY_VERSION, UNKNOWN_CLIENT
+from askit_api.waitlist.constants import UNKNOWN_CLIENT
 from askit_api.waitlist.repository import NewWaitlistEntry
 from askit_api.waitlist.schemas import JoinWaitlistRequest
 

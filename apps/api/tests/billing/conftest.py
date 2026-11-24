@@ -11,9 +11,10 @@ import pytest
 from fastapi import FastAPI
 from pydantic import SecretStr
 
+from askit_api.core.auth import get_signing_key_source
 from askit_api.core.config import Settings
 from askit_api.main import create_app
-from tests.conftest import TEST_APP_DATABASE_URL, make_settings
+from tests.conftest import TEST_APP_DATABASE_URL, StaticSigningKeySource, make_settings
 
 # Stands in for the endpoint secret Polar generates (Standard Webhooks).
 POLAR_SECRET = "whsec_" + base64.b64encode(b"askit-test-polar-webhook-key-32b").decode()
@@ -40,6 +41,7 @@ def polar_settings(database_url: str | None = None) -> Settings:
 @pytest.fixture
 async def app() -> AsyncIterator[FastAPI]:
     app = create_app(polar_settings(TEST_APP_DATABASE_URL))
+    app.dependency_overrides[get_signing_key_source] = StaticSigningKeySource
     async with app.router.lifespan_context(app):
         yield app
 

@@ -24,6 +24,8 @@ CLOCK_SKEW: Final = timedelta(seconds=5)
 # same keys sign (machine or template tokens), which have no session.
 REQUIRED_CLAIMS: Final = ["exp", "iat", "nbf", "sub", "sid"]
 JWKS_CACHE_SECONDS: Final = 300
+# The longest valid address (RFC 5321), as accounts.email keeps it.
+EMAIL_MAX_LENGTH: Final = 254
 JWKS_TIMEOUT_SECONDS: Final = 5
 
 # auto_error=False keeps our error body: a missing token is our 401, not FastAPI's.
@@ -34,6 +36,9 @@ bearer_scheme = HTTPBearer(auto_error=False)
 class AuthenticatedUser:
     # Clerk user id (`sub`), only ever read from a verified token.
     user_id: str
+    # The primary email, from the `email` claim both Clerk instances add (plan,
+    # 8.4). None for an account without one, or an older token.
+    email: str | None = None
 
 
 class SigningKeySource(Protocol):
@@ -90,7 +95,9 @@ async def verify_session_token(
     user_id = claims["sub"]
     if not isinstance(user_id, str) or not user_id:
         raise _rejected("invalid_sub")
-    return AuthenticatedUser(user_id=user_id)
+    email = claims.get("email")
+    is_email = isinstance(email, str) and "@" in email and len(email) <= EMAIL_MAX_LENGTH
+    return AuthenticatedUser(user_id=user_id, email=email if is_email else None)
 
 
 def get_signing_key_source(request: Request) -> SigningKeySource:

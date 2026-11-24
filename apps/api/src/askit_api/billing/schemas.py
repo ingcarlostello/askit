@@ -1,7 +1,12 @@
+from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, Field
+
+# What an account may use (ADR 0010): the dashboard, link and widget (open);
+# a payment on its way (pending); only Billing (limited); the demo (none).
+Access = Literal["open", "pending", "limited", "none"]
 
 # Polar's subscription statuses (API 2026-10). Migration 0012 allows the same.
 SubscriptionStatus = Literal[
@@ -54,3 +59,26 @@ class PolarSubscription(BaseModel):
 class SubscriptionEvent(BaseModel):
     type: str
     data: PolarSubscription
+
+
+class SubscriptionOut(BaseModel):
+    status: SubscriptionStatus
+    current_period_end: datetime
+    cancel_at_period_end: bool
+    ends_at: datetime | None
+    past_due_at: datetime | None
+    ended_at: datetime | None
+
+
+class BillingStatusOut(BaseModel):
+    """An account's plan (design 2g). `access` sends the web to the dashboard
+    (open), "Setting up your assistant" (pending), the limited dashboard
+    (limited) or the demo (none). A comp account has no subscription."""
+
+    access: Access
+    is_comp: bool
+    subscription: SubscriptionOut | None
+    # After a failed renewal: when the link and the widget stop answering.
+    grace_ends_at: datetime | None
+    # Once the plan ended: until when its data is kept.
+    data_kept_until: datetime | None

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from askit_api.billing.constants import USER_ID_MAX_LENGTH, WEBHOOK_ID_MAX_LENGTH
 from askit_api.billing.schemas import SubscriptionStatus
+from askit_api.core.auth import EMAIL_MAX_LENGTH
 from askit_api.core.db import Base
 
 STATUSES = ", ".join(f"'{status}'" for status in get_args(SubscriptionStatus))
@@ -38,6 +39,29 @@ class Subscription(Base):
     # Polar's last change to it, or its creation until it's first changed: a
     # late, older state never overwrites a newer one.
     modified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Account(Base):
+    """An account that started a checkout or has the dashboard (plan, 8.4): its
+    email and language, stored once it has access, and its consent to the Pro
+    texts. No business_id, as for Subscription."""
+
+    __tablename__ = "accounts"
+    __table_args__ = (
+        CheckConstraint("locale IN ('en', 'es')", name="locale"),
+        CheckConstraint(
+            "(consent_version IS NULL) = (consented_at IS NULL)", name="consent_complete"
+        ),
+    )
+
+    user_id: Mapped[str] = mapped_column(String(USER_ID_MAX_LENGTH), primary_key=True)
+    email: Mapped[str | None] = mapped_column(String(EMAIL_MAX_LENGTH))
+    # Set once (8.4b); from 8.7, the account's own setting.
+    locale: Mapped[str | None] = mapped_column(String(2))
+    consent_version: Mapped[str | None] = mapped_column(String(20))
+    # When the account last started a checkout (8.4c).
+    consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class ProcessedWebhookEvent(Base):

@@ -60,7 +60,7 @@ async def rows(db_engine: AsyncEngine, query: str) -> list[tuple[object, ...]]:
 @pytest.fixture
 async def key(app: FastAPI, db_engine: AsyncEngine, embeddings: FakeEmbeddings) -> str:
     """La Terraza's widget, on at laterraza.co, on the left in terracotta: its
-    owner on the owner list, a name and a greeting only in Spanish."""
+    owner a comp account, a name and a greeting only in Spanish."""
     app.dependency_overrides[get_now] = lambda: NOW
     embeddings.query_vector = QUESTION
     async with db_engine.begin() as connection:
@@ -128,7 +128,7 @@ async def test_the_frame_has_the_bubble_and_the_sites(client: AsyncClient, key: 
         pytest.param("UPDATE channel_settings SET allowed_origins = '{}'", id="no-sites"),
         pytest.param("UPDATE assistant_settings SET name = NULL", id="no-name"),
         pytest.param(
-            "UPDATE businesses SET owner_user_id = 'user_not_on_the_list'", id="owner-off-the-list"
+            "UPDATE businesses SET owner_user_id = 'user_never_paid'", id="owner-without-access"
         ),
         pytest.param(
             "INSERT INTO monthly_question_counts (business_id, period_start, period_end, questions)"

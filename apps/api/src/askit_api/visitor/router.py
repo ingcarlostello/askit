@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Path, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.assistant.service import AssistantService
+from askit_api.billing.service import BillingService
 from askit_api.businesses.constants import PUBLIC_KEY_LENGTH, PUBLIC_SLUG_MAX_LENGTH
 from askit_api.channels.constants import ORIGIN_MAX_LENGTH
 from askit_api.chat.answering import AnswerService, answer_config_from
@@ -97,11 +98,11 @@ def get_visitor_service(
         suggestions=SuggestionsService(
             session, llm, prices=PEAK_PRICES[settings.deepseek_model], owner_questions=assistant
         ),
+        billing=BillingService(session, frozenset(settings.dashboard_owner_ids)),
         spam_guard=spam_guard,
         rate_limiter=rate_limiter,
         rules=VisitorRules(
             monthly_limit=settings.monthly_question_limit,
-            owner_ids=frozenset(settings.dashboard_owner_ids),
             token_secret=settings.visitor_token_secret.get_secret_value().encode(),
         ),
     )
@@ -140,9 +141,9 @@ async def ask_link_question(
 async def get_widget_frame(key: Key, service: Service, now: Now) -> WidgetFrameOut:
     """What askit.site needs around a widget's window (plan, 8.3d): the bubble's
     name, color and corner, and the sites the window may show on. Only while
-    the widget answers: on, with sites, a name, its owner on the list and
-    questions left this month; CHAT_NOT_AVAILABLE otherwise, the same for every
-    reason."""
+    the widget answers: on, with sites, a name, its owner with access and
+    questions left this period; CHAT_NOT_AVAILABLE otherwise, the same for
+    every reason."""
     return await service.widget_frame(key, now)
 
 

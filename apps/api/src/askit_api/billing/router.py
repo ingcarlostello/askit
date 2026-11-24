@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.exceptions import HTTPException
 
@@ -12,11 +12,15 @@ from askit_api.billing.constants import (
     WEBHOOK_ID_MAX_LENGTH,
 )
 from askit_api.billing.exceptions import InvalidWebhookSignatureError, WebhookTooLargeError
-from askit_api.billing.schemas import SubscriptionEvent, WebhookEnvelope
-from askit_api.billing.service import PolarWebhookService
+from askit_api.billing.schemas import BillingStatusOut, SubscriptionEvent, WebhookEnvelope
+from askit_api.billing.service import BillingService, PolarWebhookService
 from askit_api.billing.signature import is_valid_signature, signing_keys
+from askit_api.core.auth import AuthenticatedUser, get_current_user
 from askit_api.core.config import PolarSettings, Settings, get_settings
 from askit_api.core.db import get_session
+from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
+from askit_api.core.i18n import Locale
+from askit_api.limits.dependencies import get_now
 
 router = APIRouter(prefix="/billing", tags=["billing"])
 
@@ -64,6 +68,32 @@ def get_webhook_service(
     polar: Annotated[PolarSettings, Depends(get_polar_settings)],
 ) -> PolarWebhookService:
     return PolarWebhookService(session, polar.product_id)
+
+
+def get_billing_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> BillingService:
+    return BillingService(session, frozenset(settings.dashboard_owner_ids))
+
+
+@router.get(
+    "/status",
+    responses={
+        401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
+        **INVALID_REQUEST,
+    },
+)
+async def get_billing_status(
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+    locale: Annotated[Locale, Query()],
+    service: Annotated[BillingService, Depends(get_billing_service)],
+    now: Annotated[datetime, Depends(get_now)],
+) -> BillingStatusOut:
+    """The signed-in account's plan and access, for any account: a lapsed one
+    can still see it and pay. `locale` is the page's language, kept the first
+    time the account has access."""
+    return await service.status(user, locale, now)
 
 
 @router.post(

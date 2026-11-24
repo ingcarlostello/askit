@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.assistant.schemas import AssistantOut
 from askit_api.assistant.service import AssistantService
+from askit_api.billing.service import BillingService
 from askit_api.businesses.models import Business
 from askit_api.businesses.service import BusinessService
 from askit_api.channels import repository as channels_repository
@@ -31,7 +32,7 @@ from askit_api.demo.schemas import DemoPassageOut
 from askit_api.limits import repository as limits_repository
 from askit_api.limits.constants import ANSWER_TIME_CAP_SECONDS
 from askit_api.limits.exceptions import SpamBlockedError
-from askit_api.limits.helpers import utc_month
+from askit_api.limits.helpers import Period
 from askit_api.limits.spam import SpamGuard, SpamMessage
 from askit_api.suggestions.service import SuggestionsService
 from askit_api.visitor.channel_specs import ChannelSpec, WidgetSite, widget_spec
@@ -65,8 +66,6 @@ class VisitorRules:
     """What the API's settings say about the customer channels."""
 
     monthly_limit: int
-    # Until 8.4 brings subscriptions, only these accounts' channels answer.
-    owner_ids: frozenset[str]
     # Signs the visitor tokens and the embed tokens (visitor.tokens).
     token_secret: bytes
 
@@ -82,6 +81,7 @@ class VisitorService:
         *,
         assistant: AssistantService,
         suggestions: SuggestionsService,
+        billing: BillingService,
         spam_guard: SpamGuard,
         rate_limiter: SlidingWindowRateLimiter,
         rules: VisitorRules,
@@ -91,6 +91,7 @@ class VisitorService:
         self._conversations = conversations
         self._assistant = assistant
         self._suggestions = suggestions
+        self._billing = billing
         self._spam_guard = spam_guard
         self._rate_limiter = rate_limiter
         self._rules = rules
@@ -186,13 +187,12 @@ class VisitorService:
         if not decision.is_allowed:
             raise RateLimitedError(math.ceil(decision.retry_after.total_seconds()))
         await bind_business(self._session, business.id)
-        await self._open_name(spec, business)
+        _, month = await self._open_channel(spec, business, now)
         if request.conversation_id is not None:
             await self._conversations.check_conversation(
                 business.id, request.conversation_id, spec.channel
             )
 
-        month = utc_month(now)
         limit = self._rules.monthly_limit
         if (
             await limits_repository.reserve_monthly_question(
@@ -250,22 +250,25 @@ class VisitorService:
         if business is None:
             raise spec.not_found()
         await bind_business(self._session, business.id)
-        name = await self._open_name(spec, business)
-        month = utc_month(now)
+        name, month = await self._open_channel(spec, business, now)
         used = await limits_repository.count_monthly_questions(self._session, business.id, month)
         if used >= self._rules.monthly_limit:
             raise ChatNotAvailableError()
         return business, name
 
-    async def _open_name(self, spec: ChannelSpec, business: Business) -> str:
-        """The business's name, if the channel answers now (plan, 8.2c): the
-        business has a name, its owner is on the owner list until 8.4, and the
-        spec finds the channel open."""
+    async def _open_channel(
+        self, spec: ChannelSpec, business: Business, now: datetime
+    ) -> tuple[str, Period]:
+        """The business's name and the period its questions count over, if the
+        channel answers now (plans 8.2c and 8.4b): the business has a name, its
+        owner has access (comp, or a subscription still open, in its grace
+        included), and the spec finds the channel open."""
         name = await self._assistant.business_name(business.id)
-        if name is None or business.owner_user_id not in self._rules.owner_ids:
+        access = await self._billing.access_for(business.owner_user_id, now)
+        if name is None or access.state != "open":
             raise ChatNotAvailableError()
         await spec.check_open(self._session, business.id)
-        return name
+        return name, access.period
 
     def _token(self, value: str | None, now: datetime) -> VisitorToken:
         """The visitor's token while it lasts; else a new visitor's (ADR 0008)."""

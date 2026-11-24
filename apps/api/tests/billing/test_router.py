@@ -49,9 +49,7 @@ async def test_doesnt_exist_without_polars_settings() -> None:
 
 
 async def test_is_not_in_the_openapi() -> None:
-    assert not any(
-        path.startswith("/billing") for path in create_app(make_settings()).openapi()["paths"]
-    )
+    assert URL not in create_app(make_settings()).openapi()["paths"]
 
 
 async def test_refuses_a_delivery_without_a_signature(client: AsyncClient) -> None:

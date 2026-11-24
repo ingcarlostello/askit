@@ -41,9 +41,9 @@ class BusinessService:
         return await repository.list_demo_businesses(self._session)
 
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
-        """The owner's business, created on their first dashboard visit.
+        """The owner's business, created on their first dashboard request with
+        access (comp or paid; ADR 0010), never by the webhook.
 
-        Temporary until Phase 8, when the business is created after payment.
         Two first requests at once still create a single business: the losing
         insert waits for the other one to commit and then finds its row.
         """
