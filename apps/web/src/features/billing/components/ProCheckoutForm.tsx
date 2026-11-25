@@ -8,7 +8,6 @@ import { LEGAL_UPDATED_AT } from "@/features/legal/legal.constants";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { LEGAL_PATHS } from "@/lib/site.constants";
-import { PROCESSING_AGREEMENT_PATH } from "../billing.constants";
 import { useProCheckout } from "../hooks/use-pro-checkout";
 
 // The legal texts open apart, so the box keeps its state.
@@ -51,7 +50,7 @@ export function ProCheckoutForm() {
             date,
             terms: (chunks) => <LegalLink href={LEGAL_PATHS.terms}>{chunks}</LegalLink>,
             policy: (chunks) => <LegalLink href={LEGAL_PATHS.dataPolicy}>{chunks}</LegalLink>,
-            agreement: (chunks) => <LegalLink href={PROCESSING_AGREEMENT_PATH}>{chunks}</LegalLink>,
+            agreement: (chunks) => <LegalLink href={LEGAL_PATHS.agreement}>{chunks}</LegalLink>,
           })}
         </span>
       </label>

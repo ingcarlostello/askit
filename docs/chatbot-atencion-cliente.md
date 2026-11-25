@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done) and v131 (8.4f2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done) and v133 (8.4g done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v131
+> **Version:** v133
 > **Last updated:** 2026-11-24
 
 ---
@@ -1343,8 +1343,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.4e2** ✅ | Web: `/pro`, the page before Polar's checkout: the consent and its error, "Pro opens soon" while billing isn't open, Resubscribe while an ended plan's data is kept. Its price moves to a shared `PlanPrice`, which the landing's pricing uses too |
 | **8.4f1** ✅ | API + web: Billing in each state (active, ends on, payment failed, ended, included; loading, error, the portal couldn't open), with "Manage billing", "Keep my plan" and "Update payment" to Polar's portal and "Reactivate" to `/pro`; Billing opens in the navigation. The API's status also says until when a plan canceled for its period's end keeps its data. Split from 8.4f at the cap (v130) |
 | **8.4f2** ✅ | Web: the dashboard by plan: the payment-failed notice above each section; the limited dashboard, with every section and tool locked except Billing, each section showing a card that leads to Billing; the Pro badge beside the business. Each section's content goes through `PlanGate` |
-| **8.4f3** | Web: the ways in: the demo's dark card in place of the lock notice; the header's "Create your assistant" or "Your dashboard", and the limit card's; the sign-up's Pro intro when it comes from `/pro` |
-| **8.4g** | Legal: the Pro terms, both policies, refunds, and a new processing agreement page, Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
+| **8.4f3** ✅ | Web: the ways in: the demo's dark card in place of the lock notice; the header's "Create your assistant" or "Your dashboard", and the limit card's; the sign-up's Pro intro when it comes from `/pro` |
+| **8.4g** ✅ | Legal: the Pro terms, both policies, refunds, and a new processing agreement page («Acuerdo de transmisión de datos personales», at `/data-processing-agreement`), Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
 | **8.4h** | Web: the buyable pricing, in a new `pro` mode of `LANDING_MODE`: the CTA to `/pro`, uncovered questions "coming soon" until 8.5, two FAQ items on paying and canceling, and footer links to the agreement and the SIC |
 
 - **Decided (2026-11-13):**
@@ -1394,7 +1394,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **Clerk, both instances:** the email claim, and Clerk's own self-deletion turned off.
   - **Legal dates:** the API's versions, then the web's dates, on the merge day.
   - **Gates before the merge:**
-    - the Spanish texts approved;
+    - the Spanish texts approved (done, v133), and the operator's address in them;
     - the Polar and Clerk settings in place;
     - the sandbox run end to end, by Claude in Carlos's Chrome:
       - cards 4242, 3D Secure 3184, and the Colombian 0003;
@@ -4272,6 +4272,60 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Size:** about 280 lines outside tests.
 
   Next: 8.4f3 (the ways in).
+
+- **2026-11-24 (v132)** — 8.4f3 done: the ways in. 8.4f is complete.
+  - **Before it, a `fix(widget)`** for v131's finding, in its own commit:
+    - `widgetLink.widget.help` writes `'</body>'`, escaped, so development shows the text instead of the key. Production showed it right: there a message without values isn't compiled.
+    - A new test compiles every message in both languages, except `auth.clerk`, which Clerk formats itself. A broken message now fails CI.
+  - **The demo's card** (2g), above the businesses for every account without a dashboard (access `none`): "Create your business's assistant", "Create your assistant" to `/pro`, and the price. It replaces the lock notice and its `?from=dashboard`: the dashboard now sends an account without one to `/demo`.
+  - **The demo's header:**
+    - "Create your assistant" for an account without a dashboard, from tablet up (on a phone the card carries it);
+    - "Your dashboard" for one with, to its state: the dashboard, "Setting up your assistant", or Billing when limited; only its icon on a phone;
+    - it streams in its own `Suspense`, so the header doesn't wait for the plan.
+  - **The day's limit card:** "Create your assistant" to `/pro`, or "Go to your dashboard", instead of "Back to Askit".
+  - **The sign-up for Pro** (Clerk's `redirect_url` is `/pro`, which src/proxy.ts sets for a signed-out visitor of `/pro`): Pro's intro with the price, and under Clerk's card "Rather try it first? Chat with La Terraza for free". It declares `instant = false`, since the intro depends on the address.
+  - **Checked in Chrome,** with a test API on the Docker database, where a demo business and the day's questions used up were written:
+    - without a dashboard: the card, the header's button and the limit card's;
+    - "Your dashboard" to Documents with an open plan and to Billing with an ended one, and the limit card's "Go to your dashboard";
+    - 390 px (no header button; the icon with a dashboard), 834 px, and English;
+    - the sign-up's intros through their server HTML, signed out: Pro's in both languages, and the demo's for any other `redirect_url`.
+    - **Not checked live:** "Your dashboard" to setup for a payment on its way (its helper is tested), and the Pro sign-up's look: Clerk sends a signed-in browser on.
+  - **Found and fixed in the check:** a `hidden` beside a button's own `inline-flex` didn't hide it on a phone (`cx` doesn't resolve Tailwind conflicts), so the header's buttons hide through a wrapper.
+  - **Tests:** the fix: 2 (every message, en and es). 8.4f3: 11 new (`dashboardEntry`, `isProSignUp`); `demoPageSearchSchema`'s 4 go with it.
+  - **Checks:** Web: lint, type check, i18n (1325 keys), Vitest (729 tests) and the build. The API didn't change.
+  - **Size:** about 285 lines outside tests.
+
+  Next: 8.4g (the legal texts, Spanish first, approved before the code).
+
+- **2026-11-24 (v133)** — 8.4g done: the Pro plan's legal texts.
+  - **Approved by Carlos** on 2026-11-24, Spanish first; Claude translated them. Also approved:
+    - the agreement's name, «Acuerdo de transmisión de datos personales», the term of Colombian law (Decree 1074 of 2015, art. 2.2.2.25.5.2), in place of 2g's «Acuerdo de procesamiento de datos». In English it stays "Data processing agreement", and `/pro`'s box now names it;
+    - refunding the first payment ends the plan that day, as a cancellation would;
+    - the operator's NIT and phone.
+  - **The terms:**
+    - the operator by NIT and phone;
+    - the stage (Pro is bought at `/pro` once it opens), accounts (one business per account), and the plan: the final price with taxes, its limits, Polar Software, Inc. as merchant of record, its checkout and receipts possibly in English;
+    - two new sections: a failed payment or the end of the plan (7 days of grace, the data kept 30 days and deleted within the following 7, the link's address reserved 12 months), and the customers' data, where the business is the controller and Askit the processor under the agreement;
+    - answers, acceptable use (the widget on others' websites), personal data and suspension.
+  - **The refund policy:** the first payment refunded in full within 5 business days, the cancellation from Billing in Polar's portal, and how to ask.
+  - **The privacy policy and the data policy:**
+    - what the Pro plan and the business store, with Polar and Cloudflare among the providers;
+    - who is responsible for each chat;
+    - the authorization at `/pro`;
+    - the new retention periods, the copy of the business's data, the security of the original files;
+    - the "before Pro" promises replaced by an ordinary changes section.
+  - **The agreement** (new page): parties, data and activities, purpose, the duties of each side, subprocessors and international transfer, retention, security, duration, governing law.
+  - **Code:**
+    - `LEGAL_PATHS.agreement` (the sitemap lists it), its page, its `LEGAL_SECTIONS`, the `agreement` link tag;
+    - `OPERATOR` (NIT and phone) passed to every legal text;
+    - `/pro`'s box links to the agreement, so v129's dead link now leads somewhere;
+    - all five documents dated 2026-11-24, and `DATA_POLICY_VERSION` with them, the API first. They move to the merge day at the release, as planned.
+  - **Pending, for the merge:** the operator's address. Decree 1377 of 2013 (art. 13) asks the data policy for it; until Carlos gives it, the texts name the domicile, Bucaramanga, as before.
+  - **Checked:** every new message compiles in both languages (8.4f3's test); the built pages render the agreement, with its 11 sections, and the terms' new sections in Spanish and English; the sitemap lists the agreement.
+  - **Size:** per language, 34 texts changed and 30 added (about 41,000 characters of approved copy); about 70 lines of code.
+  - **Checks:** API: ruff, format, mypy, pytest (908 tests, against `test-db`, which came back empty after Docker restarted: `prepare_test_db.py` again). Web: lint, type check, i18n (1355 keys), Vitest (729 tests) and the build.
+
+  Next: 8.4h (the landing in `pro` mode).
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

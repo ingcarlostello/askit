@@ -8,8 +8,6 @@ export const BILLING_PATH = "/billing";
 // Where a new owner lands once paid (design 2g): Documents, whose empty state
 // guides the first upload.
 export const AFTER_PAYMENT_PATH = "/documents";
-// The processing agreement's page, which 8.4g writes.
-export const PROCESSING_AGREEMENT_PATH = "/data-processing-agreement";
 
 // Polar replaces it with the checkout's id in the success URL.
 export const CHECKOUT_ID_PLACEHOLDER = "{CHECKOUT_ID}";

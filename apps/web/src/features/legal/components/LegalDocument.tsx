@@ -6,6 +6,7 @@ import { CONTACT_EMAIL, LEGAL_PATHS } from "@/lib/site.constants";
 import {
   LEGAL_SECTIONS,
   LEGAL_UPDATED_AT,
+  OPERATOR,
   POLAR_URL,
   SIC_URL,
   type LegalDocumentId,
@@ -49,6 +50,11 @@ const TAGS = {
       {chunks}
     </Link>
   ),
+  agreement: (chunks: ReactNode) => (
+    <Link href={LEGAL_PATHS.agreement} prefetch={false} className={LINK}>
+      {chunks}
+    </Link>
+  ),
   sic: (chunks: ReactNode) => (
     <a href={SIC_URL} className={LINK}>
       {chunks}
@@ -76,6 +82,8 @@ export function LegalDocument({ document }: { document: LegalDocumentId }) {
   const values = {
     ...TAGS,
     email: CONTACT_EMAIL,
+    nit: OPERATOR.nit,
+    phone: OPERATOR.phone,
     date: updated,
     price: format.number(PRO_PLAN.priceMinor / 100, {
       style: "currency",
