@@ -77,6 +77,7 @@ export const LEGAL_UPDATED_AT = {
 export const OPERATOR = {
   nit: "1095787327",
   phone: "+57 318 666 5358",
+  address: "Natura Ecoparque Empresarial, Anillo Vial Floridablanca–Girón Km 2.176",
 } as const;
 
 export const SIC_URL = "https://www.sic.gov.co";

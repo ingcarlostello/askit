@@ -84,6 +84,7 @@ export function LegalDocument({ document }: { document: LegalDocumentId }) {
     email: CONTACT_EMAIL,
     nit: OPERATOR.nit,
     phone: OPERATOR.phone,
+    address: OPERATOR.address,
     date: updated,
     price: format.number(PRO_PLAN.priceMinor / 100, {
       style: "currency",

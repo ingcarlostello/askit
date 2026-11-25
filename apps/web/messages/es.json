@@ -701,7 +701,7 @@
       "sections": {
         "operator": {
           "title": "Quién presta el servicio",
-          "body": "<p>Askit es operado por Carlos Tello, persona natural identificada con NIT {nit}, con domicilio en Bucaramanga, Santander, Colombia. Puedes escribirnos a <mail>{email}</mail> o llamarnos al {phone}.</p>"
+          "body": "<p>Askit es operado por Carlos Tello, persona natural identificada con NIT {nit}, con domicilio en Floridablanca, Santander, Colombia, en {address}. Puedes escribirnos a <mail>{email}</mail> o llamarnos al {phone}.</p>"
         },
         "service": {
           "title": "Qué es Askit",
@@ -829,7 +829,7 @@
       "sections": {
         "controller": {
           "title": "Responsable del Tratamiento",
-          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural identificada con NIT {nit}, con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>. Teléfono: {phone}.</p>"
+          "body": "<p>El Responsable del Tratamiento es <strong>Carlos Tello</strong>, persona natural identificada con NIT {nit}, con domicilio en Floridablanca, Santander, Colombia, en {address}, quien opera Askit (askit.site).</p><p>Correo electrónico: <mail>{email}</mail>. Teléfono: {phone}.</p>"
         },
         "scope": {
           "title": "Alcance",
@@ -925,7 +925,7 @@
       "sections": {
         "parties": {
           "title": "Partes",
-          "body": "<p>El Responsable del Tratamiento eres tú, el titular de la cuenta que compra el plan Pro, por el negocio que configuras en Askit.</p><p>El Encargado del Tratamiento es Carlos Tello, persona natural identificada con NIT {nit}, con domicilio en Bucaramanga, Santander, Colombia, quien opera Askit.</p>"
+          "body": "<p>El Responsable del Tratamiento eres tú, el titular de la cuenta que compra el plan Pro, por el negocio que configuras en Askit.</p><p>El Encargado del Tratamiento es Carlos Tello, persona natural identificada con NIT {nit}, con domicilio en Floridablanca, Santander, Colombia, en {address}, quien opera Askit.</p>"
         },
         "data": {
           "title": "Qué datos y qué hace Askit con ellos",

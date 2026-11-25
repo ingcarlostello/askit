@@ -701,7 +701,7 @@
       "sections": {
         "operator": {
           "title": "Who provides the service",
-          "body": "<p>Askit is operated by Carlos Tello, an individual with tax ID (NIT) {nit}, domiciled in Bucaramanga, Santander, Colombia. You can write to us at <mail>{email}</mail> or call us at {phone}.</p>"
+          "body": "<p>Askit is operated by Carlos Tello, an individual with tax ID (NIT) {nit}, domiciled in Floridablanca, Santander, Colombia, at {address}. You can write to us at <mail>{email}</mail> or call us at {phone}.</p>"
         },
         "service": {
           "title": "What Askit is",
@@ -829,7 +829,7 @@
       "sections": {
         "controller": {
           "title": "Data controller",
-          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual with tax ID (NIT) {nit}, domiciled in Bucaramanga, Santander, Colombia, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>. Phone: {phone}.</p>"
+          "body": "<p>The data controller (Responsable del Tratamiento) is <strong>Carlos Tello</strong>, an individual with tax ID (NIT) {nit}, domiciled in Floridablanca, Santander, Colombia, at {address}, who operates Askit (askit.site).</p><p>Email: <mail>{email}</mail>. Phone: {phone}.</p>"
         },
         "scope": {
           "title": "Scope",
@@ -925,7 +925,7 @@
       "sections": {
         "parties": {
           "title": "Parties",
-          "body": "<p>The data controller (Responsable del Tratamiento) is you, the holder of the account that buys the Pro plan, for the business you set up in Askit.</p><p>The data processor (Encargado del Tratamiento) is Carlos Tello, an individual with tax ID (NIT) {nit}, domiciled in Bucaramanga, Santander, Colombia, who operates Askit.</p>"
+          "body": "<p>The data controller (Responsable del Tratamiento) is you, the holder of the account that buys the Pro plan, for the business you set up in Askit.</p><p>The data processor (Encargado del Tratamiento) is Carlos Tello, an individual with tax ID (NIT) {nit}, domiciled in Floridablanca, Santander, Colombia, at {address}, who operates Askit.</p>"
         },
         "data": {
           "title": "What data, and what Askit does with it",
