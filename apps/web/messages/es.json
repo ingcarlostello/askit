@@ -555,11 +555,13 @@
       "eyebrow": "Precio",
       "title": {
         "waitlist": "Un solo plan, sin letra pequeña.",
-        "live": "Un solo plan. Prueba la demo primero."
+        "live": "Un solo plan. Prueba la demo primero.",
+        "pro": "Un solo plan, sin letra pequeña."
       },
       "text": {
         "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
-        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio."
+        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio.",
+        "pro": "Pruébalo gratis con La Terraza, hasta {perDay} preguntas al día. Cuando te convenza, activas Pro y creas el asistente de tu negocio."
       },
       "single": "Plan único",
       "perMonth": "/ mes",
@@ -572,9 +574,13 @@
       },
       "cta": {
         "waitlist": "Únete a la lista de espera",
-        "live": "Empieza con la demo gratis"
+        "live": "Empieza con la demo gratis",
+        "pro": "Crea tu asistente"
       },
-      "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar."
+      "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar.",
+      "orDemo": "o prueba la demo gratis",
+      "soon": "Pronto",
+      "billingPro": "Precio final, impuestos incluidos. Cobro mensual en dólares, procesado por Polar. Si lo pides en los primeros 5 días hábiles, te devolvemos el primer pago."
     },
     "faq": {
       "eyebrow": "Preguntas",
@@ -611,6 +617,14 @@
         "demoData": {
           "question": "¿Qué hacen con mis datos?",
           "answer": "Tu cuenta la gestiona Clerk, y nosotros solo guardamos su identificador. Tus preguntas se guardan 12 meses, sin saber quién las hizo, para mejorar Askit, según nuestra política de tratamiento de datos (Ley 1581 de 2012). Puedes pedir que borremos tus datos cuando quieras."
+        },
+        "pay": {
+          "question": "¿Cómo pago?",
+          "answer": "Con tarjeta, en la página de pago de Polar, nuestro procesador de pagos. Son {price} al mes, impuestos incluidos, y Polar te envía el recibo por correo."
+        },
+        "cancel": {
+          "question": "¿Puedo cancelar cuando quiera?",
+          "answer": "Sí, desde Facturación en tu panel. Tu plan sigue hasta el final del mes que pagaste, y guardamos tus datos 30 días más por si vuelves. Si lo pides en los primeros 5 días hábiles, te devolvemos el primer pago completo."
         }
       }
     },
@@ -634,7 +648,9 @@
       "dataPolicy": "Tratamiento de datos",
       "refunds": "Reembolsos",
       "contact": "Contacto:",
-      "copyright": "© {year} Askit · askit.site · Hecho en Bucaramanga, Colombia"
+      "copyright": "© {year} Askit · askit.site · Hecho en Bucaramanga, Colombia",
+      "agreement": "Acuerdo de transmisión",
+      "sicLabel": "Superintendencia de Industria y Comercio (SIC), abre sic.gov.co"
     }
   },
   "waitlist": {

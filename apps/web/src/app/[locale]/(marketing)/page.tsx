@@ -12,6 +12,7 @@ import { Pricing } from "@/features/landing/components/Pricing";
 import { WaitlistSection } from "@/features/landing/components/WaitlistSection";
 import { WhyAskit } from "@/features/landing/components/WhyAskit";
 import { SECTION_IDS } from "@/features/landing/landing.constants";
+import { entryMode } from "@/features/landing/landing.helpers";
 import { env } from "@/lib/env";
 import { publicPageMetadata } from "@/utils/page-metadata.helpers";
 
@@ -41,16 +42,16 @@ export default function LandingPage({ params }: PageProps<"/[locale]">) {
       <div aria-hidden className="pointer-events-none absolute -top-30 -right-65 h-200 w-250 glow-lime" />
       <div aria-hidden className="pointer-events-none absolute top-65 -left-80 h-225 w-250 glow-soft" />
       <div className="relative mx-auto max-w-300">
-        <LandingHeader mode={mode} />
+        <LandingHeader mode={entryMode(mode)} />
         <main>
-          <Hero mode={mode} />
+          <Hero mode={entryMode(mode)} />
           <WhyAskit />
           <FeatureShowcase />
           <HowItWorks />
           <Comparison />
           <Pricing mode={mode} />
           <Faq mode={mode} />
-          <WaitlistSection mode={mode} />
+          <WaitlistSection mode={entryMode(mode)} />
         </main>
         <LandingFooter />
       </div>

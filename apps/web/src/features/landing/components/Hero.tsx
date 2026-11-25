@@ -5,7 +5,7 @@ import { AskitLogo } from "@/components/brand/AskitLogo";
 import { buttonStyles } from "@/components/ui/Button";
 import { ValueTag } from "@/components/ui/ValueTag";
 import { cx } from "@/lib/cx";
-import type { LandingMode } from "@/lib/env";
+import type { EntryMode } from "../landing.helpers";
 import { PRO_PLAN } from "@/lib/plan.constants";
 import { SAMPLE_STATS, SECTION_IDS } from "../landing.constants";
 import { ctaHref } from "../landing.helpers";
@@ -15,7 +15,7 @@ function delay(step: number): CSSProperties {
   return { animationDelay: `${step * 120}ms` };
 }
 
-export function Hero({ mode }: { mode: LandingMode }) {
+export function Hero({ mode }: { mode: EntryMode }) {
   const t = useTranslations("landing.hero");
   const locale = useLocale();
 

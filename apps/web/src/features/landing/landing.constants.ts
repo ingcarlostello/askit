@@ -28,4 +28,5 @@ export const APP_SCREEN = { width: 1280, height: 800 } as const;
 export const FAQ_ITEMS = {
   waitlist: ["notInDocs", "files", "privacy", "website", "cost", "data"],
   live: ["notInDocs", "files", "privacy", "website", "demoCost", "demoData"],
+  pro: ["notInDocs", "files", "privacy", "website", "pay", "cancel", "demoCost", "demoData"],
 } as const satisfies Record<LandingMode, readonly string[]>;

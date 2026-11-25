@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
 import { FAQ_ITEMS, SECTION_IDS } from "../landing.constants";
@@ -7,7 +7,16 @@ import { SectionHeading } from "./SectionHeading";
 
 export function Faq({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.faq");
-  const values = { mb: PRO_PLAN.storageMb, perDay: PRO_PLAN.demoQuestionsPerDay };
+  const format = useFormatter();
+  const values = {
+    mb: PRO_PLAN.storageMb,
+    perDay: PRO_PLAN.demoQuestionsPerDay,
+    price: format.number(PRO_PLAN.priceMinor / 100, {
+      style: "currency",
+      currency: PRO_PLAN.currency,
+      currencyDisplay: "code",
+    }),
+  };
 
   return (
     <section

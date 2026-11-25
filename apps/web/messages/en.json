@@ -555,11 +555,13 @@
       "eyebrow": "Pricing",
       "title": {
         "waitlist": "One plan, no fine print.",
-        "live": "One plan. Try the demo first."
+        "live": "One plan. Try the demo first.",
+        "pro": "One plan, no fine print."
       },
       "text": {
         "waitlist": "Once we open, you can chat for free with La Terraza, our fictional restaurant, for up to {perDay} questions a day. If you like it, turn on the Pro plan and create your business’s assistant.",
-        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, you’ll soon be able to upgrade to Pro and build the assistant for your own business."
+        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, you’ll soon be able to upgrade to Pro and build the assistant for your own business.",
+        "pro": "Try it free with La Terraza, up to {perDay} questions a day. Once you’re convinced, get Pro and build your own business’s assistant."
       },
       "single": "Single plan",
       "perMonth": "/ month",
@@ -572,9 +574,13 @@
       },
       "cta": {
         "waitlist": "Join the waitlist",
-        "live": "Start with the free demo"
+        "live": "Start with the free demo",
+        "pro": "Create your assistant"
       },
-      "billing": "When the Pro plan opens: billed monthly in US dollars, with payments processed by Polar."
+      "billing": "When the Pro plan opens: billed monthly in US dollars, with payments processed by Polar.",
+      "orDemo": "or try the free demo",
+      "soon": "Coming soon",
+      "billingPro": "Final price, taxes included. Billed monthly in US dollars, processed by Polar. Ask within 5 business days and we’ll refund your first payment."
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -611,6 +617,14 @@
         "demoData": {
           "question": "What do you do with my data?",
           "answer": "Clerk manages your account, and we only store its ID. Your questions are kept for 12 months, without knowing who asked them, to improve Askit, under our data processing policy (Colombian Law 1581 of 2012). You can ask us to delete your data at any time."
+        },
+        "pay": {
+          "question": "How do I pay?",
+          "answer": "By card, on the payment page of Polar, our payment processor. It’s {price} a month, taxes included, and Polar emails you the receipt."
+        },
+        "cancel": {
+          "question": "Can I cancel anytime?",
+          "answer": "Yes, from Billing in your dashboard. Your plan runs until the end of the month you paid for, and we keep your data 30 more days in case you come back. Ask within 5 business days and we’ll refund your first payment in full."
         }
       }
     },
@@ -634,7 +648,9 @@
       "dataPolicy": "Data processing",
       "refunds": "Refunds",
       "contact": "Contact:",
-      "copyright": "© {year} Askit · askit.site · Made in Bucaramanga, Colombia"
+      "copyright": "© {year} Askit · askit.site · Made in Bucaramanga, Colombia",
+      "agreement": "Processing agreement",
+      "sicLabel": "Colombia’s Superintendence of Industry and Commerce (SIC), opens sic.gov.co"
     }
   },
   "waitlist": {

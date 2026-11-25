@@ -2,12 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { buttonStyles } from "@/components/ui/Button";
 import { WaitlistForm } from "@/features/waitlist/components/WaitlistForm";
-import type { LandingMode } from "@/lib/env";
+import type { EntryMode } from "../landing.helpers";
 import { SECTION_IDS } from "../landing.constants";
 import { ctaHref } from "../landing.helpers";
 
 // The one lime card on the page: the waitlist before launch, the demo after.
-export function WaitlistSection({ mode }: { mode: LandingMode }) {
+export function WaitlistSection({ mode }: { mode: EntryMode }) {
   const t = useTranslations("landing.closing");
   const locale = useLocale();
 

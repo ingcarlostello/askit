@@ -5,19 +5,21 @@ import { buttonStyles } from "@/components/ui/Button";
 import type { LandingMode } from "@/lib/env";
 import { PRO_PLAN } from "@/lib/plan.constants";
 import { SECTION_IDS } from "../landing.constants";
-import { ctaHref } from "../landing.helpers";
+import { ctaHref, proHref } from "../landing.helpers";
 import { SectionHeading } from "./SectionHeading";
 
 export function Pricing({ mode }: { mode: LandingMode }) {
   const t = useTranslations("landing.pricing");
   const locale = useLocale();
   const format = useFormatter();
+  const isPro = mode === "pro";
   const includes = [
-    t("includes.documents", { mb: PRO_PLAN.storageMb, formats: PRO_PLAN.fileFormats }),
-    t("includes.questions", { count: format.number(PRO_PLAN.monthlyQuestions, { useGrouping: "always" }) }),
-    t("includes.widget"),
-    t("includes.uncovered"),
-    t("includes.languages"),
+    { label: t("includes.documents", { mb: PRO_PLAN.storageMb, formats: PRO_PLAN.fileFormats }) },
+    { label: t("includes.questions", { count: format.number(PRO_PLAN.monthlyQuestions, { useGrouping: "always" }) }) },
+    { label: t("includes.widget") },
+    // Once it can be bought, uncovered questions say they arrive with 8.5.
+    { label: t("includes.uncovered"), isSoon: isPro },
+    { label: t("includes.languages") },
   ];
 
   return (
@@ -41,20 +43,32 @@ export function Pricing({ mode }: { mode: LandingMode }) {
           </div>
           <PlanPrice perMonth={t("perMonth")} />
           <ul className="flex flex-col gap-3 text-body">
-            {includes.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
+            {includes.map(({ label, isSoon }) => (
+              <li key={label} className="flex items-start gap-2.5">
                 <span aria-hidden className="mt-px grid size-5.5 shrink-0 place-items-center rounded-full bg-lime-pale text-black">
                   <Check size={12} strokeWidth={3} />
                 </span>
-                {item}
+                <span className="min-w-0">
+                  {label}
+                  {isSoon && (
+                    <span className="ml-2 inline-flex h-5.5 items-center rounded-full bg-control px-2 align-[2px] text-caption">
+                      {t("soon")}
+                    </span>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
-          <a href={ctaHref(mode, locale)} className={buttonStyles({ ink: true, size: "lg" })}>
+          <a href={isPro ? proHref(locale) : ctaHref(mode, locale)} className={buttonStyles({ ink: true, size: "lg" })}>
             {t(`cta.${mode}`)}
             <ArrowUpRight size={16} aria-hidden />
           </a>
-          <p className="text-label text-fg-muted">{t("billing")}</p>
+          {isPro && (
+            <a href={ctaHref(mode, locale)} className="-mt-2 self-center text-body-sm underline underline-offset-2 hover:text-fg-muted">
+              {t("orDemo")}
+            </a>
+          )}
+          <p className="text-label text-fg-muted">{isPro ? t("billingPro") : t("billing")}</p>
         </div>
       </div>
     </section>
