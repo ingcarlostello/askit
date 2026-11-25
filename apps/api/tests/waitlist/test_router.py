@@ -5,7 +5,8 @@ from httpx import AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from askit_api.waitlist.constants import DATA_POLICY_VERSION, SIGNUPS_PER_IP
+from askit_api.core.legal import DATA_POLICY_VERSION
+from askit_api.waitlist.constants import SIGNUPS_PER_IP
 from tests.conftest import INTERNAL_SECRET
 
 HEADERS = {"X-Internal-Secret": INTERNAL_SECRET, "X-Client-IP": "203.0.113.7"}

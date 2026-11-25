@@ -7,6 +7,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from askit_api.assistant import models as assistant_models  # noqa: F401  (registers the tables)
+from askit_api.billing import models as billing_models  # noqa: F401  (registers the tables)
 from askit_api.businesses import models as business_models  # noqa: F401  (registers the tables)
 from askit_api.conversations import models as conversation_models  # noqa: F401  (registers the tables)
 from askit_api.core.config import MigrationSettings

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PlanGate } from "@/features/billing/components/PlanGate";
 import { WidgetLinkOverview } from "@/features/widget-link/components/WidgetLinkOverview";
 import { WidgetLinkSkeleton } from "@/features/widget-link/components/WidgetLinkSkeleton";
 import { WidgetLinkTitle } from "@/features/widget-link/components/WidgetLinkTitle";
@@ -29,7 +30,9 @@ export default async function WidgetLinkPage({ params }: Props) {
         </div>
       }
     >
-      <WidgetLinkOverview />
+      <PlanGate title={<WidgetLinkTitle />}>
+        <WidgetLinkOverview />
+      </PlanGate>
     </Suspense>
   );
 }

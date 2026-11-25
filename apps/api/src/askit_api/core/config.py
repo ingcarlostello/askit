@@ -1,9 +1,12 @@
-from typing import Annotated, Final
+from dataclasses import dataclass
+from typing import Annotated, Final, Self
+from uuid import UUID
 
 from fastapi import Request
-from pydantic import Field, SecretStr, StringConstraints, field_validator
-from pydantic_settings import BaseSettings, NoDecode
+from pydantic import Field, SecretStr, StringConstraints, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from askit_api.billing.signature import signing_keys
 from askit_api.llm.pricing import DeepSeekModel
 
 # Long enough that it can't be guessed; generate it with `openssl rand -hex 32`.
@@ -11,12 +14,27 @@ INTERNAL_SECRET_MIN_LENGTH: Final = 32
 
 # A Clerk user id, as in a session token's `sub`: "user_" and then letters,
 # digits or underscores. It catches an email or a name pasted by mistake.
-ClerkUserId = Annotated[str, StringConstraints(pattern=r"^user_\w+$")]
+CLERK_USER_ID_PATTERN: Final = r"^user_\w+$"
+ClerkUserId = Annotated[str, StringConstraints(pattern=CLERK_USER_ID_PATTERN)]
+
+
+@dataclass(frozen=True)
+class PolarSettings:
+    """Polar's four settings, once all of them are set (Settings.polar)."""
+
+    api_url: str
+    access_token: SecretStr
+    webhook_secret: SecretStr
+    product_id: UUID
 
 
 class Settings(BaseSettings):
     """Runtime configuration, validated at startup: the API refuses to start
     with a missing or malformed variable. Read env only through this class."""
+
+    # A refusal names the variable, never its value: the values hold secrets,
+    # and a check across variables would print all of them.
+    model_config = SettingsConfigDict(hide_input_in_errors=True)
 
     # Connection as the app role, which doesn't own the tables (rules, 16).
     database_url: str = Field(min_length=1)
@@ -68,6 +86,20 @@ class Settings(BaseSettings):
     # (plan, 7g). Until the Pro subscription (Phase 8), anyone else signed in
     # only has the demo.
     dashboard_owner_ids: Annotated[list[ClerkUserId], NoDecode] = Field(min_length=1)
+    # Polar, billing's source of truth (plan, 8.4): all four or none. Without
+    # them billing isn't configured here, and its webhook doesn't exist. The
+    # API's address, sandbox or production; an organization access token; the
+    # webhook endpoint's secret; and the Pro product.
+    polar_api_url: str | None = Field(default=None, pattern=r"^https://\S+$")
+    polar_access_token: SecretStr | None = None
+    polar_webhook_secret: SecretStr | None = None
+    polar_product_id: UUID | None = None
+    # Until Polar approves the account, only BILLING_TESTER_IDS can pay; true
+    # opens billing to everyone (plan, 8.4). It needs Polar's settings.
+    billing_enabled: bool = False
+    # Comma-separated Clerk user ids that can pay while billing is off. Never a
+    # comp account: comp has the dashboard without paying.
+    billing_tester_ids: Annotated[list[ClerkUserId], NoDecode] = Field(default_factory=list)
     # Development only: registers the evaluation endpoint, which compares
     # configurations (rules, 1). Never set in production, where the endpoint
     # then doesn't exist at all.
@@ -88,17 +120,71 @@ class Settings(BaseSettings):
     # release Sentry files the errors under. Unset locally.
     railway_git_commit_sha: str | None = None
 
-    @field_validator("sentry_dsn", "railway_git_commit_sha", mode="before")
+    @field_validator(
+        "sentry_dsn",
+        "railway_git_commit_sha",
+        "polar_api_url",
+        "polar_access_token",
+        "polar_webhook_secret",
+        "polar_product_id",
+        mode="before",
+    )
     @classmethod
     def empty_as_unset(cls, value: object) -> object:
         return value or None
 
-    @field_validator("allowed_origins", "dashboard_owner_ids", mode="before")
+    @field_validator("allowed_origins", "dashboard_owner_ids", "billing_tester_ids", mode="before")
     @classmethod
     def split_comma_separated(cls, value: object) -> object:
         if isinstance(value, str):
             return [item.strip() for item in value.split(",") if item.strip()]
         return value
+
+    @field_validator("polar_webhook_secret")
+    @classmethod
+    def is_polar_webhook_secret(cls, value: SecretStr | None) -> SecretStr | None:
+        # Refused at startup, not on Polar's first delivery.
+        if value is not None:
+            signing_keys(value.get_secret_value())
+        return value
+
+    @model_validator(mode="after")
+    def check_billing(self) -> Self:
+        polar_values = (
+            self.polar_api_url,
+            self.polar_access_token,
+            self.polar_webhook_secret,
+            self.polar_product_id,
+        )
+        if any(value is None for value in polar_values) and any(
+            value is not None for value in polar_values
+        ):
+            raise ValueError(
+                "POLAR_API_URL, POLAR_ACCESS_TOKEN, POLAR_WEBHOOK_SECRET and POLAR_PRODUCT_ID"
+                " go together: set all four or none"
+            )
+        if self.billing_enabled and self.polar is None:
+            raise ValueError("BILLING_ENABLED needs Polar's four settings")
+        if set(self.billing_tester_ids) & set(self.dashboard_owner_ids):
+            raise ValueError("BILLING_TESTER_IDS can't name a comp account of DASHBOARD_OWNER_IDS")
+        return self
+
+    @property
+    def polar(self) -> PolarSettings | None:
+        """Polar's settings, or None when billing isn't configured here."""
+        if (
+            self.polar_api_url is None
+            or self.polar_access_token is None
+            or self.polar_webhook_secret is None
+            or self.polar_product_id is None
+        ):
+            return None
+        return PolarSettings(
+            api_url=self.polar_api_url,
+            access_token=self.polar_access_token,
+            webhook_secret=self.polar_webhook_secret,
+            product_id=self.polar_product_id,
+        )
 
 
 def get_settings(request: Request) -> Settings:

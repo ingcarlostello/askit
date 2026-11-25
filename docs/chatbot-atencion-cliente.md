@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done) and v123 (8.3 in production, 2g approved, the 8.4 kick-off) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization) and v140 (8.4's gates closed) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v123
-> **Last updated:** 2026-11-23
+> **Version:** v140
+> **Last updated:** 2026-11-25
 
 ---
 
@@ -1334,14 +1334,18 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.4a** | API: migration 0012 and Askit's copy of Polar's subscriptions. `POST /billing/webhooks/polar` checks the signature by hand on the raw body, skips a repeated `webhook-id`, and keeps each subscription's newest state. An event for another product or without a Clerk id is only recorded. Out of the OpenAPI, capped at 1 MiB. Settings: `POLAR_*` (all or none), `BILLING_ENABLED`, `BILLING_TESTER_IDS`. At the cap (~600 lines); fallback: its `DEPLOYMENT.md` draft moves to 8.4c |
-| **8.4b** | API: access from the subscription. Without access, dashboard endpoints answer `SUBSCRIPTION_PENDING`, `SUBSCRIPTION_ENDED` or `DASHBOARD_NOT_AVAILABLE`; comp passes. `GET /billing/status` also stores the owner's email and language. The link and the widget answer only while the owner has access, and count by Polar's period. `DATA_POLICY_VERSION` moves to `core/legal.py`. Rules 8 (the subscription replaces the owner list, which stays as comp), 14 and 16; ADR 0010 |
-| **8.4c** | API: `billing/polar.py`, the only Polar client, pinned to API version 2026-10. `POST /billing/checkout` (with the internal secret and the buyer's IP) records the consent and returns a hosted checkout tied to the Clerk id; while billing is off, only for testers. `POST /billing/portal` opens Polar's portal. `POST /billing/checkout/confirm` copies the caller's paid checkout when the webhook is late. Return URLs must match `ALLOWED_ORIGINS` exactly |
-| **8.4d** | API: the deletion core in `businesses/service.py`, which owner-role scripts call. **Order (ADR 0010; 8.7 keeps it):** under the business's storage lock, the R2 prefix is emptied first, then the rows go in one commit; a rerun repeats both. The business's address is retired for 12 months (8.2's script and 8.3's card refuse it). With `--with-account`, each package deletes its rows and a tombstone is written; the webhook ignores events for an account with no `accounts` row or with a tombstone. Scripts: `export_business.py` (a ZIP) and `delete_business.py` (`--list-ended`, the 30-day tombstone purge). They print the manual steps left: Polar's customer, Clerk's user, and `DASHBOARD_OWNER_IDS` |
-| **8.4e** | Web: `/pro`, the page before Polar's checkout, and `/pro/setup`, which waits for the copy and confirms the checkout if the webhook is late; both protected like `/demo`. The dashboard routes by access: `none` to the demo, `pending` to setup. The checkout call goes through the demo's `apiPostAsVisitor` (session, secret and IP) |
-| **8.4f** | Web: Billing in each state, with "Manage billing" to Polar's portal; the limited dashboard, with every section locked except Billing; the payment-failed notice; the demo's "Create your assistant" CTAs and the sign-up's Pro intro |
-| **8.4g** | Legal: the Pro terms, both policies, refunds, and a new processing agreement page, Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
-| **8.4h** | Web: the buyable pricing, in a new `pro` mode of `LANDING_MODE`: the CTA to `/pro`, uncovered questions "coming soon" until 8.5, two FAQ items on paying and canceling, and footer links to the agreement and the SIC |
+| **8.4a** ✅ | API: migration 0012 and Askit's copy of Polar's subscriptions. `POST /billing/webhooks/polar` checks the signature by hand on the raw body, skips a repeated `webhook-id`, and keeps each subscription's newest state. An event for another product or without a Clerk id is only recorded. Out of the OpenAPI, capped at 1 MiB. Settings: `POLAR_*` (all or none), `BILLING_ENABLED`, `BILLING_TESTER_IDS`. At the cap (~600 lines); fallback: its `DEPLOYMENT.md` draft moves to 8.4c |
+| **8.4b** ✅ | API: access from the subscription. Without access, dashboard endpoints answer `SUBSCRIPTION_PENDING`, `SUBSCRIPTION_ENDED` or `DASHBOARD_NOT_AVAILABLE`; comp passes. `GET /billing/status` also stores the owner's email and language. The link and the widget answer only while the owner has access, and count by Polar's period. `DATA_POLICY_VERSION` moves to `core/legal.py`. Rules 8 (the subscription replaces the owner list, which stays as comp), 14 and 16; ADR 0010 |
+| **8.4c** ✅ | API: `billing/polar.py`, the only Polar client, pinned to API version 2026-10. `POST /billing/checkout` (with the internal secret and the buyer's IP) records the consent and returns a hosted checkout tied to the Clerk id; while billing is off, only for testers. `POST /billing/portal` opens Polar's portal. `POST /billing/checkout/confirm` copies the caller's paid checkout when the webhook is late. Return URLs must match `ALLOWED_ORIGINS` exactly. Also `DEPLOYMENT.md`'s Polar section and its variables, moved from 8.4a (v124) |
+| **8.4d1** ✅ | API: the deletion core in `businesses/service.py`, which owner-role scripts call. **Order (ADR 0010; 8.7 keeps it):** under the business's storage lock, the R2 prefix is emptied first, then the rows go in one commit; a rerun repeats both. The business's address is retired for 12 months (8.2's script and 8.3's card refuse it). With `--with-account`, each package deletes its rows and a tombstone is written; the webhook ignores events for an account with no `accounts` row or with a tombstone. Script: `delete_business.py` (`--list-ended` lists, `--apply` deletes and purges the 30-day tombstones). It prints the manual steps left: Polar's customer, Clerk's user, and `DASHBOARD_OWNER_IDS`. Split from 8.4d at the cap (v127) |
+| **8.4d2** ✅ | API: `export_business.py`, a ZIP of an account's data for a Ley 1581 request: the originals, the passages without vectors, the business's settings, its conversations as CSV (formula cells neutralized), and the account with its subscription and demo counts, each read through its own package. 8.7d moves its builder into the service |
+| **8.4e1** ✅ | Web: the billing feature's base (its service, helpers, types and the `pro` copy in both languages, `/pro`'s parts included) and `/pro/setup`, which waits for the copy and confirms the checkout if the webhook is late. `/pro` and its setup are protected like `/demo`. The dashboard routes by access: `none` to the demo, `pending` to setup. The checkout call goes through the demo's `apiPostAsVisitor` (session, secret and IP). Split from 8.4e at the cap (v129) |
+| **8.4e2** ✅ | Web: `/pro`, the page before Polar's checkout: the consent and its error, "Pro opens soon" while billing isn't open, Resubscribe while an ended plan's data is kept. Its price moves to a shared `PlanPrice`, which the landing's pricing uses too |
+| **8.4f1** ✅ | API + web: Billing in each state (active, ends on, payment failed, ended, included; loading, error, the portal couldn't open), with "Manage billing", "Keep my plan" and "Update payment" to Polar's portal and "Reactivate" to `/pro`; Billing opens in the navigation. The API's status also says until when a plan canceled for its period's end keeps its data. Split from 8.4f at the cap (v130) |
+| **8.4f2** ✅ | Web: the dashboard by plan: the payment-failed notice above each section; the limited dashboard, with every section and tool locked except Billing, each section showing a card that leads to Billing; the Pro badge beside the business. Each section's content goes through `PlanGate` |
+| **8.4f3** ✅ | Web: the ways in: the demo's dark card in place of the lock notice; the header's "Create your assistant" or "Your dashboard", and the limit card's; the sign-up's Pro intro when it comes from `/pro` |
+| **8.4g** ✅ | Legal: the Pro terms, both policies, refunds, and a new processing agreement page («Acuerdo de transmisión de datos personales», at `/data-processing-agreement`), Spanish first, approved before the code (the kick-off's check answers no). The privacy policy names the stored email's uses: Polar's checkout and the 80% / 100% warnings (8.6). The API's legal version moves first. About 700 lines of approved copy, accepted over the cap; fallback: 8.4g1 (terms and refunds) and 8.4g2 (policies and agreement) |
+| **8.4h** ✅ | Web: the buyable pricing, in a new `pro` mode of `LANDING_MODE`: the CTA to `/pro`, uncovered questions "coming soon" until 8.5, two FAQ items on paying and canceling, and footer links to the agreement and the SIC |
 
 - **Decided (2026-11-13):**
   - **Comp:** `DASHBOARD_OWNER_IDS` stays as the comp list: the dashboard without Polar, with the calendar-month limit.
@@ -1364,7 +1368,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **"Your dashboard"** takes each account to its state: the dashboard, "Setting up your assistant" or Billing.
 - **Data (0012):** five tables with no `business_id` and no RLS, each reached only through its own package (rules 16):
   - `accounts`: the email; the language, set once; the consent's version and time.
-  - `subscriptions`: Polar's ids, the status, the period, the cancel and past-due dates, `modified_at`. No email, name or address. The period is nullable if a status can leave it out, checked on the payloads in 8.4a.
+  - `subscriptions`: Polar's ids, the status, the period, the cancel and past-due dates, `modified_at`. No email, name or address. The period is never empty: Polar's 2026-10 payloads always carry it, a revoked subscription included (checked in 8.4a).
   - `processed_webhook_events`: one row per `webhook-id`.
   - `deleted_accounts`: the tombstone.
   - `retired_public_slugs`.
@@ -1382,21 +1386,21 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **Vercel:** `LANDING_MODE` stays `live`.
   - **The migration:** 0012. No script at the merge.
   - **Polar, production:**
-    - the Pro product: USD 19.99 a month, no trial, taxes included, its text in EN and ES;
-    - the portal, with pausing and plan changes off;
-    - the Spanish checkout requested;
-    - the webhook `https://api.askit.site/billing/webhooks/polar`, on API version 2026-10, with the `subscription.*` events;
-    - single-use 100%-forever discount codes.
-  - **Clerk, both instances:** the email claim, and Clerk's own self-deletion turned off.
-  - **Legal dates:** the API's versions, then the web's dates, on the merge day.
+    - the Pro product: USD 19.99 a month, no trial, taxes included, its text in EN and ES (done, v139);
+    - the portal, with pausing and plan changes off (done, v139);
+    - Localized Checkout on, Polar's beta for a checkout in Spanish (done in both organizations, v139);
+    - the webhook `https://api.askit.site/billing/webhooks/polar`, on API version 2026-10, with the `subscription.*` events (done, v140);
+    - single-use 100%-forever discount codes (one for the purchase test, v139).
+  - **Clerk, both instances:** the email claim, and Clerk's own self-deletion turned off (done before the merge, v138).
+  - **Legal dates:** the API's versions, then the web's dates, on the merge day (set to 2026-11-25, v140).
   - **Gates before the merge:**
-    - the Spanish texts approved;
-    - the Polar and Clerk settings in place;
-    - the sandbox run end to end, by Claude in Carlos's Chrome:
+    - the Spanish texts approved (done, v133), and the operator's address in them (done, v137);
+    - the Polar and Clerk settings in place (Clerk's done, v138; Polar's, v139 and v140; Polar's review runs on its own and doesn't hold the merge, since billing stays off);
+    - the sandbox run end to end, by Claude in Carlos's Chrome (done, v135):
       - cards 4242, 3D Secure 3184, and the Colombian 0003;
-      - a daily product with card 0341, into past due;
+      - a daily product with card 0341, into past due and back;
       - cancel, keep and revoke;
-      - both scripts on Neon dev, with a forced R2 failure and a rerun.
+    - 0012 and both scripts on Neon dev, with a forced R2 failure and a rerun (done, v136).
   - Claude says 8.4 is ready to merge into `main` and deploy.
   - **After the deploy, read-only:**
     - `/openapi.json` lists `/billing/status`;
@@ -1420,11 +1424,12 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - the purchase test passed;
     - `fix/conversations-paging` is out.
 
-    Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The plan records the date.
+    Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The help assistant's FAQ (`docs/help-assistant/`, ES and EN) is rewritten for an open Pro (the final price with taxes, the 5-business-day refund), approved by Carlos and uploaded again. The plan records the date.
 - **Relies on / builds for later:**
   - **8.2:** the monthly counter (8.4 adds Polar's period), `CHAT_NOT_AVAILABLE` and `set_public_link.py`.
   - **8.3:** the Public link card, which gains the retired-address check.
   - **8.5** takes the "coming soon" off.
+  - **8.5 and 8.6:** their sections wrap their content in `PlanGate` (8.4f2), so the limited dashboard locks them too.
   - **8.6** uses `accounts.email`, `accounts.locale` and `AccountAccess.period`. The period is never null: the calendar month for comp, Polar's period otherwise.
   - **8.7** uses the deletion core, the tombstone, the webhook guard, retired addresses, `customers:write`, Clerk's self-deletion off, and the limited state.
   - **Until 8.7,** Ley 1581 requests are served with the two scripts.
@@ -4086,6 +4091,331 @@ Prices are set after validating the scope with potential clients (they depend on
     - **Found:** Polar's seller application is still unchecked (Phase 3). Its review takes up to 14 days, and it gates opening billing.
 
   Next: 8.4a (migration 0012 and the webhook), once Polar's sandbox exists, on the branch `feat/8.4-billing`. Follow-ups: 8.3's pending checks; copy v100–v123 to the Spanish plan.
+
+- **2026-11-24 (v124)** — 8.4a done: migration 0012 and the copy of Polar's subscriptions.
+  - **Polar's sandbox,** set up with Carlos: organization `askit`; "Pro" at USD 19.99 a month, no trial, its text in EN and ES; a private "Pro daily (sandbox test)"; taxes included as the organization's default (the product page has no such setting: 8.4c checks it on a checkout); the portal's plan changes off (pausing was off); one subscription per customer. The token has the plan's five scopes and expires in 90 days. The CLI is signed in. **Found:** Carlos's Polar login also reaches another project's sandbox organization, so every call filters by `askit`.
+  - **Migration 0012:** the five tables, with no `business_id` and no RLS. `askit_app` reads the five, writes `accounts`, `subscriptions` and `processed_webhook_events`, and deletes from none (a test checks the grants). Only the two tables 8.4a uses have models; `accounts` gets its model in 8.4b, the last two in 8.4d.
+  - **`POST /billing/webhooks/polar`:**
+    - checks size (1 MiB, 413), then the signature, before parsing anything;
+    - answers 403 without a valid signature or more than 5 minutes off, and 202 to every verified delivery: repeated, ignored and stale ones included;
+    - a signed body that breaks Polar's contract fails as an unexpected error (500, Sentry) and isn't recorded, so Polar's retry lands once the API is fixed;
+    - out of the OpenAPI, and 404 without the four `POLAR_*` settings.
+  - **The copy:** Polar's ids, the Clerk id (`customer.external_id`), the status, the period, the cancel dates, `past_due_at` and `modified_at`, which is Polar's creation time until the first change. The newest state wins in SQL (`modified_at`), so a late delivery never takes a subscription back.
+  - **Settings:** the four `POLAR_*` go together; `BILLING_ENABLED` needs them; `BILLING_TESTER_IDS` refuses a comp account. A refused setting no longer prints its value: a check across variables would have printed all of them, secrets included.
+  - **Checked against Polar's real deliveries** (API 2026-10), with a test API on port 8001 against the Docker database (Neon dev not touched, so 0012 can still change before 8.4d): Carlos paid a sandbox checkout with card 4242; then cancel, keep and revoke each updated the copy. Revoking leaves the status `canceled`, keeps the period, and sets `ended_at`. `modified_at` is empty until a subscription first changes. `past_due_at` is checked in the sandbox run before the merge (daily product, card 0341).
+  - **Deviation:** `polar webhook listen` signs with Polar's first scheme (the secret's own UTF-8 bytes as the key), not Standard Webhooks, and sends no `webhook-api-version` header; its first deliveries got 403. The check now tries both keys, as Polar's SDKs do. Both come from the secret, so this is no weaker.
+  - **Size:** about 660 lines outside tests, over the cap. As the plan allowed, `DEPLOYMENT.md`'s Polar section moves to 8.4c.
+  - **Tests:** 61 new (signature against the Standard Webhooks example, the webhook, the grants, the settings).
+  - **Checks:** API: ruff, format, mypy, and pytest (817 tests, the database ones against the `test-db` container, none skipped); 0012 downgrades and upgrades again; the OpenAPI exported from `.env.example` leaves `schema.d.ts` unchanged. The web didn't change.
+  - **Follow-up, seen, not 8.4's:** `migrations/env.py` doesn't register the `channels` and `widget` models, so `alembic check` lists their tables.
+
+  Next: 8.4b (access from the subscription), after the email claim in Clerk's development instance.
+
+- **2026-11-24 (v125)** — 8.4b done: access from the subscription.
+  - **Clerk, development instance:** the session token carries `email` (`{{user.primary_email_address}}`), set with Clerk's MCP at Carlos's request. Checked in a real token of Carlos's session: the claim is there and matches the account's primary email (not printed). Production gets it at the merge, as planned.
+  - **The access helper** (`billing.helpers.account_access`, pure, ADR 0010):
+    - **open:** comp; an active subscription, also one canceled for its period's end until that end; a failed renewal during 7 days from Polar's `past_due_at`;
+    - **limited:** past the grace; unpaid or paused; an ended plan for 30 days from its end (a cancellation whose period passed counts as ended there, before its webhook);
+    - **pending:** a checkout started in the last hour with no subscription from it yet (8.4c records it with the consent), or Polar's `incomplete`;
+    - **none:** never paid, `incomplete_expired`, or an ended plan past its 30 days.
+  - **Decided here (proposed in the kick-off):** the pending window is **one hour**, though Polar's checkouts last 24: the webhook arrives seconds after paying, and an abandoned checkout shouldn't keep "Setting up your assistant" for a day. A later payment is still confirmed by 8.4c's call. **The period** rolls to the next one of the same length when Polar's has passed and its renewal hasn't arrived, so a link doesn't stop at a renewal for a late webhook.
+  - **The dashboard** (`get_dashboard_owner`) asks the helper: 403 `SUBSCRIPTION_PENDING`, `SUBSCRIPTION_ENDED` or `DASHBOARD_NOT_AVAILABLE`, before any business exists. Comp accounts never query billing's tables.
+  - **`GET /billing/status?locale=`:** any signed-in account; access, comp, the subscription's status and dates, the grace's end and until when the data is kept. Once the account is open it keeps the email (updated if it changes) and the language (set once). An abandoned or pending checkout keeps neither.
+  - **The link and the widget** answer while the owner's access is open, and count by its period (Polar's, or the calendar month for comp).
+  - **`DATA_POLICY_VERSION`** moved to `core/legal.py`; the web's comment and README name it.
+  - **Docs:** ADR 0010 (Polar as source of truth, the copy, the access states, the deletion order); rules 8, 14 and 16.
+  - **Not 8.4b's, left as it is:** the web still knows only `DASHBOARD_NOT_AVAILABLE`. The two new codes reach only accounts with a subscription, which only testers can have, until 8.4e and 8.4f handle them.
+  - **Tests:** 39 new: the helper at every edge (the period's, the grace's and the retention's last instant, a renewal not yet arrived, the pending hour), the status and what it keeps, the dashboard's gate, the link of a subscriber and of one who lost access, the email claim.
+  - **Checks:** API: ruff, format, mypy, pytest (856 tests, the database ones against the `test-db` container). Web: lint, type check, i18n (1223 keys), Vitest (694 tests) and the build, which passed on its second run: Next.js now stops the first run of `build` and `dev` with a notice that 16.4.4 has a known vulnerability. `schema.d.ts` regenerated as CI does.
+  - **Follow-up:** Next.js's security notice: upgrading Next.js is its own change, outside 8.4.
+
+  Next: 8.4c (Polar's client, checkout, portal and confirm).
+
+- **2026-11-24 (v126)** — 8.4c done: checkout, confirm and portal.
+  - **`billing/polar.py`,** the only Polar client: `httpx`, `Polar-Version: 2026-10`, 10 s timeout. A refusal, an unexpected body or Polar unreachable is a `PaymentsError` (500, Sentry), logged with its path and status only.
+  - **`POST /billing/checkout`** (internal secret, session and the buyer's IP): only testers while `BILLING_ENABLED` is off (403 `BILLING_NOT_OPEN`); both return URLs on an allowed origin exactly (422 `INVALID_RETURN_URL`); refused for an account with access or a live subscription (409 `SUBSCRIPTION_ACTIVE`), allowed after an ended plan. Polar first, then the consent (`DATA_POLICY_VERSION` and time), so Polar down records nothing. The IP goes to Polar, never stored.
+  - **`POST /billing/checkout/confirm`:** a checkout of another account is 404 `CHECKOUT_NOT_FOUND`; paid, it copies the subscription through the webhook's save; answers `paid`, `processing` or `not_paid` with the access.
+  - **`POST /billing/portal`:** Polar's customer session by the Clerk id, back to the given Billing URL; 404 `SUBSCRIPTION_NOT_FOUND` without a subscription (comp included).
+  - **`GET /billing/status`** adds `can_subscribe` (for "Pro opens soon").
+  - **Checked against the sandbox, with Askit's client:**
+    - **Found:** a paid checkout doesn't name its subscription (`subscription_id` empty); the subscription names its checkout. Confirm looks it up by the Clerk id and `checkout_id`.
+    - a checkout: USD 19.99 with `tax_behavior: inclusive`, tax 0; Polar keeps the IP. **Found:** the checkout opens in English though Askit sends `es`: Polar's checkout has no Spanish yet (already in the release list as "the Spanish checkout requested");
+    - Carlos paid it (4242) with no webhook running; confirm copied it into the Docker database: `paid`, `open`, `active`;
+    - canceled through Polar, the portal showed "Canceling" with "Keep subscription"; Carlos clicked it and Polar shows it active again, not canceling. The plan's check that the portal undoes a cancellation passes.
+    - **Found for 8.4e:** Polar adds `customer_session_token` to the success URL: `/pro/setup` drops it from the address and never keeps or shows it.
+  - **`DEPLOYMENT.md`:** the Polar section (organizations, products, tax, portal, token, webhook endpoint, local CLI and test cards, who can buy), its six variables, Clerk's email claim and self-deletion; moved here from 8.4a.
+  - **Tests:** 28 new (the client against a mocked transport, checkout, confirm, portal, `can_subscribe`).
+  - **Checks:** API: ruff, format, mypy, pytest (884 tests, the database ones against `test-db`). Web: lint, type check, i18n (1223 keys), Vitest (694), and the build on its second run (Next.js's notice). `schema.d.ts` regenerated.
+
+  Next: 8.4d (the deletion core and its scripts).
+
+- **2026-11-24 (v127)** — 8.4d split at the cap; 8.4d1 done: the deletion core.
+  - **Split:** with the export, 8.4d came to about 650 lines outside tests. **8.4d1** (deletion, about 390) now; **8.4d2** (`export_business.py`) next. Carlos is asked to approve it at the hand-over.
+  - **The deletion core** (`businesses.service.delete_owner_data`): under the business's storage lock, `FileStorage.delete_prefix` empties `businesses/<id>/` in R2 first; then, in one commit, the business (every table with its `business_id` follows by cascade), its address retired, and with the account, its billing rows (`accounts`, `subscriptions`), its demo counts and its tombstone, each deleted by its own package. A failure leaves every row; a rerun finds fewer objects or none and finishes. It refuses a demo business.
+  - **`R2Storage.delete_prefix`:** lists and deletes by pages of 1,000, raises if R2 keeps any, and refuses a prefix without its slash, which would reach a longer id's objects.
+  - **Retired addresses:** owned by the businesses package. 8.3's card answers `LINK_ADDRESS_TAKEN` (no new code for the web), 8.2's script refuses with "retired"; free again after 365 days.
+  - **The webhook guard:** a subscription is kept only for an account with an `accounts` row (a checkout through Askit) and no tombstone; otherwise the delivery is only recorded (`unknown_account`).
+  - **`delete_business.py`:** `--owner-user-id` (with `--with-account`, it prints Polar's customer, Clerk's user and `DASHBOARD_OWNER_IDS` as manual steps); `--list-ended` lists the businesses whose plan ended over 30 days ago (never comp, never one that never paid, never a demo), and `--apply` deletes them, never their accounts, and purges the tombstones older than 30 days. **Deviation:** the plan's `--list-ended` deletes; here it only lists until `--apply`, so the weekly run is never a surprise.
+  - **Checked for real:** `delete_prefix` on the development bucket, on a throwaway prefix (3 deleted, 0 on the rerun, a neighbour kept); the script on the Docker database and the development bucket: 2 originals, the address retired, the account's rows gone, the tombstone, the manual steps; the rerun and `--list-ended` clean. The plan's own pre-merge run on Neon dev, with a forced R2 failure, stays in the release list.
+  - **Docs:** `DEPLOYMENT.md`'s "Deleting a business's data (8.4)"; rules 16 (which package owns each 0012 table; deletion only through the core).
+  - **Tests:** 10 new (the core's order, failure and rerun, with and without the account, the demo refusal, the ended list, retired addresses at 364 and 366 days in both places, the webhook guard).
+  - **Checks:** API: ruff, format, mypy, pytest (894 tests, the database ones against `test-db`). The web didn't change.
+
+  Next: 8.4d2 (`export_business.py`), once Carlos approves the split.
+
+- **2026-11-24 (v128)** — 8.4d2 done: the export.
+  - **Approved by Carlos:** the split of 8.4d into 8.4d1 and 8.4d2, and `--list-ended` listing until `--apply` (v127).
+  - **The builder** (`businesses/export.py`, `export_owner_data`): one ZIP with a bilingual `README.txt`, the account (email, language, consent), its subscriptions and demo counts, the business, its assistant and channel settings, the widget's logo, its documents with their originals from R2, the passages without vectors, and the customers' conversations; each read through its own package's new reads. No vectors and no usage metrics. **Deviation:** the plan put the builder in the script; it lives in the businesses package so it's tested, and the script only calls it. 8.7d still moves it into Account's service.
+  - **CSV:** UTF-8 with its mark, so a spreadsheet reads the accents; a text cell starting with `=`, `+`, `-`, `@`, a tab or a return gets a `'` first. Numbers, dates and JSON aren't touched.
+  - **`export_business.py`:** writes `apps/api/exports/askit-<user>-<time>.zip`, a folder git now ignores, and prints only the name and size.
+  - **Checked for real:** a throwaway business on the Docker database with one document whose original was in the development bucket: the ZIP had its 11 files and the original's bytes; then `delete_business.py --with-account` removed it, R2 included, and the ZIP was deleted. Its output now says "no link address" for a business without one, instead of "/c/(no address) retired".
+  - **Docs:** `DEPLOYMENT.md`'s deletion section gains the export.
+  - **Tests:** 13 new (formula cells, dates, numbers and JSON; the full ZIP; an account without a business).
+  - **Checks:** API: ruff, format, mypy, pytest (907 tests, the database ones against `test-db`). The web didn't change.
+
+  Next: 8.4e (`/pro` and `/pro/setup`).
+
+- **2026-11-24 (v129)** — 8.4e split at the cap; 8.4e1 and 8.4e2 done: `/pro` and `/pro/setup`.
+  - **Split:** the code came to about 865 lines outside tests, about 110 of them the `pro` copy in both languages. It goes in two commits of whole files: **8.4e1** (about 460: the feature's base, `/pro/setup` and the dashboard's route) and **8.4e2** (about 410: `/pro` and `PlanPrice`). 8.4e1 carries the shared files whole, `/pro`'s helpers and copy included, so neither commit needs part of a file. Carlos is asked to approve it at the hand-over.
+  - **`/pro`** (design 2g) lives in the `(demo)` route group, so the demo's sign-up redirect and session check cover it:
+    - the plan's card comes first on a phone and sits beside the lists from `lg`;
+    - "Continue to payment" with the box unticked gives the box its 2 px red ring and message, and focus goes back to it; ticked, a server action opens Polar's checkout through `apiPostAsVisitor`;
+    - an account with the dashboard goes there; "Pro opens soon" while billing isn't open for it; Resubscribe, with the date its data is kept until, after an ended plan. A status the API couldn't read still offers Pro, and the checkout call says what's wrong.
+  - **`/pro/setup`:** Polar's success URL brings the checkout's id. The page first drops Polar's `customer_session_token` with a server redirect, then asks the API's confirm every 3 s:
+    - the dashboard (`/documents`) once open;
+    - "taking longer than usual" after 20 s, with "Check again" and the help address; polling stops at 10 minutes;
+    - "the payment wasn't completed" for a checkout that ended unpaid.
+    - Without a checkout id (the dashboard's route), the account's access decides.
+  - **The dashboard:** `SUBSCRIPTION_PENDING` now sends to setup; `DASHBOARD_NOT_AVAILABLE` still to the demo. `SUBSCRIPTION_ENDED` is 8.4f's limited dashboard.
+  - **`PlanPrice`:** the landing's price moved to `components/`, shared with `/pro`, where it is read as one label ("19.99 US dollars a month").
+  - **Found and fixed in the check:**
+    - starting a checkout keeps the account `pending` for an hour (8.4b), and `/pro` sent `pending` to setup: a buyer back from Polar's back button, or from "Try again", was stuck on the waiting page for that hour. `/pro` now offers Pro again, as the API already allowed (8.4c); the test came first;
+    - both pages read the API before anything renders, so, like the demo's chat, they set `instant = false` (ADR 0005), as Next.js's development check asked.
+  - **Checked in Chrome,** with a test API on the Docker database (Neon dev not touched) and Carlos's development account out of the comp list:
+    - the unticked box, and Polar's checkout as sent: Pro, USD 19.99, no trial, back to `/es/pro/setup?checkout_id=…`;
+    - Carlos paid (4242): back on setup, the token gone (a 307), two confirms, then `/documents` with the plan. Confirm copied the subscription with no webhook running (`active`, 24-11 to 24-12);
+    - setup's waiting, slow and unpaid states, and "Try again" back to `/pro`;
+    - "Pro opens soon" with billing off, "We couldn't open the payment" with the API down, English, and 390 and 834 px.
+    - **Not checked live:** Resubscribe, which needs an ended plan (its helper is tested). The sandbox run before the merge has one after its revoke.
+  - **Deviations:**
+    - until 8.4f and 8.4g, two links lead nowhere: Billing (Resubscribe's breadcrumb) and the processing agreement (the consent);
+    - Polar's checkout still opens in English (v126).
+  - **For 8.4f:**
+    - the account's email and language are kept by the first status read with access open (8.4b). After paying, setup goes straight to the dashboard, which doesn't read it yet: 8.4f's payment-failed notice reads the status on every dashboard page, and keeps them;
+    - Polar's sandbox keeps Carlos's development account subscribed, for Billing and the portal.
+  - **Tests:** 12 new (`proPage` with the pending case, `checkoutUrls`, `checkoutError`, `setupOutcome`, the dashboard's pending route).
+  - **Checks:** Web: lint, type check, i18n (1266 keys), Vitest (706 tests) and the build. The API didn't change.
+
+  Next: 8.4f (Billing, the limited dashboard, the payment-failed notice, the demo's CTAs and the sign-up's Pro intro).
+
+- **2026-11-24 (v130)** — 8.4f split at the cap; 8.4f1 done: Billing.
+  - **Approved by Carlos:**
+    - the split of 8.4e into 8.4e1 and 8.4e2 (v129);
+    - the split of 8.4f, about 1,000 lines, in three: **8.4f1** Billing, **8.4f2** the dashboard by plan, **8.4f3** the ways in;
+    - the API change below;
+    - the text for a failed renewal past its grace, which 2g didn't draw.
+  - **API:** `account_access` also says until when the data is kept while a plan is canceled for its period's end (its end plus 30 days), so Billing's "Ends on" shows the date the rule computes (rules 14). Nothing that decides access reads it for an open plan. ADR 0010 says so.
+  - **Billing** (`/billing`, design 2g), open from the rail and the side menu. The plan card shows its state (no dot; amber when ending; red when the payment failed), the price with taxes, a message, its dated rows and its actions:
+    - **active:** the next charge and the questions, "Manage billing";
+    - **ends on:** works until and the data kept until, "Keep my plan" and "Manage billing";
+    - **payment failed, in its grace:** the failed charge and until when the link and the widget answer, "Update payment";
+    - **past its grace, or unpaid:** the approved text ("...stopped on..."), without the date when Polar's status is unpaid;
+    - **ended:** ended on and the data kept until, "Reactivate" to `/pro`;
+    - **included** (comp): no charge, the calendar month, no portal.
+
+    Beside it, receipts and refunds; once ended, "Your data", until when a copy can be asked for; nothing for comp. The portal opens in the same tab through a server action and comes back to Billing; a failure shows its red dot under the buttons.
+  - **`StatusBadge`** takes no status, for a label without a dot (Billing's "Active", "Ended", "Included").
+  - **Checked in Chrome,** with a test API on the Docker database and Carlos's development account, its sandbox subscription copied again through confirm (pytest had emptied the database):
+    - active, then "Manage billing" opened Polar's sandbox portal;
+    - ends on, payment failed in and past its grace, unpaid, and ended, each by writing the copy in the Docker database;
+    - "Reactivate" to `/pro`'s reactivation, whose breadcrumb now leads back to Billing (v129's dead link);
+    - included, with the account on the comp list;
+    - the portal couldn't open, and the page couldn't load, with the API stopped;
+    - English, 390 and 834 px, dark mode, and Billing in the side menu.
+    - **Not checked live:** the loading skeleton, the same `Suspense` fallback as the other sections. Next.js's navigation inspector doesn't work on a blocking route like the dashboard.
+  - **Deviations:**
+    - the page title is the dashboard's, as on Documents, without 2g's breadcrumb with the business's name;
+    - "couldn't load" is the dashboard's shared `LoadError` (a red left border and "Try again"), not 2g's red dot with a dark button;
+    - the ending pill's short date is Intl's ("Termina el 24 dic", "Ends Dec 24");
+    - "Opening the portal…" is new: 2g drew no state while the portal opens.
+  - **Seen, for 8.4f2:** a limited plan gets no business from the API (403 `SUBSCRIPTION_ENDED`), so the chip disappears and the other sections fail to load until the limited dashboard.
+  - **Tests:** API 1 new; web 8 new (`billingPlan` in each state, `portalReturnUrl`), and the dashboard's paths with Billing.
+  - **Checks:** API: ruff, format, mypy, pytest (908 tests, the database ones against `test-db`); the OpenAPI didn't change (`schema.d.ts` compared as CI does). Web: lint, type check, i18n (1308 keys), Vitest (714 tests) and the build.
+  - **Size:** about 556 lines outside tests, 112 of them copy.
+
+  Next: 8.4f2 (the dashboard by plan).
+
+- **2026-11-24 (v131)** — 8.4f2 done: the dashboard by plan.
+  - **Approved by Carlos:** the limited dashboard without the business chip (the API gives an ended plan no business, ADR 0010), and the locked card's text when a failed payment limits the dashboard, which 2g didn't draw.
+  - **`PlanGate`** wraps the content of every section but Billing, inside its `Suspense`, so the skeleton still shows at once:
+    - once only Billing is open, the section's title and the locked card, without asking the API for the section's data;
+    - during a failed renewal's grace, the notice above the page.
+
+    The layout reads the plan alongside the access, once per request. The sections of 8.5 and 8.6 wrap theirs too.
+  - **The notice** (in the grace): until when the link and the widget answer, and "Go to Billing".
+  - **The locked card:** "Your Pro plan ended", with until when the data is kept; or, for a renewal not charged past its grace (or unpaid), the approved text.
+  - **The navigation:** `SUBSCRIPTION_ENDED` limits the dashboard. The tabs, the bottom bar, the rail and the side menu lock every built page but Billing (and Account, from 8.7); pages still to come keep "Coming soon". A locked page still opens, to say why. `SideMenu` now shows a hint on a link too ("Locked").
+  - **The Pro badge** beside the business while the plan is open, comp included.
+  - **Checked in Chrome,** with a test API on the Docker database:
+    - in the grace, the notice on Documents, Conversations and Test my bot, and none on Billing;
+    - ended and unpaid: the locked cards and the locks, no badge, no chip, and Billing open inside the limited dashboard;
+    - active: the badge, no notice;
+    - English, 390 and 834 px, dark mode, and the side menu.
+  - **Deviations:**
+    - the notice sits above the page's title, not below it: each page draws its own title;
+    - the badge shows from tablet up. On a phone the header has no room left for the business's name; 2g puts it on a name line our pages don't have;
+    - pages still to come keep "Coming soon" in the limited dashboard instead of a lock;
+    - no business chip in the limited dashboard (approved).
+  - **Found, not 8.4's:** 8.3's `widgetLink.widget.help` writes `</body>`, which next-intl reads as an unmatched closing tag, so Widget & link shows the message's key in both languages. A `fix(widget)` follows apart: the text escaped, and a test that parses every message.
+  - **Tests:** 6 new (`sectionPlan`, `isLockedLink`, the limited access).
+  - **Checks:** Web: lint, type check, i18n (1318 keys), Vitest (720 tests) and the build. The API didn't change.
+  - **Size:** about 280 lines outside tests.
+
+  Next: 8.4f3 (the ways in).
+
+- **2026-11-24 (v132)** — 8.4f3 done: the ways in. 8.4f is complete.
+  - **Before it, a `fix(widget)`** for v131's finding, in its own commit:
+    - `widgetLink.widget.help` writes `'</body>'`, escaped, so development shows the text instead of the key. Production showed it right: there a message without values isn't compiled.
+    - A new test compiles every message in both languages, except `auth.clerk`, which Clerk formats itself. A broken message now fails CI.
+  - **The demo's card** (2g), above the businesses for every account without a dashboard (access `none`): "Create your business's assistant", "Create your assistant" to `/pro`, and the price. It replaces the lock notice and its `?from=dashboard`: the dashboard now sends an account without one to `/demo`.
+  - **The demo's header:**
+    - "Create your assistant" for an account without a dashboard, from tablet up (on a phone the card carries it);
+    - "Your dashboard" for one with, to its state: the dashboard, "Setting up your assistant", or Billing when limited; only its icon on a phone;
+    - it streams in its own `Suspense`, so the header doesn't wait for the plan.
+  - **The day's limit card:** "Create your assistant" to `/pro`, or "Go to your dashboard", instead of "Back to Askit".
+  - **The sign-up for Pro** (Clerk's `redirect_url` is `/pro`, which src/proxy.ts sets for a signed-out visitor of `/pro`): Pro's intro with the price, and under Clerk's card "Rather try it first? Chat with La Terraza for free". It declares `instant = false`, since the intro depends on the address.
+  - **Checked in Chrome,** with a test API on the Docker database, where a demo business and the day's questions used up were written:
+    - without a dashboard: the card, the header's button and the limit card's;
+    - "Your dashboard" to Documents with an open plan and to Billing with an ended one, and the limit card's "Go to your dashboard";
+    - 390 px (no header button; the icon with a dashboard), 834 px, and English;
+    - the sign-up's intros through their server HTML, signed out: Pro's in both languages, and the demo's for any other `redirect_url`.
+    - **Not checked live:** "Your dashboard" to setup for a payment on its way (its helper is tested), and the Pro sign-up's look: Clerk sends a signed-in browser on.
+  - **Found and fixed in the check:** a `hidden` beside a button's own `inline-flex` didn't hide it on a phone (`cx` doesn't resolve Tailwind conflicts), so the header's buttons hide through a wrapper.
+  - **Tests:** the fix: 2 (every message, en and es). 8.4f3: 11 new (`dashboardEntry`, `isProSignUp`); `demoPageSearchSchema`'s 4 go with it.
+  - **Checks:** Web: lint, type check, i18n (1325 keys), Vitest (729 tests) and the build. The API didn't change.
+  - **Size:** about 285 lines outside tests.
+
+  Next: 8.4g (the legal texts, Spanish first, approved before the code).
+
+- **2026-11-24 (v133)** — 8.4g done: the Pro plan's legal texts.
+  - **Approved by Carlos** on 2026-11-24, Spanish first; Claude translated them. Also approved:
+    - the agreement's name, «Acuerdo de transmisión de datos personales», the term of Colombian law (Decree 1074 of 2015, art. 2.2.2.25.5.2), in place of 2g's «Acuerdo de procesamiento de datos». In English it stays "Data processing agreement", and `/pro`'s box now names it;
+    - refunding the first payment ends the plan that day, as a cancellation would;
+    - the operator's NIT and phone.
+  - **The terms:**
+    - the operator by NIT and phone;
+    - the stage (Pro is bought at `/pro` once it opens), accounts (one business per account), and the plan: the final price with taxes, its limits, Polar Software, Inc. as merchant of record, its checkout and receipts possibly in English;
+    - two new sections: a failed payment or the end of the plan (7 days of grace, the data kept 30 days and deleted within the following 7, the link's address reserved 12 months), and the customers' data, where the business is the controller and Askit the processor under the agreement;
+    - answers, acceptable use (the widget on others' websites), personal data and suspension.
+  - **The refund policy:** the first payment refunded in full within 5 business days, the cancellation from Billing in Polar's portal, and how to ask.
+  - **The privacy policy and the data policy:**
+    - what the Pro plan and the business store, with Polar and Cloudflare among the providers;
+    - who is responsible for each chat;
+    - the authorization at `/pro`;
+    - the new retention periods, the copy of the business's data, the security of the original files;
+    - the "before Pro" promises replaced by an ordinary changes section.
+  - **The agreement** (new page): parties, data and activities, purpose, the duties of each side, subprocessors and international transfer, retention, security, duration, governing law.
+  - **Code:**
+    - `LEGAL_PATHS.agreement` (the sitemap lists it), its page, its `LEGAL_SECTIONS`, the `agreement` link tag;
+    - `OPERATOR` (NIT and phone) passed to every legal text;
+    - `/pro`'s box links to the agreement, so v129's dead link now leads somewhere;
+    - all five documents dated 2026-11-24, and `DATA_POLICY_VERSION` with them, the API first. They move to the merge day at the release, as planned.
+  - **Pending, for the merge:** the operator's address. Decree 1377 of 2013 (art. 13) asks the data policy for it; until Carlos gives it, the texts name the domicile, Bucaramanga, as before.
+  - **Checked:** every new message compiles in both languages (8.4f3's test); the built pages render the agreement, with its 11 sections, and the terms' new sections in Spanish and English; the sitemap lists the agreement.
+  - **Size:** per language, 34 texts changed and 30 added (about 41,000 characters of approved copy); about 70 lines of code.
+  - **Checks:** API: ruff, format, mypy, pytest (908 tests, against `test-db`, which came back empty after Docker restarted: `prepare_test_db.py` again). Web: lint, type check, i18n (1355 keys), Vitest (729 tests) and the build.
+
+  Next: 8.4h (the landing in `pro` mode).
+
+- **2026-11-24 (v134)** — 8.4h done: the landing in `pro` mode. **8.4's code is complete.**
+  - **`LANDING_MODE=pro`** (design 2g):
+    - the pricing's title and text, "Create your assistant" to `/pro` with "or try the free demo" under it, uncovered questions "Coming soon" until 8.5, and 2g's billing line (final price, Polar, the first payment refunded within 5 business days);
+    - the FAQ adds "How do I pay?" and "Can I cancel anytime?", with the price formatted from `PRO_PLAN`.
+  - **Claude's calls, as the kick-off said:**
+    - the hero, the header and the closing card keep the `live` texts and their way to the demo (`entryMode`): 2g draws only the pricing and the FAQ in `pro` mode;
+    - the footer links to the agreement ("Acuerdo de transmisión", its approved name) and to the SIC (sic.gov.co) in every mode, since the legal pages share it.
+  - **`.env.example` and `DEPLOYMENT.md`** name the new value.
+  - **Checked** on a production build with `LANDING_MODE=pro`: the pricing card as in 2g, its links to `/es/pro` and `/es/demo`, the eight FAQ items in 2g's order with the price, and the footer's links. The default build passes too.
+  - **Tests:** 2 new (`proHref`, `entryMode`), and `ctaHref` in `pro` mode.
+  - **Checks:** Web: lint, type check, i18n (1367 keys), Vitest (731 tests) and the build in both modes. The API didn't change.
+  - **Size:** about 150 lines.
+  - **Before the merge** (8.4, Release): the operator's address in the legal texts; the sandbox run in Carlos's Chrome; 0012 on Neon dev and the scripts there with a forced R2 failure; Clerk's email claim in production and self-deletion off in both instances; Polar's production setup. Then Claude says 8.4 is ready to merge, with billing off.
+
+  Next: the pre-merge gates of 8.4, then 8.5.
+
+- **2026-11-25 (v135)** — 8.4's sandbox run, end to end in Carlos's Chrome, on the Docker database with the Polar sandbox's events forwarded by its CLI. Every subscription event was applied, and the copy ended right though Polar sent `canceled`, `revoked` and `updated` in a different order each time.
+  - **Cancel, keep and revoke:**
+    - canceling showed "Ends on December 24" and the data kept until January 23;
+    - keeping brought the plan back to active;
+    - after the revoke, the limited dashboard ("Your Pro plan ended") and `/pro`'s "Reactivate your Pro plan" with the data's date.
+  - **Cards:** the 3D Secure card (`4000 0027 6000 3184`) and the Colombian one (`4000 0017 0000 0003`) bought Pro again from `/pro`, each landing in Documents with the Pro badge. The Colombian order: 1999, tax 0, country CO, as the taxes-included setting says.
+  - **Past due:**
+    - the daily product bought with 4242, then 0341 made the default card in the portal;
+    - the renewal, brought forward with Polar's `current_billing_period_end`, charged 0341 about 15 minutes after the cycle: `generic_decline`, and `subscription.past_due` applied;
+    - the sections showed "We couldn't charge your plan", with the link and the widget answering until December 1 (the failure plus 7 days);
+    - Billing showed "Payment failed", its two dates and "Update payment".
+  - **And back:** 4242 made the default in the portal. Polar retried at once (`retry_payment_method_update`), `subscription.updated` and `.active` were applied, the notice went away and Billing said "Active".
+  - **A restart in the middle:** Docker had restarted and emptied the test database overnight. `/pro/setup?checkout_id=…` copied the past-due subscription again, with its date.
+  - **Found:**
+    - `DEPLOYMENT.md` had the wrong 3D Secure card (`4000 0000 0000 3184`). It now names `4000 0027 6000 3184`, the Colombian card, the CLI's `--org askit`, that it forwards only while it runs, and the forced renewal.
+    - The help assistant's FAQ (`docs/help-assistant/`) still says Pro isn't open, that taxes may apply by country, and the old refund rule. Its rewrite joins the steps of opening billing (8.4, Release).
+    - Polar's checkout stays in English: already in the release list.
+  - **Not run here:** the scripts on Neon dev with a forced R2 failure, the next gate.
+
+  Next: the remaining pre-merge gates of 8.4.
+
+- **2026-11-25 (v136)** — 8.4's scripts on Neon dev, a pre-merge gate.
+  - **0012 on Neon dev.** The database in `apps/api/.env` was checked first: at 0011, and without production's `/c/help`. `askit_app`'s grants on 0012's tables match the rule: it reads the five, writes `accounts`, `subscriptions` and `processed_webhook_events`, and deletes from none.
+  - **A throwaway business** (`user_gate_84_neon`): 2 documents with their originals in the development bucket, their passages, a conversation, the account, a subscription that ended 40 days ago and a demo count.
+  - **`export_business.py`:**
+    - with a broken R2 secret, it failed at `GetObject` and wrote no ZIP;
+    - run again, it wrote a ZIP of 12 files, with both originals byte for byte and the conversation; the ZIP was then deleted.
+  - **`delete_business.py --with-account`:**
+    - with a broken R2 secret, it failed at `ListObjectsV2` and left everything: the rows, both originals, no tombstone, the address not retired;
+    - run again, it deleted the rows, both originals and the account's rows, retired `/c/prueba-84-neon` for 12 months, wrote the tombstone and printed the manual steps;
+    - a third run found no business.
+  - **`--list-ended`:**
+    - it skipped the first throwaway, whose consent was minutes old: an account that started a checkout in the last hour reads as paying, so its data isn't due yet;
+    - a second throwaway with an older consent was listed alone. `--apply` deleted its business and kept its account, subscription and demo count, with no tombstone; `--with-account` then removed those.
+  - **Left on Neon dev:** two tombstones, which the weekly run purges after 30 days, and two retired addresses, for 12 months. The branch's own 2 businesses and 9 documents are untouched.
+  - **A slip, fixed:** the second throwaway's first seed failed after uploading its 2 originals. They were found by their upload time and deleted, and the seed now uploads last.
+
+  Next: the remaining pre-merge gates of 8.4: the operator's address, Clerk's settings and Polar's production setup.
+
+- **2026-11-25 (v137)** — The operator's address in the legal texts, a pre-merge gate (Decree 1377 of 2013, art. 13).
+  - **Decided by Carlos:** the domicile is Floridablanca, Santander, as in his RUT, at Natura Ecoparque Empresarial, Anillo Vial Floridablanca–Girón Km 2.176. It replaces Bucaramanga as the domicile in the terms (the operator), the data policy (the controller) and the agreement (the processor), in ES and EN.
+  - **Unchanged:** the courts of Bucaramanga in the terms, "from Bucaramanga" in the privacy policy, the footer's "Made in Bucaramanga" and the help assistant's FAQ.
+  - **How:** `OPERATOR.address`, written once like the NIT and the phone, and passed to the texts as `{address}`.
+  - **Checks:** Web: lint, type check, i18n, Vitest and the build. The API didn't change.
+
+  Next: the remaining pre-merge gates of 8.4: Clerk's settings and Polar's production setup.
+
+- **2026-11-25 (v138)** — 8.4's Clerk settings, a pre-merge gate, approved by Carlos for production.
+  - **The email claim in production:** `session.claims` set to `"email": "{{user.primary_email_address}}"` through Clerk's instance config, after a dry run; development had it since 2026-11-24. Checked in Carlos's browser on askit.site: a fresh session token carries `email`, equal to the account's primary email, and the dashboard keeps working on the API of 8.3, which ignores it.
+  - **Clerk's own account self-deletion off,** in both instances. Clerk's instance config doesn't expose it, so it went through the dashboard: User & authentication → User model → "Allow users to delete their account" off, then "Apply to existing users". Checked: `/v1/environment` says `delete_self: false` in both, and Carlos's existing production account has it off. Clerk was told the setting is missing from its config API.
+  - **`DEPLOYMENT.md`:** both settings dated, the right place in the dashboard (it said Configure → Restrictions) and the check for each.
+
+  Next: the last pre-merge gate of 8.4: Polar's production setup.
+
+- **2026-11-25 (v139)** — 8.4's Polar production organization, most of the last pre-merge gate, approved by Carlos.
+  - **The organization:** `askit-site` on polar.sh, "Askit", as an individual, in USD (`askit` was taken; Carlos chose the slug). Claude filled Polar's onboarding in Carlos's browser, and Carlos approved its product description before it was sent. It's "created" until its payout account and Polar's review are done.
+  - **Its settings, as the sandbox's:** taxes inclusive, one subscription per customer, the portal without plan changes or pausing. Polar's production MCP connection is read-only, so they went through the dashboard; the API confirmed each.
+  - **The checkout in Spanish:** Polar supports it, behind its Localized Checkout beta (Settings > Preview Features), so nothing had to be asked of Polar. It's on in both organizations, and a sandbox checkout started from `/es/pro` came back with `locale: es`. Polar's error messages and emails stay in English.
+  - **The Pro product:** USD 19.99 a month, no trial, public, its price taking the inclusive default, and the sandbox's description in EN and ES, checked byte for byte through the API.
+  - **One 100% code** for the purchase test: forever, one redemption, Pro only. Its code is in the dashboard.
+  - **Left to Carlos:** the payout account and the review; the webhook endpoint and the access token, whose secrets go straight into Railway; then the Railway variables of 8.4, Release.
+
+  Next: Carlos's part of the Polar gate, then 8.4 is ready to merge with billing off.
+
+- **2026-11-25 (v140)** — 8.4's pre-merge gates closed.
+  - **Payouts:** Carlos connected the payout account: Stripe Connect Express, Colombia, COP, "Ready". Polar pays out to Colombia through Connect Express even though Stripe's own payments aren't offered there.
+  - **The webhook:** "Askit API", `https://api.askit.site/billing/webhooks/polar`, Raw, 2026-10, the ten `subscription.*` events (not `.migrated`), enabled. Claude filled the form and Carlos created it and kept its secret; the API confirmed it without the secret.
+  - **The token:** `askit-api-production`, the five scopes, 365 days (replace it by 2027-11-15; `DEPLOYMENT.md`). Same split: Claude filled, Carlos created and kept it.
+  - **Polar's review** goes on its own: identity, payouts and the support email are done; the "Set up checkout" step completes with the first checkout through the API. Billing stays off until Polar approves.
+  - **`BILLING_TESTER_IDS`** may stay empty at the merge (the API allows it); it's needed only for the purchase test.
+  - **The legal dates** moved to the merge day, 2026-11-25: `DATA_POLICY_VERSION` in the API, then `LEGAL_UPDATED_AT` for all five documents in the web. Checks: API: ruff, format, mypy, pytest (908 tests). Web: lint, type check, i18n (1367 keys), Vitest (731 tests) and the build.
+
+  Next: merge 8.4 into `main` and deploy with billing off, with the release steps of 8.4, Release.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

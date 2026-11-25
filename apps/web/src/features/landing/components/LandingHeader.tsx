@@ -3,7 +3,7 @@ import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { buttonStyles } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
-import type { LandingMode } from "@/lib/env";
+import type { EntryMode } from "../landing.helpers";
 import { SECTION_IDS } from "../landing.constants";
 import { ctaHref } from "../landing.helpers";
 
@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { key: "faq", href: `#${SECTION_IDS.faq}` },
 ] as const;
 
-export function LandingHeader({ mode }: { mode: LandingMode }) {
+export function LandingHeader({ mode }: { mode: EntryMode }) {
   const t = useTranslations("landing.header");
   const locale = useLocale();
 

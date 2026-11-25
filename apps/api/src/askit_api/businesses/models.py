@@ -58,3 +58,20 @@ class Business(Base):
         unique=True,
         server_default=text("'pk_' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 20)"),
     )
+
+
+class RetiredPublicSlug(Base):
+    """A deleted business's link address, which no business takes for
+    RETIRED_SLUG_MONTHS (plan, 8.4d; migration 0012). The app role reads it;
+    only the owner role writes it, through the deletion core, until 8.7."""
+
+    __tablename__ = "retired_public_slugs"
+    __table_args__ = (
+        CheckConstraint(
+            f"slug ~ '{PUBLIC_SLUG_PATTERN}' AND char_length(slug) >= {PUBLIC_SLUG_MIN_LENGTH}",
+            name="slug_format",
+        ),
+    )
+
+    slug: Mapped[str] = mapped_column(String(PUBLIC_SLUG_MAX_LENGTH), primary_key=True)
+    retired_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

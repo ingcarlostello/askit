@@ -9,6 +9,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from askit_api.assistant.router import router as assistant_router
+from askit_api.billing.polar import PolarPayments
+from askit_api.billing.router import router as billing_router
 from askit_api.businesses.router import router as businesses_router
 from askit_api.chat.router import router as chat_router
 from askit_api.conversations.router import router as conversations_router
@@ -122,6 +124,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.state.llm_provider = llm_for(settings.deepseek_model)
+    # Without Polar's settings, billing isn't configured here (plan, 8.4).
+    app.state.payments = (
+        None if settings.polar is None else PolarPayments(http_client, settings.polar)
+    )
 
     register_exception_handlers(app)
     # No request may be bigger than the whole storage allowance of an account.
@@ -157,6 +163,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(demo_router)
     app.include_router(visitor_router)
     app.include_router(visitor_widget_router)
+    app.include_router(billing_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for

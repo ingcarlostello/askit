@@ -9,7 +9,9 @@ export const LEGAL_SECTIONS = {
     "accounts",
     "demo",
     "plan",
+    "lapses",
     "content",
+    "customers",
     "answers",
     "acceptableUse",
     "privacy",
@@ -39,20 +41,44 @@ export const LEGAL_SECTIONS = {
     "validity",
   ],
   refunds: ["free", "cancel", "currentPeriod", "exceptions", "request", "processing"],
+  // The processing agreement each Pro business accepts at checkout (plan, 8.4g).
+  agreement: [
+    "parties",
+    "data",
+    "purpose",
+    "controller",
+    "processor",
+    "subprocessors",
+    "retention",
+    "security",
+    "term",
+    "law",
+    "contact",
+  ],
 } as const;
 
 export type LegalDocumentId = keyof typeof LEGAL_SECTIONS;
 
 // Date each legal document was last updated (months are 0-based in Date.UTC).
 // Formatted with next-intl on each page, never by hand. Each document keeps
-// its own date because the data policy's is the version people accept on the
-// waitlist: it must match DATA_POLICY_VERSION in the API.
+// its own date because the data policy's is the version people accept, on the
+// waitlist and with the terms and the agreement at /pro's checkout: it must
+// match DATA_POLICY_VERSION in the API's core/legal.py.
 export const LEGAL_UPDATED_AT = {
-  terms: Date.UTC(2026, 10, 12),
-  privacy: Date.UTC(2026, 10, 23),
-  dataPolicy: Date.UTC(2026, 10, 23),
-  refunds: Date.UTC(2026, 10, 3),
+  terms: Date.UTC(2026, 10, 25),
+  privacy: Date.UTC(2026, 10, 25),
+  dataPolicy: Date.UTC(2026, 10, 25),
+  refunds: Date.UTC(2026, 10, 25),
+  agreement: Date.UTC(2026, 10, 25),
 } as const satisfies Record<LegalDocumentId, number>;
+
+// Who operates Askit, as the terms, the data policy and the agreement name
+// them (Decree 1377 of 2013, art. 13).
+export const OPERATOR = {
+  nit: "1095787327",
+  phone: "+57 318 666 5358",
+  address: "Natura Ecoparque Empresarial, Anillo Vial Floridablanca–Girón Km 2.176",
+} as const;
 
 export const SIC_URL = "https://www.sic.gov.co";
 export const POLAR_URL = "https://polar.sh";

@@ -89,6 +89,25 @@ async def test_an_address_is_never_another_businesss_or_a_demos(db_engine: Async
     assert (taken, demos) == ("taken", "demo_slug")
 
 
+async def test_a_deleted_business_address_stays_retired_for_twelve_months(
+    db_engine: AsyncEngine,
+) -> None:
+    async with db_engine.begin() as connection:
+        await seed_business(connection, "user_owner_a")
+        await connection.execute(
+            text(
+                "INSERT INTO retired_public_slugs (slug, retired_at) VALUES"
+                " ('la-esquina', now() - interval '364 days'),"
+                " ('el-fogon', now() - interval '366 days')"
+            )
+        )
+
+    retired = await refusal(db_engine, "user_owner_a", LinkChange(slug="la-esquina"))
+    free_again = await publish(db_engine, "user_owner_a", LinkChange(slug="el-fogon"))
+
+    assert (retired, free_again.slug) == ("retired", "el-fogon")
+
+
 async def test_a_demo_business_never_gets_a_link(db_engine: AsyncEngine) -> None:
     async with db_engine.begin() as connection:
         await seed_business(connection, "user_terraza_admin")

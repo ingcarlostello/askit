@@ -1,12 +1,13 @@
+from datetime import datetime
 from typing import Final, Literal
 from uuid import UUID
 
-from sqlalchemy import exists, or_, select, update
+from sqlalchemy import delete, exists, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.businesses.models import Business
+from askit_api.businesses.models import Business, RetiredPublicSlug
 
 # Postgres's SQLSTATE for a duplicate key.
 UNIQUE_VIOLATION: Final = "23505"
@@ -72,6 +73,40 @@ async def set_public_slug_once(
             raise
         return "taken"
     return "already_set" if changed is None else "set"
+
+
+async def is_slug_retired(session: AsyncSession, slug: str, since: datetime) -> bool:
+    """Whether a deleted business had `slug` as its link's address after `since`."""
+    retired = exists().where(RetiredPublicSlug.slug == slug, RetiredPublicSlug.retired_at > since)
+    return await session.scalar(select(retired)) is True
+
+
+async def retire_slug(session: AsyncSession, slug: str, retired_at: datetime) -> None:
+    """Keeps a deleted business's address from anyone else for a while. As
+    the owner role (migration 0012); retiring it again starts it over."""
+    insertion = insert(RetiredPublicSlug).values(slug=slug, retired_at=retired_at)
+    await session.execute(
+        insertion.on_conflict_do_update(
+            index_elements=[RetiredPublicSlug.slug],
+            set_={"retired_at": insertion.excluded.retired_at},
+        )
+    )
+
+
+async def delete_business(session: AsyncSession, business_id: UUID) -> None:
+    """Deletes the business; every table with its business_id follows by its
+    foreign key's cascade. As the owner role until 8.7."""
+    await session.execute(delete(Business).where(Business.id == business_id))
+
+
+async def list_owned_businesses(session: AsyncSession) -> list[tuple[UUID, str]]:
+    """Every business that isn't a demo, with its owner, oldest first."""
+    statement = (
+        select(Business.id, Business.owner_user_id)
+        .where(Business.demo_slug.is_(None))
+        .order_by(Business.created_at)
+    )
+    return [(row.id, row.owner_user_id) for row in await session.execute(statement)]
 
 
 async def insert_unless_owned(session: AsyncSession, owner_user_id: str) -> Business | None:

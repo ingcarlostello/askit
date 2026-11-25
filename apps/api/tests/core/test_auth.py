@@ -26,6 +26,27 @@ async def test_accepts_a_valid_token_and_returns_the_clerk_user_id() -> None:
     assert user == AuthenticatedUser(user_id="user_123")
 
 
+async def test_reads_the_email_claim_clerk_adds() -> None:
+    user = await verify_session_token(
+        issue_token("user_123", claims={"email": "ana@example.com"}),
+        StaticSigningKeySource(),
+        AUTHORIZED_PARTIES,
+    )
+
+    assert user == AuthenticatedUser(user_id="user_123", email="ana@example.com")
+
+
+@pytest.mark.parametrize("email", ["", "not-an-address", 42, "a@" + "b" * 260])
+async def test_an_email_claim_that_isnt_one_is_left_out(email: object) -> None:
+    user = await verify_session_token(
+        issue_token("user_123", claims={"email": email}),
+        StaticSigningKeySource(),
+        AUTHORIZED_PARTIES,
+    )
+
+    assert user.email is None
+
+
 async def test_accepts_a_token_without_an_authorized_party() -> None:
     user = await verify_session_token(
         issue_token("user_123", claims={"azp": None}), StaticSigningKeySource(), AUTHORIZED_PARTIES

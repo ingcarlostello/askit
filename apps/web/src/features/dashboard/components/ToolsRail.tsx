@@ -6,23 +6,26 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
 import { DASHBOARD_TOOLS } from "../dashboard.constants";
-import { isCurrentPath } from "../dashboard.helpers";
+import { isCurrentPath, isLockedLink } from "../dashboard.helpers";
 
 const BUTTON = "grid size-11 place-items-center rounded-full";
 const LINK = cx(BUTTON, "bg-control text-fg transition-colors duration-120 hover:bg-inset");
 
 // Desktop: the tools (6–10) as round icon buttons beside the content, and
-// Support a little apart below them. The open one is dark (design 2b).
-export function ToolsRail({ className }: { className?: string }) {
+// Support a little apart below them. The open one is dark (design 2b). In the
+// limited dashboard a tool other than Billing and Account wears a lock (2g).
+export function ToolsRail({ isLimited, className }: { isLimited: boolean; className?: string }) {
   const t = useTranslations("dashboard");
   const pathname = usePathname();
 
   return (
     <nav aria-label={t("nav.tools")} className={cx("shrink-0 flex-col gap-3", className)}>
       <ul className="flex flex-col gap-3">
-        {DASHBOARD_TOOLS.map(({ key, icon, href }) => {
+        {DASHBOARD_TOOLS.map((tool) => {
+          const { key, icon, href } = tool;
           const Icon = appIcons[icon];
-          const label = t(`tools.${key}`);
+          const isLocked = isLockedLink(tool, isLimited);
+          const label = isLocked ? `${t(`tools.${key}`)}, ${t("nav.locked")}` : t(`tools.${key}`);
           if (href === null) {
             return (
               <li key={key}>
@@ -47,9 +50,20 @@ export function ToolsRail({ className }: { className?: string }) {
                 aria-label={label}
                 title={label}
                 aria-current={isActive ? "page" : undefined}
-                className={isActive ? cx(BUTTON, "bg-inverse text-on-inverse") : LINK}
+                className={cx(
+                  isActive ? cx(BUTTON, "bg-inverse text-on-inverse") : LINK,
+                  isLocked && "relative text-fg-muted",
+                )}
               >
                 <Icon size={18} aria-hidden />
+                {isLocked && (
+                  <span
+                    aria-hidden
+                    className="absolute -right-0.5 -bottom-0.5 grid size-4.5 place-items-center rounded-full bg-inverse text-on-inverse ring-2 ring-canvas"
+                  >
+                    <appIcons.lock size={10} strokeWidth={2.5} />
+                  </span>
+                )}
               </Link>
             </li>
           );

@@ -8,12 +8,13 @@ import { getPathname, usePathname } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
 import { DASHBOARD_TOOLS } from "../dashboard.constants";
-import { isCurrentPath } from "../dashboard.helpers";
+import { isCurrentPath, isLockedLink } from "../dashboard.helpers";
 
 // Tablet and mobile: the hamburger button and the side menu with the tools
 // (6–10) and Support at the bottom. The menu's links are plain anchors, so
-// each one carries the locale itself.
-export function ToolsMenu({ className }: { className?: string }) {
+// each one carries the locale itself. In the limited dashboard a tool other
+// than Billing and Account shows the lock (design 2g).
+export function ToolsMenu({ isLimited, className }: { isLimited: boolean; className?: string }) {
   const t = useTranslations("dashboard");
   const locale = useLocale();
   const pathname = usePathname();
@@ -39,13 +40,17 @@ export function ToolsMenu({ className }: { className?: string }) {
         label={t("nav.tools")}
         closeLabel={t("nav.closeMenu")}
         header={<AskitLogo title="Askit" className="h-7" />}
-        items={DASHBOARD_TOOLS.map(({ key, icon, href }) => ({
-          href: href === null ? null : getPathname({ href, locale }),
-          label: t(`tools.${key}`),
-          icon: appIcons[icon],
-          active: href !== null && isCurrentPath(pathname, href),
-          hint: href === null ? t("nav.soon") : undefined,
-        }))}
+        items={DASHBOARD_TOOLS.map((tool) => {
+          const { key, icon, href } = tool;
+          const isLocked = isLockedLink(tool, isLimited);
+          return {
+            href: href === null ? null : getPathname({ href, locale }),
+            label: t(`tools.${key}`),
+            icon: isLocked ? appIcons.lock : appIcons[icon],
+            active: href !== null && isCurrentPath(pathname, href),
+            hint: href === null ? t("nav.soon") : isLocked ? t("nav.locked") : undefined,
+          };
+        })}
         footerItem={{
           href: `mailto:${CONTACT_EMAIL}`,
           label: t("tools.support"),

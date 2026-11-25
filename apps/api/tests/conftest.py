@@ -126,6 +126,12 @@ class InMemoryStorage:
     async def delete(self, key: str) -> None:
         self.objects.pop(key, None)
 
+    async def delete_prefix(self, prefix: str) -> int:
+        keys = [key for key in self.objects if key.startswith(prefix)]
+        for key in keys:
+            del self.objects[key]
+        return len(keys)
+
 
 class FakeEmbeddings:
     """Stands in for Voyage (rules, 18). A text's vector repeats the text's
@@ -279,7 +285,9 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
             text(
                 "TRUNCATE waitlist_entries, businesses, documents, chunks, conversations, messages,"
                 " suggested_questions, demo_question_counts, assistant_settings,"
-                " test_question_counts, channel_settings, monthly_question_counts, widget_logos"
+                " test_question_counts, channel_settings, monthly_question_counts, widget_logos,"
+                " accounts, subscriptions, processed_webhook_events, deleted_accounts,"
+                " retired_public_slugs"
             )
         )
     yield engine

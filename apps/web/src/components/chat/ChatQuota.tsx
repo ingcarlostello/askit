@@ -31,7 +31,8 @@ export function QuestionsLeft({ namespace, quota, resetTime }: QuotaProps) {
 // In place of the question box once the day's questions are used (designs 2c
 // and 2d). The chat can still be read, sources included; a page opened at the
 // limit has no answers, so it doesn't offer them. `action` is where to go
-// meanwhile: back to Askit from the demo, to Documents from Test my bot.
+// meanwhile: to Pro or the account's dashboard from the demo, to Documents
+// from Test my bot.
 export function LimitReached({
   namespace,
   quota,

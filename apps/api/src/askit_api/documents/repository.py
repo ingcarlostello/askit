@@ -60,6 +60,36 @@ async def list_documents(session: AsyncSession, business_id: UUID) -> list[Docum
     return list((await session.scalars(statement)).all())
 
 
+@dataclass(frozen=True)
+class Passage:
+    """A passage as an export shows it: never its vector."""
+
+    document_id: UUID
+    position: int
+    source_name: str
+    location: dict[str, str | int]
+    content: str
+
+
+async def list_passages(session: AsyncSession, business_id: UUID) -> list[Passage]:
+    """Every passage of the business, by document and position."""
+    statement = (
+        select(Chunk.document_id, Chunk.position, Chunk.source_name, Chunk.location, Chunk.content)
+        .where(Chunk.business_id == business_id)
+        .order_by(Chunk.document_id, Chunk.position)
+    )
+    return [
+        Passage(
+            document_id=row.document_id,
+            position=row.position,
+            source_name=row.source_name,
+            location=row.location,
+            content=row.content,
+        )
+        for row in await session.execute(statement)
+    ]
+
+
 async def find_document(
     session: AsyncSession, business_id: UUID, document_id: UUID, *, for_update: bool = False
 ) -> Document | None:

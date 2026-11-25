@@ -19,6 +19,7 @@ from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmError
 from askit_api.suggestions import repository as suggestions_repository
 from askit_api.visitor.router import get_link_rate_limiter
+from tests.billing.seed import PERIOD_END, PERIOD_START, seed_subscription
 from tests.conftest import INTERNAL_SECRET, TEST_MONTHLY_QUESTION_LIMIT, FakeEmbeddings, FakeLlm
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 from tests.suggestions.seed import seed_suggestions
@@ -81,7 +82,7 @@ def clock(app: FastAPI) -> None:
 
 @pytest.fixture
 async def esquina(db_engine: AsyncEngine, embeddings: FakeEmbeddings, clock: None) -> UUID:
-    """La Esquina, with its link on: its owner on the owner list, a name, a
+    """La Esquina, with its link on: its owner a comp account, a name, a
     greeting only in Spanish, a WhatsApp channel and a question of its own."""
     embeddings.query_vector = QUESTION
     async with db_engine.begin() as connection:
@@ -188,7 +189,7 @@ async def test_an_unknown_address_is_not_found(client: AsyncClient) -> None:
         pytest.param("UPDATE channel_settings SET link_enabled = false", id="link-off"),
         pytest.param("UPDATE assistant_settings SET name = NULL", id="no-name"),
         pytest.param(
-            "UPDATE businesses SET owner_user_id = 'user_not_on_the_list'", id="owner-off-the-list"
+            "UPDATE businesses SET owner_user_id = 'user_never_paid'", id="owner-without-access"
         ),
         pytest.param(
             "INSERT INTO monthly_question_counts (business_id, period_start, period_end, questions)"
@@ -212,6 +213,44 @@ async def test_a_link_that_cant_answer_says_so_and_nothing_more(
     assert loaded.json() == asked.json() == {"error": {"code": "CHAT_NOT_AVAILABLE", "params": {}}}
     assert llm.calls == []
     assert await rows(db_engine, "SELECT count(*) FROM messages") == [(0,)]
+
+
+async def test_a_subscribers_link_answers_and_counts_by_polars_period(
+    client: AsyncClient, esquina: UUID, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    llm.with_documents_replies = [reply()]
+    await run(db_engine, "UPDATE businesses SET owner_user_id = 'user_subscriber'")
+    async with db_engine.begin() as connection:
+        await seed_subscription(connection, "user_subscriber")
+
+    response = await ask(client)
+
+    assert response.status_code == 200
+    assert await rows(
+        db_engine, "SELECT period_start, period_end, questions FROM monthly_question_counts"
+    ) == [(PERIOD_START, PERIOD_END, 1)]
+
+
+@pytest.mark.parametrize(
+    ("status", "ended_at"),
+    [
+        pytest.param("canceled", NOW - timedelta(days=1), id="plan-ended"),
+        pytest.param("unpaid", None, id="renewal-unpaid"),
+    ],
+)
+@pytest.mark.usefixtures("esquina")
+async def test_a_link_whose_owner_lost_access_doesnt_answer(
+    client: AsyncClient, db_engine: AsyncEngine, status: str, ended_at: datetime | None
+) -> None:
+    await run(db_engine, "UPDATE businesses SET owner_user_id = 'user_subscriber'")
+    async with db_engine.begin() as connection:
+        await seed_subscription(connection, "user_subscriber", status=status, ended_at=ended_at)
+
+    loaded = await page(client)
+    asked = await ask(client)
+
+    assert loaded.status_code == asked.status_code == 403
+    assert asked.json()["error"]["code"] == "CHAT_NOT_AVAILABLE"
 
 
 @pytest.mark.usefixtures("esquina")

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PlanGate } from "@/features/billing/components/PlanGate";
 import { TestBotOverview } from "@/features/test-bot/components/TestBotOverview";
 import { TestBotSkeleton } from "@/features/test-bot/components/TestBotSkeleton";
 import { TestBotTitle } from "@/features/test-bot/components/TestBotTitle";
@@ -27,7 +28,9 @@ export default async function TestBotPage({ params }: Props) {
         </div>
       }
     >
-      <TestBotOverview />
+      <PlanGate title={<TestBotTitle />}>
+        <TestBotOverview />
+      </PlanGate>
     </Suspense>
   );
 }

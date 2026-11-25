@@ -11,3 +11,5 @@ build/
 .env
 .env.*
 !.env.example
+# export_business.py's ZIPs: a person's data, sent and deleted, never committed.
+exports/

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AssistantOverview } from "@/features/assistant/components/AssistantOverview";
 import { AssistantSkeleton } from "@/features/assistant/components/AssistantSkeleton";
 import { AssistantTitle } from "@/features/assistant/components/AssistantTitle";
+import { PlanGate } from "@/features/billing/components/PlanGate";
 
 type Props = PageProps<"/[locale]/assistant">;
 
@@ -27,7 +28,9 @@ export default async function AssistantPage({ params }: Props) {
         </div>
       }
     >
-      <AssistantOverview />
+      <PlanGate title={<AssistantTitle />}>
+        <AssistantOverview />
+      </PlanGate>
     </Suspense>
   );
 }

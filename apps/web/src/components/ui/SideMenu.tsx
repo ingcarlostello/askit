@@ -12,7 +12,7 @@ export type SideMenuItem = {
   label: string;
   icon: LucideIcon;
   active?: boolean;
-  /** Why a row has no link, e.g. "Coming soon". */
+  /** Why a row has no link, e.g. "Coming soon", or a note on a link, e.g. "Locked". */
   hint?: string;
 };
 
@@ -54,6 +54,7 @@ function MenuRow({ item, onClose }: { item: SideMenuItem; onClose: () => void })
     >
       <Icon size={18} aria-hidden className="shrink-0" />
       {label}
+      {hint && <span className="ml-auto shrink-0 text-caption text-fg-muted">{hint}</span>}
     </a>
   );
 }

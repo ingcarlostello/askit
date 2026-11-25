@@ -1,6 +1,9 @@
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AskitLogo } from "@/components/brand/AskitLogo";
+import { SIC_URL } from "@/features/legal/legal.constants";
 import { Link } from "@/i18n/navigation";
+import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL, LEGAL_PATHS } from "@/lib/site.constants";
 import { SECTION_IDS } from "../landing.constants";
 
@@ -41,6 +44,13 @@ export function LandingFooter() {
           <Link href={LEGAL_PATHS.refunds} className={pill} prefetch={false}>
             {t("refunds")}
           </Link>
+          <Link href={LEGAL_PATHS.agreement} className={pill} prefetch={false}>
+            {t("agreement")}
+          </Link>
+          <a href={SIC_URL} aria-label={t("sicLabel")} className={cx(pill, "gap-1")}>
+            SIC
+            <ArrowUpRight size={14} aria-hidden />
+          </a>
         </nav>
         <div className="flex flex-col gap-0.5 text-label text-fg-muted">
           <span>

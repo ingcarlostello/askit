@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek) and Phase 7 (Sentry, and Resend for the waitlist's launch email). Polar is added in the phase that uses it.
+This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek), Phase 7 (Sentry, and Resend for the waitlist's launch email) and Phase 8.4 (Polar billing).
 
 ## Overview
 
@@ -14,6 +14,7 @@ This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudf
 | Neon | Postgres (project `askit`) | — |
 | Email forwarding | `hola@askit.site` → the owner's inbox | — |
 | Resend | Sending email from `hola@askit.site`: the waitlist's launch email | — |
+| Polar | Billing: the Pro plan's checkout, subscriptions and customer portal (merchant of record) | `https://polar.sh` |
 
 ```text
 browser ──► Vercel (askit.site) ──server action──► Railway (api.askit.site) ──► Neon
@@ -82,6 +83,32 @@ MIGRATIONS_DATABASE_URL="…same…" uv run python scripts/set_public_link.py --
 
 The app role can change neither the address nor the link: only this script, as the owner.
 
+### Deleting a business's data (8.4)
+
+Until the owner can do it from Account (8.7), a Ley 1581 deletion request is served by hand, and so is the weekly cleanup of ended plans. The script runs the deletion core in its order (ADR 0010): the business's originals in R2 first, under its storage lock, then its rows in one commit, with its link's address retired for 12 months. If it fails halfway, run it again.
+
+```bash
+cd apps/api
+# One account; --with-account also deletes its billing and demo rows and leaves a tombstone
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/delete_business.py --owner-user-id user_xxx --with-account
+# Every week: list the businesses whose plan ended more than 30 days ago, then delete them
+MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delete_business.py --list-ended
+MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delete_business.py --list-ended --apply
+```
+
+- It uses the env file's bucket, `DASHBOARD_OWNER_IDS` and Polar's product, so the env file must be the same environment's as `MIGRATIONS_DATABASE_URL`.
+- `--list-ended --apply` never deletes accounts, so a returning customer can pay again, and it forgets the tombstones older than 30 days. Run weekly, data goes within 7 days after the 30 the policies promise.
+- With `--with-account`, it prints what's left by hand: Polar's customer, Clerk's user and `DASHBOARD_OWNER_IDS`.
+- It refuses a demo business: take its mark off first.
+
+A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, and its customers' conversations. CSV cells a spreadsheet would run as formulas start with `'`.
+
+```bash
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx
+```
+
+The ZIP lands in `apps/api/exports/`, which git ignores: send it to the person, then delete it.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
@@ -122,8 +149,14 @@ The app role can change neither the address nor the link: only this script, as t
 | `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
 | `RAILWAY_GIT_COMMIT_SHA` | *(set by Railway)* | The deployed commit, which Sentry files the API's errors under as their release. Railway sets it on every deploy from GitHub: nothing to add | No |
 | `EVAL_ENDPOINT_ENABLED` | *(not set)* | **Development only.** `true` registers `POST /eval/ask`, which the scripts in `eval/` call to compare configurations. **Never set it in production:** without it, the endpoint doesn't exist (architecture rules, 1) | No |
+| `POLAR_API_URL` | `https://api.polar.sh` | Polar's API: production here, `https://sandbox-api.polar.sh` in development. The four `POLAR_*` go together: all or none (see Polar below) | No |
+| `POLAR_ACCESS_TOKEN` | `polar_oat_xxxxxxxx…` | The production organization's access token, with `checkouts:read`, `checkouts:write`, `subscriptions:read`, `customer_sessions:write` and `customers:write`. Production's, `askit-api-production`, was created 2026-11-25 for 365 days: it expires about 2027-11-25, so replace it by 2027-11-15 | Yes |
+| `POLAR_WEBHOOK_SECRET` | `whsec_xxxxxxxx…` | The production webhook endpoint's secret (Standard Webhooks) | Yes |
+| `POLAR_PRODUCT_ID` | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` | The production "Pro" product. Events for any other product are only recorded | No |
+| `BILLING_ENABLED` | `false` | Until Polar approves the account, `false`: only `BILLING_TESTER_IDS` can buy. `true` opens billing to everyone (with `LANDING_MODE=pro` in Vercel) and needs the four `POLAR_*` | No |
+| `BILLING_TESTER_IDS` | `user_2ghi…` | Comma-separated Clerk user ids of the production instance that can buy while billing is off: a third account, never one of `DASHBOARD_OWNER_IDS` (the API refuses to start otherwise) | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here. `TEST_QUESTIONS_PER_DAY` is new in Phase 8's 8.1: the same applies before 8.1 reaches `main`. `SPAM_BLOCK_MINUTES`, `MONTHLY_QUESTION_LIMIT` and `VISITOR_TOKEN_SECRET` are new in 8.2: the same applies before 8.2 reaches `main`. `API_DOCS_ENABLED` (8.2) is optional and stays unset here. A green `/health` doesn't prove the new API started: Railway keeps the old deployment running when a new one fails, so check that `/openapi.json` lists `/assistant`. `scripts/reindex_documents.py` builds the same settings, so wherever it runs it needs the variable too.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here. `TEST_QUESTIONS_PER_DAY` is new in Phase 8's 8.1: the same applies before 8.1 reaches `main`. `SPAM_BLOCK_MINUTES`, `MONTHLY_QUESTION_LIMIT` and `VISITOR_TOKEN_SECRET` are new in 8.2: the same applies before 8.2 reaches `main`. `API_DOCS_ENABLED` (8.2) is optional and stays unset here. The four `POLAR_*`, `BILLING_ENABLED` and `BILLING_TESTER_IDS` are new in 8.4: the API starts without any `POLAR_*` (billing then isn't configured), but refuses a partial set, so set all four in Railway before 8.4 reaches `main`, with `BILLING_ENABLED=false`. A green `/health` doesn't prove the new API started: Railway keeps the old deployment running when a new one fails, so check that `/openapi.json` lists `/assistant`. `scripts/reindex_documents.py` builds the same settings, so wherever it runs it needs the variable too.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 
@@ -143,7 +176,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `NEXT_PUBLIC_API_URL` | `https://api.askit.site` | URL of the FastAPI service | Yes |
 | `NEXT_PUBLIC_APP_URL` | `https://askit.site` | Public URL of the web app, for metadata, the sitemap and social images | Yes |
 | `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
-| `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo) | No |
+| `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo), `pro` once billing opens (the pricing's CTA to `/pro`, two FAQ items on paying and canceling) | No |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
 | `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999314432` | DSN of Sentry's `askit-web` project. A DSN is public by design. Unset, nothing is sent (see Sentry below) | Yes |
@@ -177,10 +210,33 @@ Set them for **Production** and **Preview**. The app validates them at startup (
     - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
     - **Legal consent** on (the instance's `compliance.legal_consent`): terms URL `https://askit.site/es/terms`, privacy policy URL `https://askit.site/es/data-policy`. Clerk takes one URL per document for both languages, and a path without a locale opens in English (the site doesn't detect the language), so both point to the Spanish versions, which prevail. The box's text is the app's (`auth.clerk.signUp.legalConsent` in `messages/*.json`): «Acepto los términos y la política de tratamiento de datos».
     - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
+- **The owner's email in the session token (8.4),** in both instances: Configure → Sessions → Customize session token, the claim `"email": "{{user.primary_email_address}}"`. The API keeps it once an account has the dashboard, for Polar's checkout and the limit warnings (8.6). Development has it since 2026-11-24, production since 2026-11-25; Clerk's instance config holds it as `session.claims`, and an API that doesn't read it ignores it. **Check:** a session token of a signed-in account has an `email` claim equal to its primary email.
+- **Clerk's own account self-deletion off** in both instances since 2026-11-25 (User & authentication → User model → "Allow users to delete their account" off, then "Apply to existing users"; Clerk's instance config doesn't expose it): an account is deleted through Askit (8.7), so its data and Polar's customer go with it. **Check:** the Frontend API's `/v1/environment` (`https://clerk.askit.site/v1/environment` in production) says `user_settings.actions.delete_self: false`.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
 **Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key, and the dashboard shows the production domain verified (DNS, SSL and email).
+
+## Polar (billing)
+
+Polar is the merchant of record for the Pro plan and the source of truth for subscriptions (ADR 0010). It charges, retries failed renewals and runs the customer portal; Askit keeps a copy of each subscription from Polar's signed webhooks. Only the API calls Polar, through `askit_api/billing/polar.py`, pinned to API version **2026-10** with the `Polar-Version` header. That version is removed in April 2027: move to the next one by 2027-03-31.
+
+- **Organizations:** a sandbox one, `askit` on `sandbox.polar.sh`, for development (created 2026-11-24), and the production one, `askit-site` on `polar.sh` (created 2026-11-25 as an individual; `askit` was taken). Production takes payments once its payout account (Stripe Connect Express, as an individual, to a bank account in pesos) and Polar's review are done. The owner's Polar login also reaches another project's organizations, in both environments: anything done through Polar's MCP or CLI names Askit's (`askit` in the sandbox, `askit-site` in production). Polar's production MCP connection is read-only, so production is set up in the dashboard.
+- **Products,** in each organization:
+  - **Pro:** USD 19.99 a month, recurring, no trial, visible in the portal; its description in English and Spanish.
+  - **Sandbox only, "Pro daily (sandbox test)":** USD 19.99 a day, private, to test a failed renewal without waiting a month: set `POLAR_PRODUCT_ID` to it for that run.
+- **Products > Discounts,** production: "Purchase test (100%)", 100% forever, one redemption, Pro only, for the purchase test (plan, 8.4 Release). Its code is in the dashboard; more are made the same way when needed.
+- **Settings > Payments:** default tax behavior **Inclusive**, so USD 19.99 is the final price with taxes (plan, 10.3); the products' prices leave it unset and take the default. Checked on a sandbox checkout: total 1999, `tax_behavior: inclusive`.
+- **Settings > Subscriptions:** multiple subscriptions per customer **off**.
+- **Settings > Customer Portal:** plan changes **off** and pausing **off**. "Keep my plan", "Manage billing" and "Update payment" open the portal.
+- **Settings > Preview Features:** **Localized Checkout** on, in both organizations, so Polar's checkout opens in the language Askit sends (`es` or `en`). It's a beta: its error messages and Polar's emails, receipts included, stay in English (an accepted exception, plan 10.3). Checked 2026-11-25: a sandbox checkout started from `/es/pro` has `locale: es`.
+- **Access token** (Settings > Access Tokens), one per organization, with `checkouts:read`, `checkouts:write`, `subscriptions:read`, `customer_sessions:write` and `customers:write` (8.7 deletes customers). The development one, `askit-api-local`, expires 90 days after 2026-11-24. Polar shows a token once: if it's lost, create another and revoke the old one.
+- **Webhook endpoint** (Settings > Webhooks), production only: URL `https://api.askit.site/billing/webhooks/polar`, format **Raw**, API version **2026-10**, events `subscription.created`, `.updated`, `.active`, `.canceled`, `.uncanceled`, `.cycled`, `.revoked`, `.past_due`, `.paused` and `.resumed`. Polar generates its secret (Standard Webhooks, `whsec_…`): it goes in `POLAR_WEBHOOK_SECRET`. The route isn't in `/openapi.json`, and without the four `POLAR_*` it answers 404.
+- **Local development:** the Polar CLI (`npm install -g @polar-sh/cli`, then `polar auth login --sandbox`) forwards the sandbox's events to the local API: `polar webhook listen --org askit http://127.0.0.1:8000/billing/webhooks/polar`. It prints the secret to put in `apps/api/.env` as `POLAR_WEBHOOK_SECRET`; it signs with Polar's first scheme (the secret's own bytes), which the API also accepts, as Polar's SDKs do. It forwards only while it runs: an event that arrives while it or the API is down is lost, and `/pro/setup?checkout_id=…` copies that checkout's subscription again. Test cards: `4242 4242 4242 4242` pays, `4000 0027 6000 3184` asks for 3D Secure, `4000 0017 0000 0003` is a Colombian card, `4000 0000 0000 0341` attaches but fails every charge.
+- **A failed renewal without waiting** (sandbox only): make `0341` the subscription's default card in the portal, then set its `current_billing_period_end` a few minutes ahead (`PATCH /v1/subscriptions/{id}`). Polar cycles it then and charges about 15 minutes later: the charge fails and `subscription.past_due` arrives. Making a working card the default retries it at once.
+- **Who can buy:** until Polar approves the account, `BILLING_ENABLED=false` and only `BILLING_TESTER_IDS`. Billing opens with `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy.
+
+**Check:** `curl -X POST https://api.askit.site/billing/webhooks/polar` answers 403 `WEBHOOK_SIGNATURE_INVALID`; Polar's webhook page shows deliveries answered 202; `/openapi.json` lists `/billing/status`, `/billing/checkout`, `/billing/checkout/confirm` and `/billing/portal`.
 
 ## Cloudflare R2 (original files)
 

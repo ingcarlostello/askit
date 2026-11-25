@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Design 2c: the demo's businesses, and the visitor's questions for the day.
-export default async function DemoPage({ params, searchParams }: Props) {
+export default async function DemoPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("demo");
@@ -35,7 +35,7 @@ export default async function DemoPage({ params, searchParams }: Props) {
         </div>
       }
     >
-      <DemoBusinessesOverview searchParams={searchParams} />
+      <DemoBusinessesOverview />
     </Suspense>
   );
 }

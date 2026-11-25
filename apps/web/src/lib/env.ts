@@ -9,8 +9,9 @@ const envSchema = z.object({
   // Same value as in the API: proves that a server-to-server call (the
   // waitlist) comes from this app. Secret: never give it a NEXT_PUBLIC_ prefix.
   INTERNAL_API_SECRET: z.string().min(32),
-  // "waitlist" before launch, "live" once the demo is open.
-  LANDING_MODE: z.enum(["waitlist", "live"]).default("waitlist"),
+  // "waitlist" before launch, "live" once the demo is open, "pro" once
+  // billing opens (plan, 8.4h): the pricing leads to /pro.
+  LANDING_MODE: z.enum(["waitlist", "live", "pro"]).default("waitlist"),
   // Clerk, the dashboard sign-in. Clerk reads both itself; they are checked
   // here so the app refuses to start without them.
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().regex(/^pk_(test|live)_\S+$/),

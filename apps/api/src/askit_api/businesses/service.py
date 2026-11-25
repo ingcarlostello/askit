@@ -1,9 +1,14 @@
 import logging
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askit_api.billing import repository as billing_repository
+from askit_api.billing.service import BillingService
 from askit_api.businesses import repository
+from askit_api.businesses.constants import RETIRED_SLUG_FOR
 from askit_api.businesses.exceptions import (
     InvalidLinkAddressError,
     LinkAddressAlreadySetError,
@@ -11,8 +16,85 @@ from askit_api.businesses.exceptions import (
 )
 from askit_api.businesses.helpers import public_slug_problem
 from askit_api.businesses.models import Business
+from askit_api.demo import repository as demo_repository
+from askit_api.documents import repository as documents_repository
+from askit_api.documents.helpers import storage_prefix
+from askit_api.storage.base import FileStorage
 
 logger = logging.getLogger(__name__)
+
+
+class DemoBusinessError(Exception):
+    """A demo business isn't deleted: its mark comes off first
+    (scripts/set_demo_business.py --clear)."""
+
+
+@dataclass(frozen=True)
+class Deletion:
+    """What the deletion core removed, for its script to report."""
+
+    business_id: UUID | None
+    originals: int
+    retired_slug: str | None
+
+
+async def delete_owner_data(
+    session: AsyncSession,
+    storage: FileStorage,
+    owner_user_id: str,
+    *,
+    with_account: bool,
+    now: datetime,
+) -> Deletion:
+    """The deletion core (plan, 8.4d; ADR 0010), which 8.7 keeps. Under the
+    business's storage lock, so no upload slips in, its R2 prefix is emptied
+    first. Then, in one commit: the business, whose every table follows by
+    cascade; its link's address, retired; and with the account, its billing
+    and demo rows and its tombstone. A failure anywhere leaves the rows, and a
+    rerun repeats both, finding fewer objects or none. As the owner role
+    until 8.7. Raises DemoBusinessError."""
+    business = await repository.find_by_owner(session, owner_user_id)
+    originals = 0
+    retired_slug = None
+    if business is not None:
+        if business.demo_slug is not None:
+            raise DemoBusinessError()
+        await documents_repository.lock_storage(session, business.id)
+        originals = await storage.delete_prefix(storage_prefix(business.id))
+        retired_slug = business.public_slug
+        if retired_slug is not None:
+            await repository.retire_slug(session, retired_slug, now)
+        await repository.delete_business(session, business.id)
+    if with_account:
+        await billing_repository.delete_account(session, owner_user_id)
+        await demo_repository.delete_counts(session, owner_user_id)
+        await billing_repository.write_tombstone(session, owner_user_id, now)
+    await session.commit()
+    logger.info(
+        "owner_data_deleted business_id=%s originals=%s with_account=%s",
+        None if business is None else business.id,
+        originals,
+        with_account,
+    )
+    return Deletion(
+        business_id=None if business is None else business.id,
+        originals=originals,
+        retired_slug=retired_slug,
+    )
+
+
+async def list_ended_owners(
+    session: AsyncSession, billing: BillingService, now: datetime
+) -> list[str]:
+    """The owners whose plan ended longer ago than its data is kept (plan,
+    10.3): their businesses are due for deletion. Never comp, never a demo
+    business, never an account that never paid."""
+    ended = []
+    for _, owner_user_id in await repository.list_owned_businesses(session):
+        access = await billing.access_for(owner_user_id, now)
+        if access.state == "none" and access.data_kept_until is not None:
+            ended.append(owner_user_id)
+    return ended
 
 
 class BusinessService:
@@ -41,9 +123,9 @@ class BusinessService:
         return await repository.list_demo_businesses(self._session)
 
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
-        """The owner's business, created on their first dashboard visit.
+        """The owner's business, created on their first dashboard request with
+        access (comp or paid; ADR 0010), never by the webhook.
 
-        Temporary until Phase 8, when the business is created after payment.
         Two first requests at once still create a single business: the losing
         insert waits for the other one to commit and then finds its row.
         """
@@ -78,7 +160,10 @@ class BusinessService:
         problem = public_slug_problem(slug, allow_reserved=False)
         if problem is not None:
             raise InvalidLinkAddressError(problem)
-        if await repository.is_slug_used(self._session, slug):
+        # A deleted business's address reads as taken (plan, 8.4d).
+        if await repository.is_slug_used(self._session, slug) or await repository.is_slug_retired(
+            self._session, slug, since=datetime.now(UTC) - RETIRED_SLUG_FOR
+        ):
             raise LinkAddressTakenError()
         outcome = await repository.set_public_slug_once(self._session, business.id, slug)
         if outcome == "taken":

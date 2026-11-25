@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
+import { dashboardEntry } from "@/features/billing/billing.helpers";
+import { getBillingStatus } from "@/features/billing/billing.service";
 import { getTimeZone } from "@/lib/time-zone";
 import { demoChatSearchSchema } from "../demo.schemas";
 import { getDemo } from "../demo.service";
@@ -18,11 +20,12 @@ export async function DemoChatOverview({
   business: DemoBusinessSlug;
   searchParams: SearchParams;
 }) {
-  const [result, timeZone, t, { q }] = await Promise.all([
+  const [result, timeZone, t, { q }, status] = await Promise.all([
     getDemo(),
     getTimeZone(),
     getTranslations("demo"),
     searchParams.then((params) => demoChatSearchSchema.parse(params)),
+    getLocale().then(getBillingStatus),
   ]);
   if (!result.ok) return <LoadError message={t("loadError")} retryLabel={t("retry")} />;
   // Only a business marked as a demo in this environment's database is asked.
@@ -53,6 +56,8 @@ export async function DemoChatOverview({
       quota={result.value.quota}
       timeZone={timeZone}
       initialQuestion={question}
+      // The day's limit offers Pro unless the plan says the account has a dashboard.
+      entry={status.ok ? dashboardEntry(status.value) : { kind: "create" }}
     />
   );
 }

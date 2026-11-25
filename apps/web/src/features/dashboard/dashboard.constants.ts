@@ -1,16 +1,19 @@
 import type { AppIconName } from "@/components/ui";
-import { DEMO_PATH, FROM_DASHBOARD } from "@/lib/site.constants";
+import { BILLING_PATH } from "@/features/billing/billing.constants";
+import { DEMO_PATH } from "@/lib/site.constants";
 
-// Where the dashboard sends an account that isn't on its owner list (plan,
-// 7g): the demo's businesses, which say the dashboard comes with Pro.
-export const NOT_OWNER_HREF = { pathname: DEMO_PATH, query: { from: FROM_DASHBOARD } };
+// Where the dashboard sends an account without one (plans 7g and 8.4): the
+// demo's businesses, whose card leads to Pro (design 2g).
+export const NOT_OWNER_HREF = DEMO_PATH;
 
-type DashboardLink = {
+export type DashboardLink = {
   // Message key under dashboard.sections or dashboard.tools.
   key: string;
   icon: AppIconName;
   // Null until the phase that builds it (plan, Phase 2): shown as coming soon.
   href: string | null;
+  // Open in the limited dashboard too (ADR 0010); the rest show a lock there.
+  isOpenWhenLimited?: true;
 };
 
 // Sections 1–5: top tabs on desktop and tablet, the bottom bar on mobile.
@@ -27,8 +30,8 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "test", icon: "test", href: "/test" },
   { key: "uncovered", icon: "uncovered", href: null },
   { key: "usage", icon: "usage", href: null },
-  { key: "billing", icon: "billing", href: null },
-  { key: "account", icon: "account", href: null },
+  { key: "billing", icon: "billing", href: BILLING_PATH, isOpenWhenLimited: true },
+  { key: "account", icon: "account", href: null, isOpenWhenLimited: true },
 ];
 
 // Where a page puts its own actions in the mobile bottom bar (BottomBar).
