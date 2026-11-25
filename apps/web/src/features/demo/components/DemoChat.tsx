@@ -18,6 +18,8 @@ import { useDailyQuota } from "@/components/chat/use-daily-quota";
 import { useFollowLatestTurn } from "@/components/chat/use-follow-latest-turn";
 import { useGuardLocaleSwitch } from "@/components/LocaleSwitchGuard";
 import { appIcons, buttonStyles, Card, IconButton } from "@/components/ui";
+import { PRO_PATH } from "@/features/billing/billing.constants";
+import type { DashboardEntry } from "@/features/billing/billing.types";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { askDemoQuestionAction } from "../actions/ask-demo-question.action";
 import type { DemoBusiness, DemoQuota } from "../demo.types";
@@ -33,6 +35,8 @@ type DemoChatProps = {
   timeZone: string;
   // One of its suggested questions, picked on the businesses' page.
   initialQuestion?: string;
+  // Where the day's limit leads (design 2g): Pro, or the account's dashboard.
+  entry: DashboardEntry;
 };
 
 // The demo (design 2c): a signed-up visitor asks a fictional business the way
@@ -40,7 +44,7 @@ type DemoChatProps = {
 // beside the chat, or in a sheet below desktop. Without what only an owner
 // sees in Test my bot: relevance, cost, side by side and "Go to Documents".
 // Too many messages in a row pause it for a while (design 2e).
-export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuestion }: DemoChatProps) {
+export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuestion, entry }: DemoChatProps) {
   const t = useTranslations("demo");
   const { quota, update, canAsk, resetTime } = useDailyQuota(loadedQuota, timeZone);
   const pause = useChatPause(timeZone);
@@ -166,9 +170,16 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
                     resetTime={resetTime}
                     hasAnswers={hasAnswers}
                     action={
-                      <Link href="/" className={buttonStyles({ variant: "secondary", on: "inset" })}>
-                        {t("quota.limitAction")}
-                      </Link>
+                      entry.kind === "create" ? (
+                        <Link href={PRO_PATH} className={buttonStyles()}>
+                          {t("quota.limitAction")}
+                          <appIcons.send size={16} aria-hidden />
+                        </Link>
+                      ) : (
+                        <Link href={entry.href} className={buttonStyles({ variant: "secondary", on: "inset" })}>
+                          {t("quota.limitDashboard")}
+                        </Link>
+                      )
                     }
                   />
                 )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askDemoQuestionSchema, demoChatSearchSchema, demoPageSearchSchema } from "./demo.schemas";
+import { askDemoQuestionSchema, demoChatSearchSchema } from "./demo.schemas";
 
 const VALID = {
   business: "la-terraza",
@@ -30,19 +30,6 @@ describe("askDemoQuestionSchema", () => {
   ])("turns down %s", (_name, input) => {
     expect(askDemoQuestionSchema.safeParse(input).success).toBe(false);
   });
-});
-
-describe("demoPageSearchSchema", () => {
-  it("knows a visitor sent from the dashboard", () => {
-    expect(demoPageSearchSchema.parse({ from: "dashboard" }).from).toBe("dashboard");
-  });
-
-  it.each([["another value", { from: "landing" }], ["a repeated one", { from: ["dashboard", "x"] }], ["none", {}]])(
-    "ignores %s",
-    (_name, params) => {
-      expect(demoPageSearchSchema.parse(params).from).toBeUndefined();
-    },
-  );
 });
 
 describe("demoChatSearchSchema", () => {

@@ -1,5 +1,14 @@
+import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
 import { BILLING_PATH, CHECKOUT_ID_PLACEHOLDER, PRO_PATH, PRO_SETUP_PATH } from "./billing.constants";
-import type { BillingPlan, BillingStatus, CheckoutError, ProPage, SectionPlan, SetupCheck } from "./billing.types";
+import type {
+  BillingPlan,
+  BillingStatus,
+  CheckoutError,
+  DashboardEntry,
+  ProPage,
+  SectionPlan,
+  SetupCheck,
+} from "./billing.types";
 
 // What /pro does for an account, from its billing status (design 2g). One
 // that has the dashboard goes there, an ended plan reactivates while its data
@@ -69,6 +78,26 @@ export function sectionPlan(status: BillingStatus): SectionPlan {
     return { kind: "paymentFailed", answersUntil: status.grace_ends_at };
   }
   return { kind: "open" };
+}
+
+// Where the demo leads an account (design 2g): one without a dashboard to
+// create its assistant (/pro); one with to its state: the dashboard, "Setting
+// up your assistant", or Billing for a limited one.
+export function dashboardEntry(status: BillingStatus): DashboardEntry {
+  if (status.access === "open") return { kind: "dashboard", href: DASHBOARD_HOME_PATH };
+  if (status.access === "pending") return { kind: "dashboard", href: PRO_SETUP_PATH };
+  if (status.access === "limited") return { kind: "dashboard", href: BILLING_PATH };
+  return { kind: "create" };
+}
+
+// Whether a sign-up is for Pro (design 2g): src/proxy.ts sends a signed-out
+// visitor of /pro to sign up with it as Clerk's redirect_url, absolute or
+// not. The sign-up then shows Pro's intro.
+export function isProSignUp(redirectUrl: string | undefined, locales: readonly string[]): boolean {
+  if (!redirectUrl) return false;
+  if (!URL.canParse(redirectUrl, "https://askit.site")) return false;
+  const [, locale, ...rest] = new URL(redirectUrl, "https://askit.site").pathname.split("/");
+  return locales.includes(locale) && `/${rest.join("/")}` === PRO_PATH;
 }
 
 // The API's refusal of a checkout, as /pro tells it.

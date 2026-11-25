@@ -7,10 +7,12 @@ import { LocaleSwitchGuard } from "@/components/LocaleSwitchGuard";
 import { TimeZoneSync } from "@/components/TimeZoneSync";
 import { Skeleton } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
+import { DemoEntryButton } from "./DemoEntryButton";
 
-// The demo's frame (design 2c): the logo, back to the landing; the language
-// and the account; and the page, at most 1240px wide. A new language clears
-// the chat on the page, so the switcher warns first while it has answers.
+// The demo's frame (design 2c): the logo, back to the landing; the way to
+// Pro or to the account's dashboard (2g), the language and the account; and
+// the page, at most 1240px wide. A new language clears the chat on the page,
+// so the switcher warns first while it has answers.
 export async function DemoShell({ children }: { children: ReactNode }) {
   const t = await getTranslations("demo.languageWarning");
 
@@ -29,6 +31,10 @@ export async function DemoShell({ children }: { children: ReactNode }) {
             <AskitLogo title="Askit" className="h-7 sm:h-8" />
           </Link>
           <div className="flex items-center gap-2">
+            {/* It reads the account's plan; the rest of the header doesn't wait for it. */}
+            <Suspense fallback={null}>
+              <DemoEntryButton />
+            </Suspense>
             {/* It reads the URL too; the placeholder keeps its size. */}
             <Suspense fallback={<Skeleton className="h-12 w-27" />}>
               <LocaleSwitcherKeepingQuery />

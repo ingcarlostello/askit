@@ -3,6 +3,8 @@ import {
   billingPlan,
   checkoutError,
   checkoutUrls,
+  dashboardEntry,
+  isProSignUp,
   portalReturnUrl,
   proPage,
   sectionPlan,
@@ -120,6 +122,34 @@ describe("sectionPlan", () => {
     expect(sectionPlan(ended)).toEqual({ kind: "locked", dataKeptUntil: "2027-01-29T10:00:00Z" });
     expect(sectionPlan(unpaid)).toEqual({ kind: "locked", dataKeptUntil: null });
   });
+});
+
+describe("dashboardEntry", () => {
+  it("offers an account without a dashboard to create its assistant", () => {
+    expect(dashboardEntry(STATUS)).toEqual({ kind: "create" });
+  });
+
+  it("takes an account with one to its state: the dashboard, setup or Billing", () => {
+    expect(dashboardEntry({ ...STATUS, access: "open" })).toEqual({ kind: "dashboard", href: "/documents" });
+    expect(dashboardEntry({ ...STATUS, access: "pending" })).toEqual({ kind: "dashboard", href: "/pro/setup" });
+    expect(dashboardEntry({ ...STATUS, access: "limited" })).toEqual({ kind: "dashboard", href: "/billing" });
+  });
+});
+
+describe("isProSignUp", () => {
+  it.each(["https://askit.site/es/pro", "http://localhost:3000/en/pro", "/es/pro"])(
+    "is a sign-up for Pro when Clerk brings the account back to /pro: %s",
+    (redirectUrl) => {
+      expect(isProSignUp(redirectUrl, ["en", "es"])).toBe(true);
+    },
+  );
+
+  it.each([undefined, "", "https://askit.site/es/demo", "https://askit.site/es/pro/setup", "https://askit.site/fr/pro", "/pro"])(
+    "isn't one for anything else: %s",
+    (redirectUrl) => {
+      expect(isProSignUp(redirectUrl, ["en", "es"])).toBe(false);
+    },
+  );
 });
 
 describe("portalReturnUrl", () => {

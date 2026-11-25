@@ -1,10 +1,10 @@
 import type { AppIconName } from "@/components/ui";
 import { BILLING_PATH } from "@/features/billing/billing.constants";
-import { DEMO_PATH, FROM_DASHBOARD } from "@/lib/site.constants";
+import { DEMO_PATH } from "@/lib/site.constants";
 
-// Where the dashboard sends an account that isn't on its owner list (plan,
-// 7g): the demo's businesses, which say the dashboard comes with Pro.
-export const NOT_OWNER_HREF = { pathname: DEMO_PATH, query: { from: FROM_DASHBOARD } };
+// Where the dashboard sends an account without one (plans 7g and 8.4): the
+// demo's businesses, whose card leads to Pro (design 2g).
+export const NOT_OWNER_HREF = DEMO_PATH;
 
 export type DashboardLink = {
   // Message key under dashboard.sections or dashboard.tools.

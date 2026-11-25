@@ -28,6 +28,10 @@ export type SectionPlan =
   | { kind: "paymentFailed"; answersUntil: string }
   | { kind: "locked"; dataKeptUntil: string | null };
 
+// Where the demo leads an account (design 2g): to create its assistant, or to
+// its dashboard in the state it's in.
+export type DashboardEntry = { kind: "create" } | { kind: "dashboard"; href: string };
+
 // Why "Continue to payment" didn't open Polar's checkout.
 export type CheckoutError = "notOpen" | "subscribed" | "failed";
 
