@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done) and v134 (8.4h done, 8.4's code complete) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run) and v136 (8.4's scripts on Neon dev) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v134
-> **Last updated:** 2026-11-24
+> **Version:** v136
+> **Last updated:** 2026-11-25
 
 ---
 
@@ -1396,11 +1396,11 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **Gates before the merge:**
     - the Spanish texts approved (done, v133), and the operator's address in them;
     - the Polar and Clerk settings in place;
-    - the sandbox run end to end, by Claude in Carlos's Chrome:
+    - the sandbox run end to end, by Claude in Carlos's Chrome (done, v135):
       - cards 4242, 3D Secure 3184, and the Colombian 0003;
-      - a daily product with card 0341, into past due;
+      - a daily product with card 0341, into past due and back;
       - cancel, keep and revoke;
-      - both scripts on Neon dev, with a forced R2 failure and a rerun.
+    - 0012 and both scripts on Neon dev, with a forced R2 failure and a rerun (done, v136).
   - Claude says 8.4 is ready to merge into `main` and deploy.
   - **After the deploy, read-only:**
     - `/openapi.json` lists `/billing/status`;
@@ -1424,7 +1424,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - the purchase test passed;
     - `fix/conversations-paging` is out.
 
-    Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The plan records the date.
+    Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The help assistant's FAQ (`docs/help-assistant/`, ES and EN) is rewritten for an open Pro (the final price with taxes, the 5-business-day refund), approved by Carlos and uploaded again. The plan records the date.
 - **Relies on / builds for later:**
   - **8.2:** the monthly counter (8.4 adds Polar's period), `CHAT_NOT_AVAILABLE` and `set_public_link.py`.
   - **8.3:** the Public link card, which gains the retired-address check.
@@ -4342,6 +4342,45 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Before the merge** (8.4, Release): the operator's address in the legal texts; the sandbox run in Carlos's Chrome; 0012 on Neon dev and the scripts there with a forced R2 failure; Clerk's email claim in production and self-deletion off in both instances; Polar's production setup. Then Claude says 8.4 is ready to merge, with billing off.
 
   Next: the pre-merge gates of 8.4, then 8.5.
+
+- **2026-11-25 (v135)** — 8.4's sandbox run, end to end in Carlos's Chrome, on the Docker database with the Polar sandbox's events forwarded by its CLI. Every subscription event was applied, and the copy ended right though Polar sent `canceled`, `revoked` and `updated` in a different order each time.
+  - **Cancel, keep and revoke:**
+    - canceling showed "Ends on December 24" and the data kept until January 23;
+    - keeping brought the plan back to active;
+    - after the revoke, the limited dashboard ("Your Pro plan ended") and `/pro`'s "Reactivate your Pro plan" with the data's date.
+  - **Cards:** the 3D Secure card (`4000 0027 6000 3184`) and the Colombian one (`4000 0017 0000 0003`) bought Pro again from `/pro`, each landing in Documents with the Pro badge. The Colombian order: 1999, tax 0, country CO, as the taxes-included setting says.
+  - **Past due:**
+    - the daily product bought with 4242, then 0341 made the default card in the portal;
+    - the renewal, brought forward with Polar's `current_billing_period_end`, charged 0341 about 15 minutes after the cycle: `generic_decline`, and `subscription.past_due` applied;
+    - the sections showed "We couldn't charge your plan", with the link and the widget answering until December 1 (the failure plus 7 days);
+    - Billing showed "Payment failed", its two dates and "Update payment".
+  - **And back:** 4242 made the default in the portal. Polar retried at once (`retry_payment_method_update`), `subscription.updated` and `.active` were applied, the notice went away and Billing said "Active".
+  - **A restart in the middle:** Docker had restarted and emptied the test database overnight. `/pro/setup?checkout_id=…` copied the past-due subscription again, with its date.
+  - **Found:**
+    - `DEPLOYMENT.md` had the wrong 3D Secure card (`4000 0000 0000 3184`). It now names `4000 0027 6000 3184`, the Colombian card, the CLI's `--org askit`, that it forwards only while it runs, and the forced renewal.
+    - The help assistant's FAQ (`docs/help-assistant/`) still says Pro isn't open, that taxes may apply by country, and the old refund rule. Its rewrite joins the steps of opening billing (8.4, Release).
+    - Polar's checkout stays in English: already in the release list.
+  - **Not run here:** the scripts on Neon dev with a forced R2 failure, the next gate.
+
+  Next: the remaining pre-merge gates of 8.4.
+
+- **2026-11-25 (v136)** — 8.4's scripts on Neon dev, a pre-merge gate.
+  - **0012 on Neon dev.** The database in `apps/api/.env` was checked first: at 0011, and without production's `/c/help`. `askit_app`'s grants on 0012's tables match the rule: it reads the five, writes `accounts`, `subscriptions` and `processed_webhook_events`, and deletes from none.
+  - **A throwaway business** (`user_gate_84_neon`): 2 documents with their originals in the development bucket, their passages, a conversation, the account, a subscription that ended 40 days ago and a demo count.
+  - **`export_business.py`:**
+    - with a broken R2 secret, it failed at `GetObject` and wrote no ZIP;
+    - run again, it wrote a ZIP of 12 files, with both originals byte for byte and the conversation; the ZIP was then deleted.
+  - **`delete_business.py --with-account`:**
+    - with a broken R2 secret, it failed at `ListObjectsV2` and left everything: the rows, both originals, no tombstone, the address not retired;
+    - run again, it deleted the rows, both originals and the account's rows, retired `/c/prueba-84-neon` for 12 months, wrote the tombstone and printed the manual steps;
+    - a third run found no business.
+  - **`--list-ended`:**
+    - it skipped the first throwaway, whose consent was minutes old: an account that started a checkout in the last hour reads as paying, so its data isn't due yet;
+    - a second throwaway with an older consent was listed alone. `--apply` deleted its business and kept its account, subscription and demo count, with no tombstone; `--with-account` then removed those.
+  - **Left on Neon dev:** two tombstones, which the weekly run purges after 30 days, and two retired addresses, for 12 months. The branch's own 2 businesses and 9 documents are untouched.
+  - **A slip, fixed:** the second throwaway's first seed failed after uploading its 2 originals. They were found by their upload time and deleted, and the seed now uploads last.
+
+  Next: the remaining pre-merge gates of 8.4: the operator's address, Clerk's settings and Polar's production setup.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
