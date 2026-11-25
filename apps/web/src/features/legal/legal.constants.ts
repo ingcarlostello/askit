@@ -65,11 +65,11 @@ export type LegalDocumentId = keyof typeof LEGAL_SECTIONS;
 // waitlist and with the terms and the agreement at /pro's checkout: it must
 // match DATA_POLICY_VERSION in the API's core/legal.py.
 export const LEGAL_UPDATED_AT = {
-  terms: Date.UTC(2026, 10, 24),
-  privacy: Date.UTC(2026, 10, 24),
-  dataPolicy: Date.UTC(2026, 10, 24),
-  refunds: Date.UTC(2026, 10, 24),
-  agreement: Date.UTC(2026, 10, 24),
+  terms: Date.UTC(2026, 10, 25),
+  privacy: Date.UTC(2026, 10, 25),
+  dataPolicy: Date.UTC(2026, 10, 25),
+  refunds: Date.UTC(2026, 10, 25),
+  agreement: Date.UTC(2026, 10, 25),
 } as const satisfies Record<LegalDocumentId, number>;
 
 // Who operates Askit, as the terms, the data policy and the agreement name
