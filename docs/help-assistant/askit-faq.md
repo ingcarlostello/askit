@@ -14,11 +14,11 @@ For businesses that get the same questions over and over: restaurants and cafés
 2. You test it as if you were a customer and see where each answer comes from.
 3. You share it with your customers through a public link or a widget on your website.
 
-The Pro plan, which lets you create your own business's assistant, isn't open yet. Today you can try the demo for free.
+To create your own business's assistant you need the Pro plan, which you buy at askit.site/pro. Before that, you can try the demo for free.
 
 ## What stage is Askit at?
 
-Askit is a new product and is opening in stages. Today you can create a free account and try the demo with La Terraza, a fictional restaurant. The Pro plan, for creating your own business's assistant, will open later; it doesn't have a published date yet.
+Askit is a new product. You can create a free account and try the demo with La Terraza, a fictional restaurant. When you want your own business's assistant, you buy the Pro plan at askit.site/pro. Some features arrive in stages: the one for the questions your documents don't cover is marked "Coming soon".
 
 ## How do I try the demo?
 
@@ -30,23 +30,23 @@ Each account gets 10 questions a day in the demo. They reset at 00:00 UTC, which
 
 ## How much does Askit cost?
 
-The demo is free. The Pro plan will cost USD 19.99 a month and will include:
+The demo is free. The Pro plan costs USD 19.99 a month, the final price with taxes included, and includes:
 
 - unlimited documents up to 10 MB in total, in 7 formats;
 - 2,000 questions from your customers a month;
 - a widget for your website and a public link with a QR code;
-- the questions your documents don't cover, grouped;
-- English and Spanish.
-
-The Pro plan isn't open yet, so there are no payments today.
+- English and Spanish;
+- coming soon, the questions your documents don't cover, grouped.
 
 ## How is the Pro plan paid?
 
-When it opens, the Pro plan will be billed monthly in US dollars. Payments are processed by Polar, which acts as the merchant of record: it charges you and gives you the receipt. Depending on your country, taxes may apply. The subscription renews every month until you cancel it.
+By card, every month, in US dollars. You buy it at askit.site/pro. Payments are processed by Polar, which acts as the merchant of record: it charges you and emails you the receipt. The USD 19.99 already includes taxes. The subscription renews every month until you cancel it. Your card, your receipts and cancelling are in Billing, which opens Polar's portal.
 
 ## Can I cancel? Are there refunds?
 
-You can cancel the Pro plan whenever you want: you keep access until the end of the period you paid for, and you aren't charged again. The current period and unused days aren't refunded. You do get a full refund if we charged you twice for the same period or charged you by mistake. To ask for one, write to hola@askit.site from the email you paid with. The demo is free, so there's nothing to refund.
+You can cancel the Pro plan whenever you want, from Billing. Your plan keeps working until the end of the period you already paid for, and you aren't charged again; until that day you can undo the cancellation. When it ends, we keep your documents, conversations and settings for 30 days, in case you reactivate it, and then delete them.
+
+We refund the full amount if you ask within 5 business days of your first Pro payment (only your account's first payment), if we charged you twice for the same period, or if we charged you by mistake. Outside those cases, the current period and unused days aren't refunded. To ask for one, write to hola@askit.site from your account's email. The demo is free, so there's nothing to refund.
 
 ## Which files can I upload?
 
@@ -70,7 +70,7 @@ No. Every search is filtered by business, and the database has a second barrier 
 
 ## Do I need a website?
 
-No. Each assistant will have a public link you can share anywhere, for example on WhatsApp or social media, plus a QR code for your tables or your counter. If you have a website, you'll also be able to add the widget.
+No. Each assistant has a public link you can share anywhere, for example on WhatsApp or social media, plus a QR code for your tables or your counter. If you have a website, you can also add the widget.
 
 ## Which languages does it work in?
 
@@ -86,4 +86,4 @@ Your account is managed by Clerk, and Askit only keeps its identifier. Your demo
 
 ## Who is behind Askit, and how do I contact you?
 
-Askit is run by Carlos Tello from Bucaramanga, Santander, Colombia. You can write to us at hola@askit.site.
+Askit is run by Carlos Tello from Floridablanca, Santander, Colombia. You can write to us at hola@askit.site.
