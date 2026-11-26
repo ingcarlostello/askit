@@ -14,11 +14,11 @@ Para negocios que reciben muchas preguntas repetidas: restaurantes y cafés, tie
 2. Lo pruebas como si fueras un cliente y ves de dónde sale cada respuesta.
 3. Lo compartes con tus clientes con un link público o un widget en tu página web.
 
-El plan Pro, que es el que te permite crear el asistente de tu negocio, aún no está abierto. Hoy puedes probar la demo gratis.
+Para crear el asistente de tu negocio necesitas el plan Pro, que se compra en askit.site/pro. Antes puedes probar la demo gratis.
 
 ## ¿En qué etapa está Askit?
 
-Askit es un producto nuevo y abre por etapas. Hoy puedes crear una cuenta gratuita y probar la demo con La Terraza, un restaurante ficticio. El plan Pro, para crear el asistente de tu negocio, abrirá más adelante; todavía no tiene fecha publicada.
+Askit es un producto nuevo. Puedes crear una cuenta gratuita y probar la demo con La Terraza, un restaurante ficticio. Cuando quieras el asistente de tu propio negocio, compras el plan Pro en askit.site/pro. Algunas funciones llegan por etapas: la de las preguntas que tus documentos no cubren está marcada como «Pronto».
 
 ## ¿Cómo pruebo la demo?
 
@@ -30,23 +30,23 @@ Cada cuenta tiene 10 preguntas al día en la demo. Se reinician a las 00:00 UTC,
 
 ## ¿Cuánto cuesta Askit?
 
-La demo es gratis. El plan Pro costará USD 19.99 al mes e incluirá:
+La demo es gratis. El plan Pro cuesta USD 19.99 al mes, precio final con impuestos incluidos, e incluye:
 
 - documentos ilimitados hasta 10 MB en total, en 7 formatos;
 - 2,000 preguntas de tus clientes al mes;
 - un widget para tu web y un link público con código QR;
-- las preguntas que tus documentos no cubren, agrupadas;
-- inglés y español.
-
-El plan Pro todavía no está abierto, así que hoy no hay pagos.
+- inglés y español;
+- próximamente, las preguntas que tus documentos no cubren, agrupadas.
 
 ## ¿Cómo se paga el plan Pro?
 
-Cuando abra, el plan Pro se cobrará cada mes en dólares. Los pagos los procesa Polar, que actúa como comerciante registrado (merchant of record): es quien te cobra y te entrega el comprobante. Según tu país, pueden aplicarse impuestos. La suscripción se renueva sola cada mes hasta que la canceles.
+Con tarjeta, cada mes, en dólares. Lo compras en askit.site/pro. Los pagos los procesa Polar, que actúa como comerciante registrado (merchant of record): es quien te cobra y te envía el recibo por correo. Los 19.99 dólares ya incluyen los impuestos. La suscripción se renueva sola cada mes hasta que la canceles. Tu tarjeta, tus recibos y la cancelación están en Facturación, que abre el portal de Polar.
 
 ## ¿Puedo cancelar? ¿Hay reembolsos?
 
-Puedes cancelar el plan Pro cuando quieras: conservas el acceso hasta el final del periodo que pagaste y no se te vuelve a cobrar. No se reembolsa el periodo en curso ni los días sin usar. Sí hay reembolso completo si te cobramos dos veces el mismo periodo o si te hicimos un cobro por error. Para pedirlo, escribe a hola@askit.site con el correo que usaste para pagar. La demo es gratis, así que no hay nada que reembolsar.
+Puedes cancelar el plan Pro cuando quieras, desde Facturación. Tu plan sigue funcionando hasta el final del periodo que ya pagaste y no se te vuelve a cobrar; hasta ese día puedes deshacer la cancelación. Cuando termina, guardamos tus documentos, conversaciones y ajustes 30 días, por si lo reactivas, y luego los borramos.
+
+Te devolvemos el valor completo si lo pides en los primeros 5 días hábiles desde tu primer pago del plan Pro (solo el primer pago de tu cuenta), si te cobramos dos veces el mismo periodo o si te hicimos un cobro por error. Fuera de esos casos, no se reembolsa el periodo en curso ni los días sin usar. Para pedirlo, escribe a hola@askit.site desde el correo de tu cuenta. La demo es gratis, así que no hay nada que reembolsar.
 
 ## ¿Qué archivos puedo subir?
 
@@ -70,7 +70,7 @@ No. Cada búsqueda se filtra por negocio, y la base de datos tiene una segunda b
 
 ## ¿Necesito tener una página web?
 
-No. Cada asistente tendrá un link público que puedes compartir donde quieras, por ejemplo por WhatsApp o en redes sociales, más un código QR para tus mesas o tu mostrador. Si tienes página web, también podrás poner el widget.
+No. Cada asistente tiene un link público que puedes compartir donde quieras, por ejemplo por WhatsApp o en redes sociales, más un código QR para tus mesas o tu mostrador. Si tienes página web, también puedes poner el widget.
 
 ## ¿En qué idiomas funciona?
 
@@ -86,4 +86,4 @@ Tu cuenta la gestiona Clerk, y Askit solo guarda su identificador. Tus preguntas
 
 ## ¿Quién está detrás de Askit y cómo lo contacto?
 
-Askit es operado por Carlos Tello desde Bucaramanga, Santander, Colombia. Puedes escribirnos a hola@askit.site.
+Askit es operado por Carlos Tello desde Floridablanca, Santander, Colombia. Puedes escribirnos a hola@askit.site.
