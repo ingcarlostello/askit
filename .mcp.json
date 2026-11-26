@@ -15,6 +15,14 @@
     "sentry": {
       "type": "http",
       "url": "https://mcp.sentry.dev/mcp"
+    },
+    "polar-sandbox": {
+      "type": "http",
+      "url": "https://mcp.polar.sh/mcp/polar-sandbox"
+    },
+    "polar": {
+      "type": "http",
+      "url": "https://mcp.polar.sh/mcp/polar-mcp?readonly=true"
     }
   }
 }
