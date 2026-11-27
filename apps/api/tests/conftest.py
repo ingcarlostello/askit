@@ -162,6 +162,9 @@ class FakeEmbeddings:
             raise self.error
         return self.query_vector or [float(len(text))] * EMBEDDING_DIMENSIONS
 
+    async def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        return [await self.embed_query(text) for text in texts]
+
 
 class FakeLlm:
     """Stands in for DeepSeek (rules, 18). Each call takes the next reply of

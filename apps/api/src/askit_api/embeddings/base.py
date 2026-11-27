@@ -23,3 +23,8 @@ class EmbeddingProvider(Protocol):
         """The vector of a question, made to be compared with the documents'
         vectors. Raises EmbeddingError."""
         ...
+
+    async def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        """The vectors of several questions, in the same order, each as
+        `embed_query` gives it. Raises EmbeddingError."""
+        ...

@@ -13,7 +13,12 @@ from askit_api.core.db import get_session
 from askit_api.core.security import require_internal_caller
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
-from askit_api.eval.schemas import EvalAnswerOut, EvalQuestionRequest
+from askit_api.eval.schemas import (
+    EvalAnswerOut,
+    EvalQuestionRequest,
+    EvalSimilaritiesOut,
+    EvalSimilaritiesRequest,
+)
 from askit_api.eval.service import EvalService, LlmForModel
 
 router = APIRouter(
@@ -53,3 +58,13 @@ async def ask(
     asked for, and stores nothing. Called by the scripts in `eval/`, with the
     internal secret, never by a browser."""
     return await service.ask(body)
+
+
+@router.post("/similarities")
+async def similarities(
+    body: EvalSimilaritiesRequest, service: Annotated[EvalService, Depends(get_eval_service)]
+) -> EvalSimilaritiesOut:
+    """How alike each pair of questions is, with the chat's own question
+    vectors. Called by `eval/grouping.py` to measure the cut that groups
+    uncovered questions (plan, 8.5a1)."""
+    return await service.similarities(body)
