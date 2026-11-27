@@ -9,6 +9,15 @@ class UncoveredGroupNotFoundError(AppError):
     status_code = 404
 
 
+class UncoveredGroupChangedError(AppError):
+    """The owner's action no longer applies to the group's status: it changed
+    since they saw it (a refusal reopened it, an answer resolved it, or they
+    acted in another tab)."""
+
+    code = "UNCOVERED_GROUP_CHANGED"
+    status_code = 409
+
+
 class InvalidPeriodError(AppError):
     """A list's period that starts after now, or too far back (PERIOD_MAX).
     The web always sends a valid one, so it's reported like any invalid

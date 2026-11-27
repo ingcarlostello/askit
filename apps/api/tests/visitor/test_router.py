@@ -24,6 +24,7 @@ from tests.billing.seed import PERIOD_END, PERIOD_START, seed_subscription
 from tests.conftest import INTERNAL_SECRET, TEST_MONTHLY_QUESTION_LIMIT, FakeEmbeddings, FakeLlm
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 from tests.suggestions.seed import seed_suggestions
+from tests.uncovered.seed import Asked, add_group
 
 pytestmark = pytest.mark.db
 
@@ -422,6 +423,25 @@ async def test_a_refusal_on_the_link_becomes_an_uncovered_question(
         " FROM uncovered_questions q JOIN messages m ON m.id = q.message_id"
         " JOIN uncovered_groups g ON g.id = q.group_id",
     ) == [("¿Me cuentas un chiste?", "link", "BELOW_THRESHOLD", "off_topic")]
+
+
+async def test_link_answers_resolve_the_group_they_re_near_then_add_it_hits(
+    client: AsyncClient, llm: FakeLlm, esquina: UUID, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        # 0.894 with the question: at or above the cut.
+        await add_group(
+            connection, esquina, [Asked("¿Tienen platos vegetarianos?", NOW - timedelta(days=1))]
+        )
+    llm.with_documents_replies = [reply(), reply()]
+    query = "SELECT status, resolved_by, hits_since_resolved FROM uncovered_groups"
+
+    assert (await ask(client)).status_code == 200
+    resolved = await rows(db_engine, query)
+    assert (await ask(client, {**ASK, "question": "¿Hay platos sin carne?"})).status_code == 200
+
+    assert resolved == [("resolved", "answer", 0)]
+    assert await rows(db_engine, query) == [("resolved", "answer", 1)]
 
 
 async def test_a_recording_that_cant_get_its_lock_leaves_the_reply_and_the_count(

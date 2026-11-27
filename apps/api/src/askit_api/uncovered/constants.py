@@ -8,6 +8,9 @@ from askit_api.conversations.constants import DEMO_CHANNEL, LINK_CHANNEL, WIDGET
 # and widget, and the demo for a demo business. Never Test my bot.
 RECORDED_CHANNELS: Final = (LINK_CHANNEL, WIDGET_CHANNEL, DEMO_CHANNEL)
 type UncoveredChannel = Literal["link", "widget", "demo"]
+# Where a later answer with a source resolves a group or adds it a hit: the
+# link and the widget, never the demo (plan, 6.1) or Test my bot.
+HIT_CHANNELS: Final = (LINK_CHANNEL, WIDGET_CHANNEL)
 
 # A question joins a group when its cosine similarity to the group's first
 # question is at or above this: measured precision first, with voyage-4's
@@ -18,6 +21,13 @@ type GroupStatus = Literal["open", "resolved", "dismissed"]
 # How a group was last resolved: by the FAQ "Answer it" saved, marked as
 # covered, or by a later answer with a source.
 type ResolvedBy = Literal["faq", "covered", "answer"]
+# What the owner can do with a group besides answering it (plan, 8.5b2).
+type OwnerAction = Literal["dismiss", "restore", "cover", "reopen", "move"]
+
+# "Answer it" (plan, 8.5b2): the FAQ's name in Documents and in its citations
+# starts with this, and its answer is at most this long.
+FAQ_TITLE_PREFIX: Final = "FAQ · "
+FAQ_ANSWER_MAX_CHARS: Final = 10_000
 
 # The refusal the similarity threshold makes, without the model (rules, 17): a
 # group with only these says the assistant didn't read it.

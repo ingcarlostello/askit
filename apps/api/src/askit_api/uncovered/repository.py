@@ -2,7 +2,7 @@
 top of Row-Level Security (rules, 16)."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Final
 from uuid import UUID
@@ -33,12 +33,16 @@ from askit_api.uncovered.constants import (
     STATEMENT_TIMEOUT,
     THRESHOLD_REFUSAL,
     GroupStatus,
+    ResolvedBy,
 )
+from askit_api.uncovered.helpers import GroupFields
 from askit_api.uncovered.models import UncoveredGroup, UncoveredQuestion
 
 # Stored values read back through the same validation as the code's own.
 STATUS: TypeAdapter[GroupStatus] = TypeAdapter(GroupStatus)
 KIND: TypeAdapter[RefusalKind] = TypeAdapter(RefusalKind)
+OWNER_KIND: TypeAdapter[RefusalKind | None] = TypeAdapter(RefusalKind | None)
+RESOLVED_BY: TypeAdapter[ResolvedBy | None] = TypeAdapter(ResolvedBy | None)
 
 # The hour a question came in, in UTC whatever the session's time zone. Its
 # arguments are written inline: Postgres matches a GROUP BY to the select list
@@ -470,6 +474,57 @@ async def update_group(
 ) -> None:
     values: dict[str, object] = {"status": status, "detected_kind": detected_kind}
     if is_status_changed:
+        values["status_changed_at"] = func.now()
+    await session.execute(
+        update(UncoveredGroup)
+        .where(UncoveredGroup.business_id == business_id, UncoveredGroup.id == group_id)
+        .values(values)
+    )
+
+
+async def find_group_fields(
+    session: AsyncSession, business_id: UUID, group_id: UUID
+) -> GroupFields | None:
+    """What the owner and later answers change in the group, its row locked
+    until the transaction ends: deleting its FAQ in Documents waits for it."""
+    statement = (
+        select(
+            UncoveredGroup.status,
+            UncoveredGroup.owner_kind,
+            UncoveredGroup.resolved_by,
+            UncoveredGroup.faq_document_id,
+            UncoveredGroup.hits_since_resolved,
+        )
+        .where(UncoveredGroup.business_id == business_id, UncoveredGroup.id == group_id)
+        .with_for_update()
+    )
+    row = (await session.execute(statement)).one_or_none()
+    if row is None:
+        return None
+    return GroupFields(
+        status=STATUS.validate_python(row.status),
+        owner_kind=OWNER_KIND.validate_python(row.owner_kind),
+        resolved_by=RESOLVED_BY.validate_python(row.resolved_by),
+        faq_document_id=row.faq_document_id,
+        hits_since_resolved=row.hits_since_resolved,
+    )
+
+
+async def update_group_fields(
+    session: AsyncSession,
+    business_id: UUID,
+    group_id: UUID,
+    *,
+    before: GroupFields,
+    after: GroupFields,
+) -> None:
+    """Writes only the fields that changed, and the time of a new status."""
+    values: dict[str, object] = {
+        name: value for name, value in asdict(after).items() if getattr(before, name) != value
+    }
+    if not values:
+        return
+    if after.status != before.status:
         values["status_changed_at"] = func.now()
     await session.execute(
         update(UncoveredGroup)

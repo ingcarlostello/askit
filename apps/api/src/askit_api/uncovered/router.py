@@ -11,9 +11,21 @@ from askit_api.businesses.models import Business
 from askit_api.conversations.schemas import RefusalKind
 from askit_api.core.db import get_session
 from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
+from askit_api.documents.router import (
+    ProcessingQueue,
+    get_documents_service,
+    get_processing_queue,
+)
+from askit_api.documents.service import DocumentsService
 from askit_api.limits.dependencies import get_now
 from askit_api.uncovered.constants import GroupStatus
-from askit_api.uncovered.schemas import GroupListOut, GroupOut, HourCountsOut
+from askit_api.uncovered.schemas import (
+    AnswerRequest,
+    GroupListOut,
+    GroupOut,
+    HourCountsOut,
+    StateRequest,
+)
 from askit_api.uncovered.service import UncoveredService
 
 router = APIRouter(prefix="/uncovered-questions", tags=["uncovered-questions"])
@@ -22,16 +34,27 @@ router = APIRouter(prefix="/uncovered-questions", tags=["uncovered-questions"])
 _NOT_FOUND: dict[int | str, dict[str, Any]] = {
     404: {"model": ErrorResponse, "description": "UNCOVERED_GROUP_NOT_FOUND"}
 }
+_CHANGED: dict[int | str, dict[str, Any]] = {
+    409: {"model": ErrorResponse, "description": "UNCOVERED_GROUP_CHANGED"}
+}
+_ANSWER_REJECTED: dict[int | str, dict[str, Any]] = {
+    409: {
+        "model": ErrorResponse,
+        "description": "UNCOVERED_GROUP_CHANGED or STORAGE_LIMIT_REACHED",
+    }
+}
 
 
 def get_uncovered_service(
     session: Annotated[AsyncSession, Depends(get_session)],
+    documents: Annotated[DocumentsService, Depends(get_documents_service)],
 ) -> UncoveredService:
-    return UncoveredService(session)
+    return UncoveredService(session, documents)
 
 
 CurrentBusiness = Annotated[Business, Depends(get_current_business)]
 Service = Annotated[UncoveredService, Depends(get_uncovered_service)]
+Queue = Annotated[ProcessingQueue, Depends(get_processing_queue)]
 Now = Annotated[datetime, Depends(get_now)]
 Kind = Annotated[RefusalKind, Query()]
 # The period's start: the web sends the start of the owner's first local day of
@@ -74,3 +97,36 @@ async def get_uncovered_group(
     """A group with all its questions: how it was asked, where, and how it was
     resolved."""
     return await service.get(business.id, group_id)
+
+
+@router.post(
+    "/{group_id}/answer",
+    responses=DASHBOARD_ERRORS | _NOT_FOUND | _ANSWER_REJECTED | INVALID_REQUEST,
+)
+async def answer_uncovered_group(
+    group_id: UUID,
+    body: AnswerRequest,
+    business: CurrentBusiness,
+    service: Service,
+    queue: Queue,
+) -> GroupOut:
+    """Saves the answer as an FAQ in the business's documents and resolves the
+    group with it; the FAQ is processed after the response. Only an open group
+    is answered."""
+    answered = await service.answer(
+        business.id, group_id, question=body.question, answer=body.answer
+    )
+    queue.add(business.id, answered.faq_document_id)
+    return answered.group
+
+
+@router.post(
+    "/{group_id}/state", responses=DASHBOARD_ERRORS | _NOT_FOUND | _CHANGED | INVALID_REQUEST
+)
+async def change_uncovered_group_state(
+    group_id: UUID, body: StateRequest, business: CurrentBusiness, service: Service
+) -> GroupOut:
+    """Dismisses, restores, marks as covered, reopens or moves the group (with
+    `kind`, the list it goes to). An action whose status the group already has
+    changes nothing; one that no longer applies to its status is a 409."""
+    return await service.change_state(business.id, group_id, action=body.action, kind=body.kind)

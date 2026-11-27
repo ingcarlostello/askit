@@ -331,6 +331,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/uncovered-questions/{group_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Uncovered Group
+         * @description Saves the answer as an FAQ in the business's documents and resolves the
+         *     group with it; the FAQ is processed after the response. Only an open group
+         *     is answered.
+         */
+        post: operations["answer_uncovered_group_uncovered_questions__group_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/uncovered-questions/{group_id}/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Uncovered Group State
+         * @description Dismisses, restores, marks as covered, reopens or moves the group (with
+         *     `kind`, the list it goes to). An action whose status the group already has
+         *     changes nothing; one that no longer applies to its status is a 409.
+         */
+        post: operations["change_uncovered_group_state_uncovered_questions__group_id__state_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/suggested-questions": {
         parameters: {
             query?: never;
@@ -752,6 +796,16 @@ export interface components {
         AnswerFilter: "answered" | "not_documented" | "off_topic";
         /** @enum {string} */
         AnswerMode: "documents" | "side_by_side";
+        /**
+         * AnswerRequest
+         * @description The owner's answer in "Answer it", saved as an FAQ (plan, 8.5b2).
+         */
+        AnswerRequest: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+        };
         /**
          * AssistantIn
          * @description Everything the Assistant's form saves at once (design 2d). A blank text
@@ -1420,6 +1474,8 @@ export interface components {
             /** Off Topic */
             off_topic: number;
         };
+        /** @enum {string} */
+        OwnerAction: "dismiss" | "restore" | "cover" | "reopen" | "move";
         /**
          * OwnerQuestion
          * @description One of the questions the owner wrote, which replace Askit's (8.1c): in
@@ -1539,6 +1595,14 @@ export interface components {
             kind: "slide";
             /** Slide */
             slide: number;
+        };
+        /**
+         * StateRequest
+         * @description What the owner does with a group besides answering it.
+         */
+        StateRequest: {
+            action: components["schemas"]["OwnerAction"];
+            kind?: components["schemas"]["RefusalKind"] | null;
         };
         /** SubscriptionOut */
         SubscriptionOut: {
@@ -2629,6 +2693,148 @@ export interface operations {
             };
             /** @description UNCOVERED_GROUP_NOT_FOUND */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    answer_uncovered_group_uncovered_questions__group_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_CHANGED or STORAGE_LIMIT_REACHED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_uncovered_group_state_uncovered_questions__group_id__state_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_CHANGED */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

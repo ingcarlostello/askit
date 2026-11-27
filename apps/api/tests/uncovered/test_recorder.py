@@ -70,6 +70,17 @@ async def group_of(db_engine: AsyncEngine) -> dict[object, object]:
     return {message_id: group_id for message_id, group_id in await rows(db_engine, query)}
 
 
+def answered(embedding: list[float]) -> DocumentsAnswer:
+    """An answer with a source, with the question's vector its search computed."""
+    return dataclasses.replace(refusal(embedding), answerable=True, refusal_reason=None)
+
+
+async def groups(db_engine: AsyncEngine) -> list[tuple[object, ...]]:
+    return await rows(
+        db_engine, "SELECT status, resolved_by, hits_since_resolved FROM uncovered_groups"
+    )
+
+
 async def test_a_refusal_starts_an_open_group_with_its_question(
     app_sessions: Sessions, db_engine: AsyncEngine
 ) -> None:
@@ -196,6 +207,75 @@ async def test_answers_and_test_chats_are_never_recorded(
 
     assert await rows(db_engine, "SELECT count(*) FROM uncovered_groups") == [(0,)]
     assert await rows(db_engine, "SELECT count(*) FROM uncovered_questions") == [(0,)]
+
+
+async def test_a_later_answer_resolves_the_open_group_it_s_near_then_adds_it_hits(
+    app_sessions: Sessions, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        seeded = await seed_refusals(connection, "user_owner_a", 3)
+    refused, first_answer, second_answer = seeded.message_ids
+    await record(app_sessions, seeded.business_id, refused, refusal(FIRST))
+
+    await record(app_sessions, seeded.business_id, first_answer, answered(CLOSE))
+    resolved = await groups(db_engine)
+    await record(app_sessions, seeded.business_id, second_answer, answered(CLOSE), "widget")
+
+    assert resolved == [("resolved", "answer", 0)]
+    assert await groups(db_engine) == [("resolved", "answer", 1)]
+    # Answers never become questions of a group.
+    assert await rows(db_engine, COUNTS) == [(1, 1)]
+
+
+async def test_an_answer_far_from_every_group_or_near_a_dismissed_one_changes_nothing(
+    app_sessions: Sessions, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        seeded = await seed_refusals(connection, "user_owner_a", 3)
+    refused, far, near = seeded.message_ids
+    await record(app_sessions, seeded.business_id, refused, refusal(FIRST))
+
+    await record(app_sessions, seeded.business_id, far, answered(APART))
+    still_open = await groups(db_engine)
+    await run(db_engine, "UPDATE uncovered_groups SET status = 'dismissed'")
+    await record(app_sessions, seeded.business_id, near, answered(CLOSE))
+
+    assert still_open == [("open", None, 0)]
+    assert await groups(db_engine) == [("dismissed", None, 0)]
+
+
+async def test_demo_and_test_chat_answers_never_resolve_or_add_hits(
+    app_sessions: Sessions, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        seeded = await seed_refusals(connection, "user_owner_a", 3)
+    refused, in_the_demo, in_a_test = seeded.message_ids
+    await record(app_sessions, seeded.business_id, refused, refusal(FIRST))
+
+    await record(app_sessions, seeded.business_id, in_the_demo, answered(FIRST), "demo")
+    await record(app_sessions, seeded.business_id, in_a_test, answered(FIRST), "test")
+
+    assert await groups(db_engine) == [("open", None, 0)]
+
+
+async def test_an_answer_that_cant_get_the_lock_changes_nothing_and_never_raises(
+    app_sessions: Sessions, db_engine: AsyncEngine, logs: pytest.LogCaptureFixture
+) -> None:
+    async with db_engine.begin() as connection:
+        seeded = await seed_refusals(connection, "user_owner_a", 2)
+    refused, answer = seeded.message_ids
+    await record(app_sessions, seeded.business_id, refused, refusal(FIRST))
+
+    async with db_engine.connect() as holder:
+        await holder.execute(
+            text("SELECT pg_advisory_lock(hashtextextended(:key, 0))"),
+            {"key": f"{LOCK_KEY_PREFIX}{seeded.business_id}"},
+        )
+        await record(app_sessions, seeded.business_id, answer, answered(CLOSE))
+        await holder.execute(text("SELECT pg_advisory_unlock_all()"))
+
+    assert await groups(db_engine) == [("open", None, 0)]
+    assert "uncovered_record_failed" in logs.text
 
 
 async def test_another_business_or_embedding_model_is_never_joined(

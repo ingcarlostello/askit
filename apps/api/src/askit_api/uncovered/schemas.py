@@ -1,12 +1,58 @@
 from datetime import datetime
+from typing import Annotated, Self
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 
+from askit_api.chat.constants import QUESTION_MAX_CHARS
 from askit_api.conversations.schemas import RefusalKind
 from askit_api.core.i18n import Locale
 from askit_api.documents.schemas import DocumentErrorCode, DocumentStatus
-from askit_api.uncovered.constants import GroupStatus, ResolvedBy, UncoveredChannel
+from askit_api.uncovered.constants import (
+    FAQ_ANSWER_MAX_CHARS,
+    GroupStatus,
+    OwnerAction,
+    ResolvedBy,
+    UncoveredChannel,
+)
+
+
+class AnswerRequest(BaseModel):
+    """The owner's answer in "Answer it", saved as an FAQ (plan, 8.5b2)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    # The question as the owner left it, on one line: the FAQ's name and its
+    # heading.
+    question: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1,
+            max_length=QUESTION_MAX_CHARS,
+            pattern=r"^[^\x00-\x1f\x7f]+$",
+        ),
+    ]
+    answer: Annotated[
+        str,
+        StringConstraints(strip_whitespace=True, min_length=1, max_length=FAQ_ANSWER_MAX_CHARS),
+    ]
+
+
+class StateRequest(BaseModel):
+    """What the owner does with a group besides answering it."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    action: OwnerAction
+    # Only to move it: the list it goes to.
+    kind: RefusalKind | None = None
+
+    @model_validator(mode="after")
+    def _kind_only_to_move(self) -> Self:
+        if (self.action == "move") != (self.kind is not None):
+            raise ValueError("a list goes with move, and only with it")
+        return self
 
 
 class OpenCountsOut(BaseModel):
