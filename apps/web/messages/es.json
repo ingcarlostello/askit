@@ -1395,7 +1395,9 @@
     "retry": "Reintentar",
     "list": {
       "title": "Todas las conversaciones",
-      "subtitle": "Las más recientes primero"
+      "subtitle": "Las más recientes primero",
+      "older": "Conversaciones anteriores",
+      "newest": "Volver a las más recientes"
     },
     "filters": {
       "channel": "Canal",
@@ -1440,6 +1442,7 @@
       "action": "Abrir Probar mi bot"
     },
     "noMatch": "Ninguna conversación coincide con estos filtros.",
+    "noOlder": "No hay conversaciones anteriores.",
     "detail": {
       "back": "Volver a conversaciones",
       "loading": "Cargando la conversación",

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { SegmentedControl, Select } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { ANSWER_FILTER_LABELS, ANSWER_FILTERS, CONVERSATION_CHANNELS } from "../conversations.constants";
-import { filtersQuery } from "../conversations.helpers";
+import { listHref } from "../conversations.helpers";
 import { conversationFiltersSchema } from "../conversations.schemas";
 import type { ConversationFilters as Filters } from "../conversations.types";
 
@@ -12,14 +12,15 @@ import type { ConversationFilters as Filters } from "../conversations.types";
 const ALL = "all";
 
 // The channel and answer filters (design 2b), kept in the URL so the list can
-// be shared and survives a reload (rules, 11). Changing one loads it again.
+// be shared and survives a reload (rules, 11). Changing one loads it again,
+// from the first page.
 export function ConversationFilters({ filters }: { filters: Filters }) {
   const t = useTranslations("conversations.filters");
   const router = useRouter();
 
   function apply(change: Record<string, string>) {
     const next = conversationFiltersSchema.parse({ ...filters, ...change });
-    router.replace({ pathname: "/conversations", query: filtersQuery(next) }, { scroll: false });
+    router.replace(listHref(next), { scroll: false });
   }
 
   return (

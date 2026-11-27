@@ -4,13 +4,14 @@ import { appIcons } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { CHANNEL_ICONS } from "../conversations.constants";
 import { conversationHref } from "../conversations.helpers";
-import type { ConversationFilters, ConversationSummary, DayGroup } from "../conversations.types";
+import type { ConversationListQuery, ConversationSummary, DayGroup } from "../conversations.types";
 import { ConversationLink } from "./ConversationLink";
 
 type ConversationListProps = {
   groups: DayGroup[];
   timeZone: string;
-  filters: ConversationFilters;
+  /** The list's filters and page, which opening a conversation keeps. */
+  query: ConversationListQuery;
   /** The conversation in the detail, as the lime card. */
   selectedId: string | undefined;
 };
@@ -18,7 +19,7 @@ type ConversationListProps = {
 // The conversations by day (design 2b): today, yesterday, then by their date,
 // each with the time of its last message, all in the owner's time zone. Each
 // opens in the detail.
-export function ConversationList({ groups, timeZone, filters, selectedId }: ConversationListProps) {
+export function ConversationList({ groups, timeZone, query, selectedId }: ConversationListProps) {
   const t = useTranslations("conversations");
   const format = useFormatter();
 
@@ -41,7 +42,7 @@ export function ConversationList({ groups, timeZone, filters, selectedId }: Conv
             {group.conversations.map((conversation) => (
               <li key={conversation.id}>
                 <ConversationLink
-                  href={conversationHref(filters, conversation.id)}
+                  href={conversationHref(query, conversation.id)}
                   aria-current={conversation.id === selectedId ? "true" : undefined}
                   className={cx(
                     "flex flex-col gap-2 rounded-lg px-4 py-3.5 transition-colors duration-120",
