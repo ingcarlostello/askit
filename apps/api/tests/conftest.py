@@ -145,8 +145,9 @@ class FakeEmbeddings:
         # Set by a test: awaited in the middle of a call, or raised by it.
         self.during_call: Callable[[], Awaitable[None]] | None = None
         self.error: Exception | None = None
-        # Set by a test: the vector every question gets.
+        # Set by a test: the vector every question gets, or each question's own.
         self.query_vector: list[float] | None = None
+        self.vectors: dict[str, list[float]] = {}
 
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         self.calls.append(list(texts))
@@ -160,6 +161,8 @@ class FakeEmbeddings:
         self.queries.append(text)
         if self.error is not None:
             raise self.error
+        if text in self.vectors:
+            return self.vectors[text]
         return self.query_vector or [float(len(text))] * EMBEDDING_DIMENSIONS
 
     async def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
@@ -290,7 +293,7 @@ async def db_engine(migrated_database_url: str) -> AsyncIterator[AsyncEngine]:
                 " suggested_questions, demo_question_counts, assistant_settings,"
                 " test_question_counts, channel_settings, monthly_question_counts, widget_logos,"
                 " accounts, subscriptions, processed_webhook_events, deleted_accounts,"
-                " retired_public_slugs"
+                " retired_public_slugs, uncovered_groups, uncovered_questions"
             )
         )
     yield engine

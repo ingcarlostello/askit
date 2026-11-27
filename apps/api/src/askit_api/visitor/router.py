@@ -24,6 +24,7 @@ from askit_api.limits.spam import SpamGuard
 from askit_api.llm.base import LlmProvider
 from askit_api.llm.pricing import PEAK_PRICES
 from askit_api.suggestions.service import SuggestionsService
+from askit_api.uncovered.service import UncoveredRecorder
 from askit_api.visitor.channel_specs import link_spec
 from askit_api.visitor.schemas import (
     LinkAnswerOut,
@@ -99,6 +100,7 @@ def get_visitor_service(
             session, llm, prices=PEAK_PRICES[settings.deepseek_model], owner_questions=assistant
         ),
         billing=BillingService(session, BillingRules.from_settings(settings)),
+        uncovered=UncoveredRecorder(session),
         spam_guard=spam_guard,
         rate_limiter=rate_limiter,
         rules=VisitorRules(

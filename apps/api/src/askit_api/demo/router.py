@@ -21,6 +21,7 @@ from askit_api.embeddings.base import EmbeddingProvider
 from askit_api.limits.dependencies import get_now, get_spam_guard
 from askit_api.limits.spam import SpamGuard
 from askit_api.llm.base import LlmProvider
+from askit_api.uncovered.service import UncoveredRecorder
 
 router = APIRouter(tags=["demo"])
 
@@ -56,6 +57,7 @@ def get_demo_service(
             voices=AssistantService(session),
         ),
         ConversationsService(session),
+        uncovered=UncoveredRecorder(session),
         rate_limiter=rate_limiter,
         spam_guard=spam_guard,
         questions_per_day=settings.demo_questions_per_day,

@@ -18,6 +18,7 @@ from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmError
 from askit_api.suggestions import repository as suggestions_repository
+from askit_api.uncovered.constants import LOCK_KEY_PREFIX
 from askit_api.visitor.router import get_link_rate_limiter
 from tests.billing.seed import PERIOD_END, PERIOD_START, seed_subscription
 from tests.conftest import INTERNAL_SECRET, TEST_MONTHLY_QUESTION_LIMIT, FakeEmbeddings, FakeLlm
@@ -402,6 +403,44 @@ async def test_a_demo_chat_cant_be_continued_from_the_link(
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "CONVERSATION_NOT_FOUND"
     assert await rows(db_engine, "SELECT count(*) FROM monthly_question_counts") == [(0,)]
+
+
+@pytest.mark.usefixtures("esquina")
+async def test_a_refusal_on_the_link_becomes_an_uncovered_question(
+    client: AsyncClient, embeddings: FakeEmbeddings, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    llm.with_documents_replies = [reply()]
+    assert (await ask(client)).status_code == 200
+    embeddings.query_vector = UNRELATED
+
+    assert (await ask(client, {**ASK, "question": "¿Me cuentas un chiste?"})).status_code == 200
+
+    # The answer isn't recorded; the refusal is, in the link's channel.
+    assert await rows(
+        db_engine,
+        "SELECT m.question, q.channel, q.refusal_reason, g.detected_kind"
+        " FROM uncovered_questions q JOIN messages m ON m.id = q.message_id"
+        " JOIN uncovered_groups g ON g.id = q.group_id",
+    ) == [("¿Me cuentas un chiste?", "link", "BELOW_THRESHOLD", "off_topic")]
+
+
+async def test_a_recording_that_cant_get_its_lock_leaves_the_reply_and_the_count(
+    client: AsyncClient, embeddings: FakeEmbeddings, esquina: UUID, db_engine: AsyncEngine
+) -> None:
+    embeddings.query_vector = UNRELATED
+    async with db_engine.connect() as holder:
+        await holder.execute(
+            text("SELECT pg_advisory_lock(hashtextextended(:key, 0))"),
+            {"key": f"{LOCK_KEY_PREFIX}{esquina}"},
+        )
+        response = await ask(client, {**ASK, "question": "¿Me cuentas un chiste?"})
+        await holder.execute(text("SELECT pg_advisory_unlock_all()"))
+
+    assert response.status_code == 200
+    assert response.json()["refusal_kind"] == "off_topic"
+    assert await rows(db_engine, "SELECT questions FROM monthly_question_counts") == [(1,)]
+    assert await rows(db_engine, "SELECT count(*) FROM messages") == [(1,)]
+    assert await rows(db_engine, "SELECT count(*) FROM uncovered_questions") == [(0,)]
 
 
 @pytest.mark.usefixtures("esquina")

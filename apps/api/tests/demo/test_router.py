@@ -249,6 +249,21 @@ async def test_a_refusal_counts_like_an_answer(
     assert llm.calls == []
 
 
+@pytest.mark.usefixtures("clock")
+async def test_a_demo_refusal_feeds_the_demo_business_lists(
+    client: AsyncClient, embeddings: FakeEmbeddings, terraza: UUID, db_engine: AsyncEngine
+) -> None:
+    embeddings.query_vector = UNRELATED
+
+    await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert await stored(
+        db_engine,
+        "SELECT g.business_id, q.channel FROM uncovered_questions q"
+        " JOIN uncovered_groups g ON g.id = q.group_id",
+    ) == [(terraza, "demo")]
+
+
 @pytest.mark.usefixtures("terraza", "clock")
 async def test_the_off_topic_refusal_names_the_demo_business_once_its_admin_does(
     client: AsyncClient, embeddings: FakeEmbeddings

@@ -145,6 +145,18 @@ async def test_a_refusal_without_passages_is_stored_without_a_model(
     assert llm.calls == []
 
 
+async def test_a_test_chat_refusal_never_becomes_an_uncovered_question(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    await client.post("/chat/test", json=ASK, headers=bearer())
+
+    [message] = await stored_messages(db_engine)
+    assert message["answerable"] is False
+    async with db_engine.connect() as connection:
+        recorded = await connection.scalar(text("SELECT count(*) FROM uncovered_questions"))
+    assert recorded == 0
+
+
 async def test_an_unknown_conversation_is_not_found_before_asking_the_model(
     client: AsyncClient, llm: FakeLlm
 ) -> None:
