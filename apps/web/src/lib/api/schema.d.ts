@@ -277,8 +277,8 @@ export interface paths {
         /**
          * List Uncovered Groups
          * @description One list's groups with a question asked since `since`, in a status, the
-         *     most asked first, and each list's open groups, for the tabs. `since` may be
-         *     at most 91 days back.
+         *     most asked first; each list's open groups, for the tabs; and whether the
+         *     business has any group yet. `since` may be at most 91 days back.
          */
         get: operations["list_uncovered_groups_uncovered_questions_get"];
         put?: never;
@@ -1237,6 +1237,8 @@ export interface components {
         Greeting: string | null;
         /** GroupListOut */
         GroupListOut: {
+            /** Has Groups */
+            has_groups: boolean;
             open_counts: components["schemas"]["OpenCountsOut"];
             /** Groups */
             groups: components["schemas"]["GroupSummaryOut"][];

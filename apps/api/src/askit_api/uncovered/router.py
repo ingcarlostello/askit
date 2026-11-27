@@ -72,8 +72,8 @@ async def list_uncovered_groups(
     status: Annotated[GroupStatus, Query()] = "open",
 ) -> GroupListOut:
     """One list's groups with a question asked since `since`, in a status, the
-    most asked first, and each list's open groups, for the tabs. `since` may be
-    at most 91 days back."""
+    most asked first; each list's open groups, for the tabs; and whether the
+    business has any group yet. `since` may be at most 91 days back."""
     return await service.list(business.id, kind=kind, status=status, since=since, now=now)
 
 

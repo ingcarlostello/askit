@@ -125,6 +125,14 @@ def _group_kind() -> ColumnElement[str]:
     return func.coalesce(UncoveredGroup.owner_kind, UncoveredGroup.detected_kind)
 
 
+async def has_groups(session: AsyncSession, business_id: UUID) -> bool:
+    """Whether the business has a group at all, in any list or status."""
+    statement = select(
+        select(UncoveredGroup.id).where(UncoveredGroup.business_id == business_id).exists()
+    )
+    return bool(await session.scalar(statement))
+
+
 async def count_open_groups(session: AsyncSession, business_id: UUID) -> dict[str, int]:
     """The business's open groups in each list, whatever the period."""
     statement = (

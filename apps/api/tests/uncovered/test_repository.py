@@ -57,6 +57,8 @@ async def test_the_owner_s_reads_stay_inside_the_business_without_row_level_secu
     async with db_engine.begin() as connection:
         esquina = await add_business(connection, "user_owner_a")
         fogon = await add_business(connection, "user_owner_b")
+        # No group of its own.
+        terraza = await add_business(connection, "user_terraza_admin")
         own = await add_group(connection, esquina, asked)
         their_faq = await add_faq(connection, fogon)
         theirs = await add_group(
@@ -81,7 +83,9 @@ async def test_the_owner_s_reads_stay_inside_the_business_without_row_level_secu
         hours = await repository.count_questions_by_hour(
             session, esquina, kind="not_documented", since=since
         )
+        has_groups = await repository.has_groups(session, terraza)
 
+    assert has_groups is False
     assert counts == {"not_documented": 1}
     assert [group.id for group in listed] == [own.id]
     assert (resolved, found, wordings, faq) == ([], None, [], None)

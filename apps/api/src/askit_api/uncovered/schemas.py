@@ -87,6 +87,9 @@ class GroupSummaryOut(BaseModel):
 
 
 class GroupListOut(BaseModel):
+    # The business has a group, in any list, status or time: with none, the
+    # section shows its first use.
+    has_groups: bool
     open_counts: OpenCountsOut
     # The period's most asked first, then the most recently asked.
     groups: list[GroupSummaryOut]

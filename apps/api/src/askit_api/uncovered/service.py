@@ -296,9 +296,11 @@ class UncoveredService:
         since: datetime,
         now: datetime,
     ) -> GroupListOut:
-        """The tabs' open counts, and a list's groups asked in the period that
-        starts at `since`. Raises InvalidPeriodError."""
+        """Whether the business has any group, the tabs' open counts, and a
+        list's groups asked in the period that starts at `since`. Raises
+        InvalidPeriodError."""
         _check_period(since, now)
+        has_groups = await repository.has_groups(self._session, business_id)
         counts = await repository.count_open_groups(self._session, business_id)
         summaries = await repository.list_groups(
             self._session,
@@ -310,6 +312,7 @@ class UncoveredService:
             limit=LIST_MAX_GROUPS + 1,
         )
         return GroupListOut(
+            has_groups=has_groups,
             open_counts=OpenCountsOut(
                 not_documented=counts.get("not_documented", 0),
                 off_topic=counts.get("off_topic", 0),

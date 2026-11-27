@@ -72,8 +72,8 @@ async def test_lists_the_period_s_groups_most_asked_first_with_the_tabs_open_cou
 
     body = (await client.get("/uncovered-questions", params=SINCE, headers=bearer())).json()
 
+    assert (body["has_groups"], body["has_more"]) == (True, False)
     assert body["open_counts"] == {"not_documented": 3, "off_topic": 1}
-    assert body["has_more"] is False
     assert [group["id"] for group in body["groups"]] == [str(parking.id), str(nequi.id)]
     row = body["groups"][0]
     assert datetime.fromisoformat(row.pop("last_asked_at")) == ago(hours=5)
@@ -338,6 +338,7 @@ async def test_another_business_groups_are_never_listed_counted_or_found(
     unknown = await client.get(f"/uncovered-questions/{uuid4()}", headers=bearer())
 
     assert listed == {
+        "has_groups": False,
         "open_counts": {"not_documented": 0, "off_topic": 0},
         "groups": [],
         "has_more": False,
