@@ -1395,7 +1395,9 @@
     "retry": "Try again",
     "list": {
       "title": "All conversations",
-      "subtitle": "Newest first"
+      "subtitle": "Newest first",
+      "older": "Older conversations",
+      "newest": "Back to the newest"
     },
     "filters": {
       "channel": "Channel",
@@ -1440,6 +1442,7 @@
       "action": "Open Test my bot"
     },
     "noMatch": "No conversations match these filters.",
+    "noOlder": "There are no older conversations.",
     "detail": {
       "back": "Back to conversations",
       "loading": "Loading the conversation",

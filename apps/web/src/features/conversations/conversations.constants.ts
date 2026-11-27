@@ -18,6 +18,10 @@ export const ANSWER_FILTER_LABELS = {
   off_topic: "offTopic",
 } as const satisfies Record<AnswerFilter, string>;
 
+// The API's cursor of a page (conversations/constants.py): a time in
+// microseconds and a conversation's id.
+export const CONVERSATIONS_CURSOR_PATTERN = /^[0-9]{1,17}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 export const CHANNEL_ICONS: Record<ConversationChannel, AppIconName> = {
   test: "test",
   demo: "conversations",

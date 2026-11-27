@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   conversationHref,
   dayOf,
-  filtersQuery,
   groupByDay,
+  listHref,
+  listQuery,
   messageLanguages,
 } from "./conversations.helpers";
 import type { ConversationSummary } from "./conversations.types";
@@ -79,11 +80,29 @@ describe("dayOf", () => {
   });
 });
 
+const CURSOR = "1795705445123457_3f2a6c1e-8b7d-4e5f-9a0b-1c2d3e4f5a6b";
+
 describe("conversationHref", () => {
   it("opens a conversation and keeps the list's filters", () => {
     expect(conversationHref({ answer: "off_topic" }, "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a")).toEqual({
       pathname: "/conversations",
       query: { answer: "off_topic", conversation: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a" },
+    });
+  });
+
+  it("keeps the list's page, so the list stays where it was", () => {
+    expect(conversationHref({ before: CURSOR }, "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a").query).toEqual({
+      before: CURSOR,
+      conversation: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a",
+    });
+  });
+});
+
+describe("listHref", () => {
+  it("shows the list with its filters and page", () => {
+    expect(listHref({ channel: "link", before: CURSOR })).toEqual({
+      pathname: "/conversations",
+      query: { channel: "link", before: CURSOR },
     });
   });
 });
@@ -97,12 +116,12 @@ describe("messageLanguages", () => {
   });
 });
 
-describe("filtersQuery", () => {
-  it("keeps only the filters that are set, for the URL", () => {
-    expect(filtersQuery({ channel: "test", answer: undefined })).toEqual({ channel: "test" });
+describe("listQuery", () => {
+  it("keeps only the filters and page that are set, for the URL", () => {
+    expect(listQuery({ channel: "test", answer: undefined, before: undefined })).toEqual({ channel: "test" });
   });
 
-  it("is empty without filters", () => {
-    expect(filtersQuery({})).toEqual({});
+  it("is empty on the first page without filters", () => {
+    expect(listQuery({})).toEqual({});
   });
 });

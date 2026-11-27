@@ -1,9 +1,4 @@
-import type {
-  ConversationFilters,
-  ConversationSummary,
-  DayGroup,
-  Language,
-} from "./conversations.types";
+import type { ConversationListQuery, ConversationSummary, DayGroup, Language } from "./conversations.types";
 
 // The owner's time zone and the current moment. "now" comes in, so the
 // helpers stay testable (rules, 9).
@@ -58,14 +53,19 @@ export function groupByDay(conversations: ConversationSummary[], clock: Clock): 
   return groups;
 }
 
-// The filters that are set, for the URL's query.
-export function filtersQuery(filters: ConversationFilters): ConversationFilters {
-  return Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== undefined));
+// The list's filters and page that are set, for the URL's query.
+export function listQuery(query: ConversationListQuery): ConversationListQuery {
+  return Object.fromEntries(Object.entries(query).filter(([, value]) => value !== undefined));
 }
 
-// A conversation opened in the detail, keeping the list's filters.
-export function conversationHref(filters: ConversationFilters, id: string) {
-  return { pathname: "/conversations", query: { ...filtersQuery(filters), conversation: id } };
+// The list as the query says: its filters and its page.
+export function listHref(query: ConversationListQuery) {
+  return { pathname: "/conversations", query: listQuery(query) };
+}
+
+// A conversation opened in the detail, keeping the list's filters and page.
+export function conversationHref(query: ConversationListQuery, id: string) {
+  return { pathname: "/conversations", query: { ...listQuery(query), conversation: id } };
 }
 
 // The languages a conversation's questions were answered in, each once.

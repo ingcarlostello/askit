@@ -8,9 +8,14 @@ DEMO_CHANNEL: Final = "demo"
 LINK_CHANNEL: Final = "link"
 WIDGET_CHANNEL: Final = "widget"
 
-# The list shows the most recent conversations; paging comes with the
-# customer channels (Phase 8).
-CONVERSATIONS_LIMIT: Final = 50
+# The list comes in pages, the most recent conversations first.
+CONVERSATIONS_PAGE_SIZE: Final = 50
+# Where a page ends, as the URL carries it: its last conversation's last-message
+# time in microseconds since 1970 (17 digits reach the year 5138) and its id.
+# [0-9], not \d: the API's validation reads \d as any Unicode digit.
+CURSOR_PATTERN: Final = (
+    r"^[0-9]{1,17}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+)
 
 MODEL_MAX_LENGTH: Final = 50
 PROMPT_VERSION_MAX_LENGTH: Final = 50

@@ -234,8 +234,9 @@ export interface paths {
         };
         /**
          * List Conversations
-         * @description The business's most recent conversations, optionally only one channel's,
-         *     or only those with a question answered, not documented or off topic.
+         * @description A page of the business's conversations, the most recent first, optionally
+         *     only one channel's, or only those with a question answered, not documented
+         *     or off topic. The next page is asked for with the page's `next_cursor`.
          */
         get: operations["list_conversations_conversations_get"];
         put?: never;
@@ -876,11 +877,13 @@ export interface components {
         ConversationChannel: "test" | "demo" | "link" | "widget";
         /**
          * ConversationListOut
-         * @description The most recent conversations first.
+         * @description A page of the list, the most recent conversations first.
          */
         ConversationListOut: {
             /** Conversations */
             conversations: components["schemas"]["ConversationSummaryOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
         };
         /** ConversationOut */
         ConversationOut: {
@@ -2153,6 +2156,7 @@ export interface operations {
             query?: {
                 channel?: components["schemas"]["ConversationChannel"] | null;
                 answer?: components["schemas"]["AnswerFilter"] | null;
+                before?: string | null;
             };
             header?: never;
             path?: never;

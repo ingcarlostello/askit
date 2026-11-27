@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.businesses.dependencies import DASHBOARD_ERRORS, get_current_business
 from askit_api.businesses.models import Business
-from askit_api.conversations.constants import ConversationChannel
+from askit_api.conversations.constants import CURSOR_PATTERN, ConversationChannel
 from askit_api.conversations.schemas import AnswerFilter, ConversationListOut, ConversationOut
 from askit_api.conversations.service import ConversationsService
 from askit_api.core.db import get_session
@@ -36,11 +36,12 @@ async def list_conversations(
     service: Service,
     channel: Annotated[ConversationChannel | None, Query()] = None,
     answer: Annotated[AnswerFilter | None, Query()] = None,
+    before: Annotated[str | None, Query(pattern=CURSOR_PATTERN)] = None,
 ) -> ConversationListOut:
-    """The business's most recent conversations, optionally only one channel's,
-    or only those with a question answered, not documented or off topic."""
-    conversations = await service.list(business.id, channel=channel, answer=answer)
-    return ConversationListOut(conversations=conversations)
+    """A page of the business's conversations, the most recent first, optionally
+    only one channel's, or only those with a question answered, not documented
+    or off topic. The next page is asked for with the page's `next_cursor`."""
+    return await service.list(business.id, channel=channel, answer=answer, before=before)
 
 
 @router.get("/{conversation_id}", responses=DASHBOARD_ERRORS | _NOT_FOUND | INVALID_REQUEST)

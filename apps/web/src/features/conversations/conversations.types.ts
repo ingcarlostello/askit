@@ -2,6 +2,8 @@ import type { components } from "@/lib/api/schema";
 
 // From the API's OpenAPI schema, never described by hand (rules, 7).
 export type ConversationSummary = components["schemas"]["ConversationSummaryOut"];
+// A page of the list, with the cursor of the next one.
+export type ConversationPage = components["schemas"]["ConversationListOut"];
 export type Conversation = components["schemas"]["ConversationOut"];
 export type Message = components["schemas"]["MessageOut"];
 export type Citation = components["schemas"]["CitationOut"];
@@ -12,6 +14,10 @@ export type Language = components["schemas"]["Locale"];
 
 // The list's filters, from the URL: none set lists every conversation.
 export type ConversationFilters = { channel?: ConversationChannel; answer?: AnswerFilter };
+
+// Which page of the list the URL shows: its filters and, past the first page,
+// the cursor the page starts after.
+export type ConversationListQuery = ConversationFilters & { before?: string };
 
 // The conversations of one day in the owner's time zone, newest first.
 export type DayGroup = {

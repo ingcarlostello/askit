@@ -5,8 +5,12 @@ import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { getTimeZone } from "@/lib/time-zone";
-import { filtersQuery, groupByDay } from "../conversations.helpers";
-import { chosenConversationSchema, conversationFiltersSchema } from "../conversations.schemas";
+import { groupByDay, listHref } from "../conversations.helpers";
+import {
+  chosenConversationSchema,
+  conversationFiltersSchema,
+  conversationsCursorSchema,
+} from "../conversations.schemas";
 import { listConversations } from "../conversations.service";
 import { ConversationDetail } from "./ConversationDetail";
 import { ConversationDetailSkeleton } from "./ConversationDetailSkeleton";
@@ -19,12 +23,14 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 // The page (design 2b), read with the owner's session. From tablet up, the
 // list and, beside it, the conversation the URL names, or else the newest.
 // On a phone the list, or the chosen conversation on its own with a way back.
+// The list comes 50 at a time; the URL keeps the page past the first.
 export async function ConversationsOverview({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const filters = conversationFiltersSchema.parse(params);
+  const query = { ...filters, before: conversationsCursorSchema.parse(params.before) };
   const chosenId = chosenConversationSchema.parse(params.conversation);
   const [result, timeZone, t] = await Promise.all([
-    listConversations(filters),
+    listConversations(query),
     getTimeZone(),
     getTranslations("conversations"),
   ]);
@@ -37,16 +43,18 @@ export async function ConversationsOverview({ searchParams }: { searchParams: Se
     );
   }
 
-  const conversations = result.value;
+  const { conversations, next_cursor: nextCursor } = result.value;
   const isFiltered = filters.channel !== undefined || filters.answer !== undefined;
+  const isFirstPage = query.before === undefined;
   const shownId = chosenId ?? conversations[0]?.id;
+  const pageLink = cx(buttonStyles({ variant: "secondary" }), "self-center");
 
   return (
     <div className="flex flex-col gap-3 sm:gap-7">
       <ConversationsTitle className={chosenId && "hidden sm:block"} />
       {chosenId && (
         <Link
-          href={{ pathname: "/conversations", query: filtersQuery(filters) }}
+          href={listHref(query)}
           aria-label={t("detail.back")}
           className={cx(buttonStyles({ variant: "secondary" }), "self-start sm:hidden")}
         >
@@ -63,7 +71,7 @@ export async function ConversationsOverview({ searchParams }: { searchParams: Se
               </h2>
               <p className="text-caption text-fg-muted">{t("list.subtitle")}</p>
             </div>
-            {conversations.length === 0 && !isFiltered ? (
+            {conversations.length === 0 && !isFiltered && isFirstPage ? (
               <EmptyState
                 message={t("empty.title")}
                 detail={t("empty.detail")}
@@ -77,17 +85,27 @@ export async function ConversationsOverview({ searchParams }: { searchParams: Se
             ) : (
               <>
                 <ConversationFilters filters={filters} />
+                {!isFirstPage && (
+                  <Link href={listHref(filters)} className={pageLink}>
+                    {t("list.newest")}
+                  </Link>
+                )}
                 {conversations.length === 0 ? (
                   <p className="rounded-lg bg-inset p-6 text-center text-body-sm text-fg-muted">
-                    {t("noMatch")}
+                    {t(isFirstPage ? "noMatch" : "noOlder")}
                   </p>
                 ) : (
                   <ConversationList
                     groups={groupByDay(conversations, { timeZone, now: new Date() })}
                     timeZone={timeZone}
-                    filters={filters}
+                    query={query}
                     selectedId={shownId}
                   />
+                )}
+                {nextCursor !== null && (
+                  <Link href={listHref({ ...filters, before: nextCursor })} className={pageLink}>
+                    {t("list.older")}
+                  </Link>
                 )}
               </>
             )}
