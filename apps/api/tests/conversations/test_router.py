@@ -11,12 +11,13 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from askit_api.chat.constants import ANSWER_PROMPT
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
-from tests.conversations.seed import seed_conversation
+from tests.conversations.seed import seed_conversation, seed_conversations
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 
 pytestmark = pytest.mark.db
 
 ASK = {"question": "¿Tienen opciones vegetarianas?", "locale": "es"}
+FULL_WIDTH_DIGITS = "".join(chr(0xFF10 + int(digit)) for digit in "1764")
 
 
 def reply(*, answerable: bool = True, off_topic: bool = False) -> str:
@@ -173,7 +174,7 @@ async def test_another_business_conversation_is_not_found(
     listed = await client.get("/conversations", headers=bearer("user_owner_b"))
 
     assert continued.status_code == opened.status_code == 404
-    assert listed.json() == {"conversations": []}
+    assert listed.json() == {"conversations": [], "next_cursor": None}
 
 
 @pytest.mark.usefixtures("terraza")
@@ -221,6 +222,67 @@ async def test_lists_the_latest_conversation_first_with_its_counts(
     assert await filtered("answered") == [answered["conversation_id"]]
     assert await filtered("not_documented") == [undocumented["conversation_id"]]
     assert await filtered("off_topic") == [off_topic["conversation_id"]]
+
+
+async def test_pages_reach_the_oldest_conversation_without_repeating_or_skipping_any(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        await seed_conversations(connection, "user_owner_a", 120)
+        newest_first = (
+            await connection.execute(
+                text("SELECT id FROM conversations ORDER BY updated_at DESC, id DESC")
+            )
+        ).scalars()
+        expected = [str(conversation_id) for conversation_id in newest_first]
+
+    listed: list[str] = []
+    sizes: list[int] = []
+    query = ""
+    while True:
+        page = (await client.get(f"/conversations{query}", headers=bearer())).json()
+        listed += [conversation["id"] for conversation in page["conversations"]]
+        sizes.append(len(page["conversations"]))
+        if page["next_cursor"] is None:
+            break
+        query = f"?before={page['next_cursor']}"
+
+    assert sizes == [50, 50, 20]
+    assert listed == expected
+
+
+async def test_a_page_keeps_its_filters(client: AsyncClient, db_engine: AsyncEngine) -> None:
+    async with db_engine.begin() as connection:
+        await seed_conversations(connection, "user_owner_a", 60)
+    first = (await client.get("/conversations?answer=not_documented", headers=bearer())).json()
+
+    async def next_page(answer: str) -> tuple[int, str | None]:
+        params = {"answer": answer, "before": first["next_cursor"]}
+        page = (await client.get("/conversations", params=params, headers=bearer())).json()
+        return len(page["conversations"]), page["next_cursor"]
+
+    assert len(first["conversations"]) == 50
+    assert await next_page("not_documented") == (10, None)
+    assert await next_page("answered") == (0, None)
+
+
+@pytest.mark.parametrize(
+    "before",
+    [
+        "abc",
+        "1764169445123457_not-a-uuid",
+        f"123456789012345678_{uuid4()}",
+        # Full-width digits, which a Unicode \d would have taken.
+        f"{FULL_WIDTH_DIGITS}_{uuid4()}",
+    ],
+)
+async def test_a_cursor_that_isnt_one_is_a_validation_error(
+    client: AsyncClient, before: str
+) -> None:
+    response = await client.get("/conversations", params={"before": before}, headers=bearer())
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
 async def test_the_link_chats_have_a_channel_of_their_own(

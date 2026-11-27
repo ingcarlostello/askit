@@ -5,13 +5,19 @@ from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.conversations import repository
-from askit_api.conversations.constants import CONVERSATIONS_LIMIT, ConversationChannel
+from askit_api.conversations.constants import CONVERSATIONS_PAGE_SIZE, ConversationChannel
 from askit_api.conversations.exceptions import ConversationNotFoundError
-from askit_api.conversations.helpers import refusal_kind
+from askit_api.conversations.helpers import (
+    ConversationCursor,
+    decode_cursor,
+    encode_cursor,
+    refusal_kind,
+)
 from askit_api.conversations.repository import NewMessage
 from askit_api.conversations.schemas import (
     AnswerFilter,
     CitationOut,
+    ConversationListOut,
     ConversationOut,
     ConversationSummaryOut,
     MessageOut,
@@ -72,15 +78,37 @@ class ConversationsService:
         return RecordedMessage(conversation_id=conversation.id, message_id=message_id)
 
     async def list(
-        self, business_id: UUID, *, channel: str | None, answer: AnswerFilter | None
-    ) -> list[ConversationSummaryOut]:
+        self,
+        business_id: UUID,
+        *,
+        channel: str | None,
+        answer: AnswerFilter | None,
+        before: str | None,
+    ) -> ConversationListOut:
+        """A page of the list: from the start, or after the conversation the
+        cursor `before` names. Raises ValueError for a cursor that isn't one."""
         summaries = await repository.list_conversations(
-            self._session, business_id, channel=channel, answer=answer, limit=CONVERSATIONS_LIMIT
+            self._session,
+            business_id,
+            channel=channel,
+            answer=answer,
+            before=decode_cursor(before) if before is not None else None,
+            # One more than a page tells whether there's another.
+            limit=CONVERSATIONS_PAGE_SIZE + 1,
         )
-        return [
-            ConversationSummaryOut.model_validate(summary, from_attributes=True)
-            for summary in summaries
-        ]
+        page = summaries[:CONVERSATIONS_PAGE_SIZE]
+        last = page[-1] if len(summaries) > CONVERSATIONS_PAGE_SIZE else None
+        return ConversationListOut(
+            conversations=[
+                ConversationSummaryOut.model_validate(summary, from_attributes=True)
+                for summary in page
+            ],
+            next_cursor=(
+                encode_cursor(ConversationCursor(updated_at=last.updated_at, id=last.id))
+                if last is not None
+                else None
+            ),
+        )
 
     async def get(self, business_id: UUID, conversation_id: UUID) -> ConversationOut:
         conversation = await repository.find_conversation(

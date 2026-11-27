@@ -6,11 +6,12 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import and_, distinct, func, select, update
+from sqlalchemy import and_, distinct, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from askit_api.conversations.constants import OFF_TOPIC_REASONS
+from askit_api.conversations.helpers import ConversationCursor
 from askit_api.conversations.models import Conversation, Message
 from askit_api.conversations.schemas import AnswerFilter
 
@@ -125,9 +126,11 @@ async def list_conversations(
     *,
     channel: str | None,
     answer: AnswerFilter | None,
+    before: ConversationCursor | None,
     limit: int,
 ) -> list[ConversationSummary]:
-    """The most recent first, each with its first question and its counts."""
+    """The most recent first, each with its first question and its counts:
+    from the start, or those after `before` in that order."""
     # Its own alias: the outer query joins messages too, and only the
     # conversation is shared with it.
     first = aliased(Message)
@@ -172,6 +175,14 @@ async def list_conversations(
     )
     if channel is not None:
         statement = statement.where(Conversation.channel == channel)
+    if before is not None:
+        # Same time, then lower id: the order's tiebreak, so none is skipped.
+        statement = statement.where(
+            or_(
+                Conversation.updated_at < before.updated_at,
+                and_(Conversation.updated_at == before.updated_at, Conversation.id < before.id),
+            )
+        )
     if answer is not None:
         statement = statement.having(counts[answer] > 0)
     rows = (await session.execute(statement)).all()

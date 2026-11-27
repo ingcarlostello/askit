@@ -42,9 +42,11 @@ class ConversationSummaryOut(BaseModel):
 
 
 class ConversationListOut(BaseModel):
-    """The most recent conversations first."""
+    """A page of the list, the most recent conversations first."""
 
     conversations: list[ConversationSummaryOut]
+    # Asks for the next page as `before`; None on the last one.
+    next_cursor: str | None
 
 
 class MessageOut(BaseModel):

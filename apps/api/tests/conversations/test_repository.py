@@ -19,7 +19,7 @@ async def test_every_query_is_filtered_by_business_without_row_level_security(
 
     async with create_session_factory(db_engine)() as session:
         listed = await repository.list_conversations(
-            session, business_a.business_id, channel=None, answer=None, limit=50
+            session, business_a.business_id, channel=None, answer=None, before=None, limit=50
         )
         other = await repository.find_conversation(
             session, business_a.business_id, business_b.conversation_id
