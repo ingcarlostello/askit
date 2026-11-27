@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging) and v145 (Next.js 16.4.6, 8.5's legal check) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check) and v146 (design 2h approved) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v145
+> **Version:** v146
 > **Last updated:** 2026-11-27
 
 ---
@@ -565,7 +565,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2e** ✅ | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
 | **2f** ✅ | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
 | **2g** ✅ | The payment flow: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing. Approved on 2026-11-23: canvas "Askit · Fase 2g · Pagos" | 8.4 |
-| **2h** | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet | 8.5 |
+| **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
 | **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
 | **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
 
@@ -1473,7 +1473,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **What the owner does:** in a new Uncovered questions section, they close each gap once, by answering it as an FAQ, uploading a document, marking it covered or dismissing it.
 - **Hits:** a similar question answered later with a source, on the link or the widget, counts as a hit.
 
-**Design 2h (approved before any code):** it starts from the Pro 7 board of the "Askit UI concept" canvas and from 2b's Conversations. EN and ES, at 1440, 834 (list and detail side by side) and 390 px (the detail as its own screen).
+**Design 2h (approved before any code; approved on 2026-11-27, canvas "Askit · Fase 2h · Preguntas sin responder", v146):** it starts from the Pro 7 board of the "Askit UI concept" canvas and from 2b's Conversations. EN and ES, at 1440, 834 (list and detail side by side) and 390 px (the detail as its own screen).
 - **The section:**
   - two lists as tabs, with counts: "Not in your documents" and "Off topic";
   - filters for status (open, resolved, dismissed) and period;
@@ -4484,6 +4484,32 @@ Prices are set after validating the scope with potential clients (they depend on
     - **Order:** the brief for design 2h, its canvas "Askit · Fase 2h · Preguntas sin responder" and Carlos's approval, then 8.5a–8.5d on `feat/8.5-uncovered-questions`.
 
   Next: the brief for design 2h.
+
+- **2026-11-27 (v146)** — Design 2h approved by Carlos: canvas "Askit · Fase 2h · Preguntas sin responder", 22 boards in ES and EN, at 1440, 834 and 390 px.
+  - **Decided by Carlos, in the brief** (Claude's three recommendations):
+    - the period is a list of 7, 30 or 90 days, 30 by default, instead of the concept's date-range picker, which needs a calendar the dashboard doesn't have;
+    - no figure cards (the concept's total, most asked and "answered after you added them"): the tabs carry the counts, the map the volume, and 8.6's Overview has "Not covered yet";
+    - in "Answer it" the question can be edited before saving, since it becomes the FAQ's title.
+  - **Proposed in the brief and approved with it:**
+    - Conversations' layout: the list and, beside it, the chosen group, on desktop and tablet; on a phone the detail is its own screen. The chosen row is the view's lime card;
+    - the two lists as tabs with their open groups' count, and a selector for open, resolved and dismissed;
+    - the map counts the tab's questions per day in the owner's time zone, as bars: groups have no topic names (each one goes by its first question), so the concept's topic-by-weekday heatmap goes;
+    - each row: the first question, the times asked, the last time, the channels and the languages;
+    - a group's detail: its wordings, each with its channel, language, date and "See conversation"; "Answer it" with its states; "Upload a document" to Documents (the group resolves itself once a similar question is answered with a source, or the owner marks it); "Mark as covered", "Move to…" and "Dismiss", with no confirmation since it can be restored;
+    - resolved: by its FAQ (processing, ready, couldn't be read, deleted), marked as covered, or answered later; its hits (link and widget only) and "Reopen". A refusal after resolving brings the group back to Open with "Asked again";
+    - a group only the threshold refused says the assistant didn't read it, and can be moved;
+    - first use, no match, an empty period, loading, error, a group that's gone; the FAQ in Documents and as a source; the note in Conversations;
+    - out of the concept: "Export" (8.7) and "Open FAQ text" (each FAQ is its own document).
+  - **Drawn in the canvas, approved with it:**
+    - "Answer it" is always visible in an open group's detail, and the other options are four visible buttons, not a menu;
+    - the detail shows four wordings and "Show 2 more";
+    - the map's bars are dark, with the period's total beside it, so the lime stays on the chosen row;
+    - the detail explains what a hit is;
+    - in the chat, the FAQ's source chip shows the FAQ's name.
+  - **Illustrative only:** La Terraza shows the Link, Widget and Demo channels together, to draw the three chips; a real business's lists never show Demo, and La Terraza's show only Demo.
+  - As in 2a–2g, the canvas is drawn in light mode only, and dark mode is checked in code.
+
+  Next: 8.5a's kick-off.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
