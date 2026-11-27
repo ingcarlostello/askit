@@ -3,19 +3,35 @@ top of Row-Level Security (rules, 16)."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
+from typing import Final
 from uuid import UUID
 
 from pydantic import TypeAdapter
-from sqlalchemy import and_, func, insert, select, text, update
+from sqlalchemy import (
+    ColumnElement,
+    and_,
+    distinct,
+    func,
+    insert,
+    literal_column,
+    select,
+    text,
+    true,
+    update,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from askit_api.conversations.models import Conversation, Message
 from askit_api.conversations.schemas import RefusalKind
+from askit_api.documents.models import Document
 from askit_api.uncovered.constants import (
     LOCK_KEY_PREFIX,
     LOCK_TIMEOUT,
     RECORDED_CHANNELS,
     STATEMENT_TIMEOUT,
+    THRESHOLD_REFUSAL,
     GroupStatus,
 )
 from askit_api.uncovered.models import UncoveredGroup, UncoveredQuestion
@@ -23,6 +39,13 @@ from askit_api.uncovered.models import UncoveredGroup, UncoveredQuestion
 # Stored values read back through the same validation as the code's own.
 STATUS: TypeAdapter[GroupStatus] = TypeAdapter(GroupStatus)
 KIND: TypeAdapter[RefusalKind] = TypeAdapter(RefusalKind)
+
+# The hour a question came in, in UTC whatever the session's time zone. Its
+# arguments are written inline: Postgres matches a GROUP BY to the select list
+# by its text, and each bound parameter would be a new one.
+QUESTION_HOUR: Final = func.date_trunc(
+    literal_column("'hour'"), UncoveredQuestion.asked_at, literal_column("'UTC'")
+)
 
 
 @dataclass(frozen=True)
@@ -44,6 +67,271 @@ class NearestGroup:
     detected_kind: RefusalKind
     # Cosine similarity of the question with the group's first question.
     similarity: float
+
+
+@dataclass(frozen=True)
+class GroupSummary:
+    """A group with its questions counted: all of them, or a period's."""
+
+    id: UUID
+    status: str
+    kind: str
+    # Its first question, whenever it came: it names the group.
+    question: str
+    question_language: str
+    times: int
+    last_asked_at: datetime
+    channels: list[str]
+    languages: list[str]
+    resolved_by: str | None
+    is_threshold_only: bool
+    hits_since_resolved: int
+    status_changed_at: datetime
+    faq_document_id: UUID | None
+
+
+@dataclass(frozen=True)
+class Wording:
+    message_id: UUID
+    conversation_id: UUID
+    question: str
+    channel: str
+    language: str
+    asked_at: datetime
+
+
+@dataclass(frozen=True)
+class FaqDocument:
+    id: UUID
+    file_name: str
+    status: str
+    error_code: str | None
+    chunk_count: int
+
+
+@dataclass(frozen=True)
+class HourCount:
+    hour: datetime
+    count: int
+
+
+def _group_kind() -> ColumnElement[str]:
+    """The list a group is in: the owner's choice, else the one its refusals
+    gave."""
+    return func.coalesce(UncoveredGroup.owner_kind, UncoveredGroup.detected_kind)
+
+
+async def count_open_groups(session: AsyncSession, business_id: UUID) -> dict[str, int]:
+    """The business's open groups in each list, whatever the period."""
+    statement = (
+        select(_group_kind().label("kind"), func.count().label("open_groups"))
+        .where(UncoveredGroup.business_id == business_id, UncoveredGroup.status == "open")
+        .group_by(_group_kind())
+    )
+    return {row.kind: row.open_groups for row in await session.execute(statement)}
+
+
+async def list_groups(
+    session: AsyncSession,
+    business_id: UUID,
+    *,
+    kind: str,
+    status: str,
+    since: datetime,
+    limit: int,
+) -> list[GroupSummary]:
+    """A list's groups with a question asked since `since`, counted over those
+    questions: the most asked first, then the most recently asked."""
+    return await _summaries(
+        session,
+        business_id,
+        since=since,
+        conditions=(UncoveredGroup.status == status, _group_kind() == kind),
+        limit=limit,
+    )
+
+
+async def find_group(
+    session: AsyncSession, business_id: UUID, group_id: UUID
+) -> GroupSummary | None:
+    """The group with all its questions counted."""
+    found = await _summaries(
+        session, business_id, since=None, conditions=(UncoveredGroup.id == group_id,), limit=1
+    )
+    return found[0] if found else None
+
+
+async def _summaries(
+    session: AsyncSession,
+    business_id: UUID,
+    *,
+    since: datetime | None,
+    conditions: Sequence[ColumnElement[bool]],
+    limit: int,
+) -> list[GroupSummary]:
+    counted = [UncoveredQuestion.business_id == business_id]
+    if since is not None:
+        counted.append(UncoveredQuestion.asked_at >= since)
+    asked = (
+        select(
+            UncoveredQuestion.group_id,
+            func.count().label("times"),
+            func.max(UncoveredQuestion.asked_at).label("last_asked_at"),
+            func.array_agg(distinct(UncoveredQuestion.channel)).label("channels"),
+            func.array_agg(distinct(UncoveredQuestion.language)).label("languages"),
+        )
+        .where(*counted)
+        .group_by(UncoveredQuestion.group_id)
+        .subquery("asked")
+    )
+    first = aliased(UncoveredQuestion)
+    first_question = (
+        select(Message.question, first.language)
+        .join(first, and_(first.business_id == Message.business_id, first.message_id == Message.id))
+        .where(first.business_id == business_id, first.group_id == UncoveredGroup.id)
+        .order_by(first.asked_at, first.id)
+        .limit(1)
+        .lateral("first_question")
+    )
+    other = aliased(UncoveredQuestion)
+    is_threshold_only = ~(
+        select(other.id)
+        .where(
+            other.business_id == business_id,
+            other.group_id == UncoveredGroup.id,
+            other.refusal_reason != THRESHOLD_REFUSAL,
+        )
+        .exists()
+    )
+    statement = (
+        select(
+            UncoveredGroup.id,
+            UncoveredGroup.status,
+            _group_kind().label("kind"),
+            first_question.c.question,
+            first_question.c.language.label("question_language"),
+            asked.c.times,
+            asked.c.last_asked_at,
+            asked.c.channels,
+            asked.c.languages,
+            UncoveredGroup.resolved_by,
+            is_threshold_only.label("is_threshold_only"),
+            UncoveredGroup.hits_since_resolved,
+            UncoveredGroup.status_changed_at,
+            UncoveredGroup.faq_document_id,
+        )
+        .select_from(UncoveredGroup)
+        .join(asked, asked.c.group_id == UncoveredGroup.id)
+        .join(first_question, true())
+        .where(UncoveredGroup.business_id == business_id, *conditions)
+        # The id breaks ties, so the order never changes between two reads.
+        .order_by(asked.c.times.desc(), asked.c.last_asked_at.desc(), UncoveredGroup.id)
+        .limit(limit)
+    )
+    return [
+        GroupSummary(
+            id=row.id,
+            status=row.status,
+            kind=row.kind,
+            question=row.question,
+            question_language=row.question_language,
+            times=row.times,
+            last_asked_at=row.last_asked_at,
+            channels=list(row.channels),
+            languages=list(row.languages),
+            resolved_by=row.resolved_by,
+            is_threshold_only=row.is_threshold_only,
+            hits_since_resolved=row.hits_since_resolved,
+            status_changed_at=row.status_changed_at,
+            faq_document_id=row.faq_document_id,
+        )
+        for row in await session.execute(statement)
+    ]
+
+
+async def list_wordings(
+    session: AsyncSession, business_id: UUID, group_id: UUID, *, limit: int
+) -> list[Wording]:
+    """The group's questions as they were asked, the most recent first."""
+    statement = (
+        select(
+            UncoveredQuestion.message_id,
+            Message.conversation_id,
+            Message.question,
+            UncoveredQuestion.channel,
+            UncoveredQuestion.language,
+            UncoveredQuestion.asked_at,
+        )
+        .select_from(UncoveredQuestion)
+        .join(
+            Message,
+            and_(
+                Message.business_id == UncoveredQuestion.business_id,
+                Message.id == UncoveredQuestion.message_id,
+            ),
+        )
+        .where(UncoveredQuestion.business_id == business_id, UncoveredQuestion.group_id == group_id)
+        .order_by(UncoveredQuestion.asked_at.desc(), UncoveredQuestion.id.desc())
+        .limit(limit)
+    )
+    return [
+        Wording(
+            message_id=row.message_id,
+            conversation_id=row.conversation_id,
+            question=row.question,
+            channel=row.channel,
+            language=row.language,
+            asked_at=row.asked_at,
+        )
+        for row in await session.execute(statement)
+    ]
+
+
+async def find_faq(
+    session: AsyncSession, business_id: UUID, document_id: UUID
+) -> FaqDocument | None:
+    """The FAQ a group was answered with, as Documents shows it."""
+    statement = select(
+        Document.id, Document.file_name, Document.status, Document.error_code, Document.chunk_count
+    ).where(Document.business_id == business_id, Document.id == document_id)
+    row = (await session.execute(statement)).one_or_none()
+    if row is None:
+        return None
+    return FaqDocument(
+        id=row.id,
+        file_name=row.file_name,
+        status=row.status,
+        error_code=row.error_code,
+        chunk_count=row.chunk_count,
+    )
+
+
+async def count_questions_by_hour(
+    session: AsyncSession, business_id: UUID, *, kind: str, since: datetime
+) -> list[HourCount]:
+    """A list's questions asked since `since`, per hour, oldest first: every
+    status counts. Hours with none are left out."""
+    statement = (
+        select(QUESTION_HOUR.label("hour"), func.count().label("questions"))
+        .select_from(UncoveredQuestion)
+        .join(
+            UncoveredGroup,
+            and_(
+                UncoveredGroup.business_id == UncoveredQuestion.business_id,
+                UncoveredGroup.id == UncoveredQuestion.group_id,
+            ),
+        )
+        .where(
+            UncoveredQuestion.business_id == business_id,
+            UncoveredQuestion.asked_at >= since,
+            _group_kind() == kind,
+        )
+        .group_by(QUESTION_HOUR)
+        .order_by(QUESTION_HOUR)
+    )
+    return [
+        HourCount(hour=row.hour, count=row.questions) for row in await session.execute(statement)
+    ]
 
 
 async def list_unrecorded_refusals(session: AsyncSession, business_id: UUID) -> list[PastRefusal]:
