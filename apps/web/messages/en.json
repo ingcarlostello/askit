@@ -1487,6 +1487,12 @@
       "label": "Period",
       "days": "Last {days} days"
     },
+    "map": {
+      "title": "When they come in",
+      "caption": "Questions per day, in your time zone",
+      "total": "{count, plural, one {# question} other {# questions}} in the last {days} days",
+      "label": "Bars per day for the last {days} days: {count, plural, one {# question} other {# questions}} in all."
+    },
     "list": {
       "title": "Grouped by meaning",
       "caption": "Most asked first. Each group joins the questions that ask for the same thing.",

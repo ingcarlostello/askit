@@ -5,9 +5,10 @@ import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { getTimeZone } from "@/lib/time-zone";
 import { GROUP_STATUSES, LIST_LABELS, PERIODS, UNCOVERED_LISTS } from "../uncovered.constants";
-import { periodStart, viewHref } from "../uncovered.helpers";
+import { dailyCounts, periodStart, viewHref } from "../uncovered.helpers";
 import { uncoveredViewSchema } from "../uncovered.schemas";
 import { countQuestionsByHour, listGroups } from "../uncovered.service";
+import { DayMap } from "./DayMap";
 import { GroupList } from "./GroupList";
 import { PeriodSelect } from "./PeriodSelect";
 import { UncoveredTitle } from "./UncoveredTitle";
@@ -15,13 +16,14 @@ import { ViewLinks } from "./ViewLinks";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
+const MAP_TITLE_ID = "uncovered-map-title";
 const LIST_TITLE_ID = "uncovered-list-title";
 const FIRST_USE_ID = "uncovered-first-use";
 
 // The section (design 2h), read with the owner's session: the two lists as
-// tabs with their open groups, and the period, in the owner's time zone; then
-// the list's groups in a status, most asked first. The map by day joins the
-// first card in 8.5c2, and a group's detail the list in 8.5d.
+// tabs with their open groups, the period and the list's questions per day,
+// in the owner's time zone; then the list's groups in a status, most asked
+// first. A group's detail joins the list in 8.5d.
 export async function UncoveredOverview({ searchParams }: { searchParams: SearchParams }) {
   const view = uncoveredViewSchema.parse(await searchParams);
   const [timeZone, t] = await Promise.all([getTimeZone(), getTranslations("uncovered")]);
@@ -63,38 +65,42 @@ export async function UncoveredOverview({ searchParams }: { searchParams: Search
   }
 
   const days = Number(view.period);
+  const perDay = dailyCounts(hours.value.hours, days, { timeZone, now });
   // No question at all came in the period, in this list and any status.
-  const isPeriodEmpty = hours.value.hours.length === 0;
+  const isPeriodEmpty = perDay.every((day) => day.count === 0);
   const longer = PERIODS.find((period) => Number(period) > days);
 
   return (
     <div className="flex flex-col gap-3 sm:gap-7">
       <UncoveredTitle />
-      <Card className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-        <ViewLinks
-          label={t("lists.label")}
-          className="sm:min-w-0 sm:max-w-140 sm:grow"
-          links={UNCOVERED_LISTS.map((list) => ({
-            key: list,
-            href: viewHref({ ...view, list }),
-            isCurrent: list === view.list,
-            label: (
-              <>
-                {t(`lists.${LIST_LABELS[list]}`)}
-                <span
-                  className={cx(
-                    "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-caption font-medium tabular-nums",
-                    list === view.list ? "bg-inverse text-on-inverse" : "bg-control text-fg",
-                  )}
-                >
-                  <span aria-hidden>{openCounts[list]}</span>
-                  <span className="sr-only">{t("lists.openCount", { count: openCounts[list] })}</span>
-                </span>
-              </>
-            ),
-          }))}
-        />
-        <PeriodSelect view={view} />
+      <Card aria-labelledby={MAP_TITLE_ID} className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+          <ViewLinks
+            label={t("lists.label")}
+            className="sm:min-w-0 sm:max-w-140 sm:grow"
+            links={UNCOVERED_LISTS.map((list) => ({
+              key: list,
+              href: viewHref({ ...view, list }),
+              isCurrent: list === view.list,
+              label: (
+                <>
+                  {t(`lists.${LIST_LABELS[list]}`)}
+                  <span
+                    className={cx(
+                      "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-caption font-medium tabular-nums",
+                      list === view.list ? "bg-inverse text-on-inverse" : "bg-control text-fg",
+                    )}
+                  >
+                    <span aria-hidden>{openCounts[list]}</span>
+                    <span className="sr-only">{t("lists.openCount", { count: openCounts[list] })}</span>
+                  </span>
+                </>
+              ),
+            }))}
+          />
+          <PeriodSelect view={view} />
+        </div>
+        <DayMap days={perDay} titleId={MAP_TITLE_ID} />
       </Card>
       <Card aria-labelledby={LIST_TITLE_ID} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">

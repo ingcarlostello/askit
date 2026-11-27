@@ -1487,6 +1487,12 @@
       "label": "Período",
       "days": "Últimos {days} días"
     },
+    "map": {
+      "title": "Cuándo llegan",
+      "caption": "Preguntas por día, en tu hora",
+      "total": "{count, plural, one {# pregunta} other {# preguntas}} en los últimos {days} días",
+      "label": "Barras por día de los últimos {days} días: {count, plural, one {# pregunta} other {# preguntas}} en total."
+    },
     "list": {
       "title": "Agrupadas por significado",
       "caption": "Las más preguntadas primero. Cada grupo junta las preguntas que piden lo mismo.",

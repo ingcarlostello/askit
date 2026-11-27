@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayStart, periodStart, rowNote, viewHref } from "./uncovered.helpers";
+import { dailyCounts, dayStart, periodStart, rowNote, viewHref } from "./uncovered.helpers";
 import type { GroupSummary } from "./uncovered.types";
 
 function group(changes: Partial<GroupSummary> = {}): GroupSummary {
@@ -63,6 +63,45 @@ describe("periodStart", () => {
     [30, "2026-10-29T05:00:00.000Z"],
   ])("counts %i of the owner's days, today included", (days, instant) => {
     expect(periodStart(days, clock).toISOString()).toBe(instant);
+  });
+});
+
+describe("dailyCounts", () => {
+  // 22:30 on 27 November in Bogota, already 28 November in UTC.
+  const clock = { timeZone: "America/Bogota", now: new Date("2026-11-28T03:30:00Z") };
+
+  it("adds the UTC hours into the owner's days, the first day first and today last", () => {
+    const counts = dailyCounts(
+      [
+        // 00:00 on 21 November in Bogota: the period's first day.
+        { hour: "2026-11-21T05:00:00Z", count: 1 },
+        // 21:00 on 26 November in Bogota, already 27 in UTC.
+        { hour: "2026-11-27T02:00:00Z", count: 2 },
+        { hour: "2026-11-27T15:00:00Z", count: 1 },
+        // 22:00 on 27 November in Bogota, already 28 in UTC.
+        { hour: "2026-11-28T03:00:00Z", count: 3 },
+      ],
+      7,
+      clock,
+    );
+
+    expect(counts).toEqual([
+      { key: "2026-11-21", count: 1 },
+      { key: "2026-11-22", count: 0 },
+      { key: "2026-11-23", count: 0 },
+      { key: "2026-11-24", count: 0 },
+      { key: "2026-11-25", count: 0 },
+      { key: "2026-11-26", count: 2 },
+      { key: "2026-11-27", count: 4 },
+    ]);
+  });
+
+  it("gives each day of the period, with none for days without questions", () => {
+    const counts = dailyCounts([], 30, clock);
+
+    expect(counts).toHaveLength(30);
+    expect(counts.every(({ count }) => count === 0)).toBe(true);
+    expect([counts.at(0)?.key, counts.at(-1)?.key]).toEqual(["2026-10-29", "2026-11-27"]);
   });
 });
 

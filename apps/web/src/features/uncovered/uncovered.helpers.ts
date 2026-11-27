@@ -1,6 +1,6 @@
 import { type Clock, dayBefore, dayKey } from "@/utils/day.utils";
 import { DEFAULT_VIEW } from "./uncovered.constants";
-import type { GroupStatus, GroupSummary, RowNote, UncoveredView } from "./uncovered.types";
+import type { DayCount, GroupStatus, GroupSummary, HourCount, RowNote, UncoveredView } from "./uncovered.types";
 
 // The view's query for the URL: only what isn't the default, so the section's
 // own address stays plain.
@@ -49,6 +49,22 @@ export function dayStart(key: string, timeZone: string): Date {
 // counted, so the list and the map count the same days (plan, 8.5b1).
 export function periodStart(days: number, { timeZone, now }: Clock): Date {
   return dayStart(dayBefore(dayKey(now, timeZone), days - 1), timeZone);
+}
+
+// The period's days in the owner's time zone, oldest first and today last,
+// each with its questions: the API's UTC hours added into local days. An hour
+// counts on the day it starts in, exact in every zone a whole number of hours
+// from UTC.
+export function dailyCounts(hours: HourCount[], days: number, { timeZone, now }: Clock): DayCount[] {
+  const today = dayKey(now, timeZone);
+  const counts = new Map<string, number>();
+  for (let back = days - 1; back >= 0; back -= 1) counts.set(dayBefore(today, back), 0);
+  for (const { hour, count } of hours) {
+    const key = dayKey(new Date(hour), timeZone);
+    const current = counts.get(key);
+    if (current !== undefined) counts.set(key, current + count);
+  }
+  return [...counts].map(([key, count]) => ({ key, count }));
 }
 
 // What a row of a list in `status` says under its question (design 2h): a
