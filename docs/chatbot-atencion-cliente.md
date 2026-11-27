@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production) and v142 (8.4's purchase test) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test) and v143 (billing open) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v142
+> **Version:** v143
 > **Last updated:** 2026-11-26
 
 ---
@@ -1077,7 +1077,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - **Decided (2026-11-13):**
   - **The kick-off's legal check is already answered: no.** The published policies promise a new version before customers' conversations are collected, so 8.2e ships one.
   - **The visitors' basis:** a one-line notice in the chat names AI, DeepSeek in China and the policy, and sending a message after it is the authorization.
-    - A lawyer reviews the texts before billing opens (8.4).
+    - A lawyer reviews the texts before billing opens (8.4). *(2026-11-26: billing opened without it; Carlos left the review for later.)*
     - If the lawyer requires an express act, the notice becomes an "Accept and chat" button.
   - **DeepSeek stays,** but no link stays on in production until DeepSeek confirms in writing that API inputs aren't used for training. A model hosted in an adequate country is the fallback if DeepSeek or the lawyer says no.
   - **The first production link** is Askit's own help assistant: Carlos's business, with Askit's FAQ as its documents.
@@ -1425,6 +1425,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - `fix/conversations-paging` is out.
 
     Then `BILLING_ENABLED=true` (Railway), `LANDING_MODE=pro` (Vercel) and a Vercel redeploy. The help assistant's FAQ (`docs/help-assistant/`, ES and EN) is rewritten for an open Pro (the final price with taxes, the 5-business-day refund), approved by Carlos and uploaded again. The plan records the date.
+
+    **Opened on 2026-11-26** with Polar's approval and the purchase test (v143). Carlos decided not to wait for the lawyer's review or Vercel Pro: the account stays on Hobby for now. `fix/conversations-paging` and Polar's answer on IVA are still open.
 - **Relies on / builds for later:**
   - **8.2:** the monthly counter (8.4 adds Polar's period), `CHAT_NOT_AVAILABLE` and `set_public_link.py`.
   - **8.3:** the Public link card, which gains the retired-address check.
@@ -1759,7 +1761,7 @@ The limited dashboard and Polar's side are checked once billing opens, or in Pol
   - the email claim and Clerk's self-deletion turned off, in both Clerk instances;
   - a third Clerk account, as the tester;
   - the Pro legal texts approved, with the operator's NIT, address and phone.
-- **Before billing opens (8.4):**
+- **Before billing opens (8.4)** (opened on 2026-11-26 without the lawyer's review or Vercel Pro, by Carlos's decision):
   - Polar's approval;
   - a lawyer's review of the legal texts;
   - Vercel Pro;
@@ -1873,7 +1875,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - **To recompute in 8.4** (found 2026-11-13):
   - If Polar charges Colombia's 19% IVA inside the USD 19.99, about USD 15 is left before payouts and the LLM, not 18.
   - Polar also charges its fee on the total, taxes included.
-  - Vercel Pro (USD 20/month), needed before charging customers, adds to the fixed costs.
+  - Vercel Pro (USD 20/month), needed before charging customers, adds to the fixed costs. *(2026-11-26: billing opened on Hobby; Pro is put off.)*
 
 **Spam protection in the chat:**
 - **What counts as spam:** more than ~8 messages per minute, or the same message 3 times in a row. Thresholds are tuned with real usage.
@@ -1950,7 +1952,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Public link with a readable address set once; widget by a random public key; with no allowed domains the widget shows nowhere; no Web Analytics on either (5.5). *(2026-11-13)*
 - [x] The 2,000 count every question that gets a reply, refusals included; calendar month in UTC without a subscription (10.3). *(2026-11-13)*
 - [x] Visitors' questions: new policy versions and a notice in the chat with 8.2; no link or widget is turned on until DeepSeek confirms in writing that it doesn't train on API inputs; a lawyer reviews the texts before billing opens. *(2026-11-13)*
-- [x] Billing: 8.4 is merged with billing off and opened after Polar's approval; `DASHBOARD_OWNER_IDS` stays as the comp list; 7 days of grace after a failed renewal; data kept 30 days after the plan ends; first payment refundable within 5 business days; USD 19.99 with taxes included; Vercel Pro before charging; the owner's email from Clerk's session token (10.3). *(2026-11-13)*
+- [x] Billing: 8.4 is merged with billing off and opened after Polar's approval; `DASHBOARD_OWNER_IDS` stays as the comp list; 7 days of grace after a failed renewal; data kept 30 days after the plan ends; first payment refundable within 5 business days; USD 19.99 with taxes included; Vercel Pro before charging; the owner's email from Clerk's session token (10.3). *(2026-11-13; on 2026-11-26 billing opened on Vercel Hobby and without the lawyer's review, by Carlos's decision)*
 - [x] Uncovered questions: the demo's refusals feed La Terraza's list; "Answer it" makes one FAQ per answer (6.1). *(2026-11-13)*
 - [x] Account: deleting it cancels the subscription at once; notifications as a text card; the theme switcher in Account, for the dashboard only (1.5). *(2026-11-13)*
 - [ ] Renewal price of the askit.site domain: left for later.
@@ -4451,6 +4453,15 @@ Prices are set after validating the scope with potential clients (they depend on
   - **`DEPLOYMENT.md`:** how to revoke, Polar's review and its TXT record, and running the scripts from the API's container.
 
   Next: opening billing (8.4, Release): the help assistant's FAQ rewritten and approved, `BILLING_ENABLED=true`, `LANDING_MODE=pro` and a Vercel redeploy. Then 8.5.
+
+- **2026-11-26 (v143)** — Billing open: anyone can buy Pro.
+  - **The help assistant's FAQ** (`docs/help-assistant/`, ES and EN) rewritten for an open Pro, approved by Carlos and merged (#23). In production, the new files were uploaded first and the old ones deleted after (both "Ready", 19 passages each). Test my bot answers "How is the Pro plan paid?" from the new text, with its source.
+  - **Opened:** `BILLING_ENABLED=true` in Railway, deployed and active; `LANDING_MODE=pro` in Vercel (Production and Preview), and a production redeploy of `main` (Vercel asked for an email code, which Carlos entered). The landing's "Create your assistant" goes to `/es/pro`; a comp account at `/pro` goes straight to the dashboard.
+  - **Deviation:** two of the gates weren't met: a lawyer's review of the legal texts and Vercel Pro. Claude opened billing without checking them; Carlos then decided to keep it open: the account stays on Vercel Hobby for now (whose terms don't allow commercial use, 10.3), and the lawyer's review waits.
+  - **Still open:** `fix/conversations-paging` (planned right after 8.4's close, before 8.5's kick-off) and asking Polar whether it charges Colombian IVA inside the price (10.3, the margin).
+  - **Left as is:** the help assistant's public link `/c/help` stays off, by Carlos's decision.
+
+  Next: `fix/conversations-paging`, then 8.5.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
