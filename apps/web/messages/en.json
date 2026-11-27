@@ -1471,6 +1471,68 @@
       "testNote": "Test chats don’t count toward your monthly questions."
     }
   },
+  "uncovered": {
+    "metaTitle": "Uncovered questions · Askit",
+    "title": "Uncovered questions",
+    "loading": "Loading your uncovered questions",
+    "loadError": "We couldn’t load your uncovered questions. Try again in a moment.",
+    "retry": "Try again",
+    "lists": {
+      "label": "Lists",
+      "notDocumented": "Not in your documents",
+      "offTopic": "Off topic",
+      "openCount": "{count} open"
+    },
+    "period": {
+      "label": "Period",
+      "days": "Last {days} days"
+    },
+    "list": {
+      "title": "Grouped by meaning",
+      "caption": "Most asked first. Each group joins the questions that ask for the same thing.",
+      "status": "Status",
+      "capped": "Showing the {count} most asked."
+    },
+    "status": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "channel": {
+      "link": "Link",
+      "widget": "Widget",
+      "demo": "Demo"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "row": {
+      "times": "{count, plural, one {once} other {# times}}",
+      "lastAsked": "{day}, {time}",
+      "askedAgain": "Asked again",
+      "thresholdOnly": "Your assistant didn’t read it",
+      "resolved": {
+        "faq": "Resolved with your FAQ",
+        "covered": "Marked as covered",
+        "answer": "Your assistant answered it"
+      },
+      "withHits": "{note} · {count, plural, one {# hit} other {# hits}}",
+      "dismissed": "Dismissed on {date}"
+    },
+    "noMatch": "No {status, select, open {open} resolved {resolved} other {dismissed}} questions in “{list}” in the last {days} days.",
+    "emptyPeriod": "No question went unanswered in the last {days} days.",
+    "seeLonger": "See the last {days} days",
+    "firstUse": {
+      "title": "No uncovered questions yet",
+      "body": "When your assistant can’t answer a question on your link or your widget, you’ll see it here, grouped with the ones that ask for the same thing. That way you fill each gap once.",
+      "action": "Go to Widget & link"
+    }
+  },
   "assistant": {
     "metaTitle": "Assistant · Askit",
     "title": "Assistant",

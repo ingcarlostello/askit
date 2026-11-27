@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done) and v151 (8.5b2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done) and v152 (8.5c split, 8.5c1 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v151
+> **Version:** v152
 > **Last updated:** 2026-11-27
 
 ---
@@ -1501,7 +1501,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.5a3** ✅ | API: the backfill script for earlier refusals (`--dry-run` prints counts only), which embeds their questions again, and its step in `DEPLOYMENT.md` |
 | **8.5b1** ✅ | API: the owner's reads under `/uncovered-questions` (split at 8.5b's kick-off, v150): the list, with its tabs' open counts and up to 100 groups, most asked first, counted over the period the web sends; the counts per hour for the map, which the web adds into local days; a group's detail, with its wordings and its FAQ's status. `schema.d.ts` regenerated |
 | **8.5b2** ✅ | API: `POST …/answer` (the FAQ through the paste path, in the commit that resolves the group, queued at once; its original leaves R2 if that commit fails) and `POST …/state` (dismiss, restore, mark covered, reopen, move). A later answer with a source on the link or the widget resolves an open group, or adds a hit to a resolved one. `schema.d.ts` regenerated |
-| **8.5c** | Web: the section at `/uncovered`, among the tools. The two lists, the filters in the URL, the rows, and the map by day in the owner's time zone (bars kept in the feature until 8.6), with their states. Conversations' day helpers move to `utils/` (rules 4) |
+| **8.5c1** ✅ | Web: the section at `/uncovered`, among the tools (split at 8.5c's kick-off, v152): the two lists as tabs with their open groups, the period and the status in the URL, the rows with their notes and "the 100 most asked", and the states (first use, no match, an empty period, loading, error). The API first says whether the business has any group (`has_groups`), for the first use. Conversations' day helpers move to `utils/` (rules 4), as a refactor with no visible change |
+| **8.5c2** | Web: the map by day, in the owner's time zone: the API's hours added into local days, the bars with the period's total and their dates, kept in the feature until 8.6 |
 | **8.5d** | Web: a group's detail and its actions, through server actions. The FAQ's status refreshes while it's indexed; Conversations' notes point to the section; the uncovered line loses 8.4's "coming soon". Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4). At the cap (~600 lines); fallback: those moves first, as a refactor with no visible change |
 | **8.5e** | Legal, only if the kick-off's check says no: a paragraph Carlos approves, Spanish first. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's date move to the merge day, the API first. **Not needed (v145):** the check answered yes |
 
@@ -1522,6 +1523,10 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **A row counts its period:** a group shows when one of its questions came in the period, and its times, channels and languages count those. The tabs count every open group, whatever the period, as in 2h. The detail is the whole group.
   - **Up to 100 groups per list,** most asked first, with `has_more`; 8.5c says so when there are more.
   - **The note of a group resolved by a later answer drops "on your widget":** which channel answered isn't stored, and storing it would take a migration for one word.
+- **Decided at 8.5c's kick-off (2026-11-27, v152; Carlos's approval):**
+  - **8.5c splits in two:** the list (8.5c1), then the map (8.5c2).
+  - **The list says whether the business has any group** (`has_groups`): without it, a business that resolved them all would see the first use, and lose its resolved and dismissed lists.
+  - **The rows open with 8.5d,** with the detail and the chosen row.
 - **Data (0013):**
   - `uncovered_groups`: an anchor `embedding` with its `embedding_model`, `detected_kind`, `owner_kind`, `status`, `resolved_by`, `faq_document_id`, `hits_since_resolved`.
   - `uncovered_questions`: `group_id`, `message_id`, `channel` (`link`, `widget` or `demo`, never `test`), `language`, `refusal_reason`.
@@ -1547,7 +1552,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Commits:**
   - 8.5a1 `feat(eval)`; 8.5a2 `feat(uncovered)`, with rules 8's wording; 8.5a3 `feat(uncovered)`;
   - 8.5b1 and 8.5b2 `feat(uncovered)`;
-  - 8.5c and 8.5d `feat(web)`, with a `refactor(web)` first if 8.5d splits;
+  - 8.5c1: `feat(uncovered)` (`has_groups`), then `refactor(web)` (the day helpers), then `feat(web)`;
+  - 8.5c2 and 8.5d `feat(web)`, with a `refactor(web)` first if 8.5d splits;
   - 8.5e, if needed, `chore(api)` and `feat(legal)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
@@ -4626,6 +4632,37 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** API: ruff, format, mypy, pytest (1033 tests). Web: lint, type check, i18n (1370 keys), Vitest (739 tests) and the build.
 
   Next: 8.5c (the section's lists and map on the web).
+
+- **2026-11-27 (v152)** — 8.5c's kick-off, and 8.5c1 done on `feat/8.5-uncovered-questions`: the section's lists on the web.
+  - **The kick-off** (Carlos's approval): 8.5c splits in two, the list and then the map, and the API says whether a business has any group. In "Decided at 8.5c's kick-off".
+  - **API:** `GET /uncovered-questions` answers `has_groups` too, whether the business has a group in any list, status or time (an EXISTS over its groups). `schema.d.ts` regenerated.
+  - **Refactor, with no visible change:** Conversations' day helpers (`dayKey`, `dayBefore`, `dayOf`) move to `src/utils/day.utils.ts` (rules 4), now that the section uses them too; `dayBefore` counts back any number of days.
+  - **The section at `/uncovered`** (`features/uncovered/`), among the tools: the menu's "Uncovered questions" is no longer "coming soon".
+    - **The view in the URL** (`list`, `status`, `period` of 7, 30 or 90 days; the default ones left out): a value it doesn't know is the default.
+    - The lists and the statuses are links, so they work before any script loads; the period is a select, like Conversations' channel.
+    - **The period starts** at the owner's first local day of it, in the browser's time zone, computed on the web (`periodStart`, `dayStart`, which finds a day's first instant even where midnight never comes).
+    - **The first card:** the two lists as tabs, each with its open groups (the number read aloud as "6 open"), and the period.
+    - **The list:** its title and caption, the statuses as equal segments on one row, even on a phone, and the rows: the first question in its language, the times, the last time ("Today, 19:58", "Yesterday…", or the date) in the owner's time zone, the channels, the languages and a note:
+      - "Asked again", with the amber dot;
+      - "Your assistant didn't read it";
+      - how it was resolved, with its hits when there are any;
+      - "Dismissed on…".
+    - **Past 100 groups,** "Showing the 100 most asked." The rows open with 8.5d.
+    - **The states:**
+      - the first use (no group yet), with "Go to Widget & link";
+      - no match, which names the status, the list in quotes and the period;
+      - an empty period (no question in the list at all, from the API's hours), with "See the last 30 days" or 90;
+      - loading, with its skeleton;
+      - error, with "Try again".
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's account (La Terraza's dev business, 2 open groups not documented and 3 off topic):
+    - both lists, an empty period, no match, Spanish and English, light and dark, 390 px and 834 px;
+    - on a phone the statuses wrapped, and now share one row;
+    - no match read oddly without the list in quotes, and now has them;
+    - dev has no resolved or dismissed group, so those notes were checked in tests only; the first use wasn't seen either, since the account has groups.
+  - **Tests:** the period's start in Bogota, New York across its clock change, Kolkata and Havana (a day whose midnight never comes); the view's defaults in the URL; each row's note; the day helpers in `utils/`; the API's `has_groups`, including another business's groups.
+  - **Checks:** API: ruff, format, mypy, pytest (1033 tests). Web: lint, type check, i18n (1410 keys), Vitest (761 tests) and the build.
+
+  Next: 8.5c2 (the map by day).
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

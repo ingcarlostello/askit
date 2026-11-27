@@ -1471,6 +1471,68 @@
       "testNote": "Los chats de prueba no cuentan para tus preguntas del mes."
     }
   },
+  "uncovered": {
+    "metaTitle": "Preguntas sin responder · Askit",
+    "title": "Preguntas sin responder",
+    "loading": "Cargando tus preguntas sin responder",
+    "loadError": "No pudimos cargar tus preguntas sin responder. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "lists": {
+      "label": "Listas",
+      "notDocumented": "No está en tus documentos",
+      "offTopic": "Fuera de tema",
+      "openCount": "{count, plural, one {# abierta} other {# abiertas}}"
+    },
+    "period": {
+      "label": "Período",
+      "days": "Últimos {days} días"
+    },
+    "list": {
+      "title": "Agrupadas por significado",
+      "caption": "Las más preguntadas primero. Cada grupo junta las preguntas que piden lo mismo.",
+      "status": "Estado",
+      "capped": "Mostramos las {count} más preguntadas."
+    },
+    "status": {
+      "open": "Abiertas",
+      "resolved": "Resueltas",
+      "dismissed": "Descartadas"
+    },
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "channel": {
+      "link": "Enlace",
+      "widget": "Widget",
+      "demo": "Demo"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "row": {
+      "times": "{count, plural, one {1 vez} other {# veces}}",
+      "lastAsked": "{day}, {time}",
+      "askedAgain": "Volvió a preguntarse",
+      "thresholdOnly": "Tu asistente no la leyó",
+      "resolved": {
+        "faq": "Resuelta con tu FAQ",
+        "covered": "Marcada como cubierta",
+        "answer": "Tu asistente ya la respondió"
+      },
+      "withHits": "{note} · {count, plural, one {# acierto} other {# aciertos}}",
+      "dismissed": "Descartada el {date}"
+    },
+    "noMatch": "No hay preguntas {status, select, open {abiertas} resolved {resueltas} other {descartadas}} en «{list}» en los últimos {days} días.",
+    "emptyPeriod": "Ninguna pregunta quedó sin responder en los últimos {days} días.",
+    "seeLonger": "Ver los últimos {days} días",
+    "firstUse": {
+      "title": "Todavía no hay preguntas sin responder",
+      "body": "Cuando tu asistente no pueda responder una pregunta en tu enlace o tu widget, la verás aquí, agrupada con las que piden lo mismo. Así completas cada vacío una sola vez.",
+      "action": "Ir a Widget y enlace"
+    }
+  },
   "assistant": {
     "metaTitle": "Asistente · Askit",
     "title": "Asistente",
