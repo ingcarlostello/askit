@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  conversationHref,
-  dayOf,
-  groupByDay,
-  listHref,
-  listQuery,
-  messageLanguages,
-} from "./conversations.helpers";
+import { conversationHref, groupByDay, listHref, listQuery, messageLanguages } from "./conversations.helpers";
 import type { ConversationSummary } from "./conversations.types";
 
 function conversation(id: string, updatedAt: string): ConversationSummary {
@@ -65,18 +58,6 @@ describe("groupByDay", () => {
 
   it("gives no groups for no conversations", () => {
     expect(groupByDay([], { timeZone: BOGOTA, now })).toEqual([]);
-  });
-});
-
-describe("dayOf", () => {
-  const clock = { timeZone: BOGOTA, now: new Date("2026-11-08T03:30:00Z") };
-
-  it.each([
-    ["today", "2026-11-08T01:00:00Z"],
-    ["yesterday", "2026-11-07T04:00:00Z"],
-    ["earlier", "2026-11-03T15:00:00Z"],
-  ])("names a moment of %s", (day, moment) => {
-    expect(dayOf(new Date(moment), clock)).toEqual({ day, isPastYear: false });
   });
 });
 
