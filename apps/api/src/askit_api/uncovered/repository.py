@@ -6,14 +6,15 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from pydantic import TypeAdapter
-from sqlalchemy import func, insert, select, text, update
+from sqlalchemy import and_, func, insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.conversations.models import Message
+from askit_api.conversations.models import Conversation, Message
 from askit_api.conversations.schemas import RefusalKind
 from askit_api.uncovered.constants import (
     LOCK_KEY_PREFIX,
     LOCK_TIMEOUT,
+    RECORDED_CHANNELS,
     STATEMENT_TIMEOUT,
     GroupStatus,
 )
@@ -25,12 +26,70 @@ KIND: TypeAdapter[RefusalKind] = TypeAdapter(RefusalKind)
 
 
 @dataclass(frozen=True)
+class PastRefusal:
+    """A refused question no uncovered question holds yet (plan, 8.5a3)."""
+
+    message_id: UUID
+    question: str
+    language: str
+    # Never null for a refusal (ck_messages_reason_when_refused).
+    refusal_reason: str | None
+    channel: str
+
+
+@dataclass(frozen=True)
 class NearestGroup:
     id: UUID
     status: GroupStatus
     detected_kind: RefusalKind
     # Cosine similarity of the question with the group's first question.
     similarity: float
+
+
+async def list_unrecorded_refusals(session: AsyncSession, business_id: UUID) -> list[PastRefusal]:
+    """The business's refusals on its link, its widget and the demo that no
+    uncovered question holds yet, in the order they were asked: the order the
+    recorder would have taken them in."""
+    statement = (
+        select(
+            Message.id,
+            Message.question,
+            Message.language,
+            Message.refusal_reason,
+            Conversation.channel,
+        )
+        .join(
+            Conversation,
+            and_(
+                Conversation.business_id == Message.business_id,
+                Conversation.id == Message.conversation_id,
+            ),
+        )
+        .outerjoin(
+            UncoveredQuestion,
+            and_(
+                UncoveredQuestion.business_id == Message.business_id,
+                UncoveredQuestion.message_id == Message.id,
+            ),
+        )
+        .where(
+            Message.business_id == business_id,
+            Message.answerable.is_(False),
+            Conversation.channel.in_(RECORDED_CHANNELS),
+            UncoveredQuestion.id.is_(None),
+        )
+        .order_by(Message.created_at, Message.id)
+    )
+    return [
+        PastRefusal(
+            message_id=row.id,
+            question=row.question,
+            language=row.language,
+            refusal_reason=row.refusal_reason,
+            channel=row.channel,
+        )
+        for row in await session.execute(statement)
+    ]
 
 
 async def limit_waits(session: AsyncSession) -> None:

@@ -20,16 +20,26 @@ class SeededRefusals:
     message_ids: list[UUID]
 
 
-async def seed_refusals(
-    connection: AsyncConnection, owner_user_id: str, count: int, *, channel: str = "link"
-) -> SeededRefusals:
-    """A business with one conversation of `count` refused questions."""
-    business_id = (
+async def add_business(connection: AsyncConnection, owner_user_id: str) -> UUID:
+    business_id: UUID = (
         await connection.execute(
             text("INSERT INTO businesses (owner_user_id) VALUES (:owner) RETURNING id"),
             {"owner": owner_user_id},
         )
     ).scalar_one()
+    return business_id
+
+
+async def add_chat(
+    connection: AsyncConnection,
+    business_id: UUID,
+    questions: Sequence[str],
+    *,
+    channel: str = "link",
+    answerable: bool = False,
+) -> list[UUID]:
+    """A conversation in `channel` with one message per question, all refused
+    as not documented unless `answerable`."""
     conversation_id = (
         await connection.execute(
             text(
@@ -39,22 +49,38 @@ async def seed_refusals(
             {"business_id": business_id, "channel": channel},
         )
     ).scalar_one()
-    message_ids = [
+    return [
         (
             await connection.execute(
                 text(
                     "INSERT INTO messages (business_id, conversation_id, position, question,"
                     " answerable, answer, language, refusal_reason, citations, llm_calls,"
                     " input_tokens, cached_input_tokens, output_tokens, cost_micro_usd,"
-                    " latency_ms) VALUES (:business_id, :conversation_id, :position,"
-                    " '¿Tienen parqueadero?', false, 'Eso no está en mi base de datos.', 'es',"
-                    " 'NOT_ANSWERABLE', CAST('[]' AS jsonb), 0, 0, 0, 0, 0, 0) RETURNING id"
+                    " latency_ms) VALUES (:business_id, :conversation_id, :position, :question,"
+                    " :answerable, 'Eso no está en mi base de datos.', 'es', :reason,"
+                    " CAST('[]' AS jsonb), 0, 0, 0, 0, 0, 0) RETURNING id"
                 ),
-                {"business_id": business_id, "conversation_id": conversation_id, "position": n},
+                {
+                    "business_id": business_id,
+                    "conversation_id": conversation_id,
+                    "position": position,
+                    "question": question,
+                    "answerable": answerable,
+                    "reason": None if answerable else "NOT_ANSWERABLE",
+                },
             )
         ).scalar_one()
-        for n in range(count)
+        for position, question in enumerate(questions)
     ]
+
+
+async def seed_refusals(
+    connection: AsyncConnection, owner_user_id: str, count: int, *, channel: str = "link"
+) -> SeededRefusals:
+    """A business with one conversation of `count` refused questions."""
+    business_id = await add_business(connection, owner_user_id)
+    questions = ["¿Tienen parqueadero?"] * count
+    message_ids = await add_chat(connection, business_id, questions, channel=channel)
     return SeededRefusals(business_id=business_id, message_ids=message_ids)
 
 

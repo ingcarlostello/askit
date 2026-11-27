@@ -1,4 +1,6 @@
 import logging
+from collections.abc import Sequence
+from dataclasses import dataclass
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,6 +14,21 @@ from askit_api.uncovered.constants import GROUPING_CUT, RECORDED_CHANNELS
 from askit_api.uncovered.helpers import GroupState, after_joining
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class Refusal:
+    """A refused question to record: its message, its vector, and where and why
+    it was refused."""
+
+    message_id: UUID
+    embedding: Sequence[float]
+    embedding_model: str
+    kind: RefusalKind
+    # The stored reason (chat.helpers.RefusalReason).
+    reason: str
+    language: str
+    channel: str
 
 
 class UncoveredRecorder:
@@ -36,10 +53,17 @@ class UncoveredRecorder:
         kind = refusal_kind(reason)
         if reason is None or kind is None or channel not in RECORDED_CHANNELS:
             return
+        refusal = Refusal(
+            message_id=message_id,
+            embedding=answer.question_embedding,
+            embedding_model=answer.embedding_model,
+            kind=kind,
+            reason=reason,
+            language=answer.language,
+            channel=channel,
+        )
         try:
-            group_id, is_new = await self._record(
-                business_id, message_id, answer, channel, (kind, reason)
-            )
+            group_id, is_new = await self.record_refusal(business_id, refusal)
         except Exception as error:
             # Whatever went wrong, the visitor already has their reply (8.5a2).
             logger.warning("uncovered_record_failed reason=%s", type(error).__name__)
@@ -53,27 +77,20 @@ class UncoveredRecorder:
             is_new,
         )
 
-    async def _record(
-        self,
-        business_id: UUID,
-        message_id: UUID,
-        answer: DocumentsAnswer,
-        channel: str,
-        refusal: tuple[RefusalKind, str],
-    ) -> tuple[UUID, bool]:
-        """The question's group, and whether it's new. `refusal` is the refusal's
-        kind and its stored reason."""
-        kind, reason = refusal
+    async def record_refusal(self, business_id: UUID, refusal: Refusal) -> tuple[UUID, bool]:
+        """Records one refusal and commits: the question's group, and whether
+        it's new. Raises whatever fails; the chat's path and the backfill
+        (8.5a3) each decide what a failure means."""
         session = self._session
         await repository.limit_waits(session)
         await repository.lock_business(session, business_id)
         nearest = await repository.find_nearest_group(
-            session, business_id, answer.question_embedding, embedding_model=answer.embedding_model
+            session, business_id, refusal.embedding, embedding_model=refusal.embedding_model
         )
         if nearest is not None and nearest.similarity >= GROUPING_CUT:
             group_id, is_new = nearest.id, False
             before = GroupState(status=nearest.status, detected_kind=nearest.detected_kind)
-            after = after_joining(before, kind)
+            after = after_joining(before, refusal.kind)
             if after != before:
                 await repository.update_group(
                     session,
@@ -88,18 +105,18 @@ class UncoveredRecorder:
             group_id = await repository.add_group(
                 session,
                 business_id,
-                embedding=answer.question_embedding,
-                embedding_model=answer.embedding_model,
-                kind=kind,
+                embedding=refusal.embedding,
+                embedding_model=refusal.embedding_model,
+                kind=refusal.kind,
             )
         await repository.add_question(
             session,
             business_id,
             group_id,
-            message_id=message_id,
-            channel=channel,
-            language=answer.language,
-            refusal_reason=reason,
+            message_id=refusal.message_id,
+            channel=refusal.channel,
+            language=refusal.language,
+            refusal_reason=refusal.reason,
         )
         await session.commit()
         return group_id, is_new
