@@ -54,6 +54,7 @@ def get_uncovered_service(
 
 CurrentBusiness = Annotated[Business, Depends(get_current_business)]
 Service = Annotated[UncoveredService, Depends(get_uncovered_service)]
+Documents = Annotated[DocumentsService, Depends(get_documents_service)]
 Queue = Annotated[ProcessingQueue, Depends(get_processing_queue)]
 Now = Annotated[datetime, Depends(get_now)]
 Kind = Annotated[RefusalKind, Query()]
@@ -92,10 +93,17 @@ async def count_uncovered_questions_by_hour(
 
 @router.get("/{group_id}", responses=DASHBOARD_ERRORS | _NOT_FOUND | INVALID_REQUEST)
 async def get_uncovered_group(
-    group_id: UUID, business: CurrentBusiness, service: Service
+    group_id: UUID,
+    business: CurrentBusiness,
+    service: Service,
+    documents: Documents,
+    queue: Queue,
 ) -> GroupOut:
     """A group with all its questions: how it was asked, where, and how it was
-    resolved."""
+    resolved. As when listing documents, those whose processing was lost are
+    queued again first (ADR 0003), so an FAQ the detail waits for gets done."""
+    for document_id in await documents.requeue_stuck(business.id):
+        queue.add(business.id, document_id)
     return await service.get(business.id, group_id)
 
 

@@ -253,11 +253,7 @@ class UncoveredService:
         faq = await self._documents.paste(
             business_id, faq_title(question), faq_text(question, answer), before_commit=resolve
         )
-        group = await self.get(business_id, group_id)
-        # Ends the read, so no connection waits while the FAQ is processed after
-        # the response.
-        await self._session.commit()
-        return AnsweredGroup(group=group, faq_document_id=faq.id)
+        return AnsweredGroup(group=await self.get(business_id, group_id), faq_document_id=faq.id)
 
     async def change_state(
         self,
@@ -351,6 +347,9 @@ class UncoveredService:
             if group.faq_document_id is not None
             else None
         )
+        # Ends the read: an FAQ may be processed after the response, and no
+        # connection should wait meanwhile.
+        await self._session.commit()
         return GroupOut.model_validate(
             _summary_fields(group)
             | {

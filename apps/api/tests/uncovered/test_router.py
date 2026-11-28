@@ -325,6 +325,37 @@ async def test_a_group_s_detail_shows_its_faq_until_the_owner_deletes_it(
     assert (deleted["status"], deleted["resolved_by"], deleted["faq"]) == ("resolved", "faq", None)
 
 
+async def test_reading_a_group_queues_again_an_faq_whose_run_was_lost(
+    client: AsyncClient, db_engine: AsyncEngine, esquina: UUID
+) -> None:
+    async with db_engine.begin() as connection:
+        group = await add_group(connection, esquina, [Asked("¿Tienen parqueadero?", ago(days=1))])
+    answered = await client.post(
+        f"/uncovered-questions/{group.id}/answer",
+        json={"question": "¿Tienen parqueadero?", "answer": "Hay uno público a media cuadra."},
+        headers=bearer(),
+    )
+    faq_id = answered.json()["faq"]["id"]
+    # A restart in the middle of its processing: a run that started an hour ago
+    # and never finished.
+    async with db_engine.begin() as connection:
+        await connection.execute(text("DELETE FROM chunks WHERE document_id = :id"), {"id": faq_id})
+        await connection.execute(
+            text(
+                "UPDATE documents SET status = 'processing', chunk_count = 0,"
+                " processing_attempts = 1,"
+                " processing_started_at = now() - interval '1 hour' WHERE id = :id"
+            ),
+            {"id": faq_id},
+        )
+
+    queued = (await client.get(f"/uncovered-questions/{group.id}", headers=bearer())).json()
+    processed = (await client.get(f"/uncovered-questions/{group.id}", headers=bearer())).json()
+
+    assert queued["faq"]["status"] == "pending"
+    assert (processed["faq"]["status"], processed["faq"]["chunk_count"]) == ("ready", 1)
+
+
 async def test_another_business_groups_are_never_listed_counted_or_found(
     client: AsyncClient, db_engine: AsyncEngine, esquina: UUID
 ) -> None:
