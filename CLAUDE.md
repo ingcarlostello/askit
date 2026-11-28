@@ -12,7 +12,7 @@ A simple monorepo with no Turborepo or Nx. The two apps share no packages.
 
 - `apps/web/`: Next.js + TypeScript + next-intl (en/es). Deployed to Vercel. See `apps/web/AGENTS.md` and `apps/web/README.md`.
 - `apps/api/`: Python + FastAPI, managed with uv. Deployed to Railway. See `apps/api/README.md`.
-- `docs/`: project documentation.
+- `docs/`: project documentation. `docs/architecture.html` is the architecture diagram, published as a private artifact and kept current by step 6 of the Phase workflow.
 - `eval/`: evaluation question set and scripts.
 
 ## Requirements
@@ -59,7 +59,7 @@ npm run dev
 
 Work follows the phases of the living plan (`docs/chatbot-atencion-cliente.md`, section "Phases"). One phase (or sub-phase) at a time:
 
-1. **Kick-off.** Before writing code, state the phase id, its goal, the files you plan to create or change, and any open question.
+1. **Kick-off.** First read `docs/architecture.html` (the architecture diagram: its figures are inline SVG with labels and `aria-label` descriptions, so they read as text) to know how the system fits together. Before writing code, state the phase id, its goal, the files you plan to create or change, and any open question.
 2. **Human gates.** If the phase needs a decision, an account, a credential, a payment or anything else only the human can provide, stop and wait for the human before writing code.
 3. **Scope.** Implement only what the phase asks. No work from later phases, no speculative abstractions, no dependencies the phase doesn't need. If work from a later phase turns out to be required, stop and propose a reordering.
 4. **Checks.** Finish by running the checks of section 20 of the architecture rules for every app the phase touched. Everything must pass, and the reply reports the result.
@@ -67,8 +67,9 @@ Work follows the phases of the living plan (`docs/chatbot-atencion-cliente.md`, 
    - API (`apps/api`): `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run --env-file .env.test pytest` (with the test database of "Run locally": the database tests must run, not be skipped).
    - CI runs the same checks on every pull request (`.github/workflows/ci.yml`).
 5. **Plan update.** Mark the phase as done in the plan and add an entry to its changelog (section 12) with what was done, deviations and follow-ups.
-6. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push. When the work completes a delivery that goes to production on its own (Phase 8's 8.1–8.7), also say plainly that it is ready to merge into `main` and deploy, with its release notes (new variables, migration, scripts, platform settings), and stop.
-7. **Stop.** Wait for the human to say "continue" before starting the next phase.
+6. **Architecture diagram.** At the end of every phase or sub-phase, bring `docs/architecture.html` up to date with what was built: a new endpoint, table, provider, check, flow or route goes into the figure that shows it, and the progress cards, the plan version and the "Updated" date change every time. Then republish it with the Artifact tool at the same link, https://claude.ai/artifact/VjJheybb7Lbh9hTcXHDbXd: in the conversation that last published it, give the same `file_path`; in any other, read it first (`action: "read"`) and publish with that `url`. Say in the reply what changed in the diagram, and include the file in the commit.
+7. **Hand-over.** End with the ready-to-paste commit commands (see Rules). Never stage, commit or push. When the work completes a delivery that goes to production on its own (Phase 8's 8.1–8.7), also say plainly that it is ready to merge into `main` and deploy, with its release notes (new variables, migration, scripts, platform settings), and stop.
+8. **Stop.** Wait for the human to say "continue" before starting the next phase.
 
 **Phase size.** A phase must fit in one reviewable commit. If its code outside tests grows beyond roughly 600 changed lines (fixtures, lockfiles and generated files such as `schema.d.ts` don't count), split it into sub-phases (`4a`, `4b`…), update the plan and ask for approval.
 
