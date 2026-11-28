@@ -581,7 +581,6 @@
       },
       "billing": "When the Pro plan opens: billed monthly in US dollars, with payments processed by Polar.",
       "orDemo": "or try the free demo",
-      "soon": "Coming soon",
       "billingPro": "Final price, taxes included. Billed monthly in US dollars, processed by Polar. Ask within 5 business days and we’ll refund your first payment."
     },
     "faq": {
@@ -1288,7 +1287,7 @@
     },
     "delete": {
       "button": "Delete {name}",
-      "title": "Delete {name}?",
+      "title": "Delete “{name}”?",
       "body": "Your assistant will stop answering with it, and the original file is deleted from Askit too. This can’t be undone.",
       "cancel": "Cancel",
       "confirm": "Delete document",
@@ -1467,6 +1466,7 @@
       "sources": "Sources",
       "notDocumented": "Not in your documents",
       "offTopic": "Off topic",
+      "uncoveredNote": "It’s in Uncovered questions · {count, plural, one {once} other {# times}}",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
@@ -2144,7 +2144,6 @@
     "soonBody": "We’re putting the finishing touches on it. Meanwhile, keep trying Askit with La Terraza.",
     "backDemo": "Back to the demo",
     "includesTitle": "What’s included",
-    "soonBadge": "Coming soon",
     "stepsTitle": "What happens next",
     "steps": {
       "pay": {

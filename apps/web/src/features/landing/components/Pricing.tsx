@@ -17,8 +17,7 @@ export function Pricing({ mode }: { mode: LandingMode }) {
     { label: t("includes.documents", { mb: PRO_PLAN.storageMb, formats: PRO_PLAN.fileFormats }) },
     { label: t("includes.questions", { count: format.number(PRO_PLAN.monthlyQuestions, { useGrouping: "always" }) }) },
     { label: t("includes.widget") },
-    // Once it can be bought, uncovered questions say they arrive with 8.5.
-    { label: t("includes.uncovered"), isSoon: isPro },
+    { label: t("includes.uncovered") },
     { label: t("includes.languages") },
   ];
 
@@ -43,19 +42,12 @@ export function Pricing({ mode }: { mode: LandingMode }) {
           </div>
           <PlanPrice perMonth={t("perMonth")} />
           <ul className="flex flex-col gap-3 text-body">
-            {includes.map(({ label, isSoon }) => (
+            {includes.map(({ label }) => (
               <li key={label} className="flex items-start gap-2.5">
                 <span aria-hidden className="mt-px grid size-5.5 shrink-0 place-items-center rounded-full bg-lime-pale text-black">
                   <Check size={12} strokeWidth={3} />
                 </span>
-                <span className="min-w-0">
-                  {label}
-                  {isSoon && (
-                    <span className="ml-2 inline-flex h-5.5 items-center rounded-full bg-control px-2 align-[2px] text-caption">
-                      {t("soon")}
-                    </span>
-                  )}
-                </span>
+                <span className="min-w-0">{label}</span>
               </li>
             ))}
           </ul>

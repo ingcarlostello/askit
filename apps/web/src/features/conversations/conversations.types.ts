@@ -8,6 +8,8 @@ export type ConversationPage = components["schemas"]["ConversationListOut"];
 export type Conversation = components["schemas"]["ConversationOut"];
 export type Message = components["schemas"]["MessageOut"];
 export type Citation = components["schemas"]["CitationOut"];
+// Where a refused question went in Uncovered questions.
+export type UncoveredNote = components["schemas"]["UncoveredNoteOut"];
 export type ConversationChannel = components["schemas"]["ConversationChannel"];
 export type AnswerFilter = components["schemas"]["AnswerFilter"];
 // A language a question was answered in.

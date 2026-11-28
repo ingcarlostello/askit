@@ -1,5 +1,11 @@
 import { type Clock, dayKey, dayOf } from "@/utils/day.utils";
-import type { ConversationListQuery, ConversationSummary, DayGroup, Language } from "./conversations.types";
+import type {
+  ConversationListQuery,
+  ConversationSummary,
+  DayGroup,
+  Language,
+  UncoveredNote,
+} from "./conversations.types";
 
 // The conversations, newest first, by the day of their last message.
 export function groupByDay(conversations: ConversationSummary[], clock: Clock): DayGroup[] {
@@ -33,6 +39,12 @@ export function listHref(query: ConversationListQuery) {
 // A conversation opened in the detail, keeping the list's filters and page.
 export function conversationHref(query: ConversationListQuery, id: string) {
   return { pathname: "/conversations", query: { ...listQuery(query), conversation: id } };
+}
+
+// A refused question's group, open in Uncovered questions beside its own list
+// and status (plan, 8.5d3), so its row shows there too.
+export function uncoveredHref({ group_id, kind, status }: UncoveredNote) {
+  return { pathname: "/uncovered", query: { list: kind, status, group: group_id } };
 }
 
 // The languages a conversation's questions were answered in, each once.

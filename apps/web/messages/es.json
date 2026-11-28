@@ -581,7 +581,6 @@
       },
       "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar.",
       "orDemo": "o prueba la demo gratis",
-      "soon": "Pronto",
       "billingPro": "Precio final, impuestos incluidos. Cobro mensual en dólares, procesado por Polar. Si lo pides en los primeros 5 días hábiles, te devolvemos el primer pago."
     },
     "faq": {
@@ -1288,7 +1287,7 @@
     },
     "delete": {
       "button": "Eliminar {name}",
-      "title": "¿Eliminar {name}?",
+      "title": "¿Eliminar «{name}»?",
       "body": "Tu asistente dejará de responder con él y el archivo original también se borra de Askit. No se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar documento",
@@ -1467,6 +1466,7 @@
       "sources": "Fuentes",
       "notDocumented": "No está en tus documentos",
       "offTopic": "Fuera de tema",
+      "uncoveredNote": "Está en Preguntas sin responder · {count, plural, one {1 vez} other {# veces}}",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
@@ -2144,7 +2144,6 @@
     "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit con La Terraza.",
     "backDemo": "Volver a la demo",
     "includesTitle": "Qué incluye",
-    "soonBadge": "Pronto",
     "stepsTitle": "Cómo sigue",
     "steps": {
       "pay": {

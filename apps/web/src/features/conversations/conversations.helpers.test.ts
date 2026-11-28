@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { conversationHref, groupByDay, listHref, listQuery, messageLanguages } from "./conversations.helpers";
+import {
+  conversationHref,
+  groupByDay,
+  listHref,
+  listQuery,
+  messageLanguages,
+  uncoveredHref,
+} from "./conversations.helpers";
 import type { ConversationSummary } from "./conversations.types";
 
 function conversation(id: string, updatedAt: string): ConversationSummary {
@@ -104,5 +111,16 @@ describe("listQuery", () => {
 
   it("is empty on the first page without filters", () => {
     expect(listQuery({})).toEqual({});
+  });
+});
+
+describe("uncoveredHref", () => {
+  it("opens a refused question's group beside its own list and status", () => {
+    expect(
+      uncoveredHref({ group_id: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a", kind: "off_topic", status: "dismissed", times: 4 }),
+    ).toEqual({
+      pathname: "/uncovered",
+      query: { list: "off_topic", status: "dismissed", group: "0b6f2f0e-6c1d-4a8b-9a51-7f4c3d2e1b0a" },
+    });
   });
 });

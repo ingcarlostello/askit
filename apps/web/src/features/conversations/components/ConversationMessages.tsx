@@ -3,16 +3,19 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { appIcons, BotBubble, CitedPassage, CustomerBubble, SourceChip } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { locationLabel, splitAroundQuote } from "@/utils/citations.helpers";
+import { uncoveredHref } from "../conversations.helpers";
 import type { Citation, Message } from "../conversations.types";
 
 type OpenCitation = { messageId: string; index: number };
 
 // The conversation's questions in order (design 2b). Each answer with its
 // citations, which open their passage below it, one at a time; a refusal's
-// tag; and, folded, what the model said without documents when the question
-// was asked side by side.
+// tag, and the note that opens its group in Uncovered questions (design 2h);
+// and, folded, what the model said without documents when the question was
+// asked side by side.
 export function ConversationMessages({ messages }: { messages: Message[] }) {
   const [open, setOpen] = useState<OpenCitation | null>(null);
 
@@ -78,6 +81,16 @@ function MessageItem({ message, openIndex, onToggle }: MessageItemProps) {
             />
             {t(message.refusal_kind === "off_topic" ? "offTopic" : "notDocumented")}
           </p>
+        )}
+        {message.uncovered && (
+          <Link
+            href={uncoveredHref(message.uncovered)}
+            className="flex min-h-12 items-center gap-2.5 rounded-lg bg-control px-4 py-2 text-body-sm transition-colors duration-120 hover:bg-inset"
+          >
+            <appIcons.uncovered size={16} aria-hidden className="shrink-0" />
+            <span className="min-w-0 grow">{t("uncoveredNote", { count: message.uncovered.times })}</span>
+            <appIcons.send size={16} aria-hidden className="shrink-0" />
+          </Link>
         )}
       </div>
       {opened && <OpenPassage citation={opened} />}
