@@ -32,8 +32,9 @@ from askit_api.demo.schemas import DemoPassageOut
 from askit_api.limits import repository as limits_repository
 from askit_api.limits.constants import ANSWER_TIME_CAP_SECONDS
 from askit_api.limits.exceptions import SpamBlockedError
-from askit_api.limits.helpers import Period
+from askit_api.limits.helpers import Period, due_warning
 from askit_api.limits.spam import SpamGuard, SpamMessage
+from askit_api.limits.warnings import DueWarning, WarningQueue
 from askit_api.suggestions.service import SuggestionsService
 from askit_api.uncovered.service import UncoveredRecorder
 from askit_api.visitor.channel_specs import ChannelSpec, WidgetSite, widget_spec
@@ -84,6 +85,7 @@ class VisitorService:
         suggestions: SuggestionsService,
         billing: BillingService,
         uncovered: UncoveredRecorder,
+        warnings: WarningQueue,
         spam_guard: SpamGuard,
         rate_limiter: SlidingWindowRateLimiter,
         rules: VisitorRules,
@@ -95,6 +97,7 @@ class VisitorService:
         self._suggestions = suggestions
         self._billing = billing
         self._uncovered = uncovered
+        self._warnings = warnings
         self._spam_guard = spam_guard
         self._rate_limiter = rate_limiter
         self._rules = rules
@@ -197,12 +200,10 @@ class VisitorService:
             )
 
         limit = self._rules.monthly_limit
-        if (
-            await limits_repository.reserve_monthly_question(
-                self._session, business.id, month, limit=limit
-            )
-            is None
-        ):
+        reservation = await limits_repository.reserve_monthly_question(
+            self._session, business.id, month, limit=limit
+        )
+        if reservation is None:
             logger.info("%s_month_used business_id=%s", spec.channel, business.id)
             raise ChatNotAvailableError()
         # Committed before the answer, so a question asked at the same time
@@ -228,6 +229,14 @@ class VisitorService:
             raise
         # Outside the give-back: the reply is stored and counted by now (8.5a2).
         await self._uncovered.record(business.id, recorded.message_id, answer, spec.channel)
+        level = due_warning(
+            reservation.questions,
+            limit,
+            is_near_sent=reservation.is_near_sent,
+            is_reached_sent=reservation.is_reached_sent,
+        )
+        if level is not None:
+            self._warnings.add(DueWarning(business.id, business.owner_user_id, month, level), now)
         logger.info(
             "%s_answered message_id=%s total_ms=%s",
             spec.channel,

@@ -51,6 +51,8 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "DTZ", "ASYNC", "N", "RUF"]
+# Typographic quotes and apostrophes in texts a person reads, as the web's.
+allowed-confusables = ["’", "“", "”"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["askit_api"]

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from askit_api.limits import repository
 from askit_api.limits.helpers import Period
+from askit_api.limits.repository import MonthlyReservation
 from tests.suggestions.seed import seed_business
 
 pytestmark = pytest.mark.db
@@ -65,9 +66,41 @@ async def test_reserves_the_month_up_to_the_limit_for_each_business_and_gives_ba
         await repository.give_back_monthly_question(session, terraza, NOVEMBER)
         after = await repository.count_monthly_questions(session, terraza, NOVEMBER)
 
-    assert reserved == [1, 2, None]
-    assert other == 1
+    assert [None if r is None else r.questions for r in reserved] == [1, 2, None]
+    assert other == MonthlyReservation(questions=1, is_near_sent=False, is_reached_sent=False)
     assert after == 1
+
+
+async def test_a_reservation_says_which_warnings_were_claimed_and_one_claim_wins(
+    db_engine: AsyncEngine,
+) -> None:
+    async with db_engine.begin() as connection:
+        terraza = await seed_business(connection, "user_owner_a")
+        fogon = await seed_business(connection, "user_owner_b")
+    now = datetime(2026, 11, 20, 12, 0, tzinfo=UTC)
+
+    async with AsyncSession(db_engine) as session:
+        for _ in range(4):
+            await repository.reserve_monthly_question(session, terraza, NOVEMBER, limit=5)
+        await repository.reserve_monthly_question(session, fogon, NOVEMBER, limit=5)
+        # 4 of 5: the 80 %, claimed once; the 100 % not reached yet.
+        near = [
+            await repository.claim_limit_warning(
+                session, terraza, NOVEMBER, level="near", limit=5, now=now
+            )
+            for _ in range(2)
+        ]
+        too_early = await repository.claim_limit_warning(
+            session, terraza, NOVEMBER, level="reached", limit=5, now=now
+        )
+        # Another business's count never reaches it.
+        other = await repository.claim_limit_warning(
+            session, fogon, NOVEMBER, level="near", limit=5, now=now
+        )
+        fifth = await repository.reserve_monthly_question(session, terraza, NOVEMBER, limit=5)
+
+    assert (near, too_early, other) == ([True, False], False, False)
+    assert fifth == MonthlyReservation(questions=5, is_near_sent=True, is_reached_sent=False)
 
 
 async def test_each_month_starts_its_own_count_and_keeps_its_end(db_engine: AsyncEngine) -> None:
@@ -88,7 +121,8 @@ async def test_each_month_starts_its_own_count_and_keeps_its_end(db_engine: Asyn
             )
         ).all()
 
-    assert december == 1
+    assert december is not None
+    assert december.questions == 1
     assert ends == [NOVEMBER.end, DECEMBER.end]
 
 

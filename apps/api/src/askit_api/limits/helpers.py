@@ -55,3 +55,22 @@ def limit_level(used: int, limit: int) -> LimitLevel | None:
     if used >= near_limit_threshold(limit):
         return "near"
     return None
+
+
+def level_threshold(level: LimitLevel, limit: int) -> int:
+    """The first count of a level."""
+    return limit if level == "reached" else near_limit_threshold(limit)
+
+
+def due_warning(
+    used: int, limit: int, *, is_near_sent: bool, is_reached_sent: bool
+) -> LimitLevel | None:
+    """The warning a count calls for that nobody claimed yet (plan, 8.6b). The
+    80 % never goes once the 100 % went: a question given back at the limit
+    brings the count under it again."""
+    level = limit_level(used, limit)
+    if level == "reached" and not is_reached_sent:
+        return "reached"
+    if level == "near" and not (is_near_sent or is_reached_sent):
+        return "near"
+    return None

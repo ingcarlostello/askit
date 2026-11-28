@@ -8,6 +8,7 @@ import pytest
 
 from askit_api.limits.helpers import (
     Period,
+    due_warning,
     limit_level,
     near_limit_threshold,
     next_utc_midnight,
@@ -85,6 +86,24 @@ def test_questions_left_never_goes_below_zero() -> None:
 )
 def test_the_near_notice_starts_at_80_percent_rounded_up(limit: int, threshold: int) -> None:
     assert near_limit_threshold(limit) == threshold
+
+
+@pytest.mark.parametrize(
+    ("used", "near_sent", "reached_sent", "due"),
+    [
+        pytest.param(1599, False, False, None, id="under-80"),
+        pytest.param(1600, False, False, "near", id="80-percent"),
+        pytest.param(1601, True, False, None, id="80-already-sent"),
+        pytest.param(2000, True, False, "reached", id="the-limit"),
+        pytest.param(2000, False, False, "reached", id="the-limit-straight-away"),
+        pytest.param(2000, True, True, None, id="both-sent"),
+        pytest.param(1999, False, True, None, id="given-back-after-the-100"),
+    ],
+)
+def test_a_warning_is_due_once_per_level_and_never_the_80_after_the_100(
+    used: int, near_sent: bool, reached_sent: bool, due: str | None
+) -> None:
+    assert due_warning(used, 2000, is_near_sent=near_sent, is_reached_sent=reached_sent) == due
 
 
 def test_the_level_is_near_from_80_percent_and_reached_at_the_limit() -> None:

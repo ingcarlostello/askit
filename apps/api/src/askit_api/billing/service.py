@@ -41,6 +41,13 @@ from askit_api.core.legal import DATA_POLICY_VERSION
 logger = logging.getLogger(__name__)
 
 STATUS: TypeAdapter[SubscriptionStatus] = TypeAdapter(SubscriptionStatus)
+LOCALE: TypeAdapter[Locale] = TypeAdapter(Locale)
+
+
+@dataclass(frozen=True)
+class AccountContact:
+    email: str
+    locale: Locale
 
 
 @dataclass(frozen=True)
@@ -84,6 +91,16 @@ class BillingService:
     async def access_for(self, user_id: str, now: datetime) -> AccountAccess:
         access, _ = await self._access_and_subscription(user_id, now)
         return access
+
+    async def contact(self, user_id: str) -> AccountContact | None:
+        """Where the account's emails go (plan, 8.6b): the email stored once
+        it had access, in its language, or English without one. None until the
+        account opens its dashboard once."""
+        account = await repository.find_account(self._session, user_id)
+        if account is None or account.email is None:
+            return None
+        locale = LOCALE.validate_python(account.locale) if account.locale is not None else "en"
+        return AccountContact(email=account.email, locale=locale)
 
     async def status(
         self, user: AuthenticatedUser, locale: Locale, now: datetime

@@ -119,10 +119,18 @@ class Settings(BaseSettings):
     # The deployed commit, which Railway sets on every deploy from GitHub: the
     # release Sentry files the errors under. Unset locally.
     railway_git_commit_sha: str | None = None
+    # Resend, which sends the 80 % and 100 % warnings (plan, 8.6b): a key with
+    # sending access for askit.site only. Without it the API still starts, and
+    # logs that it skips every warning (main.create_app).
+    resend_api_key: SecretStr | None = None
+    # The sender, on the domain verified in Resend. Replies go to hola@askit.site,
+    # which forwards to the owner (docs/DEPLOYMENT.md).
+    email_from: str = Field(default="Askit <hola@askit.site>", min_length=1)
 
     @field_validator(
         "sentry_dsn",
         "railway_git_commit_sha",
+        "resend_api_key",
         "polar_api_url",
         "polar_access_token",
         "polar_webhook_secret",
@@ -200,8 +208,8 @@ class MigrationSettings(BaseSettings):
 
 
 class LaunchEmailSettings(BaseSettings):
-    """Only scripts/send_launch_email.py reads this (plan, 7k): the API itself
-    sends no email yet."""
+    """Only scripts/send_launch_email.py reads this (plan, 7k), which runs with
+    the owner role's URL and none of the API's other variables."""
 
     # Resend, the email provider (rules, 8): a key with sending access only.
     resend_api_key: SecretStr = Field(min_length=1)

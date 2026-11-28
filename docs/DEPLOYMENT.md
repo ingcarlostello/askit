@@ -2,7 +2,7 @@
 
 Every platform Askit runs on in production, and everything each one needs, so production can be rebuilt from this file alone (plan 7.3). Keys here are always **examples**; the real ones live only in each platform's dashboard or a password manager. Keep this file in sync with `apps/web/.env.example` and `apps/api/.env.example`, and update it in the same change that adds, renames or removes a variable.
 
-This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek), Phase 7 (Sentry, and Resend for the waitlist's launch email) and Phase 8.4 (Polar billing).
+This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudflare R2 and Voyage AI), Phase 5 (DeepSeek), Phase 7 (Sentry, and Resend for the waitlist's launch email), Phase 8.4 (Polar billing) and 8.6 (Resend in the API, for the limit warnings).
 
 ## Overview
 
@@ -13,7 +13,7 @@ This version covers Phase 3 (landing + waitlist), Phase 4 (Clerk sign-in, Cloudf
 | Railway | `apps/api` (FastAPI) | `https://api.askit.site` |
 | Neon | Postgres (project `askit`) | — |
 | Email forwarding | `hola@askit.site` → the owner's inbox | — |
-| Resend | Sending email from `hola@askit.site`: the waitlist's launch email | — |
+| Resend | Sending email from `hola@askit.site`: the waitlist's launch email and the limit warnings | — |
 | Polar | Billing: the Pro plan's checkout, subscriptions and customer portal (merchant of record) | `https://polar.sh` |
 
 ```text
@@ -172,8 +172,10 @@ uv run python scripts/backfill_uncovered_questions.py
 | `POLAR_PRODUCT_ID` | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` | The production "Pro" product. Events for any other product are only recorded | No |
 | `BILLING_ENABLED` | `false` | Until Polar approves the account, `false`: only `BILLING_TESTER_IDS` can buy. `true` opens billing to everyone (with `LANDING_MODE=pro` in Vercel) and needs the four `POLAR_*` | No |
 | `BILLING_TESTER_IDS` | `user_2ghi…` | Comma-separated Clerk user ids of the production instance that can buy while billing is off: a third account, never one of `DASHBOARD_OWNER_IDS` (the API refuses to start otherwise) | No |
+| `RESEND_API_KEY` | `re_xxxxxxxx…` | A production Resend key with «Sending access» for `askit.site` only, for the 80 % and 100 % limit warnings (plan, 8.6b; see Resend below). Without it the API still starts, logs `email_disabled reason=no_key` and sends no warning | Yes |
+| `EMAIL_FROM` | *(not set)* | The warnings' sender. Unset, its default `Askit <hola@askit.site>` is the one | No |
 
-The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here. `TEST_QUESTIONS_PER_DAY` is new in Phase 8's 8.1: the same applies before 8.1 reaches `main`. `SPAM_BLOCK_MINUTES`, `MONTHLY_QUESTION_LIMIT` and `VISITOR_TOKEN_SECRET` are new in 8.2: the same applies before 8.2 reaches `main`. `API_DOCS_ENABLED` (8.2) is optional and stays unset here. The four `POLAR_*`, `BILLING_ENABLED` and `BILLING_TESTER_IDS` are new in 8.4: the API starts without any `POLAR_*` (billing then isn't configured), but refuses a partial set, so set all four in Railway before 8.4 reaches `main`, with `BILLING_ENABLED=false`. A green `/health` doesn't prove the new API started: Railway keeps the old deployment running when a new one fails, so check that `/openapi.json` lists `/assistant`. `scripts/reindex_documents.py` builds the same settings, so wherever it runs it needs the variable too.
+The API validates them at startup (`askit_api.core.config`) and refuses to start if one is missing. `CLERK_JWKS_URL`, the `R2_*` variables, `MAX_STORAGE_MB` and `VOYAGE_API_KEY` are new in Phase 4: set them **before** Phase 4 reaches `main`, or the API won't start. `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` are new in Phase 5: the same applies before Phase 5 reaches `main`. `SIMILARITY_THRESHOLD` is new in Phase 6: the same applies before Phase 6 reaches `main`. `DEMO_QUESTIONS_PER_DAY` and `DASHBOARD_OWNER_IDS` are new in Phase 7: the same applies before Phase 7 reaches `main`, and the second one with the production instance's ids, or the owners themselves get 403. `EVAL_ENDPOINT_ENABLED` (Phase 7) is optional and stays unset here. `TEST_QUESTIONS_PER_DAY` is new in Phase 8's 8.1: the same applies before 8.1 reaches `main`. `SPAM_BLOCK_MINUTES`, `MONTHLY_QUESTION_LIMIT` and `VISITOR_TOKEN_SECRET` are new in 8.2: the same applies before 8.2 reaches `main`. `API_DOCS_ENABLED` (8.2) is optional and stays unset here. The four `POLAR_*`, `BILLING_ENABLED` and `BILLING_TESTER_IDS` are new in 8.4: the API starts without any `POLAR_*` (billing then isn't configured), but refuses a partial set, so set all four in Railway before 8.4 reaches `main`, with `BILLING_ENABLED=false`. `RESEND_API_KEY` and `EMAIL_FROM` are read by the API from 8.6: it starts without them, but then sends no limit warning, so set the key before 8.6 reaches `main` and check that the startup log has no `email_disabled`. A green `/health` doesn't prove the new API started: Railway keeps the old deployment running when a new one fails, so check that `/openapi.json` lists `/assistant`. `scripts/reindex_documents.py` builds the same settings, so wherever it runs it needs the variable too.
 
 **A green `/health` doesn't prove the new deploy is live:** when a deploy fails its health check (for example, a missing variable), Railway keeps the previous one serving. After a merge, check that the service's Deployments tab shows the new commit as Active, or that `https://api.askit.site/openapi.json` matches the API of `main`.
 
@@ -354,7 +356,10 @@ The `ghdm3w4uuhld` part of Clerk's records belongs to its production instance: a
 
 ## Resend (sending email)
 
-Askit sends one email for now: the waitlist's launch email, the day the demo opens (plan, 7k). Only the API's code sends it, through `scripts/send_launch_email.py`; the web never holds a Resend key.
+Askit sends two kinds of email, both from the API's code; the web never holds a Resend key:
+
+- **The waitlist's launch email,** the day the demo opens (plan, 7k), through `scripts/send_launch_email.py`.
+- **The limit warnings** (plan, 8.6b): when a business's customers reach 80 % and then 100 % of the period's questions, its owner gets one email per level and period, at the email the account stored, in its language (English if it has none). The API sends them in the background after a link or widget answer, with `RESEND_API_KEY` from Railway. Each is claimed in `monthly_question_counts` before it goes, so it goes at most once; if Resend refuses it, the dashboard's notice remains. Its logs carry only ids and reasons (`limit_warning_sent`, `limit_warning_skipped reason=no_email`, `limit_warning_failed`), never the address.
 
 - **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
 - **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `rsend.askit.site` (7k's test emails went through it), with `send` as its sending infrastructure. Verified on 2026-11-12. Its DNS records are in the Hostinger table above, and both CNAMEs are needed.
@@ -362,8 +367,9 @@ Askit sends one email for now: the waitlist's launch email, the day the demo ope
   - **Receiving:** off. The root's MX stays ImprovMX's (above).
 - **Sender:** `Askit <hola@askit.site>` (`EMAIL_FROM`, the default). Replies reach the owner through the forwarding.
 - **Keys** (Resend → API Keys), permission «Sending access», domain `askit.site` only:
-  - `askit-dev`, in `apps/api/.env` (`RESEND_API_KEY`), for test sends;
-  - a production key, created at the close for the launch send and passed to that command only. The API's Railway service doesn't need one until it sends email itself (Phase 8's limit warnings).
+  - `askit-dev`, in `apps/api/.env` (`RESEND_API_KEY`), for test sends and the local warnings;
+  - a production key in Railway's `RESEND_API_KEY`, for the limit warnings (8.6), created before 8.6's merge. The launch send's old key `askit-prod-launch` is deleted then.
+- **The warnings' test send:** `scripts/send_limit_warning.py --test-to <address>` sends both warnings in Spanish and English (4 emails) with the real texts, touching no business; `--ending` sends the texts of a plan canceled for its period's end. In production, from the API's container (Railway > the service > Console): `uv run python scripts/send_limit_warning.py --test-to <the owner's address>`. Locally: `uv run --env-file .env python scripts/send_limit_warning.py --test-to …`.
 - **The launch send, at the close** (owner role, against Neon `main`, after `LANDING_MODE=live`):
 
 ```bash

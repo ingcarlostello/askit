@@ -13,15 +13,25 @@ from httpx import AsyncClient, Response
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from askit_api.core.config import get_settings
 from askit_api.core.db import create_session_factory
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
-from askit_api.limits.dependencies import get_now
+from askit_api.email.limit_warning import LIMIT_WARNING
+from askit_api.limits.dependencies import get_email_sender, get_now
 from askit_api.llm.base import LlmError
 from askit_api.suggestions import repository as suggestions_repository
 from askit_api.uncovered.constants import LOCK_KEY_PREFIX
 from askit_api.visitor.router import get_link_rate_limiter
 from tests.billing.seed import PERIOD_END, PERIOD_START, seed_subscription
-from tests.conftest import INTERNAL_SECRET, TEST_MONTHLY_QUESTION_LIMIT, FakeEmbeddings, FakeLlm
+from tests.conftest import (
+    INTERNAL_SECRET,
+    TEST_APP_DATABASE_URL,
+    TEST_MONTHLY_QUESTION_LIMIT,
+    FakeEmail,
+    FakeEmbeddings,
+    FakeLlm,
+    make_settings,
+)
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 from tests.suggestions.seed import seed_suggestions
 from tests.uncovered.seed import Asked, add_group
@@ -344,6 +354,76 @@ async def test_a_failure_on_askits_side_gives_the_months_question_back(
     assert response.status_code == 500
     assert await rows(db_engine, "SELECT questions FROM monthly_question_counts") == [(0,)]
     assert await rows(db_engine, "SELECT count(*) FROM messages") == [(0,)]
+
+
+@pytest.fixture
+def email(app: FastAPI) -> FakeEmail:
+    """Resend, for the limit warnings (plan, 8.6b)."""
+    fake = FakeEmail()
+    app.dependency_overrides[get_email_sender] = lambda: fake
+    return fake
+
+
+async def store_owner_email(db_engine: AsyncEngine, locale: str) -> None:
+    await run(
+        db_engine,
+        "INSERT INTO accounts (user_id, email, locale) VALUES ('user_owner_a', :email, :locale)",
+        email="dueno@example.com",
+        locale=locale,
+    )
+
+
+@pytest.mark.usefixtures("esquina")
+async def test_the_80_and_the_100_go_once_each_after_their_answers_in_the_owner_s_language(
+    app: FastAPI, client: AsyncClient, llm: FakeLlm, email: FakeEmail, db_engine: AsyncEngine
+) -> None:
+    settings = make_settings(TEST_APP_DATABASE_URL).model_copy(update={"monthly_question_limit": 5})
+    app.dependency_overrides[get_settings] = lambda: settings
+    await store_owner_email(db_engine, "en")
+    llm.with_documents_replies = [reply()] * 5
+
+    subjects = []
+    for n in range(5):
+        assert (await ask(client, {**ASK, "question": f"Pregunta {n}"})).status_code == 200
+        subjects.append([message.subject for message in email.sent])
+    assert (await ask(client, {**ASK, "question": "¿Una más?"})).status_code == 403
+
+    near, reached = LIMIT_WARNING["en"].near.subject, LIMIT_WARNING["en"].reached.subject
+    assert subjects == [[], [], [], [near], [near, reached.format(limit="5")]]
+    assert len(email.sent) == 2
+
+
+@pytest.mark.usefixtures("esquina")
+async def test_a_question_given_back_at_the_limit_sends_no_warning(
+    client: AsyncClient, llm: FakeLlm, email: FakeEmail, db_engine: AsyncEngine
+) -> None:
+    await store_owner_email(db_engine, "es")
+    llm.with_documents_replies = [reply()] * (TEST_MONTHLY_QUESTION_LIMIT - 1)
+    for n in range(TEST_MONTHLY_QUESTION_LIMIT - 1):
+        assert (await ask(client, {**ASK, "question": f"Pregunta {n}"})).status_code == 200
+    llm.error = LlmError("status 500")
+
+    assert (await ask(client, {**ASK, "question": "¿La última?"})).status_code == 500
+
+    assert email.sent == []
+    assert await rows(
+        db_engine, "SELECT questions, limit_100_notified_at FROM monthly_question_counts"
+    ) == [(TEST_MONTHLY_QUESTION_LIMIT - 1, None)]
+
+
+@pytest.mark.usefixtures("esquina")
+async def test_without_resend_s_key_the_link_answers_and_nothing_is_claimed(
+    client: AsyncClient, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    await store_owner_email(db_engine, "es")
+    llm.with_documents_replies = [reply()] * TEST_MONTHLY_QUESTION_LIMIT
+
+    for n in range(TEST_MONTHLY_QUESTION_LIMIT):
+        assert (await ask(client, {**ASK, "question": f"Pregunta {n}"})).status_code == 200
+
+    assert await rows(
+        db_engine, "SELECT limit_80_notified_at, limit_100_notified_at FROM monthly_question_counts"
+    ) == [(None, None)]
 
 
 @pytest.mark.usefixtures("esquina")

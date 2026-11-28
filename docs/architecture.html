@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6a2. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6b. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.6a2</li>
-      <li>Plan v161</li>
+      <li>Through 8.6b</li>
+      <li>Plan v162</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -251,7 +251,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.3</span><span class="name">Widget</span><span class="state">Done</span></li>
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">8.6a and 8.6a2 done: the API's reads</span></li>
+      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">8.6a–8.6b done: the API and the warnings</span></li>
       <li class="later"><span class="num">8.7</span><span class="name">Account</span><span class="state">Later</span></li>
     </ol>
     <p class="prose muted">The dashboard has Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing and Uncovered questions. Overview and Usage come in 8.6, whose API already answers <code>/usage</code> and <code>/overview</code>, and Account in 8.7.</p>
@@ -384,7 +384,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <text class="l" x="392" y="518" text-anchor="middle">file uploads go straight to the API, with the session token (CORS)</text>
         </svg>
       </div>
-      <figcaption>The browser only talks to askit.site, and askit.site's server calls the API with the credential each caller has. Two calls skip the web server: file uploads, which need upload progress, and Polar's signed webhooks. The API, tinted, is the only part that touches Postgres, R2 and the providers. Resend isn't drawn: until 8.6, only the owner-role launch-email script uses it.</figcaption>
+      <figcaption>The browser only talks to askit.site, and askit.site's server calls the API with the credential each caller has. Two calls skip the web server: file uploads, which need upload progress, and Polar's signed webhooks. The API, tinted, is the only part that touches Postgres, R2 and the providers. Resend isn't drawn: the API sends the 80 % and 100 % limit warnings through it from 8.6b, in the background, and the launch-email script used it once.</figcaption>
     </figure>
   </section>
 
@@ -573,7 +573,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <text class="s" x="38" y="382">a refusal: Askit's fixed reply, never an invented one</text>
         </svg>
       </div>
-      <figcaption>If no passage reaches 0.18, Askit sends its fixed refusal and DeepSeek is never called. The model's JSON gets one retry, and a citation of a passage that wasn't found turns the answer into a refusal. A failure after a question is counted gives it back, to the month or the day and to the spam guard. Recording an uncovered question is best effort, in its own transaction, after the reply is stored.</figcaption>
+      <figcaption>If no passage reaches 0.18, Askit sends its fixed refusal and DeepSeek is never called. The model's JSON gets one retry, and a citation of a passage that wasn't found turns the answer into a refusal. A failure after a question is counted gives it back, to the month or the day and to the spam guard. Recording an uncovered question is best effort, in its own transaction, after the reply is stored. So is the limit warning: when a link or widget answer brings the month to 80 % or 100 %, a background task claims that level's marker and emails the owner, once per level and period, never for a question given back.</figcaption>
     </figure>
     <div class="tbl">
       <table>
@@ -976,10 +976,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
         <dl>
           <dt>core</dt><dd>Settings, sessions bound to a business, Clerk tokens, errors, Sentry, rate limits, security headers, time zones (tzdata)</dd>
           <dt>documents, ingestion</dt><dd>Upload, paste, replace and delete; the extractors, chunking and the background run</dd>
-          <dt>storage, embeddings, llm, email</dt><dd>The only modules that call R2, Voyage, DeepSeek and Resend</dd>
+          <dt>storage, embeddings, llm, email</dt><dd>The only modules that call R2, Voyage, DeepSeek and Resend; the emails' shared shell and their EN / ES texts</dd>
           <dt>retrieval, chat, prompts</dt><dd>The exact search, <code>answering.py</code> and the versioned prompts (<code>answer.v3</code>)</dd>
           <dt>conversations, suggestions, assistant</dt><dd>Messages with their usage; suggested questions, written by the model when documents change; name, greeting and contact</dd>
-          <dt>demo, limits</dt><dd>The demo; every counter, the spam guard and the limits' constants</dd>
+          <dt>demo, limits</dt><dd>The demo; every counter, the spam guard, the limits' constants and the 80 % and 100 % warnings, claimed once and sent in the background</dd>
           <dt>visitor, channels, widget</dt><dd>The link's and the widget's path and tokens; channel settings; logos</dd>
           <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook and <code>account_access</code></dd>
           <dt>uncovered</dt><dd>The recorder, the groups, "Answer it" FAQs and hits</dd>
@@ -1003,7 +1003,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
         <h3>Data and operations</h3>
         <dl>
           <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions · 0014 usage (messages by time, the warnings' markers)</dd>
-          <dt>Owner-role scripts</dt><dd><code>set_demo_business</code>, <code>set_public_link</code>, <code>reindex_documents</code>, <code>send_launch_email</code>, <code>delete_business</code>, <code>export_business</code>, <code>backfill_uncovered_questions</code></dd>
+          <dt>Owner-role scripts</dt><dd><code>set_demo_business</code>, <code>set_public_link</code>, <code>reindex_documents</code>, <code>send_launch_email</code>, <code>delete_business</code>, <code>export_business</code>, <code>backfill_uncovered_questions</code>; with the API's variables, <code>send_limit_warning --test-to</code></dd>
           <dt>Docs</dt><dd>The plan, the architecture rules, ADRs 0001–0010 and <code>DEPLOYMENT.md</code></dd>
         </dl>
       </div>

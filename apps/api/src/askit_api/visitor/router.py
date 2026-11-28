@@ -19,7 +19,12 @@ from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.core.security import get_client_ip, require_internal_caller
 from askit_api.documents.router import get_embedding_provider
 from askit_api.embeddings.base import EmbeddingProvider
-from askit_api.limits.dependencies import get_now, get_spam_guard
+from askit_api.limits.dependencies import (
+    LimitWarningQueue,
+    get_limit_warning_queue,
+    get_now,
+    get_spam_guard,
+)
 from askit_api.limits.spam import SpamGuard
 from askit_api.llm.base import LlmProvider
 from askit_api.llm.pricing import PEAK_PRICES
@@ -88,6 +93,7 @@ def get_visitor_service(
     settings: Annotated[Settings, Depends(get_settings)],
     rate_limiter: Annotated[SlidingWindowRateLimiter, Depends(get_link_rate_limiter)],
     spam_guard: Annotated[SpamGuard, Depends(get_spam_guard)],
+    warnings: Annotated[LimitWarningQueue, Depends(get_limit_warning_queue)],
 ) -> VisitorService:
     assistant = AssistantService(session)
     config = answer_config_from(settings)
@@ -101,6 +107,7 @@ def get_visitor_service(
         ),
         billing=BillingService(session, BillingRules.from_settings(settings)),
         uncovered=UncoveredRecorder(session),
+        warnings=warnings,
         spam_guard=spam_guard,
         rate_limiter=rate_limiter,
         rules=VisitorRules(
