@@ -1,11 +1,11 @@
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { DetailLink } from "@/components/DetailLink";
 import { appIcons } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { CHANNEL_ICONS } from "../conversations.constants";
 import { conversationHref } from "../conversations.helpers";
 import type { ConversationListQuery, ConversationSummary, DayGroup } from "../conversations.types";
-import { ConversationLink } from "./ConversationLink";
 
 type ConversationListProps = {
   groups: DayGroup[];
@@ -41,7 +41,7 @@ export function ConversationList({ groups, timeZone, query, selectedId }: Conver
           <ul className="flex flex-col gap-2">
             {group.conversations.map((conversation) => (
               <li key={conversation.id}>
-                <ConversationLink
+                <DetailLink
                   href={conversationHref(query, conversation.id)}
                   aria-current={conversation.id === selectedId ? "true" : undefined}
                   className={cx(
@@ -55,7 +55,7 @@ export function ConversationList({ groups, timeZone, query, selectedId }: Conver
                     timeZone={timeZone}
                     isSelected={conversation.id === selectedId}
                   />
-                </ConversationLink>
+                </DetailLink>
               </li>
             ))}
           </ul>

@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
+import { PageRefresher } from "@/components/PageRefresher";
 import { Card } from "@/components/ui";
 import { isAnyInProgress } from "../documents.helpers";
 import { listDocuments } from "../documents.service";
 import { AddDocumentsCard } from "./AddDocumentsCard";
 import { DocumentsHeader } from "./DocumentsHeader";
 import { DocumentsList } from "./DocumentsList";
-import { DocumentsRefresher } from "./DocumentsRefresher";
 import { DocumentsSummary } from "./DocumentsSummary";
 import { DocumentsTitle } from "./DocumentsTitle";
 import { DocumentsWorkspace } from "./DocumentsWorkspace";
@@ -57,7 +57,7 @@ export async function DocumentsOverview() {
           </div>
         </div>
       </div>
-      <DocumentsRefresher isActive={isAnyInProgress(list.documents)} />
+      <PageRefresher isActive={isAnyInProgress(list.documents)} />
     </DocumentsWorkspace>
   );
 }

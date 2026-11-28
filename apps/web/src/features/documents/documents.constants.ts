@@ -16,9 +16,6 @@ export const PASTE_SECTION_ID = "paste-text";
 // one, a scanned PDF, can't be read.
 export const GUIDE_ITEMS = ["markdown", "word", "sheet", "text", "pdf", "slides", "scanned"] as const;
 
-// How often the list is read again while a document is queued or processing.
-export const REFRESH_INTERVAL_MS = 4000;
-
 // As the API counts storage: 1 MB = 1,048,576 bytes (plan, 10.3).
 export const BYTES_PER_KB = 1024;
 export const BYTES_PER_MB = 1024 * 1024;
