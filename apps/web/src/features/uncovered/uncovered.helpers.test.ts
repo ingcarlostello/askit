@@ -1,6 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { dailyCounts, dayStart, periodStart, rowNote, viewHref } from "./uncovered.helpers";
-import type { GroupSummary } from "./uncovered.types";
+import {
+  answerError,
+  dailyCounts,
+  dayStart,
+  detailNote,
+  faqTitle,
+  groupActionError,
+  megabytes,
+  periodStart,
+  rowNote,
+  viewHref,
+} from "./uncovered.helpers";
+import type { Group, GroupSummary } from "./uncovered.types";
+
+function detail(changes: Partial<Group> = {}): Group {
+  return { ...group(), kind: "not_documented", status: "open", faq: null, wordings: [], ...changes };
+}
 
 function group(changes: Partial<GroupSummary> = {}): GroupSummary {
   return {
@@ -33,6 +48,13 @@ describe("viewHref", () => {
       list: "off_topic",
       status: "resolved",
       period: "7",
+    });
+  });
+
+  it("opens a group beside the view", () => {
+    expect(viewHref({ list: "off_topic", status: "open", period: "30" }, "0b6f2f0e").query).toEqual({
+      list: "off_topic",
+      group: "0b6f2f0e",
     });
   });
 });
@@ -130,5 +152,76 @@ describe("rowNote", () => {
 
   it("says when a dismissed group was dismissed", () => {
     expect(rowNote(group(), "dismissed")).toEqual({ kind: "dismissed", on: new Date("2026-11-21T15:00:00Z") });
+  });
+});
+
+describe("detailNote", () => {
+  it("says when a refusal reopened a group, and how it had been resolved", () => {
+    expect(detailNote(detail({ is_asked_again: true, resolved_by: "covered", is_threshold_only: true }))).toEqual({
+      kind: "askedAgain",
+      after: "covered",
+      on: new Date("2026-11-21T15:00:00Z"),
+    });
+  });
+
+  it.each([
+    ["off_topic", true],
+    ["not_documented", false],
+  ] as const)("says only the threshold refused a group in %s, and whether it can move", (kind, canMove) => {
+    expect(detailNote(detail({ kind, is_threshold_only: true }))).toEqual({ kind: "thresholdOnly", canMove });
+  });
+
+  it("says nothing more of an open group, nor of a resolved or dismissed one", () => {
+    expect(detailNote(detail())).toBeNull();
+    expect(detailNote(detail({ status: "resolved", resolved_by: "faq", is_threshold_only: true }))).toBeNull();
+    expect(detailNote(detail({ status: "dismissed", is_threshold_only: true }))).toBeNull();
+  });
+});
+
+describe("faqTitle", () => {
+  it("names the FAQ after its question", () => {
+    expect(faqTitle(" ¿Tienen parqueadero? ")).toBe("FAQ · ¿Tienen parqueadero?");
+  });
+
+  it("cuts a long question to a pasted text's title, as the API does", () => {
+    const title = faqTitle(`¿${"a".repeat(130)}?`);
+
+    expect(title).toHaveLength(120);
+    expect(title.endsWith("a…")).toBe(true);
+  });
+});
+
+describe("groupActionError", () => {
+  it.each([
+    ["UNCOVERED_GROUP_CHANGED", "changed"],
+    ["UNCOVERED_GROUP_NOT_FOUND", "gone"],
+    ["UNAUTHORIZED", "signedOut"],
+    ["NETWORK_ERROR", "failed"],
+    ["VALIDATION_ERROR", "failed"],
+  ])("explains %s as %s", (code, error) => {
+    expect(groupActionError(code)).toBe(error);
+  });
+});
+
+describe("answerError", () => {
+  it("says the FAQ doesn't fit, with what the documents use and the limit", () => {
+    expect(
+      answerError({ code: "STORAGE_LIMIT_REACHED", params: { used_bytes: 10_400_000, limit_bytes: 10_485_760 } }),
+    ).toEqual({ kind: "noRoom", usedBytes: 10_400_000, limitBytes: 10_485_760 });
+  });
+
+  it("falls back to the plan's storage, and explains any other error as an action's", () => {
+    expect(answerError({ code: "STORAGE_LIMIT_REACHED" })).toEqual({
+      kind: "noRoom",
+      usedBytes: 10_485_760,
+      limitBytes: 10_485_760,
+    });
+    expect(answerError({ code: "UNCOVERED_GROUP_CHANGED" })).toEqual({ kind: "changed" });
+  });
+});
+
+describe("megabytes", () => {
+  it("says bytes in MB with one decimal", () => {
+    expect([megabytes(10_485_760), megabytes(10_400_000), megabytes(0)]).toEqual([10, 9.9, 0]);
   });
 });

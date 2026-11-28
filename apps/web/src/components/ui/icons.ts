@@ -2,11 +2,13 @@ import {
   Activity,
   AppWindow,
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   Bell,
   Bot,
   Check,
   ChevronDown,
+  CircleCheck,
   CircleQuestionMark,
   Clock,
   Code,
@@ -86,6 +88,8 @@ export const appIcons = {
   info: Info,
   add: Plus,
   image: Image,
+  resolved: CircleCheck,
+  move: ArrowLeftRight,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;

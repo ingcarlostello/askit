@@ -246,7 +246,9 @@
       "copied": "Copied",
       "info": "Information",
       "add": "Add",
-      "image": "Image"
+      "image": "Image",
+      "resolved": "Resolved",
+      "move": "Move"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -1537,6 +1539,101 @@
       "title": "No uncovered questions yet",
       "body": "When your assistant can’t answer a question on your link or your widget, you’ll see it here, grouped with the ones that ask for the same thing. That way you fill each gap once.",
       "action": "Go to Widget & link"
+    },
+    "detail": {
+      "back": "Back to Uncovered questions",
+      "loading": "Loading the question",
+      "loadError": "We couldn’t load this question. Try again in a moment.",
+      "times": "{count, plural, one {Once} other {# times}}",
+      "status": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "lastAsked": "Last asked {day, select, today {today} yesterday {yesterday} other {on {date}}} at {time}",
+      "meta": "{lastAsked} · {channels} · {languages}",
+      "askedAgain": {
+        "faq": "Asked again on {date}, after you resolved it with your FAQ. Check whether your FAQ answers this way of asking, or answer it again.",
+        "covered": "Asked again on {date}, after you marked it as covered. Check whether your documents answer this way of asking, or answer it here.",
+        "answer": "Asked again on {date}, after your assistant answered it with a source. Answer it here so your assistant always has it."
+      },
+      "seeFaq": "See your FAQ in Documents",
+      "thresholdOnly": "Your assistant didn’t get to read it: nothing in your documents was close enough, so it replied it doesn’t have that information.",
+      "thresholdMove": "If it’s about your business, move it to Not in your documents.",
+      "resolved": {
+        "faq": "Resolved with your FAQ",
+        "covered": "Marked as covered on {date}",
+        "answer": "Resolved on {date}"
+      },
+      "faq": {
+        "status": {
+          "pending": "Processing",
+          "processing": "Processing",
+          "ready": "Ready · {count, plural, one {# passage} other {# passages}}",
+          "error": "Couldn’t be read"
+        },
+        "processing": "Saved. Your assistant will use it as soon as it’s processed.",
+        "error": "We couldn’t read your FAQ. Delete it in Documents and answer again, or reopen the question.",
+        "deleted": "You deleted this FAQ in Documents. If the question comes back, your assistant won’t know the answer."
+      },
+      "covered": "You marked it as covered: your assistant should now answer it from your documents.",
+      "answered": "Your assistant answered a question from this group with a source.",
+      "hits": "{count, plural, one {# hit} other {# hits}} since {date}",
+      "noHits": "No hits yet",
+      "hitsCaption": "A hit is a similar question your assistant answered with a source on your link or your widget.",
+      "seeInDocuments": "See in Documents",
+      "dismissed": "Dismissed on {date}. It doesn’t show among your open questions.",
+      "dismissedLabel": "Dismissed question",
+      "reopen": "Reopen",
+      "restore": "Restore",
+      "answer": {
+        "title": "Answer it",
+        "lead": "Write the answer once. We save it as an FAQ in your documents, and your assistant uses it from now on.",
+        "question": "Question",
+        "answer": "Answer",
+        "placeholder": "Write the answer as you’d give it to a customer.",
+        "hint": "It’s saved in your documents as “{name}”, and counts toward your {limit, number} MB.",
+        "save": "Save answer",
+        "saving": "Saving…",
+        "noRoom": "Your storage is full: you’re using {used, number} MB of {limit, number} MB. Delete a document to save this answer.",
+        "goDocuments": "Go to Documents",
+        "errors": {
+          "questionRequired": "Write the question.",
+          "questionTooLong": "Use a shorter question, up to {max, number} characters.",
+          "questionInvalid": "Write the question on one line.",
+          "answerRequired": "Write the answer before saving.",
+          "answerTooLong": "The answer is too long: up to {maxChars, number} characters."
+        }
+      },
+      "other": {
+        "title": "Other options",
+        "upload": "Upload a document",
+        "cover": "Mark as covered",
+        "moveTo": {
+          "off_topic": "Move to Off topic",
+          "not_documented": "Move to Not in your documents"
+        },
+        "dismiss": "Dismiss",
+        "caption": "Is the answer in a file? Upload it in Documents: the question resolves itself once your assistant answers it with a source. Or mark it as covered."
+      },
+      "errors": {
+        "changed": "This question changed in the meantime: here it is as it is now.",
+        "gone": "This question isn’t available anymore.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "We couldn’t save it: something went wrong on our side. Try again in a moment."
+      },
+      "wordings": {
+        "title": "How it was asked",
+        "more": "Show {count} more",
+        "capped": "Showing the {count} most recent.",
+        "seeConversation": "See conversation",
+        "seeConversationLabel": "See conversation: “{question}”"
+      },
+      "gone": {
+        "title": "This question isn’t available anymore",
+        "body": "Its conversations may have been deleted.",
+        "back": "Back to the list"
+      }
     }
   },
   "assistant": {

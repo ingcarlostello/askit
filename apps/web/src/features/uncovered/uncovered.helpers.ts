@@ -1,6 +1,19 @@
+import type { ApiError } from "@/lib/api/errors";
+import { PRO_PLAN } from "@/lib/plan.constants";
 import { type Clock, dayBefore, dayKey } from "@/utils/day.utils";
-import { DEFAULT_VIEW } from "./uncovered.constants";
-import type { DayCount, GroupStatus, GroupSummary, HourCount, RowNote, UncoveredView } from "./uncovered.types";
+import { BYTES_PER_MB, DEFAULT_VIEW, FAQ_TITLE_MAX_LENGTH, FAQ_TITLE_PREFIX } from "./uncovered.constants";
+import type {
+  AnswerError,
+  DayCount,
+  DetailNote,
+  Group,
+  GroupActionError,
+  GroupStatus,
+  GroupSummary,
+  HourCount,
+  RowNote,
+  UncoveredView,
+} from "./uncovered.types";
 
 // The view's query for the URL: only what isn't the default, so the section's
 // own address stays plain.
@@ -12,8 +25,10 @@ export function viewQuery(view: UncoveredView): Partial<UncoveredView> {
   return query;
 }
 
-export function viewHref(view: UncoveredView) {
-  return { pathname: "/uncovered", query: viewQuery(view) };
+// The view, and with `group` that group open in the detail beside its list.
+export function viewHref(view: UncoveredView, group?: string) {
+  const query = viewQuery(view);
+  return { pathname: "/uncovered", query: group === undefined ? query : { ...query, group } };
 }
 
 // How far a zone's clock is ahead of UTC at a moment, in milliseconds.
@@ -77,4 +92,46 @@ export function rowNote(group: GroupSummary, status: GroupStatus): RowNote | nul
   }
   if (group.is_asked_again) return { kind: "askedAgain" };
   return group.is_threshold_only ? { kind: "thresholdOnly" } : null;
+}
+
+// What the detail of an open group says above its wordings (design 2h), as
+// its row does: when a refusal reopened it and how it had been resolved; or
+// that only the threshold refused it, and whether it can go to the other list.
+export function detailNote(group: Group): DetailNote | null {
+  if (group.status !== "open") return null;
+  if (group.is_asked_again && group.resolved_by !== null) {
+    return { kind: "askedAgain", after: group.resolved_by, on: new Date(group.status_changed_at) };
+  }
+  return group.is_threshold_only ? { kind: "thresholdOnly", canMove: group.kind === "off_topic" } : null;
+}
+
+// The FAQ's name as the API gives it: "FAQ · " and the question, cut with an
+// ellipsis to fit a pasted text's title (apps/api, uncovered/helpers.py).
+export function faqTitle(question: string): string {
+  const title = FAQ_TITLE_PREFIX + question.trim();
+  if (title.length <= FAQ_TITLE_MAX_LENGTH) return title;
+  return `${title.slice(0, FAQ_TITLE_MAX_LENGTH - 1).trimEnd()}…`;
+}
+
+// Why an action on a group didn't happen, from the API's error code. The web's
+// server calls the API, so even a network error is on Askit's side: "failed".
+export function groupActionError(code: string): GroupActionError {
+  if (code === "UNCOVERED_GROUP_CHANGED") return "changed";
+  if (code === "UNCOVERED_GROUP_NOT_FOUND") return "gone";
+  if (code === "UNAUTHORIZED") return "signedOut";
+  return "failed";
+}
+
+// Why "Answer it" didn't save: as any action, or the FAQ doesn't fit, with
+// what the documents use and the limit when the API sends them.
+export function answerError({ code, params }: ApiError): AnswerError {
+  if (code !== "STORAGE_LIMIT_REACHED") return { kind: groupActionError(code) };
+  const limitBytes = typeof params?.limit_bytes === "number" ? params.limit_bytes : PRO_PLAN.storageMb * BYTES_PER_MB;
+  const usedBytes = typeof params?.used_bytes === "number" ? params.used_bytes : limitBytes;
+  return { kind: "noRoom", usedBytes, limitBytes };
+}
+
+// Bytes in MB with one decimal, as the storage message says them.
+export function megabytes(bytes: number): number {
+  return Math.round((bytes / BYTES_PER_MB) * 10) / 10;
 }

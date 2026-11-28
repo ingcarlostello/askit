@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done) and v153 (8.5c2 done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done) and v155 (8.5d2 done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v153
-> **Last updated:** 2026-11-27
+> **Version:** v155
+> **Last updated:** 2026-11-28
 
 ---
 
@@ -1503,7 +1503,9 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 | **8.5b2** ✅ | API: `POST …/answer` (the FAQ through the paste path, in the commit that resolves the group, queued at once; its original leaves R2 if that commit fails) and `POST …/state` (dismiss, restore, mark covered, reopen, move). A later answer with a source on the link or the widget resolves an open group, or adds a hit to a resolved one. `schema.d.ts` regenerated |
 | **8.5c1** ✅ | Web: the section at `/uncovered`, among the tools (split at 8.5c's kick-off, v152): the two lists as tabs with their open groups, the period and the status in the URL, the rows with their notes and "the 100 most asked", and the states (first use, no match, an empty period, loading, error). The API first says whether the business has any group (`has_groups`), for the first use. Conversations' day helpers move to `utils/` (rules 4), as a refactor with no visible change |
 | **8.5c2** ✅ | Web: the map by day, in the owner's time zone: the API's hours added into local days, the bars with the period's total and their dates, kept in the feature until 8.6 |
-| **8.5d** | Web: a group's detail and its actions, through server actions. The FAQ's status refreshes while it's indexed; Conversations' notes point to the section; the uncovered line loses 8.4's "coming soon". Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4). At the cap (~600 lines); fallback: those moves first, as a refactor with no visible change |
+| **8.5d1** ✅ | Web: a group's detail, to read (split at 8.5d's kick-off, v154). The chosen group in the URL and its row as the lime card; the list and the detail side by side from tablet up, and the detail as its own screen on a phone. The header, the notes (asked again, only the threshold), how it was resolved (its FAQ and the FAQ's status, which refreshes while it's processed), its hits, when it was dismissed, its wordings with "See conversation" and "Show N more", and a group that's gone. The API's read of a group queues again a stuck FAQ (ADR 0003). Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4), as a refactor with no visible change |
+| **8.5d2** ✅ | Web: the group's actions, through server actions: Answer it with its states (validation, saving, storage full, saved), mark as covered, move to the other list, dismiss, restore and reopen |
+| **8.5d3** | Conversations' notes: the API says each refused question's group, with its list, status and times, and the note opens it in the section. The pricing's uncovered line loses 8.4's "coming soon" |
 | **8.5e** | Legal, only if the kick-off's check says no: a paragraph Carlos approves, Spanish first. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's date move to the merge day, the API first. **Not needed (v145):** the check answered yes |
 
 - **Decided (2026-11-13):**
@@ -1527,6 +1529,13 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **8.5c splits in two:** the list (8.5c1), then the map (8.5c2).
   - **The list says whether the business has any group** (`has_groups`): without it, a business that resolved them all would see the first use, and lose its resolved and dismissed lists.
   - **The rows open with 8.5d,** with the detail and the chosen row.
+- **Decided at 8.5d's kick-off (2026-11-27, v154; Carlos's approval):**
+  - **8.5d splits in three,** each under the cap: the detail to read (8.5d1), its actions (8.5d2), and Conversations' notes with the pricing line (8.5d3).
+  - **Two API changes the plan's 8.5b didn't list:** the read of a group queues again a stuck FAQ, as the documents list does (ADR 0003), so a detail waiting on one doesn't wait forever (8.5d1); and a conversation's refused questions say their group, for Conversations' notes (8.5d3).
+  - **Without a chosen group,** the detail shows the list's most asked one from tablet up, as Conversations shows the newest.
+  - **After an action, the view stays:** a group dismissed from Open leaves the list, and the detail shows it dismissed, with "Restore" at hand, so the owner goes through them one by one without changing tabs (8.5d2).
+  - **Conversations' note** opens the group in its own list and status.
+  - **"Show N more"** shows the rest of the wordings, up to the 50 most recent the API sends, and says so when the group has more.
 - **Data (0013):**
   - `uncovered_groups`: an anchor `embedding` with its `embedding_model`, `detected_kind`, `owner_kind`, `status`, `resolved_by`, `faq_document_id`, `hits_since_resolved`.
   - `uncovered_questions`: `group_id`, `message_id`, `channel` (`link`, `widget` or `demo`, never `test`), `language`, `refusal_reason`.
@@ -1544,7 +1553,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     3. The checks of "Done when", with Sentry clean and no question text in the logs.
 - **Relies on / builds for later:**
   - **8.2 and 8.3:** the recorder hooks into their visitor path after the reply is stored, outside the quota's give-back, and runs for comp businesses too. A recording failure never changes the reply or the count.
-  - **8.4:** the "coming soon" on the pricing's uncovered line, which 8.5d removes.
+  - **8.4:** the "coming soon" on the pricing's uncovered line, which 8.5d3 removes.
   - **8.6:** Overview's "Not covered yet" reads these groups, and `BarChart` replaces the bars.
   - **8.7:** the export includes the groups and their questions, and deleting a business cascades into both tables.
   - **The retention script** (outside Phase 8) needs nothing new: deleting old messages takes their questions and their empty groups.
@@ -1553,7 +1562,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - 8.5a1 `feat(eval)`; 8.5a2 `feat(uncovered)`, with rules 8's wording; 8.5a3 `feat(uncovered)`;
   - 8.5b1 and 8.5b2 `feat(uncovered)`;
   - 8.5c1: `feat(uncovered)` (`has_groups`), then `refactor(web)` (the day helpers), then `feat(web)`;
-  - 8.5c2 and 8.5d `feat(web)`, with a `refactor(web)` first if 8.5d splits;
+  - 8.5c2 `feat(web)`;
+  - 8.5d1: `feat(uncovered)` (a stuck FAQ queued again), then `refactor(web)` (the shared detail pieces); 8.5d1's web and 8.5d2 in one `feat(web)`, since both changed the same files before either was committed (v155); 8.5d3 `feat(uncovered)`, then `feat(web)`;
   - 8.5e, if needed, `chore(api)` and `feat(legal)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
@@ -4678,6 +4688,60 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1414 keys), Vitest (763 tests) and the build. The API didn't change.
 
   Next: 8.5d (a group's detail and its actions).
+
+- **2026-11-27 (v154)** — 8.5d's kick-off, and 8.5d1 done on `feat/8.5-uncovered-questions`: a group's detail, to read.
+  - **The kick-off** (Carlos's approval): 8.5d splits in three, and two API changes join it. In "Decided at 8.5d's kick-off".
+  - **API:** the read of a group first queues again the business's stuck documents, as listing them does (ADR 0003), so an FAQ the detail waits for gets done after a restart. The read ends its transaction, so no connection waits while one is processed.
+  - **Refactor, with no visible change:** Conversations' row link, the detail's title that takes the focus, and its focus flag move to `src/components/` (`DetailLink`, `DetailTitle`, `detail-focus.store.ts`), and Documents' refresher becomes `PageRefresher` there (rules 4), now that the section uses them too.
+  - **The detail** (`GroupDetail`), beside the list from tablet up:
+    - **The chosen group** is `?group=` in the URL, and its row the lime card. Changing the list, the status or the period closes it; without one, the detail shows the most asked.
+    - **On a phone** it's its own screen, with a way back to the section.
+    - **The header:** how many times, the status, the first question in its language, and when it was last asked, where and in which languages, in the owner's time zone.
+    - **The notes of an open group:**
+      - "Asked again on…", with the amber dot, after what it had been resolved by, and a link to its FAQ in Documents;
+      - only the threshold refused it, with the suggestion to move it when it's in Off topic.
+    - **A resolved group:**
+      - by its FAQ, with the FAQ's status (processing, ready with its passages, couldn't be read, deleted) and what to do, and "See in Documents", which opens Documents searched by the FAQ's name;
+      - by marking it covered, or by a later answer, each with its date;
+      - its hits since, or "No hits yet", and what a hit is.
+    - **A dismissed group** says when.
+    - **Its wordings,** most recent first: each with its channel, language, time and "See conversation". The first four show, the rest behind "Show N more", which moves the focus to the first one it shows; past the API's 50, it says so.
+    - **While its FAQ is processed,** the page is read again every few seconds, as in Documents.
+    - **A group that's gone** (another business's, or its conversations deleted) says so, with "Back to the list"; the list stays beside it.
+    - **Loading:** its skeleton, and the section's skeleton has its place beside the list.
+  - **Found in the check:**
+    - the status chip read "Abiertas", the tab's plural; it has its own words now ("Abierta");
+    - Next.js warned that the section read the clock before the request was known; it now waits for the request first (`connection()`), as Cache Components asks.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's account: both lists, a threshold-only group, choosing a row (the focus goes to the detail's title), a group that's gone, Spanish and English, light and dark, at 1440, 834 and 390 px.
+    - Dev has no resolved or dismissed group, no FAQ and no group with more than four questions, so those parts were checked in tests and by reading only; 8.5d2's actions make them, for its own check.
+  - **Tests:** the chosen group in the URL; the detail's note for each case (asked again after each way of resolving, threshold-only in each list, none for resolved and dismissed groups); the API's read queuing again an FAQ whose run was lost.
+  - **Checks:** API: ruff, format, mypy, pytest (1034 tests). Web: lint, type check, i18n (1455 keys), Vitest (772 tests) and the build.
+
+  Next: 8.5d2 (the group's actions).
+
+- **2026-11-28 (v155)** — 8.5d2 done on `feat/8.5-uncovered-questions`: the group's actions.
+  - **The API client:** `apiPostAsOwner` fills a path's `{placeholders}`, as the server's own calls already did.
+  - **Two server actions,** `answer-group` and `change-group-state`: each checks the group's id and its input with Zod, calls the API with the owner's session, and says how it went. They don't refresh the page themselves; the browser does (`useGroupActions`), so the view stays.
+  - **"Answer it":**
+    - the question, which can be edited on one line, and the answer; the FAQ's name under them follows the question, cut as the API cuts it;
+    - its states: validation (the red ring with its message), saving (every other action waits), storage full (what the documents use and the limit, with "Go to Documents"), and saved (the group resolved, its FAQ processing until it's ready).
+  - **The other options** of an open group: "Upload a document" (Documents), "Mark as covered", "Move to" the other list, "Dismiss". A resolved group has "Reopen", and a dismissed one "Restore".
+  - **After an action, the view stays:**
+    - the page is read again, or, for the group shown as the list's most asked, the URL names it, so the detail stays on it once it leaves the list;
+    - its title takes the focus, read with the new status;
+    - an action that no longer applies, or a group that's gone, shows the group as it is now; each error has its plain words (changed meanwhile, gone, session ended, failed).
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's approval to change La Terraza's dev data:
+    - an empty answer; mark as covered and reopen; dismiss and restore; move to Off topic and back, with the tabs' counts and the map following;
+    - "Answer it" with a test FAQ: saving, then resolved with the FAQ ready with one passage; "See in Documents", which opens Documents searched by its name; the test FAQ deleted there, and the group's note for a deleted FAQ; reopen;
+    - an action on the group shown as the most asked, without `?group=`: the URL names it and the detail stays on it;
+    - Spanish and English, light and dark, at 1440, 834 and 390 px.
+    - Everything was left as it was: both groups open in their list and the test FAQ deleted. Only their last change's date and the owner's list (the same one it had) record the check.
+  - **Found:** Documents' delete dialog reads "¿Eliminar FAQ · ¿…??" for an FAQ, whose name ends in its question mark. Follow-up, proposed for 8.5d3: the name in quotes.
+  - **Tests:** "Answer it"'s form (outer spaces, both required, one line, the API's limits); a state change (a move with its list, the rest alone, what the API wouldn't take); the FAQ's name as the API cuts it; each API error's message; the storage message's numbers.
+  - **Checks:** Web: lint, type check, i18n (1485 keys), Vitest (790 tests) and the build. The API didn't change.
+  - **Commits:** 8.5d1's three weren't made before 8.5d2 changed the same files, so 8.5d1's web part and 8.5d2 go in one `feat(web)`, after 8.5d1's `feat(uncovered)` and `refactor(web)`.
+
+  Next: 8.5d3 (Conversations' notes and the pricing line).
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
