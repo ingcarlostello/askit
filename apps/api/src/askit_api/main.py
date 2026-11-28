@@ -39,6 +39,7 @@ from askit_api.llm.deepseek import DeepSeekLlm
 from askit_api.llm.pricing import DeepSeekModel
 from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
+from askit_api.uncovered.router import router as uncovered_router
 from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
 from askit_api.visitor.router import router as visitor_router
 from askit_api.visitor.router import widget_router as visitor_widget_router
@@ -157,6 +158,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(documents_router)
     app.include_router(chat_router)
     app.include_router(conversations_router)
+    app.include_router(uncovered_router)
     app.include_router(suggestions_router)
     app.include_router(widget_router)
     app.include_router(logos_router)

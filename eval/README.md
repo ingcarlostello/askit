@@ -10,6 +10,7 @@ Askit's evaluation set and scripts (plan, Phase 7). They call the API like a cli
 - `compare.py`: compares two runs.
 - `threshold.py`: what each similarity threshold would do to a run, with no new calls.
 - `rescore.py`: scores saved runs again with the current set, when its rules change, so old and new runs are judged the same way.
+- `businesses/la-terraza/uncovered.toml` and `grouping.py`: the cut that groups uncovered questions (plan, 8.5a1). 74 refused questions in 24 groups by meaning, Spanish and English, with near misses that share words but ask for something else. The script compares them through `/eval/similarities`, with the chat's own question vectors, and sweeps the cut: the one to use is the lowest that no pair from different groups reaches (precision first). It writes `results/<date>-grouping.json` and `.md`.
 - `scoring.py` and `report.py`: the rules that judge an answer and the summary. Pure functions, tested in `tests/`.
 
 ## Fictional businesses
@@ -35,6 +36,7 @@ uv run --env-file .env python run.py --label pro --model deepseek-v4-pro
 uv run --env-file .env python run.py --label low-threshold --threshold 0.1
 uv run python threshold.py results/<date>-low-threshold.json
 uv run python compare.py results/<date>-baseline.json results/<date>-top-k-3.json
+uv run --env-file .env python grouping.py
 ```
 
 `--only id1,id2` runs a few questions. A run of the whole set costs a few thousandths of a dollar; off-peak, half (plan, 10.3).

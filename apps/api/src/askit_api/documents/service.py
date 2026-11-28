@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
@@ -26,6 +26,9 @@ from askit_api.ingestion.detection import detect_format
 from askit_api.storage.base import FileStorage
 
 logger = logging.getLogger(__name__)
+
+# Writes what must be committed with a new document, in its transaction.
+type BeforeCommit = Callable[[Document], Awaitable[None]]
 
 
 @dataclass(frozen=True)
@@ -97,10 +100,19 @@ class DocumentsService:
         valid = _validate(incoming)
         return await self._create(business_id, valid, source="upload")
 
-    async def paste(self, business_id: UUID, title: str, text: str) -> Document:
-        """A pasted text (usually an FAQ) becomes a Markdown document."""
+    async def paste(
+        self,
+        business_id: UUID,
+        title: str,
+        text: str,
+        *,
+        before_commit: BeforeCommit | None = None,
+    ) -> Document:
+        """A pasted text (usually an FAQ) becomes a Markdown document.
+        `before_commit` writes what is committed with it: "Answer it" resolves
+        its uncovered group (plan, 8.5b2)."""
         valid = _ValidFile(file_name=title, document_format="md", data=text.encode("utf-8"))
-        return await self._create(business_id, valid, source="paste")
+        return await self._create(business_id, valid, source="paste", before_commit=before_commit)
 
     async def replace(
         self, business_id: UUID, document_id: UUID, incoming: IncomingFile
@@ -143,7 +155,11 @@ class DocumentsService:
         logger.info("document_deleted document_id=%s", document_id)
 
     async def _create(
-        self, business_id: UUID, valid: _ValidFile, source: DocumentSource
+        self,
+        business_id: UUID,
+        valid: _ValidFile,
+        source: DocumentSource,
+        before_commit: BeforeCommit | None = None,
     ) -> Document:
         await repository.lock_storage(self._session, business_id)
         await self._check_room(business_id, len(valid.data), freed_bytes=0)
@@ -157,9 +173,18 @@ class DocumentsService:
                 size_bytes=len(valid.data),
             ),
         )
+        # Taken now: a failed commit expires the document.
+        key = storage_key(business_id, document.id)
         # If R2 fails, the row is never committed.
         await self._store(document, valid)
-        await self._session.commit()
+        try:
+            if before_commit is not None:
+                await before_commit(document)
+            await self._session.commit()
+        except Exception:
+            # Nothing was committed, so its original mustn't stay in R2.
+            await self._discard_original(key)
+            raise
         logger.info(
             "document_added document_id=%s format=%s size_bytes=%s source=%s",
             document.id,
@@ -188,6 +213,14 @@ class DocumentsService:
             valid.data,
             CONTENT_TYPES[valid.document_format],
         )
+
+    async def _discard_original(self, key: str) -> None:
+        try:
+            await self._storage.delete(key)
+        except Exception as error:
+            # The commit's failure is the one the caller gets; this one is only
+            # logged, with the key's ids, so the object can be found.
+            logger.warning("document_original_left key=%s reason=%s", key, type(error).__name__)
 
 
 def _validate(incoming: IncomingFile) -> _ValidFile:

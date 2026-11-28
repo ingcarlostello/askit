@@ -29,6 +29,7 @@ from askit_api.limits.exceptions import SpamBlockedError
 from askit_api.limits.helpers import next_utc_midnight, questions_left, utc_day
 from askit_api.limits.schemas import DailyQuotaOut
 from askit_api.limits.spam import SpamGuard, SpamMessage
+from askit_api.uncovered.service import UncoveredRecorder
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,7 @@ class DemoService:
         answers: AnswerService,
         conversations: ConversationsService,
         *,
+        uncovered: UncoveredRecorder,
         rate_limiter: SlidingWindowRateLimiter,
         spam_guard: SpamGuard,
         questions_per_day: int,
@@ -51,6 +53,7 @@ class DemoService:
         self._session = session
         self._answers = answers
         self._conversations = conversations
+        self._uncovered = uncovered
         self._rate_limiter = rate_limiter
         self._spam_guard = spam_guard
         self._questions_per_day = questions_per_day
@@ -125,6 +128,9 @@ class DemoService:
             await repository.give_back_question(self._session, user_id, day)
             await self._session.commit()
             raise
+        # Outside the give-back: the reply is stored and counted by now. Demo
+        # refusals feed the demo business's lists (plan, 8.5).
+        await self._uncovered.record(business.id, recorded.message_id, answer, DEMO_CHANNEL)
         _log_timings(recorded.message_id, answer)
         return DemoAnswerOut(
             conversation_id=recorded.conversation_id,

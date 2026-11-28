@@ -29,8 +29,7 @@ export async function ProOverview({ page }: ProOverviewProps) {
       }),
     },
     { label: tPlan("includes.widget") },
-    // Uncovered questions arrive with 8.5.
-    { label: tPlan("includes.uncovered"), soon: true },
+    { label: tPlan("includes.uncovered") },
     { label: tPlan("includes.languages") },
   ];
   const steps = (["pay", "setup", "documents"] as const).map((key) => ({
@@ -83,14 +82,7 @@ export async function ProOverview({ page }: ProOverviewProps) {
                   <span aria-hidden className="mt-px grid size-5.5 shrink-0 place-items-center rounded-full bg-lime-pale text-black">
                     <Check size={12} strokeWidth={3} />
                   </span>
-                  <span className="min-w-0">
-                    {item.label}
-                    {item.soon && (
-                      <span className="ml-2 inline-flex h-5.5 items-center rounded-full bg-control px-2 align-[2px] text-caption">
-                        {t("soonBadge")}
-                      </span>
-                    )}
-                  </span>
+                  <span className="min-w-0">{item.label}</span>
                 </li>
               ))}
             </ul>

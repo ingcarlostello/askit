@@ -10,7 +10,15 @@ from askit_api.conversations.helpers import refusal_kind
 from askit_api.core.db import bind_business
 from askit_api.embeddings.base import EmbeddingProvider
 from askit_api.eval.exceptions import BusinessNotFoundError
-from askit_api.eval.schemas import EvalAnswerOut, EvalConfigOut, EvalQuestionRequest, EvalTimingsOut
+from askit_api.eval.schemas import (
+    EvalAnswerOut,
+    EvalConfigOut,
+    EvalQuestionRequest,
+    EvalSimilaritiesOut,
+    EvalSimilaritiesRequest,
+    EvalTimingsOut,
+)
+from askit_api.eval.utils import similarity_matrix
 from askit_api.llm.base import LlmProvider
 from askit_api.llm.pricing import PEAK_PRICES, DeepSeekModel
 from askit_api.retrieval.constants import DEFAULT_TOP_K
@@ -39,6 +47,15 @@ class EvalService:
         self._voices = voices
         self._default_model = default_model
         self._default_threshold = default_threshold
+
+    async def similarities(self, request: EvalSimilaritiesRequest) -> EvalSimilaritiesOut:
+        """How alike each pair of questions is, with the vectors the chat's search
+        gives them, to measure the cut that groups uncovered questions (plan,
+        8.5a1). Raises EmbeddingError if Voyage fails."""
+        vectors = await self._embeddings.embed_queries(request.questions)
+        return EvalSimilaritiesOut(
+            embedding_model=self._embeddings.model, similarities=similarity_matrix(vectors)
+        )
 
     async def ask(self, request: EvalQuestionRequest) -> EvalAnswerOut:
         """Raises BusinessNotFoundError, and EmbeddingError or LlmError if a

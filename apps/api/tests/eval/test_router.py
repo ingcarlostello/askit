@@ -122,6 +122,43 @@ async def test_it_refuses_settings_it_cant_apply(
     assert response.status_code == 422
 
 
+async def test_compares_every_pair_of_questions_with_their_query_vectors(
+    eval_client: AsyncClient, embeddings: FakeEmbeddings
+) -> None:
+    questions = ["¿Tienen parqueadero?", "Is there parking nearby?", "¿Aceptan Nequi?"]
+
+    response = await eval_client.post(
+        "/eval/similarities", json={"questions": questions}, headers=SECRET
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["embedding_model"] == "fake-embeddings"
+    assert embeddings.queries == questions
+    similarities = body["similarities"]
+    assert [len(row) for row in similarities] == [3, 3, 3]
+    # The fake's vectors all point the same way, so every pair is alike.
+    assert all(value == pytest.approx(1.0) for row in similarities for value in row)
+
+
+@pytest.mark.parametrize(
+    "questions",
+    [
+        pytest.param(["¿Tienen parqueadero?"], id="one-question"),
+        pytest.param(["¿Tienen parqueadero?", "  "], id="a-blank-question"),
+        pytest.param([f"¿Pregunta {number}?" for number in range(201)], id="too-many"),
+    ],
+)
+async def test_similarities_refuses_what_it_cant_compare(
+    eval_client: AsyncClient, questions: list[str]
+) -> None:
+    response = await eval_client.post(
+        "/eval/similarities", json={"questions": questions}, headers=SECRET
+    )
+
+    assert response.status_code == 422
+
+
 @pytest.mark.db
 async def test_answers_with_the_api_settings_and_stores_nothing(
     eval_client: AsyncClient, terraza: UUID, llm: FakeLlm, db_engine: AsyncEngine

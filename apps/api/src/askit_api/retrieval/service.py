@@ -16,6 +16,10 @@ class Retrieval:
     took, in milliseconds (plan, Phase 7)."""
 
     passages: list[RetrievedChunk]
+    # The question's vector and its model: uncovered questions are grouped
+    # with it (plan, 8.5a2).
+    embedding: list[float]
+    embedding_model: str
     embedding_ms: int
     search_ms: int
 
@@ -44,6 +48,8 @@ class RetrievalService:
         )
         return Retrieval(
             passages=passages,
+            embedding=embedding,
+            embedding_model=self._embeddings.model,
             embedding_ms=elapsed_ms(started, embedded),
             search_ms=elapsed_ms(embedded, time.perf_counter()),
         )

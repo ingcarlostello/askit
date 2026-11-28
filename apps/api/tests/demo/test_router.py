@@ -21,6 +21,7 @@ from askit_api.llm.base import LlmError
 from tests.conftest import INTERNAL_SECRET, TEST_DEMO_QUESTIONS_PER_DAY, FakeEmbeddings, FakeLlm
 from tests.conftest import bearer as session_of
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
+from tests.uncovered.seed import Asked, add_group
 
 pytestmark = pytest.mark.db
 
@@ -247,6 +248,42 @@ async def test_a_refusal_counts_like_an_answer(
     assert (body["answerable"], body["refusal_kind"]) == (False, "off_topic")
     assert body["quota"]["questions_left"] == TEST_DEMO_QUESTIONS_PER_DAY - 1
     assert llm.calls == []
+
+
+@pytest.mark.usefixtures("clock")
+async def test_a_demo_refusal_feeds_the_demo_business_lists(
+    client: AsyncClient, embeddings: FakeEmbeddings, terraza: UUID, db_engine: AsyncEngine
+) -> None:
+    embeddings.query_vector = UNRELATED
+
+    await client.post("/chat/demo", json=ASK, headers=visitor())
+
+    assert await stored(
+        db_engine,
+        "SELECT g.business_id, q.channel FROM uncovered_questions q"
+        " JOIN uncovered_groups g ON g.id = q.group_id",
+    ) == [(terraza, "demo")]
+
+
+@pytest.mark.usefixtures("clock")
+async def test_a_demo_answer_never_resolves_a_group_or_adds_it_a_hit(
+    client: AsyncClient, llm: FakeLlm, terraza: UUID, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        # Near the question: a link or a widget answer would resolve it.
+        await add_group(
+            connection,
+            terraza,
+            [Asked("¿Tienen platos vegetarianos?", NOW - timedelta(days=1), channel="demo")],
+        )
+    llm.with_documents_replies = [reply_citing_first_passage()]
+
+    body = (await client.post("/chat/demo", json=ASK, headers=visitor())).json()
+
+    assert body["answerable"] is True
+    assert await stored(
+        db_engine, "SELECT status, resolved_by, hits_since_resolved FROM uncovered_groups"
+    ) == [("open", None, 0)]
 
 
 @pytest.mark.usefixtures("terraza", "clock")

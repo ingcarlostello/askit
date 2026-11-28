@@ -18,11 +18,13 @@ from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.limits.dependencies import get_now
 from askit_api.llm.base import LlmError
 from askit_api.suggestions import repository as suggestions_repository
+from askit_api.uncovered.constants import LOCK_KEY_PREFIX
 from askit_api.visitor.router import get_link_rate_limiter
 from tests.billing.seed import PERIOD_END, PERIOD_START, seed_subscription
 from tests.conftest import INTERNAL_SECRET, TEST_MONTHLY_QUESTION_LIMIT, FakeEmbeddings, FakeLlm
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
 from tests.suggestions.seed import seed_suggestions
+from tests.uncovered.seed import Asked, add_group
 
 pytestmark = pytest.mark.db
 
@@ -402,6 +404,63 @@ async def test_a_demo_chat_cant_be_continued_from_the_link(
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "CONVERSATION_NOT_FOUND"
     assert await rows(db_engine, "SELECT count(*) FROM monthly_question_counts") == [(0,)]
+
+
+@pytest.mark.usefixtures("esquina")
+async def test_a_refusal_on_the_link_becomes_an_uncovered_question(
+    client: AsyncClient, embeddings: FakeEmbeddings, llm: FakeLlm, db_engine: AsyncEngine
+) -> None:
+    llm.with_documents_replies = [reply()]
+    assert (await ask(client)).status_code == 200
+    embeddings.query_vector = UNRELATED
+
+    assert (await ask(client, {**ASK, "question": "¿Me cuentas un chiste?"})).status_code == 200
+
+    # The answer isn't recorded; the refusal is, in the link's channel.
+    assert await rows(
+        db_engine,
+        "SELECT m.question, q.channel, q.refusal_reason, g.detected_kind"
+        " FROM uncovered_questions q JOIN messages m ON m.id = q.message_id"
+        " JOIN uncovered_groups g ON g.id = q.group_id",
+    ) == [("¿Me cuentas un chiste?", "link", "BELOW_THRESHOLD", "off_topic")]
+
+
+async def test_link_answers_resolve_the_group_they_re_near_then_add_it_hits(
+    client: AsyncClient, llm: FakeLlm, esquina: UUID, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        # 0.894 with the question: at or above the cut.
+        await add_group(
+            connection, esquina, [Asked("¿Tienen platos vegetarianos?", NOW - timedelta(days=1))]
+        )
+    llm.with_documents_replies = [reply(), reply()]
+    query = "SELECT status, resolved_by, hits_since_resolved FROM uncovered_groups"
+
+    assert (await ask(client)).status_code == 200
+    resolved = await rows(db_engine, query)
+    assert (await ask(client, {**ASK, "question": "¿Hay platos sin carne?"})).status_code == 200
+
+    assert resolved == [("resolved", "answer", 0)]
+    assert await rows(db_engine, query) == [("resolved", "answer", 1)]
+
+
+async def test_a_recording_that_cant_get_its_lock_leaves_the_reply_and_the_count(
+    client: AsyncClient, embeddings: FakeEmbeddings, esquina: UUID, db_engine: AsyncEngine
+) -> None:
+    embeddings.query_vector = UNRELATED
+    async with db_engine.connect() as holder:
+        await holder.execute(
+            text("SELECT pg_advisory_lock(hashtextextended(:key, 0))"),
+            {"key": f"{LOCK_KEY_PREFIX}{esquina}"},
+        )
+        response = await ask(client, {**ASK, "question": "¿Me cuentas un chiste?"})
+        await holder.execute(text("SELECT pg_advisory_unlock_all()"))
+
+    assert response.status_code == 200
+    assert response.json()["refusal_kind"] == "off_topic"
+    assert await rows(db_engine, "SELECT questions FROM monthly_question_counts") == [(1,)]
+    assert await rows(db_engine, "SELECT count(*) FROM messages") == [(1,)]
+    assert await rows(db_engine, "SELECT count(*) FROM uncovered_questions") == [(0,)]
 
 
 @pytest.mark.usefixtures("esquina")

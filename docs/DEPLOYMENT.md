@@ -110,6 +110,22 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env py
 
 The ZIP lands in `apps/api/exports/`, which git ignores: send it to the person, then delete it.
 
+### Uncovered questions asked before 8.5 (8.5a3)
+
+From 8.5 on, every refusal on a link, a widget or the demo becomes an uncovered question as it's answered. The ones asked before the deploy are recorded once, by hand, after migration 0013 ran in the pre-deploy. In production, from the API's own container (Railway > the service > Console), which already has production's variables:
+
+```bash
+uv run python scripts/backfill_uncovered_questions.py --dry-run
+uv run python scripts/backfill_uncovered_questions.py
+```
+
+- `--dry-run` only counts: no call to Voyage, no write.
+- The real run sends each of those questions to Voyage again, in batches of 128 (their vectors were never kept), and groups it the way a new refusal is grouped (cut 0.84).
+- It prints only counts: `businesses`, `refusals`, `recorded`, `new_groups` and `failed`. A refusal already recorded is skipped, so it can run again; a `failed` one (its business's lock not given within a second while visitors ask) waits for the next run.
+- Locally, against the env file's database: `uv run --env-file .env python scripts/backfill_uncovered_questions.py`. Run on Neon `dev` on 2026-11-27: 30 refusals in 11 groups.
+
+**Check:** a second run prints `refusals=0`.
+
 ## Railway (API)
 
 - **Project:** `askit`, service `askit`, connected to `ingcarlostello/askit`, branch `main` (auto-deploy on push), region **US East (Virginia)**, 1 replica, port 8080.
@@ -271,7 +287,7 @@ The API turns every chunk into a vector with Voyage `voyage-4` (1024 dimensions)
   - one for development, in `apps/api/.env`;
   - one for production, in Railway, created at the close of Phase 4.
 - **Calls:** the HTTP API directly (`askit_api.embeddings.voyage`), up to 128 chunks per request. Rate limits (429), server errors and network failures are retried after 2, 10 and 30 seconds. If they keep failing, the document goes back to the queue (ADR 0003).
-- **Changing the model:** documents and questions must use the same model, which every chunk records. A new model means re-embedding every chunk from the originals in R2.
+- **Changing the model:** documents and questions must use the same model, which every chunk records. A new model means re-embedding every chunk from the originals in R2. Uncovered groups record their anchor's model too: a new model's refusals start new groups until the old ones are re-anchored (a follow-up of 8.5).
 
 **Check:** a document uploaded in the dashboard reaches `ready`, and the API log shows `voyage_embeddings texts=… tokens=…` lines and no `voyage_retry`.
 

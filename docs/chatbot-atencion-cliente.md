@@ -1,13 +1,13 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging) and v145 (Next.js 16.4.6, 8.5's legal check) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done) and v156 (8.5d3 done, 8.5 complete) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v145
-> **Last updated:** 2026-11-27
+> **Version:** v156
+> **Last updated:** 2026-11-28
 
 ---
 
@@ -565,7 +565,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2e** ✅ | The public link `/c/<business>`: its chat, the visitor notice, the ES / EN switcher, and its states (chat not available, spam block, unknown address); Conversations' link channel | 8.2 |
 | **2f** ✅ | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
 | **2g** ✅ | The payment flow: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing. Approved on 2026-11-23: canvas "Askit · Fase 2g · Pagos" | 8.4 |
-| **2h** | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet | 8.5 |
+| **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
 | **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
 | **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
 
@@ -1473,7 +1473,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **What the owner does:** in a new Uncovered questions section, they close each gap once, by answering it as an FAQ, uploading a document, marking it covered or dismissing it.
 - **Hits:** a similar question answered later with a source, on the link or the widget, counts as a hit.
 
-**Design 2h (approved before any code):** it starts from the Pro 7 board of the "Askit UI concept" canvas and from 2b's Conversations. EN and ES, at 1440, 834 (list and detail side by side) and 390 px (the detail as its own screen).
+**Design 2h (approved before any code; approved on 2026-11-27, canvas "Askit · Fase 2h · Preguntas sin responder", v146):** it starts from the Pro 7 board of the "Askit UI concept" canvas and from 2b's Conversations. EN and ES, at 1440, 834 (list and detail side by side) and 390 px (the detail as its own screen).
 - **The section:**
   - two lists as tabs, with counts: "Not in your documents" and "Off topic";
   - filters for status (open, resolved, dismissed) and period;
@@ -1496,10 +1496,16 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.5a** | API: migration 0013. Refusals on the link, the widget and the demo are recorded once the reply is stored, best effort, bounded by `SET LOCAL` timeouts. Each one joins the group whose first question is nearest, above a cut measured precision first, or starts a new group: an exact search per business and embedding model, under a per-business lock. The backfill script for earlier refusals; rules 8's demo exception reworded. At the cap (~590 lines); fallback: the backfill as **8.5a2** |
-| **8.5b** | API: the owner's endpoints under `/uncovered-questions`: the list with its counts; the counts per hour for the map, which the web adds into local days; a group's detail; `POST …/answer` (the FAQ, queued at once); and `POST …/state` (dismiss, restore, mark covered, reopen, move). A later answer with a source on the link or the widget resolves an open group, or adds a hit to a resolved one. `schema.d.ts` regenerated |
-| **8.5c** | Web: the section at `/uncovered`, among the tools. The two lists, the filters in the URL, the rows, and the map by day in the owner's time zone (bars kept in the feature until 8.6), with their states. Conversations' day helpers move to `utils/` (rules 4) |
-| **8.5d** | Web: a group's detail and its actions, through server actions. The FAQ's status refreshes while it's indexed; Conversations' notes point to the section; the uncovered line loses 8.4's "coming soon". Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4). At the cap (~600 lines); fallback: those moves first, as a refactor with no visible change |
+| **8.5a1** ✅ | Measuring the cut (split at 8.5's kick-off, v147): `POST /eval/similarities`, development only, with the chat's own question vectors (`embed_queries`, questions in batches); `eval/grouping.py` and a synthetic set of La Terraza's refused questions grouped by meaning, ES and EN, with near misses. The cut: the lowest one no pair from different groups reaches (precision first) |
+| **8.5a2** ✅ | API: migration 0013. Refusals on the link, the widget and the demo are recorded once the reply is stored, best effort, bounded by `SET LOCAL` timeouts, with the vector the search computed. Each one joins the group whose first question is nearest, at or above the cut, or starts a new group: an exact search per business and embedding model, under a per-business lock. Rules 8's demo exception reworded |
+| **8.5a3** ✅ | API: the backfill script for earlier refusals (`--dry-run` prints counts only), which embeds their questions again, and its step in `DEPLOYMENT.md` |
+| **8.5b1** ✅ | API: the owner's reads under `/uncovered-questions` (split at 8.5b's kick-off, v150): the list, with its tabs' open counts and up to 100 groups, most asked first, counted over the period the web sends; the counts per hour for the map, which the web adds into local days; a group's detail, with its wordings and its FAQ's status. `schema.d.ts` regenerated |
+| **8.5b2** ✅ | API: `POST …/answer` (the FAQ through the paste path, in the commit that resolves the group, queued at once; its original leaves R2 if that commit fails) and `POST …/state` (dismiss, restore, mark covered, reopen, move). A later answer with a source on the link or the widget resolves an open group, or adds a hit to a resolved one. `schema.d.ts` regenerated |
+| **8.5c1** ✅ | Web: the section at `/uncovered`, among the tools (split at 8.5c's kick-off, v152): the two lists as tabs with their open groups, the period and the status in the URL, the rows with their notes and "the 100 most asked", and the states (first use, no match, an empty period, loading, error). The API first says whether the business has any group (`has_groups`), for the first use. Conversations' day helpers move to `utils/` (rules 4), as a refactor with no visible change |
+| **8.5c2** ✅ | Web: the map by day, in the owner's time zone: the API's hours added into local days, the bars with the period's total and their dates, kept in the feature until 8.6 |
+| **8.5d1** ✅ | Web: a group's detail, to read (split at 8.5d's kick-off, v154). The chosen group in the URL and its row as the lime card; the list and the detail side by side from tablet up, and the detail as its own screen on a phone. The header, the notes (asked again, only the threshold), how it was resolved (its FAQ and the FAQ's status, which refreshes while it's processed), its hits, when it was dismissed, its wordings with "See conversation" and "Show N more", and a group that's gone. The API's read of a group queues again a stuck FAQ (ADR 0003). Conversations' detail pieces and `DocumentsRefresher` move to `components/` (rules 4), as a refactor with no visible change |
+| **8.5d2** ✅ | Web: the group's actions, through server actions: Answer it with its states (validation, saving, storage full, saved), mark as covered, move to the other list, dismiss, restore and reopen |
+| **8.5d3** ✅ | Conversations' notes: the API says each refused question's group, with its list, status and times, and the note opens it in the section. The pricing's uncovered line loses 8.4's "coming soon" |
 | **8.5e** | Legal, only if the kick-off's check says no: a paragraph Carlos approves, Spanish first. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's date move to the merge day, the API first. **Not needed (v145):** the check answered yes |
 
 - **Decided (2026-11-13):**
@@ -1510,6 +1516,26 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     - the owner can move any group.
   - **Answer it** saves one Markdown document per answer, "FAQ · <question>", through the paste path. It's indexed at once, counts toward the 10 MB, and can be deleted in Documents if it's wrong.
   - **La Terraza keeps only its committed documents** (Phase 7), so the eval measures what visitors get. An FAQ added during a check is deleted after it.
+- **Decided at 8.5's kick-off (2026-11-27, v147):**
+  - **8.5a splits in three** (Carlos's approval): measuring the cut is its own piece (8.5a1), then the migration and the recorder (8.5a2), then the backfill (8.5a3).
+  - **A refusal that joins a dismissed group leaves it dismissed;** only its count grows. Resolved groups still reopen.
+- **Decided at 8.5b's kick-off (2026-11-27, v150; Carlos's approval):**
+  - **8.5b splits in two:** the reads (8.5b1), then the writes and the hits (8.5b2), each under the cap.
+  - **The period is an instant the web sends** (`since`): the start of the owner's first local day of the 7, 30 or 90, so the list and the map count the same days. At most 91 days back.
+  - **A row counts its period:** a group shows when one of its questions came in the period, and its times, channels and languages count those. The tabs count every open group, whatever the period, as in 2h. The detail is the whole group.
+  - **Up to 100 groups per list,** most asked first, with `has_more`; 8.5c says so when there are more.
+  - **The note of a group resolved by a later answer drops "on your widget":** which channel answered isn't stored, and storing it would take a migration for one word.
+- **Decided at 8.5c's kick-off (2026-11-27, v152; Carlos's approval):**
+  - **8.5c splits in two:** the list (8.5c1), then the map (8.5c2).
+  - **The list says whether the business has any group** (`has_groups`): without it, a business that resolved them all would see the first use, and lose its resolved and dismissed lists.
+  - **The rows open with 8.5d,** with the detail and the chosen row.
+- **Decided at 8.5d's kick-off (2026-11-27, v154; Carlos's approval):**
+  - **8.5d splits in three,** each under the cap: the detail to read (8.5d1), its actions (8.5d2), and Conversations' notes with the pricing line (8.5d3).
+  - **Two API changes the plan's 8.5b didn't list:** the read of a group queues again a stuck FAQ, as the documents list does (ADR 0003), so a detail waiting on one doesn't wait forever (8.5d1); and a conversation's refused questions say their group, for Conversations' notes (8.5d3).
+  - **Without a chosen group,** the detail shows the list's most asked one from tablet up, as Conversations shows the newest.
+  - **After an action, the view stays:** a group dismissed from Open leaves the list, and the detail shows it dismissed, with "Restore" at hand, so the owner goes through them one by one without changing tabs (8.5d2).
+  - **Conversations' note** opens the group in its own list and status.
+  - **"Show N more"** shows the rest of the wordings, up to the 50 most recent the API sends, and says so when the group has more.
 - **Data (0013):**
   - `uncovered_groups`: an anchor `embedding` with its `embedding_model`, `detected_kind`, `owner_kind`, `status`, `resolved_by`, `faq_document_id`, `hits_since_resolved`.
   - `uncovered_questions`: `group_id`, `message_id`, `channel` (`link`, `widget` or `demo`, never `test`), `language`, `refusal_reason`.
@@ -1527,15 +1553,17 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
     3. The checks of "Done when", with Sentry clean and no question text in the logs.
 - **Relies on / builds for later:**
   - **8.2 and 8.3:** the recorder hooks into their visitor path after the reply is stored, outside the quota's give-back, and runs for comp businesses too. A recording failure never changes the reply or the count.
-  - **8.4:** the "coming soon" on the pricing's uncovered line, which 8.5d removes.
+  - **8.4:** the "coming soon" on the pricing's uncovered line, which 8.5d3 removes.
   - **8.6:** Overview's "Not covered yet" reads these groups, and `BarChart` replaces the bars.
   - **8.7:** the export includes the groups and their questions, and deleting a business cascades into both tables.
   - **The retention script** (outside Phase 8) needs nothing new: deleting old messages takes their questions and their empty groups.
   - **Follow-ups:** re-anchoring the groups after an embedding-model change, and checking the cut again on real questions.
 - **Commits:**
-  - 8.5a `feat(uncovered)`, with rules 8's wording (the backfill in its own commit if 8.5a splits);
-  - 8.5b `feat(uncovered)`;
-  - 8.5c and 8.5d `feat(web)`, with a `refactor(web)` first if 8.5d splits;
+  - 8.5a1 `feat(eval)`; 8.5a2 `feat(uncovered)`, with rules 8's wording; 8.5a3 `feat(uncovered)`;
+  - 8.5b1 and 8.5b2 `feat(uncovered)`;
+  - 8.5c1: `feat(uncovered)` (`has_groups`), then `refactor(web)` (the day helpers), then `feat(web)`;
+  - 8.5c2 `feat(web)`;
+  - 8.5d1: `feat(uncovered)` (a stuck FAQ queued again), then `refactor(web)` (the shared detail pieces); 8.5d1's web and 8.5d2 in one `feat(web)`, since both changed the same files before either was committed (v155); 8.5d3 `feat(uncovered)`, then `feat(web)`;
   - 8.5e, if needed, `chore(api)` and `feat(legal)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
@@ -4484,6 +4512,253 @@ Prices are set after validating the scope with potential clients (they depend on
     - **Order:** the brief for design 2h, its canvas "Askit · Fase 2h · Preguntas sin responder" and Carlos's approval, then 8.5a–8.5d on `feat/8.5-uncovered-questions`.
 
   Next: the brief for design 2h.
+
+- **2026-11-27 (v146)** — Design 2h approved by Carlos: canvas "Askit · Fase 2h · Preguntas sin responder", 22 boards in ES and EN, at 1440, 834 and 390 px.
+  - **Decided by Carlos, in the brief** (Claude's three recommendations):
+    - the period is a list of 7, 30 or 90 days, 30 by default, instead of the concept's date-range picker, which needs a calendar the dashboard doesn't have;
+    - no figure cards (the concept's total, most asked and "answered after you added them"): the tabs carry the counts, the map the volume, and 8.6's Overview has "Not covered yet";
+    - in "Answer it" the question can be edited before saving, since it becomes the FAQ's title.
+  - **Proposed in the brief and approved with it:**
+    - Conversations' layout: the list and, beside it, the chosen group, on desktop and tablet; on a phone the detail is its own screen. The chosen row is the view's lime card;
+    - the two lists as tabs with their open groups' count, and a selector for open, resolved and dismissed;
+    - the map counts the tab's questions per day in the owner's time zone, as bars: groups have no topic names (each one goes by its first question), so the concept's topic-by-weekday heatmap goes;
+    - each row: the first question, the times asked, the last time, the channels and the languages;
+    - a group's detail: its wordings, each with its channel, language, date and "See conversation"; "Answer it" with its states; "Upload a document" to Documents (the group resolves itself once a similar question is answered with a source, or the owner marks it); "Mark as covered", "Move to…" and "Dismiss", with no confirmation since it can be restored;
+    - resolved: by its FAQ (processing, ready, couldn't be read, deleted), marked as covered, or answered later; its hits (link and widget only) and "Reopen". A refusal after resolving brings the group back to Open with "Asked again";
+    - a group only the threshold refused says the assistant didn't read it, and can be moved;
+    - first use, no match, an empty period, loading, error, a group that's gone; the FAQ in Documents and as a source; the note in Conversations;
+    - out of the concept: "Export" (8.7) and "Open FAQ text" (each FAQ is its own document).
+  - **Drawn in the canvas, approved with it:**
+    - "Answer it" is always visible in an open group's detail, and the other options are four visible buttons, not a menu;
+    - the detail shows four wordings and "Show 2 more";
+    - the map's bars are dark, with the period's total beside it, so the lime stays on the chosen row;
+    - the detail explains what a hit is;
+    - in the chat, the FAQ's source chip shows the FAQ's name.
+  - **Illustrative only:** La Terraza shows the Link, Widget and Demo channels together, to draw the three chips; a real business's lists never show Demo, and La Terraza's show only Demo.
+  - As in 2a–2g, the canvas is drawn in light mode only, and dark mode is checked in code.
+
+  Next: 8.5a's kick-off.
+
+- **2026-11-27 (v147)** — 8.5a's kick-off, and 8.5a1 done on `feat/8.5-uncovered-questions`: the cut that groups uncovered questions, measured.
+  - **The kick-off** (decided by Carlos): 8.5a splits in a1, a2 and a3; a refusal that joins a dismissed group leaves it dismissed (8.5, "Decided at 8.5's kick-off").
+  - **API:**
+    - `EmbeddingProvider.embed_queries`: several questions' vectors, in batches of 128, each as `embed_query` gives it. 8.5a3's backfill uses it too.
+    - `POST /eval/similarities` (development only, the internal secret, out of the OpenAPI): every pair's cosine similarity, 1 minus pgvector's cosine distance, for 2 to 200 questions.
+  - **`eval/`:** `businesses/la-terraza/uncovered.toml`, 74 synthetic refused questions in 24 groups by meaning, ES and EN, with near misses (the 24th and the 31st, Nequi and Daviplata, a car and a bike, a cake and a bottle of wine, the 2022 and 2018 World Cups); and `grouping.py`, which sweeps the cut and simulates the recorder (a question joins the group whose first question is nearest, at or above the cut), with the questions interleaved.
+  - **Result** (`eval/results/2026-11-27-grouping.md`, `voyage-4`): **0.84**, the lowest cut no pair from different groups reaches. The closest pair across groups is "Are you open on Christmas Eve?" and "Are you open on New Year's Eve?", at 0.835.
+    - **Its cost:** the 24 groups become 51. Wordings of one question often stay apart: across languages ("¿El 24 abren?" and "Are you open on Christmas Eve?", 0.46) and with other words ("¿Cobran descorche?" and "Can I bring my own wine?", 0.18).
+    - **Lower cuts:** at 0.81, 43 groups and one question in the wrong group (that same pair); at 0.72, 35 groups and two.
+    - **Why it's acceptable:** a split group costs the owner a second row, and once the first is answered, the next wording is answered with a source and resolves its own group (8.5b). A wrong merge hides a different question inside a group, where an answer to one would mark the other covered.
+  - **8.5a2 starts with 0.84,** as the plan says (precision first), unless Carlos picks another value at its kick-off. Follow-up, as planned: checking the cut again on real questions.
+  - **Checks:** API: ruff, format, mypy, pytest (935 tests). `eval/`: ruff, format, mypy, pytest (27 tests). The web didn't change.
+  - **Found, local only:** after a restart, Windows reserved ports 55421–55520, which hold the test database's 55432 (Docker can't bind it). The tests ran against a copy of the container on 55632, with `.env.test` written for it; `net stop winnat` and `net start winnat` in an administrator terminal, or a reboot, usually free the range.
+
+  Next: 8.5a2's kick-off (migration 0013 and the recorder).
+
+- **2026-11-27 (v148)** — 8.5a2 done on `feat/8.5-uncovered-questions`: refusals on the link, the widget and the demo become uncovered questions, grouped by meaning.
+  - **The kick-off** (decided by Carlos): the cut is 0.84, as measured (8.5a1); rules 8's new wording for the demo, approved (below).
+  - **Migration 0013:**
+    - `uncovered_groups`: the anchor vector and its model, the detected kind and the owner's, the status, how it was resolved, its FAQ and its hits. Also `status_changed_at`, beyond the plan's list: design 2h shows when a group was dismissed, resolved or reopened.
+    - `uncovered_questions`: the group, the message, the channel, the language, the refusal's reason and `asked_at`, its message's time (so the backfill keeps the original one). UNIQUE (`message_id`): a message is recorded once, and 8.5a3's backfill can run again.
+    - `messages` gains UNIQUE (`business_id`, `id`), the questions' composite key. The FAQ's key is composite too, `ON DELETE SET NULL (faq_document_id)`: deleting the FAQ in Documents keeps the group resolved.
+    - Row-Level Security on both tables. `askit_app` reads and writes groups and only adds questions; it deletes neither. A trigger drops a group with its last question, so no vector outlives its messages. The downgrade was run on the test database, then the upgrade again.
+  - **The recorder** (`uncovered/`), after the reply is stored and counted, outside the give-back:
+    - in its own transaction, with `lock_timeout` 1 s and `statement_timeout` 2 s (`set_config`, local to the transaction), under a per-business advisory lock;
+    - the question's vector comes from the chat's search (`Retrieval` and `DocumentsAnswer` carry it), so no second call to Voyage;
+    - an exact search among the business's groups of the same embedding model: the nearest first question, at or above 0.84, takes the question; else a new open group starts with it;
+    - joining: a resolved group reopens and keeps how it was resolved; a dismissed group stays dismissed and its count grows; one not documented refusal puts the group under "Not in your documents";
+    - every refusal is recorded, those from a model failure too (rare): the visitor got a refusal all the same, and its reason is kept;
+    - any failure (a lock not given in time, a duplicate, the database) only logs `uncovered_record_failed` with the error's type, drops the connection and leaves the reply and the count as they were. Test my bot never records.
+  - **Rules 8** (approved by Carlos): the demo "only asks: it reads what answering needs (the passages, and the business's name and channel for a refusal) and writes what any question leaves, its conversation and, for a refusal, its place in the business's uncovered questions (8.5)".
+  - **Tests:** the grouping (the cut, the nearest group, kinds, reopening, dismissed), another business or model never joined, a message recorded once, a held lock leaving the question out with only a code in the log, the trigger, Row-Level Security and the composite keys, the search's own business filter; on the link, a refusal recorded and an answer not, and a lock held during a visitor's question leaving the reply 200, the month's count at 1 and nothing recorded; a demo refusal in the demo business's lists; a Test my bot refusal never recorded.
+  - **Checks:** API: ruff, format, mypy, pytest (962 tests). The web didn't change, and no API schema did (`schema.d.ts` stays).
+  - **Size:** 556 new lines outside tests, plus about 45 changed: at the cap.
+
+  Next: 8.5a3 (the backfill and its step in `DEPLOYMENT.md`).
+
+- **2026-11-27 (v149)** — 8.5a3 done on `feat/8.5-uncovered-questions`: the backfill of the refusals asked before 8.5.
+  - **`scripts/backfill_uncovered_questions.py`** (the logic in `uncovered/backfill.py`), as `askit_app`, binding each business like `reindex_documents.py`:
+    - it finds each business's refusals on the link, the widget and the demo that no uncovered question holds yet, oldest first;
+    - `--dry-run` only counts, with no call to Voyage and no write;
+    - otherwise their questions go through Voyage again (`embed_queries`, batches of 128), since their vectors were never kept, and each one joins its group the way a new refusal does: the recorder's `record_refusal`, shared by the chat's path and the backfill, keeps one rule;
+    - each question keeps the time it was asked (`asked_at` from its message);
+    - a refusal already recorded is skipped, so it can run again; one that fails (its business's lock not given within a second) is counted and left for the next run. It prints only counts.
+  - **On Neon `dev`:** migration 0013 ran (`alembic upgrade head`), then the backfill: the dry run counted 30 refusals in 2 businesses; the real run recorded the 30 in 11 groups, with no failure; a second run found none.
+  - **`DEPLOYMENT.md`:** the backfill's step after 8.5's deploy, from the API's container, `--dry-run` first; and, under Voyage, that a new embeddings model starts new groups until the old ones are re-anchored (a follow-up).
+  - **Tests:** a dry run only counts and calls no one; a real run groups the past refusals like the recorder (link and demo, answers and Test my bot left out, one already recorded skipped), keeps their channel and time, and a second run records nothing; with a business's lock held, its refusals are counted as failed and recorded by the next run.
+  - **Checks:** API: ruff, format, mypy, pytest (965 tests). The web didn't change.
+
+  Next: 8.5b (the owner's endpoints under `/uncovered-questions`).
+
+- **2026-11-27 (v150)** — 8.5b's kick-off, and 8.5b1 done on `feat/8.5-uncovered-questions`: the owner's reads of their uncovered questions.
+  - **The kick-off** (Carlos's approval): 8.5b splits in two, the reads and then the writes with the hits; the period is an instant the web sends; a row counts its period while the tabs and the detail don't; up to 100 groups per list; the note of a group resolved by a later answer drops "on your widget". In "Decided at 8.5b's kick-off".
+  - **`GET /uncovered-questions?kind=&status=&since=`** (`uncovered/router.py`, behind `get_current_business`):
+    - each list's open groups, for the tabs;
+    - and one list's groups in a status with a question asked since `since`, the most asked first, then the most recently asked, at most 100, with `has_more`;
+    - each row has the group's first question (whenever it came: it names the group) and its language. It also has the times, the last time, the channels and the languages of the period's questions, how it was last resolved, whether it was asked again, whether only the threshold refused it, its hits and when its status last changed.
+  - **`GET /uncovered-questions/hours?kind=&since=`:** one list's questions per UTC hour, in every status, oldest first, for the map. The hour is cut in SQL with `date_trunc('hour', …, 'UTC')`, whatever the session's time zone.
+  - **`GET /uncovered-questions/{id}`:**
+    - the whole group, whatever the period;
+    - its 50 most recent wordings, each with its message, its conversation, its channel, its language and its time;
+    - and its FAQ as Documents shows it (status, passages, error code), or none once the owner deletes it (`resolved_by` stays `faq`);
+    - a group of another business, or one gone with its last question, is a 404 `UNCOVERED_GROUP_NOT_FOUND`.
+  - **The period** (`since`, timezone-aware) may start at most 91 days back and never after now; otherwise a 422 `VALIDATION_ERROR` naming `since`. `helpers.is_period_start` takes now as a parameter (rules 9).
+  - **The queries** (`uncovered/repository.py`) filter by `business_id` in each table they read, on top of RLS: the questions counted in a subquery, the first question in a LATERAL join, "only the threshold" as a NOT EXISTS over the group's other reasons. No migration: 0013's indexes cover them.
+  - **`schema.d.ts`** regenerated from the API's OpenAPI.
+  - **Tests:** the period's rows and their order, the tabs' counts, each status and the owner's list, asked again and threshold-only, the cap with `has_more`, the hours in UTC across statuses, an invalid period on both endpoints, the detail's totals and wordings, the FAQ until it's deleted, another business never listed, counted or found, and the same reads without RLS (owner role), so only the filter keeps the businesses apart.
+  - **Checks:** API: ruff, format, mypy, pytest (988 tests). Web: lint, type check, i18n (1370 keys), Vitest (739 tests) and the build.
+  - **On the way:** Windows no longer reserved port 55432, so the test database is back on `test-db/compose.yaml`.
+
+  Next: 8.5b2 (Answer it, the state changes and the hits).
+
+- **2026-11-27 (v151)** — 8.5b2 done on `feat/8.5-uncovered-questions`: what the owner does with an uncovered group, and the hits.
+  - **`POST /uncovered-questions/{id}/answer`** (`question`, on one line and up to 1,000 characters; `answer`, up to 10,000):
+    - only an open group is answered, otherwise a 409 `UNCOVERED_GROUP_CHANGED`;
+    - the FAQ goes through the paste path: "FAQ · <question>", cut to 120 characters, as Markdown with the whole question as its heading, so it stays in the passage;
+    - the group is resolved by it in the same commit (`resolved_by` `faq`, its FAQ, hits from 0), and the FAQ is queued after the response like any pasted text;
+    - the reply is the group's detail, with its FAQ pending;
+    - with the storage full, a 409 `STORAGE_LIMIT_REACHED`, and the group stays open.
+  - **The paste path** (`DocumentsService.paste`) takes what must be committed with the new document (`before_commit`). If that commit fails, the original is deleted from R2: before, an upload or a paste whose commit failed left it there. A delete that fails too is only logged, with the key.
+  - **`POST /uncovered-questions/{id}/state`** (`action`; `kind` only with `move`):
+    - dismiss an open group;
+    - restore a dismissed one;
+    - mark an open one as covered (hits from 0);
+    - reopen a resolved one;
+    - move an open one to the other list (`owner_kind`).
+    - Restoring and reopening forget how it was resolved and its FAQ, so "Asked again" only follows a refusal. An action whose status the group already has changes nothing (a repeated click); one that no longer applies to its status is a 409 `UNCOVERED_GROUP_CHANGED`.
+    - The reply is the group's detail.
+  - **The hits** (`UncoveredRecorder.record`), after the reply is stored and counted, best effort, in a transaction of its own with the recorder's timeouts and lock:
+    - an answer with a source on the link or the widget looks for the group nearest its question, at or above the cut;
+    - if it's open, the answer resolves it (`answer`, hits from 0); if it's resolved, it adds a hit; a dismissed one stays as it is;
+    - the demo and Test my bot never change a group. A failure only logs `uncovered_record_failed`, as for refusals.
+  - **Every write to a group** takes the business's lock (the recorder's) and locks the group's row, so deleting its FAQ in Documents waits. It writes only the fields that changed, and the time of a new status. The rules are pure functions in `helpers.py` (`after_owner_action`, `after_faq`, `after_answered`).
+  - **`schema.d.ts`** regenerated.
+  - **Tests:**
+    - Answer it: the FAQ's text in R2 and processed, the storage full, a commit that fails with no original left in R2, only an open group, the validation;
+    - each action and its time, the same action twice, a stale one, an invalid change, another business's group (404);
+    - the hits: an answer resolves and then adds hits (link and widget), far or near a dismissed group changes nothing, the demo and Test my bot never, a lock held leaves everything as it was;
+    - the link's answers through the API, and a demo answer that leaves its group open;
+    - the rules' tables.
+  - **Checks:** API: ruff, format, mypy, pytest (1033 tests). Web: lint, type check, i18n (1370 keys), Vitest (739 tests) and the build.
+
+  Next: 8.5c (the section's lists and map on the web).
+
+- **2026-11-27 (v152)** — 8.5c's kick-off, and 8.5c1 done on `feat/8.5-uncovered-questions`: the section's lists on the web.
+  - **The kick-off** (Carlos's approval): 8.5c splits in two, the list and then the map, and the API says whether a business has any group. In "Decided at 8.5c's kick-off".
+  - **API:** `GET /uncovered-questions` answers `has_groups` too, whether the business has a group in any list, status or time (an EXISTS over its groups). `schema.d.ts` regenerated.
+  - **Refactor, with no visible change:** Conversations' day helpers (`dayKey`, `dayBefore`, `dayOf`) move to `src/utils/day.utils.ts` (rules 4), now that the section uses them too; `dayBefore` counts back any number of days.
+  - **The section at `/uncovered`** (`features/uncovered/`), among the tools: the menu's "Uncovered questions" is no longer "coming soon".
+    - **The view in the URL** (`list`, `status`, `period` of 7, 30 or 90 days; the default ones left out): a value it doesn't know is the default.
+    - The lists and the statuses are links, so they work before any script loads; the period is a select, like Conversations' channel.
+    - **The period starts** at the owner's first local day of it, in the browser's time zone, computed on the web (`periodStart`, `dayStart`, which finds a day's first instant even where midnight never comes).
+    - **The first card:** the two lists as tabs, each with its open groups (the number read aloud as "6 open"), and the period.
+    - **The list:** its title and caption, the statuses as equal segments on one row, even on a phone, and the rows: the first question in its language, the times, the last time ("Today, 19:58", "Yesterday…", or the date) in the owner's time zone, the channels, the languages and a note:
+      - "Asked again", with the amber dot;
+      - "Your assistant didn't read it";
+      - how it was resolved, with its hits when there are any;
+      - "Dismissed on…".
+    - **Past 100 groups,** "Showing the 100 most asked." The rows open with 8.5d.
+    - **The states:**
+      - the first use (no group yet), with "Go to Widget & link";
+      - no match, which names the status, the list in quotes and the period;
+      - an empty period (no question in the list at all, from the API's hours), with "See the last 30 days" or 90;
+      - loading, with its skeleton;
+      - error, with "Try again".
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's account (La Terraza's dev business, 2 open groups not documented and 3 off topic):
+    - both lists, an empty period, no match, Spanish and English, light and dark, 390 px and 834 px;
+    - on a phone the statuses wrapped, and now share one row;
+    - no match read oddly without the list in quotes, and now has them;
+    - dev has no resolved or dismissed group, so those notes were checked in tests only; the first use wasn't seen either, since the account has groups.
+  - **Tests:** the period's start in Bogota, New York across its clock change, Kolkata and Havana (a day whose midnight never comes); the view's defaults in the URL; each row's note; the day helpers in `utils/`; the API's `has_groups`, including another business's groups.
+  - **Checks:** API: ruff, format, mypy, pytest (1033 tests). Web: lint, type check, i18n (1410 keys), Vitest (761 tests) and the build.
+
+  Next: 8.5c2 (the map by day).
+
+- **2026-11-27 (v153)** — 8.5c2 done on `feat/8.5-uncovered-questions`: the map by day.
+  - **The days:** `dailyCounts` adds the API's UTC hours into the owner's local days, in the browser's time zone. It gives every day of the period, first to today, with none for a day without questions, and leaves out an hour outside the period.
+  - **The map** (`DayMap`), in the first card under the tabs and the period:
+    - its title "When they come in", its caption, and the period's total ("4 questions in the last 30 days");
+    - one bar per day, its height against the busiest day, with a low floor so a single question still shows; a day without questions is a thin line;
+    - the dates under it: the first day, the middle one and "Today";
+    - narrower gaps for 90 days, so the bars still fit on a phone;
+    - read aloud as one image with its total.
+  - **The empty period** now comes from those days, and the skeleton has the map's place.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's account: Spanish and English, light and dark, 7, 30 and 90 days, both lists, at 1440, 834 and 390 px.
+  - **Tests:** hours across the UTC midnight into Bogota's days, the period's first and last day, a period without questions.
+  - **Checks:** Web: lint, type check, i18n (1414 keys), Vitest (763 tests) and the build. The API didn't change.
+
+  Next: 8.5d (a group's detail and its actions).
+
+- **2026-11-27 (v154)** — 8.5d's kick-off, and 8.5d1 done on `feat/8.5-uncovered-questions`: a group's detail, to read.
+  - **The kick-off** (Carlos's approval): 8.5d splits in three, and two API changes join it. In "Decided at 8.5d's kick-off".
+  - **API:** the read of a group first queues again the business's stuck documents, as listing them does (ADR 0003), so an FAQ the detail waits for gets done after a restart. The read ends its transaction, so no connection waits while one is processed.
+  - **Refactor, with no visible change:** Conversations' row link, the detail's title that takes the focus, and its focus flag move to `src/components/` (`DetailLink`, `DetailTitle`, `detail-focus.store.ts`), and Documents' refresher becomes `PageRefresher` there (rules 4), now that the section uses them too.
+  - **The detail** (`GroupDetail`), beside the list from tablet up:
+    - **The chosen group** is `?group=` in the URL, and its row the lime card. Changing the list, the status or the period closes it; without one, the detail shows the most asked.
+    - **On a phone** it's its own screen, with a way back to the section.
+    - **The header:** how many times, the status, the first question in its language, and when it was last asked, where and in which languages, in the owner's time zone.
+    - **The notes of an open group:**
+      - "Asked again on…", with the amber dot, after what it had been resolved by, and a link to its FAQ in Documents;
+      - only the threshold refused it, with the suggestion to move it when it's in Off topic.
+    - **A resolved group:**
+      - by its FAQ, with the FAQ's status (processing, ready with its passages, couldn't be read, deleted) and what to do, and "See in Documents", which opens Documents searched by the FAQ's name;
+      - by marking it covered, or by a later answer, each with its date;
+      - its hits since, or "No hits yet", and what a hit is.
+    - **A dismissed group** says when.
+    - **Its wordings,** most recent first: each with its channel, language, time and "See conversation". The first four show, the rest behind "Show N more", which moves the focus to the first one it shows; past the API's 50, it says so.
+    - **While its FAQ is processed,** the page is read again every few seconds, as in Documents.
+    - **A group that's gone** (another business's, or its conversations deleted) says so, with "Back to the list"; the list stays beside it.
+    - **Loading:** its skeleton, and the section's skeleton has its place beside the list.
+  - **Found in the check:**
+    - the status chip read "Abiertas", the tab's plural; it has its own words now ("Abierta");
+    - Next.js warned that the section read the clock before the request was known; it now waits for the request first (`connection()`), as Cache Components asks.
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's account: both lists, a threshold-only group, choosing a row (the focus goes to the detail's title), a group that's gone, Spanish and English, light and dark, at 1440, 834 and 390 px.
+    - Dev has no resolved or dismissed group, no FAQ and no group with more than four questions, so those parts were checked in tests and by reading only; 8.5d2's actions make them, for its own check.
+  - **Tests:** the chosen group in the URL; the detail's note for each case (asked again after each way of resolving, threshold-only in each list, none for resolved and dismissed groups); the API's read queuing again an FAQ whose run was lost.
+  - **Checks:** API: ruff, format, mypy, pytest (1034 tests). Web: lint, type check, i18n (1455 keys), Vitest (772 tests) and the build.
+
+  Next: 8.5d2 (the group's actions).
+
+- **2026-11-28 (v155)** — 8.5d2 done on `feat/8.5-uncovered-questions`: the group's actions.
+  - **The API client:** `apiPostAsOwner` fills a path's `{placeholders}`, as the server's own calls already did.
+  - **Two server actions,** `answer-group` and `change-group-state`: each checks the group's id and its input with Zod, calls the API with the owner's session, and says how it went. They don't refresh the page themselves; the browser does (`useGroupActions`), so the view stays.
+  - **"Answer it":**
+    - the question, which can be edited on one line, and the answer; the FAQ's name under them follows the question, cut as the API cuts it;
+    - its states: validation (the red ring with its message), saving (every other action waits), storage full (what the documents use and the limit, with "Go to Documents"), and saved (the group resolved, its FAQ processing until it's ready).
+  - **The other options** of an open group: "Upload a document" (Documents), "Mark as covered", "Move to" the other list, "Dismiss". A resolved group has "Reopen", and a dismissed one "Restore".
+  - **After an action, the view stays:**
+    - the page is read again, or, for the group shown as the list's most asked, the URL names it, so the detail stays on it once it leaves the list;
+    - its title takes the focus, read with the new status;
+    - an action that no longer applies, or a group that's gone, shows the group as it is now; each error has its plain words (changed meanwhile, gone, session ended, failed).
+  - **Checked in the browser** against the local API and web and Neon `dev`, with Carlos's approval to change La Terraza's dev data:
+    - an empty answer; mark as covered and reopen; dismiss and restore; move to Off topic and back, with the tabs' counts and the map following;
+    - "Answer it" with a test FAQ: saving, then resolved with the FAQ ready with one passage; "See in Documents", which opens Documents searched by its name; the test FAQ deleted there, and the group's note for a deleted FAQ; reopen;
+    - an action on the group shown as the most asked, without `?group=`: the URL names it and the detail stays on it;
+    - Spanish and English, light and dark, at 1440, 834 and 390 px.
+    - Everything was left as it was: both groups open in their list and the test FAQ deleted. Only their last change's date and the owner's list (the same one it had) record the check.
+  - **Found:** Documents' delete dialog reads "¿Eliminar FAQ · ¿…??" for an FAQ, whose name ends in its question mark. Follow-up, proposed for 8.5d3: the name in quotes.
+  - **Tests:** "Answer it"'s form (outer spaces, both required, one line, the API's limits); a state change (a move with its list, the rest alone, what the API wouldn't take); the FAQ's name as the API cuts it; each API error's message; the storage message's numbers.
+  - **Checks:** Web: lint, type check, i18n (1485 keys), Vitest (790 tests) and the build. The API didn't change.
+  - **Commits:** 8.5d1's three weren't made before 8.5d2 changed the same files, so 8.5d1's web part and 8.5d2 go in one `feat(web)`, after 8.5d1's `feat(uncovered)` and `refactor(web)`.
+
+  Next: 8.5d3 (Conversations' notes and the pricing line).
+
+- **2026-11-28 (v156)** — 8.5d3 done on `feat/8.5-uncovered-questions`, and with it 8.5's code: Conversations' notes and the pricing line.
+  - **API:**
+    - each message of a conversation's detail says the uncovered group it joined (`uncovered`): the group, its list (the owner's, else the detected one), its status and all its questions; `null` for an answer, a Test my bot question, or a refusal no group holds;
+    - the lookup lives in `uncovered/repository.py` and filters by the business in SQL, on top of Row-Level Security;
+    - the note's statuses are written out in `conversations/schemas.py`, since the uncovered package depends on that one, and a test keeps them equal to `GroupStatus`;
+    - `schema.d.ts` regenerated.
+  - **Conversations:** under a refusal's tag, "It's in Uncovered questions · 4 times" opens the group in Uncovered questions, beside its own list and status, its row chosen.
+  - **The pricing line:** the uncovered line loses 8.4's "Coming soon", on the landing and on the Pro page, and the badge goes with it, since nothing else used it.
+  - **Documents' delete dialog** names the document in quotes, so an FAQ, whose name ends in its question mark, no longer reads "??" (found in 8.5d2's check).
+  - **Checked in the browser** against the local API and web and Neon `dev`: the note on a refusal in each list, in Spanish and English, light and dark, at 1440, 834 and 390 px; the note opening its group; the landing's pricing without the badge; the delete dialog, cancelled.
+  - **Seen, not changed:** at 834 px, Conversations' answer filters wrap onto several rows, as since 2b.
+  - **Tests:** the note in a conversation's detail (the owner's list, all the group's questions, none for a refusal no group holds); the note's statuses equal to the groups'; the note's link to its group.
+  - **Checks:** API: ruff, format, mypy, pytest (1036 tests). Web: lint, type check, i18n (1484 keys), Vitest (791 tests) and the build.
+  - **8.5 is ready to merge into `main` and deploy:** its release is in "Release" above, with nothing new beyond migration 0013 and the backfill.
+
+  Next: the merge and the deploy of 8.5, then the checks of its "Done when".
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

@@ -246,7 +246,9 @@
       "copied": "Copied",
       "info": "Information",
       "add": "Add",
-      "image": "Image"
+      "image": "Image",
+      "resolved": "Resolved",
+      "move": "Move"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -579,7 +581,6 @@
       },
       "billing": "When the Pro plan opens: billed monthly in US dollars, with payments processed by Polar.",
       "orDemo": "or try the free demo",
-      "soon": "Coming soon",
       "billingPro": "Final price, taxes included. Billed monthly in US dollars, processed by Polar. Ask within 5 business days and we’ll refund your first payment."
     },
     "faq": {
@@ -1286,7 +1287,7 @@
     },
     "delete": {
       "button": "Delete {name}",
-      "title": "Delete {name}?",
+      "title": "Delete “{name}”?",
       "body": "Your assistant will stop answering with it, and the original file is deleted from Askit too. This can’t be undone.",
       "cancel": "Cancel",
       "confirm": "Delete document",
@@ -1465,10 +1466,174 @@
       "sources": "Sources",
       "notDocumented": "Not in your documents",
       "offTopic": "Off topic",
+      "uncoveredNote": "It’s in Uncovered questions · {count, plural, one {once} other {# times}}",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "Also answered without documents",
       "inventedHint": "Made up · no source. Only you saw it, in Test my bot.",
       "testNote": "Test chats don’t count toward your monthly questions."
+    }
+  },
+  "uncovered": {
+    "metaTitle": "Uncovered questions · Askit",
+    "title": "Uncovered questions",
+    "loading": "Loading your uncovered questions",
+    "loadError": "We couldn’t load your uncovered questions. Try again in a moment.",
+    "retry": "Try again",
+    "lists": {
+      "label": "Lists",
+      "notDocumented": "Not in your documents",
+      "offTopic": "Off topic",
+      "openCount": "{count} open"
+    },
+    "period": {
+      "label": "Period",
+      "days": "Last {days} days"
+    },
+    "map": {
+      "title": "When they come in",
+      "caption": "Questions per day, in your time zone",
+      "total": "{count, plural, one {# question} other {# questions}} in the last {days} days",
+      "label": "Bars per day for the last {days} days: {count, plural, one {# question} other {# questions}} in all."
+    },
+    "list": {
+      "title": "Grouped by meaning",
+      "caption": "Most asked first. Each group joins the questions that ask for the same thing.",
+      "status": "Status",
+      "capped": "Showing the {count} most asked."
+    },
+    "status": {
+      "open": "Open",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "channel": {
+      "link": "Link",
+      "widget": "Widget",
+      "demo": "Demo"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "row": {
+      "times": "{count, plural, one {once} other {# times}}",
+      "lastAsked": "{day}, {time}",
+      "askedAgain": "Asked again",
+      "thresholdOnly": "Your assistant didn’t read it",
+      "resolved": {
+        "faq": "Resolved with your FAQ",
+        "covered": "Marked as covered",
+        "answer": "Your assistant answered it"
+      },
+      "withHits": "{note} · {count, plural, one {# hit} other {# hits}}",
+      "dismissed": "Dismissed on {date}"
+    },
+    "noMatch": "No {status, select, open {open} resolved {resolved} other {dismissed}} questions in “{list}” in the last {days} days.",
+    "emptyPeriod": "No question went unanswered in the last {days} days.",
+    "seeLonger": "See the last {days} days",
+    "firstUse": {
+      "title": "No uncovered questions yet",
+      "body": "When your assistant can’t answer a question on your link or your widget, you’ll see it here, grouped with the ones that ask for the same thing. That way you fill each gap once.",
+      "action": "Go to Widget & link"
+    },
+    "detail": {
+      "back": "Back to Uncovered questions",
+      "loading": "Loading the question",
+      "loadError": "We couldn’t load this question. Try again in a moment.",
+      "times": "{count, plural, one {Once} other {# times}}",
+      "status": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "lastAsked": "Last asked {day, select, today {today} yesterday {yesterday} other {on {date}}} at {time}",
+      "meta": "{lastAsked} · {channels} · {languages}",
+      "askedAgain": {
+        "faq": "Asked again on {date}, after you resolved it with your FAQ. Check whether your FAQ answers this way of asking, or answer it again.",
+        "covered": "Asked again on {date}, after you marked it as covered. Check whether your documents answer this way of asking, or answer it here.",
+        "answer": "Asked again on {date}, after your assistant answered it with a source. Answer it here so your assistant always has it."
+      },
+      "seeFaq": "See your FAQ in Documents",
+      "thresholdOnly": "Your assistant didn’t get to read it: nothing in your documents was close enough, so it replied it doesn’t have that information.",
+      "thresholdMove": "If it’s about your business, move it to Not in your documents.",
+      "resolved": {
+        "faq": "Resolved with your FAQ",
+        "covered": "Marked as covered on {date}",
+        "answer": "Resolved on {date}"
+      },
+      "faq": {
+        "status": {
+          "pending": "Processing",
+          "processing": "Processing",
+          "ready": "Ready · {count, plural, one {# passage} other {# passages}}",
+          "error": "Couldn’t be read"
+        },
+        "processing": "Saved. Your assistant will use it as soon as it’s processed.",
+        "error": "We couldn’t read your FAQ. Delete it in Documents and answer again, or reopen the question.",
+        "deleted": "You deleted this FAQ in Documents. If the question comes back, your assistant won’t know the answer."
+      },
+      "covered": "You marked it as covered: your assistant should now answer it from your documents.",
+      "answered": "Your assistant answered a question from this group with a source.",
+      "hits": "{count, plural, one {# hit} other {# hits}} since {date}",
+      "noHits": "No hits yet",
+      "hitsCaption": "A hit is a similar question your assistant answered with a source on your link or your widget.",
+      "seeInDocuments": "See in Documents",
+      "dismissed": "Dismissed on {date}. It doesn’t show among your open questions.",
+      "dismissedLabel": "Dismissed question",
+      "reopen": "Reopen",
+      "restore": "Restore",
+      "answer": {
+        "title": "Answer it",
+        "lead": "Write the answer once. We save it as an FAQ in your documents, and your assistant uses it from now on.",
+        "question": "Question",
+        "answer": "Answer",
+        "placeholder": "Write the answer as you’d give it to a customer.",
+        "hint": "It’s saved in your documents as “{name}”, and counts toward your {limit, number} MB.",
+        "save": "Save answer",
+        "saving": "Saving…",
+        "noRoom": "Your storage is full: you’re using {used, number} MB of {limit, number} MB. Delete a document to save this answer.",
+        "goDocuments": "Go to Documents",
+        "errors": {
+          "questionRequired": "Write the question.",
+          "questionTooLong": "Use a shorter question, up to {max, number} characters.",
+          "questionInvalid": "Write the question on one line.",
+          "answerRequired": "Write the answer before saving.",
+          "answerTooLong": "The answer is too long: up to {maxChars, number} characters."
+        }
+      },
+      "other": {
+        "title": "Other options",
+        "upload": "Upload a document",
+        "cover": "Mark as covered",
+        "moveTo": {
+          "off_topic": "Move to Off topic",
+          "not_documented": "Move to Not in your documents"
+        },
+        "dismiss": "Dismiss",
+        "caption": "Is the answer in a file? Upload it in Documents: the question resolves itself once your assistant answers it with a source. Or mark it as covered."
+      },
+      "errors": {
+        "changed": "This question changed in the meantime: here it is as it is now.",
+        "gone": "This question isn’t available anymore.",
+        "signedOut": "Your session has ended. Reload the page and sign in again.",
+        "failed": "We couldn’t save it: something went wrong on our side. Try again in a moment."
+      },
+      "wordings": {
+        "title": "How it was asked",
+        "more": "Show {count} more",
+        "capped": "Showing the {count} most recent.",
+        "seeConversation": "See conversation",
+        "seeConversationLabel": "See conversation: “{question}”"
+      },
+      "gone": {
+        "title": "This question isn’t available anymore",
+        "body": "Its conversations may have been deleted.",
+        "back": "Back to the list"
+      }
     }
   },
   "assistant": {
@@ -1979,7 +2144,6 @@
     "soonBody": "We’re putting the finishing touches on it. Meanwhile, keep trying Askit with La Terraza.",
     "backDemo": "Back to the demo",
     "includesTitle": "What’s included",
-    "soonBadge": "Coming soon",
     "stepsTitle": "What happens next",
     "steps": {
       "pay": {

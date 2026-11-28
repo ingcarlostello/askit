@@ -246,7 +246,9 @@
       "copied": "Copiado",
       "info": "Información",
       "add": "Agregar",
-      "image": "Imagen"
+      "image": "Imagen",
+      "resolved": "Resuelta",
+      "move": "Mover"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -579,7 +581,6 @@
       },
       "billing": "Cuando abra el plan Pro: cobro mensual en dólares, con pagos procesados por Polar.",
       "orDemo": "o prueba la demo gratis",
-      "soon": "Pronto",
       "billingPro": "Precio final, impuestos incluidos. Cobro mensual en dólares, procesado por Polar. Si lo pides en los primeros 5 días hábiles, te devolvemos el primer pago."
     },
     "faq": {
@@ -1286,7 +1287,7 @@
     },
     "delete": {
       "button": "Eliminar {name}",
-      "title": "¿Eliminar {name}?",
+      "title": "¿Eliminar «{name}»?",
       "body": "Tu asistente dejará de responder con él y el archivo original también se borra de Askit. No se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar documento",
@@ -1465,10 +1466,174 @@
       "sources": "Fuentes",
       "notDocumented": "No está en tus documentos",
       "offTopic": "Fuera de tema",
+      "uncoveredNote": "Está en Preguntas sin responder · {count, plural, one {1 vez} other {# veces}}",
       "passageFrom": "{file} · {location}",
       "alsoWithout": "También respondida sin documentos",
       "inventedHint": "Inventada · sin fuente. Solo tú la viste, en Probar mi bot.",
       "testNote": "Los chats de prueba no cuentan para tus preguntas del mes."
+    }
+  },
+  "uncovered": {
+    "metaTitle": "Preguntas sin responder · Askit",
+    "title": "Preguntas sin responder",
+    "loading": "Cargando tus preguntas sin responder",
+    "loadError": "No pudimos cargar tus preguntas sin responder. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "lists": {
+      "label": "Listas",
+      "notDocumented": "No está en tus documentos",
+      "offTopic": "Fuera de tema",
+      "openCount": "{count, plural, one {# abierta} other {# abiertas}}"
+    },
+    "period": {
+      "label": "Período",
+      "days": "Últimos {days} días"
+    },
+    "map": {
+      "title": "Cuándo llegan",
+      "caption": "Preguntas por día, en tu hora",
+      "total": "{count, plural, one {# pregunta} other {# preguntas}} en los últimos {days} días",
+      "label": "Barras por día de los últimos {days} días: {count, plural, one {# pregunta} other {# preguntas}} en total."
+    },
+    "list": {
+      "title": "Agrupadas por significado",
+      "caption": "Las más preguntadas primero. Cada grupo junta las preguntas que piden lo mismo.",
+      "status": "Estado",
+      "capped": "Mostramos las {count} más preguntadas."
+    },
+    "status": {
+      "open": "Abiertas",
+      "resolved": "Resueltas",
+      "dismissed": "Descartadas"
+    },
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "channel": {
+      "link": "Enlace",
+      "widget": "Widget",
+      "demo": "Demo"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "row": {
+      "times": "{count, plural, one {1 vez} other {# veces}}",
+      "lastAsked": "{day}, {time}",
+      "askedAgain": "Volvió a preguntarse",
+      "thresholdOnly": "Tu asistente no la leyó",
+      "resolved": {
+        "faq": "Resuelta con tu FAQ",
+        "covered": "Marcada como cubierta",
+        "answer": "Tu asistente ya la respondió"
+      },
+      "withHits": "{note} · {count, plural, one {# acierto} other {# aciertos}}",
+      "dismissed": "Descartada el {date}"
+    },
+    "noMatch": "No hay preguntas {status, select, open {abiertas} resolved {resueltas} other {descartadas}} en «{list}» en los últimos {days} días.",
+    "emptyPeriod": "Ninguna pregunta quedó sin responder en los últimos {days} días.",
+    "seeLonger": "Ver los últimos {days} días",
+    "firstUse": {
+      "title": "Todavía no hay preguntas sin responder",
+      "body": "Cuando tu asistente no pueda responder una pregunta en tu enlace o tu widget, la verás aquí, agrupada con las que piden lo mismo. Así completas cada vacío una sola vez.",
+      "action": "Ir a Widget y enlace"
+    },
+    "detail": {
+      "back": "Volver a Preguntas sin responder",
+      "loading": "Cargando la pregunta",
+      "loadError": "No pudimos cargar esta pregunta. Inténtalo de nuevo en un momento.",
+      "times": "{count, plural, one {1 vez} other {# veces}}",
+      "status": {
+        "open": "Abierta",
+        "resolved": "Resuelta",
+        "dismissed": "Descartada"
+      },
+      "lastAsked": "Última vez {day, select, today {hoy} yesterday {ayer} other {el {date}}}, {time}",
+      "meta": "{lastAsked} · {channels} · {languages}",
+      "askedAgain": {
+        "faq": "Volvió a preguntarse el {date}, después de que la resolviste con tu FAQ. Revisa si tu FAQ responde esta forma de preguntarla, o respóndela de nuevo.",
+        "covered": "Volvió a preguntarse el {date}, después de que la marcaste como cubierta. Revisa si tus documentos responden esta forma de preguntarla, o respóndela aquí.",
+        "answer": "Volvió a preguntarse el {date}, después de que tu asistente la respondió con una fuente. Respóndela aquí para que tu asistente siempre la tenga."
+      },
+      "seeFaq": "Ver tu FAQ en Documentos",
+      "thresholdOnly": "Tu asistente no llegó a leerla: nada en tus documentos se parecía lo suficiente, así que respondió que no tiene esa información.",
+      "thresholdMove": "Si es sobre tu negocio, muévela a No está en tus documentos.",
+      "resolved": {
+        "faq": "Resuelta con tu FAQ",
+        "covered": "Marcada como cubierta el {date}",
+        "answer": "Resuelta el {date}"
+      },
+      "faq": {
+        "status": {
+          "pending": "En proceso",
+          "processing": "En proceso",
+          "ready": "Listo · {count, plural, one {# pasaje} other {# pasajes}}",
+          "error": "No se pudo leer"
+        },
+        "processing": "Guardada. Tu asistente la usará en cuanto termine de procesarse.",
+        "error": "No pudimos leer tu FAQ. Bórrala en Documentos y vuelve a responder, o reabre la pregunta.",
+        "deleted": "Borraste esta FAQ en Documentos. Si la pregunta vuelve a llegar, tu asistente no sabrá responderla."
+      },
+      "covered": "La marcaste como cubierta: tu asistente ya debería responderla con tus documentos.",
+      "answered": "Tu asistente respondió con una fuente una pregunta de este grupo.",
+      "hits": "{count, plural, one {# acierto} other {# aciertos}} desde el {date}",
+      "noHits": "Todavía sin aciertos",
+      "hitsCaption": "Un acierto es una pregunta parecida que tu asistente respondió con una fuente en tu enlace o tu widget.",
+      "seeInDocuments": "Ver en Documentos",
+      "dismissed": "Descartada el {date}. No aparece entre tus preguntas abiertas.",
+      "dismissedLabel": "Pregunta descartada",
+      "reopen": "Reabrir",
+      "restore": "Restaurar",
+      "answer": {
+        "title": "Responder",
+        "lead": "Escribe la respuesta una vez. La guardamos como una pregunta frecuente en tus documentos y tu asistente la usa desde ahora.",
+        "question": "Pregunta",
+        "answer": "Respuesta",
+        "placeholder": "Escribe la respuesta como se la darías a un cliente.",
+        "hint": "Se guarda en tus documentos como «{name}» y cuenta para tus {limit, number} MB.",
+        "save": "Guardar respuesta",
+        "saving": "Guardando…",
+        "noRoom": "Tu espacio está lleno: usas {used, number} MB de {limit, number} MB. Borra un documento para guardar esta respuesta.",
+        "goDocuments": "Ir a Documentos",
+        "errors": {
+          "questionRequired": "Escribe la pregunta.",
+          "questionTooLong": "Usa una pregunta más corta, de hasta {max, number} caracteres.",
+          "questionInvalid": "Escribe la pregunta en una sola línea.",
+          "answerRequired": "Escribe la respuesta antes de guardar.",
+          "answerTooLong": "La respuesta es demasiado larga: hasta {maxChars, number} caracteres."
+        }
+      },
+      "other": {
+        "title": "Otras opciones",
+        "upload": "Subir un documento",
+        "cover": "Marcar como cubierta",
+        "moveTo": {
+          "off_topic": "Mover a Fuera de tema",
+          "not_documented": "Mover a No está en tus documentos"
+        },
+        "dismiss": "Descartar",
+        "caption": "¿La respuesta está en un archivo? Súbelo en Documentos: la pregunta se resuelve sola cuando tu asistente la responda con una fuente. O márcala como cubierta."
+      },
+      "errors": {
+        "changed": "Esta pregunta cambió mientras tanto: aquí está como quedó.",
+        "gone": "Esta pregunta ya no está disponible.",
+        "signedOut": "Tu sesión terminó. Recarga la página y vuelve a iniciar sesión.",
+        "failed": "No se pudo guardar: algo falló de nuestro lado. Inténtalo de nuevo en un momento."
+      },
+      "wordings": {
+        "title": "Cómo la preguntaron",
+        "more": "Ver {count} más",
+        "capped": "Se muestran las {count} más recientes.",
+        "seeConversation": "Ver conversación",
+        "seeConversationLabel": "Ver conversación: «{question}»"
+      },
+      "gone": {
+        "title": "Esta pregunta ya no está disponible",
+        "body": "Puede que sus conversaciones se hayan borrado.",
+        "back": "Volver a la lista"
+      }
     }
   },
   "assistant": {
@@ -1979,7 +2144,6 @@
     "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit con La Terraza.",
     "backDemo": "Volver a la demo",
     "includesTitle": "Qué incluye",
-    "soonBadge": "Pronto",
     "stepsTitle": "Cómo sigue",
     "steps": {
       "pay": {

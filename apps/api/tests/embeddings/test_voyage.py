@@ -102,6 +102,19 @@ async def test_asks_for_a_query_vector_for_a_question() -> None:
     }
 
 
+async def test_asks_for_query_vectors_for_several_questions_in_batches() -> None:
+    fake = FakeVoyage(vectors_for)
+    questions = [f"¿Tienen el plato {number}?" for number in range(130)]
+
+    async with voyage_client(fake) as voyage:
+        vectors = await voyage.embed_queries(questions)
+
+    payloads = [json.loads(request.content) for request in fake.requests]
+    assert [payload["input"] for payload in payloads] == [questions[:128], questions[128:]]
+    assert {payload["input_type"] for payload in payloads} == {"query"}
+    assert vectors == [[float(index)] * 4 for index in range(128)] + [[0.0] * 4, [1.0] * 4]
+
+
 async def test_rejects_a_question_answer_without_its_vector() -> None:
     fake = FakeVoyage(answer_with([]))
 

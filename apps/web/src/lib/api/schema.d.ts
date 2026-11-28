@@ -267,6 +267,115 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/uncovered-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Uncovered Groups
+         * @description One list's groups with a question asked since `since`, in a status, the
+         *     most asked first; each list's open groups, for the tabs; and whether the
+         *     business has any group yet. `since` may be at most 91 days back.
+         */
+        get: operations["list_uncovered_groups_uncovered_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/uncovered-questions/hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count Uncovered Questions By Hour
+         * @description One list's questions per hour since `since`, in every status, for the
+         *     map: the web adds them into the owner's local days.
+         */
+        get: operations["count_uncovered_questions_by_hour_uncovered_questions_hours_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/uncovered-questions/{group_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Uncovered Group
+         * @description A group with all its questions: how it was asked, where, and how it was
+         *     resolved. As when listing documents, those whose processing was lost are
+         *     queued again first (ADR 0003), so an FAQ the detail waits for gets done.
+         */
+        get: operations["get_uncovered_group_uncovered_questions__group_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/uncovered-questions/{group_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer Uncovered Group
+         * @description Saves the answer as an FAQ in the business's documents and resolves the
+         *     group with it; the FAQ is processed after the response. Only an open group
+         *     is answered.
+         */
+        post: operations["answer_uncovered_group_uncovered_questions__group_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/uncovered-questions/{group_id}/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Uncovered Group State
+         * @description Dismisses, restores, marks as covered, reopens or moves the group (with
+         *     `kind`, the list it goes to). An action whose status the group already has
+         *     changes nothing; one that no longer applies to its status is a 409.
+         */
+        post: operations["change_uncovered_group_state_uncovered_questions__group_id__state_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/suggested-questions": {
         parameters: {
             query?: never;
@@ -689,6 +798,16 @@ export interface components {
         /** @enum {string} */
         AnswerMode: "documents" | "side_by_side";
         /**
+         * AnswerRequest
+         * @description The owner's answer in "Answer it", saved as an FAQ (plan, 8.5b2).
+         */
+        AnswerRequest: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+        };
+        /**
          * AssistantIn
          * @description Everything the Assistant's form saves at once (design 2d). A blank text
          *     is stored as null.
@@ -1091,6 +1210,23 @@ export interface components {
             error: components["schemas"]["ErrorDetail"];
         };
         /**
+         * FaqOut
+         * @description The FAQ that "Answer it" saved, as Documents shows it.
+         */
+        FaqOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** File Name */
+            file_name: string;
+            status: components["schemas"]["DocumentStatus"];
+            error_code: components["schemas"]["DocumentErrorCode"] | null;
+            /** Chunk Count */
+            chunk_count: number;
+        };
+        /**
          * GeneratedQuestionsOut
          * @description Askit's own suggestions in both languages, for the Assistant's editor
          *     (design 2d). Empty without ready documents, or when none could be written.
@@ -1100,6 +1236,116 @@ export interface components {
             questions: components["schemas"]["SuggestedQuestion"][];
         };
         Greeting: string | null;
+        /** GroupListOut */
+        GroupListOut: {
+            /** Has Groups */
+            has_groups: boolean;
+            open_counts: components["schemas"]["OpenCountsOut"];
+            /** Groups */
+            groups: components["schemas"]["GroupSummaryOut"][];
+            /** Has More */
+            has_more: boolean;
+        };
+        /**
+         * GroupOut
+         * @description A group's detail: the whole group, whatever the list's period.
+         */
+        GroupOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            question_language: components["schemas"]["Locale"];
+            /** Times */
+            times: number;
+            /**
+             * Last Asked At
+             * Format: date-time
+             */
+            last_asked_at: string;
+            /** Channels */
+            channels: components["schemas"]["UncoveredChannel"][];
+            /** Languages */
+            languages: components["schemas"]["Locale"][];
+            resolved_by: components["schemas"]["ResolvedBy"] | null;
+            /** Is Asked Again */
+            is_asked_again: boolean;
+            /** Is Threshold Only */
+            is_threshold_only: boolean;
+            /** Hits Since Resolved */
+            hits_since_resolved: number;
+            /**
+             * Status Changed At
+             * Format: date-time
+             */
+            status_changed_at: string;
+            kind: components["schemas"]["RefusalKind"];
+            status: components["schemas"]["GroupStatus"];
+            faq: components["schemas"]["FaqOut"] | null;
+            /** Wordings */
+            wordings: components["schemas"]["WordingOut"][];
+        };
+        /** @enum {string} */
+        GroupStatus: "open" | "resolved" | "dismissed";
+        /**
+         * GroupSummaryOut
+         * @description A row of the list, counted over the list's period.
+         */
+        GroupSummaryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            question_language: components["schemas"]["Locale"];
+            /** Times */
+            times: number;
+            /**
+             * Last Asked At
+             * Format: date-time
+             */
+            last_asked_at: string;
+            /** Channels */
+            channels: components["schemas"]["UncoveredChannel"][];
+            /** Languages */
+            languages: components["schemas"]["Locale"][];
+            resolved_by: components["schemas"]["ResolvedBy"] | null;
+            /** Is Asked Again */
+            is_asked_again: boolean;
+            /** Is Threshold Only */
+            is_threshold_only: boolean;
+            /** Hits Since Resolved */
+            hits_since_resolved: number;
+            /**
+             * Status Changed At
+             * Format: date-time
+             */
+            status_changed_at: string;
+        };
+        /** HourCountOut */
+        HourCountOut: {
+            /**
+             * Hour
+             * Format: date-time
+             */
+            hour: string;
+            /** Count */
+            count: number;
+        };
+        /**
+         * HourCountsOut
+         * @description A list's questions per hour, oldest first, for the map; the web adds
+         *     them into the owner's local days. Hours with none are left out.
+         */
+        HourCountsOut: {
+            /** Hours */
+            hours: components["schemas"]["HourCountOut"][];
+        };
         /** JoinWaitlistRequest */
         JoinWaitlistRequest: {
             name: components["schemas"]["PersonName"];
@@ -1208,6 +1454,7 @@ export interface components {
             /** Answerable */
             answerable: boolean;
             refusal_kind: components["schemas"]["RefusalKind"] | null;
+            uncovered: components["schemas"]["UncoveredNoteOut"] | null;
             /** Answer */
             answer: string;
             language: components["schemas"]["Locale"];
@@ -1221,6 +1468,18 @@ export interface components {
              */
             created_at: string;
         };
+        /**
+         * OpenCountsOut
+         * @description Each list's open groups, whatever the period: the tabs' counts.
+         */
+        OpenCountsOut: {
+            /** Not Documented */
+            not_documented: number;
+            /** Off Topic */
+            off_topic: number;
+        };
+        /** @enum {string} */
+        OwnerAction: "dismiss" | "restore" | "cover" | "reopen" | "move";
         /**
          * OwnerQuestion
          * @description One of the questions the owner wrote, which replace Askit's (8.1c): in
@@ -1307,6 +1566,8 @@ export interface components {
             /** Off Topic */
             off_topic: string;
         };
+        /** @enum {string} */
+        ResolvedBy: "faq" | "covered" | "answer";
         /** RowLocation */
         RowLocation: {
             /**
@@ -1338,6 +1599,14 @@ export interface components {
             kind: "slide";
             /** Slide */
             slide: number;
+        };
+        /**
+         * StateRequest
+         * @description What the owner does with a group besides answering it.
+         */
+        StateRequest: {
+            action: components["schemas"]["OwnerAction"];
+            kind?: components["schemas"]["RefusalKind"] | null;
         };
         /** SubscriptionOut */
         SubscriptionOut: {
@@ -1422,6 +1691,29 @@ export interface components {
             conversation_id?: string | null;
         };
         TypedSites: string[];
+        /** @enum {string} */
+        UncoveredChannel: "link" | "widget" | "demo";
+        /**
+         * UncoveredNoteOut
+         * @description Where a refused question went in Uncovered questions (plan, 8.5d3): its
+         *     group, the group's list and status, and how many times the group's
+         *     questions were asked, for the note that opens it.
+         */
+        UncoveredNoteOut: {
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            kind: components["schemas"]["RefusalKind"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "resolved" | "dismissed";
+            /** Times */
+            times: number;
+        };
         /**
          * WidgetAndLinkOut
          * @description The Widget & link section (plan, 8.3).
@@ -1521,6 +1813,31 @@ export interface components {
             /** Answer */
             answer: string;
             usage: components["schemas"]["CallUsageOut"];
+        };
+        /**
+         * WordingOut
+         * @description One of the group's questions, as it was asked.
+         */
+        WordingOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Question */
+            question: string;
+            channel: components["schemas"]["UncoveredChannel"];
+            language: components["schemas"]["Locale"];
+            /**
+             * Asked At
+             * Format: date-time
+             */
+            asked_at: string;
         };
     };
     responses: never;
@@ -2242,6 +2559,307 @@ export interface operations {
             };
             /** @description CONVERSATION_NOT_FOUND */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_uncovered_groups_uncovered_questions_get: {
+        parameters: {
+            query: {
+                since: string;
+                kind?: components["schemas"]["RefusalKind"];
+                status?: components["schemas"]["GroupStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupListOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    count_uncovered_questions_by_hour_uncovered_questions_hours_get: {
+        parameters: {
+            query: {
+                since: string;
+                kind?: components["schemas"]["RefusalKind"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HourCountsOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_uncovered_group_uncovered_questions__group_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    answer_uncovered_group_uncovered_questions__group_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_CHANGED or STORAGE_LIMIT_REACHED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_uncovered_group_state_uncovered_questions__group_id__state_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNCOVERED_GROUP_CHANGED */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

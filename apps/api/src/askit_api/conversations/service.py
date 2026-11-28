@@ -21,8 +21,10 @@ from askit_api.conversations.schemas import (
     ConversationOut,
     ConversationSummaryOut,
     MessageOut,
+    UncoveredNoteOut,
 )
 from askit_api.core.i18n import Locale
+from askit_api.uncovered import repository as uncovered_repository
 
 # Stored values read back through the same validation as the API's output.
 CITATIONS: TypeAdapter[list[CitationOut]] = TypeAdapter(list[CitationOut])
@@ -111,12 +113,22 @@ class ConversationsService:
         )
 
     async def get(self, business_id: UUID, conversation_id: UUID) -> ConversationOut:
+        """The conversation's questions in order; each refused one says the
+        uncovered group it joined, if any (plan, 8.5d3)."""
         conversation = await repository.find_conversation(
             self._session, business_id, conversation_id
         )
         if conversation is None:
             raise ConversationNotFoundError()
         messages = await repository.list_messages(self._session, business_id, conversation_id)
+        groups = {
+            group.message_id: UncoveredNoteOut.model_validate(group, from_attributes=True)
+            for group in await uncovered_repository.find_message_groups(
+                self._session,
+                business_id,
+                [message.id for message in messages if not message.answerable],
+            )
+        }
         return ConversationOut(
             id=conversation.id,
             channel=CHANNEL.validate_python(conversation.channel),
@@ -128,6 +140,7 @@ class ConversationsService:
                     question=message.question,
                     answerable=message.answerable,
                     refusal_kind=refusal_kind(message.refusal_reason),
+                    uncovered=groups.get(message.id),
                     answer=message.answer,
                     language=LANGUAGE.validate_python(message.language),
                     citations=CITATIONS.validate_python(message.citations),

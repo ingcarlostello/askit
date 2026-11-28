@@ -65,15 +65,21 @@ class VoyageEmbeddings:
         return MODEL
 
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
-        # One request at a time: gentler on the rate limits than all at once.
-        vectors: list[list[float]] = []
-        for batch in batched(texts, TEXTS_PER_REQUEST, strict=False):
-            vectors.extend(await self._embed(batch, "document"))
-        return vectors
+        return await self._embed_all(texts, "document")
 
     async def embed_query(self, text: str) -> list[float]:
         (vector,) = await self._embed((text,), "query")
         return vector
+
+    async def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        return await self._embed_all(texts, "query")
+
+    async def _embed_all(self, texts: Sequence[str], input_type: InputType) -> list[list[float]]:
+        # One request at a time: gentler on the rate limits than all at once.
+        vectors: list[list[float]] = []
+        for batch in batched(texts, TEXTS_PER_REQUEST, strict=False):
+            vectors.extend(await self._embed(batch, input_type))
+        return vectors
 
     async def _embed(self, texts: tuple[str, ...], input_type: InputType) -> list[list[float]]:
         response = await self._post(

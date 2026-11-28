@@ -148,10 +148,10 @@ export async function apiPostAsOwner<P extends PostPath>(
   path: P,
   body: PostBody<P>,
   token: string,
-  options: OwnerOptions = {},
+  options: OwnerOptions & { params?: PostParams<P> } = {},
 ): Promise<Result<PostData<P>, ApiError>> {
   const result = await send(
-    path,
+    withParams(path, { params: options.params }),
     {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },

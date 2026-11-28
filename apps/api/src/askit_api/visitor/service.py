@@ -35,6 +35,7 @@ from askit_api.limits.exceptions import SpamBlockedError
 from askit_api.limits.helpers import Period
 from askit_api.limits.spam import SpamGuard, SpamMessage
 from askit_api.suggestions.service import SuggestionsService
+from askit_api.uncovered.service import UncoveredRecorder
 from askit_api.visitor.channel_specs import ChannelSpec, WidgetSite, widget_spec
 from askit_api.visitor.exceptions import ChatNotAvailableError
 from askit_api.visitor.schemas import (
@@ -82,6 +83,7 @@ class VisitorService:
         assistant: AssistantService,
         suggestions: SuggestionsService,
         billing: BillingService,
+        uncovered: UncoveredRecorder,
         spam_guard: SpamGuard,
         rate_limiter: SlidingWindowRateLimiter,
         rules: VisitorRules,
@@ -92,6 +94,7 @@ class VisitorService:
         self._assistant = assistant
         self._suggestions = suggestions
         self._billing = billing
+        self._uncovered = uncovered
         self._spam_guard = spam_guard
         self._rate_limiter = rate_limiter
         self._rules = rules
@@ -223,6 +226,8 @@ class VisitorService:
             await limits_repository.give_back_monthly_question(self._session, business.id, month)
             await self._session.commit()
             raise
+        # Outside the give-back: the reply is stored and counted by now (8.5a2).
+        await self._uncovered.record(business.id, recorded.message_id, answer, spec.channel)
         logger.info(
             "%s_answered message_id=%s total_ms=%s",
             spec.channel,

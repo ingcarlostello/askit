@@ -65,6 +65,9 @@ class Message(Base):
             ondelete="CASCADE",
         ),
         UniqueConstraint("business_id", "conversation_id", "position"),
+        # Target of the uncovered questions' foreign key (migration 0013), so an
+        # uncovered question can only point at a message of its own business.
+        UniqueConstraint("business_id", "id"),
         CheckConstraint("position >= 0", name="position_not_negative"),
         CheckConstraint("language IN ('en', 'es')", name="language"),
         CheckConstraint("answerable = (refusal_reason IS NULL)", name="reason_when_refused"),

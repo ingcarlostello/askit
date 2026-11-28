@@ -2,6 +2,7 @@
 Security, fakes for Voyage and DeepSeek."""
 
 import json
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -13,6 +14,7 @@ from askit_api.chat.constants import ANSWER_PROMPT
 from tests.conftest import FakeEmbeddings, FakeLlm, bearer
 from tests.conversations.seed import seed_conversation, seed_conversations
 from tests.retrieval.seed import QUESTION, Passage, seed_passages, vector
+from tests.uncovered.seed import Asked, GroupSetup, add_business, add_chat, add_group
 
 pytestmark = pytest.mark.db
 
@@ -143,6 +145,18 @@ async def test_a_refusal_without_passages_is_stored_without_a_model(
     assert (message["model"], message["prompt_version"], message["llm_calls"]) == (None, None, 0)
     assert message["cost_micro_usd"] == 0
     assert llm.calls == []
+
+
+async def test_a_test_chat_refusal_never_becomes_an_uncovered_question(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    await client.post("/chat/test", json=ASK, headers=bearer())
+
+    [message] = await stored_messages(db_engine)
+    assert message["answerable"] is False
+    async with db_engine.connect() as connection:
+        recorded = await connection.scalar(text("SELECT count(*) FROM uncovered_questions"))
+    assert recorded == 0
 
 
 async def test_an_unknown_conversation_is_not_found_before_asking_the_model(
@@ -321,6 +335,41 @@ async def test_a_conversation_tells_each_kind_of_refusal(client: AsyncClient, ll
         "not_documented",
         "off_topic",
     ]
+
+
+async def test_a_refused_question_says_the_uncovered_group_it_joined(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    asked_at = datetime(2026, 11, 26, 19, 58, tzinfo=UTC)
+    async with db_engine.begin() as connection:
+        esquina = await add_business(connection, "user_owner_a")
+        parking = await add_group(
+            connection,
+            esquina,
+            [Asked("¿Tienen parqueadero?", asked_at), Asked("¿Hay parqueadero?", asked_at)],
+            GroupSetup(owner_kind="off_topic", status="dismissed"),
+        )
+        # A refusal no group holds, as one from before the release would be.
+        [unrecorded] = await add_chat(connection, esquina, ["¿Tienen terraza?"])
+        unrecorded_chat = (
+            await connection.execute(
+                text("SELECT conversation_id FROM messages WHERE id = :id"), {"id": unrecorded}
+            )
+        ).scalar_one()
+
+    grouped = (
+        await client.get(f"/conversations/{parking.conversation_ids[1]}", headers=bearer())
+    ).json()
+    plain = (await client.get(f"/conversations/{unrecorded_chat}", headers=bearer())).json()
+
+    # The group's list is the owner's, and its times count all its questions.
+    assert grouped["messages"][0]["uncovered"] == {
+        "group_id": str(parking.id),
+        "kind": "off_topic",
+        "status": "dismissed",
+        "times": 2,
+    }
+    assert plain["messages"][0]["uncovered"] is None
 
 
 @pytest.mark.usefixtures("terraza")

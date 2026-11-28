@@ -49,12 +49,28 @@ class ConversationListOut(BaseModel):
     next_cursor: str | None
 
 
+class UncoveredNoteOut(BaseModel):
+    """Where a refused question went in Uncovered questions (plan, 8.5d3): its
+    group, the group's list and status, and how many times the group's
+    questions were asked, for the note that opens it."""
+
+    group_id: UUID
+    kind: RefusalKind
+    # The uncovered package's GroupStatus, written out here: that package
+    # depends on this one (tests/uncovered/test_helpers.py keeps them equal).
+    status: Literal["open", "resolved", "dismissed"]
+    times: int
+
+
 class MessageOut(BaseModel):
     id: UUID
     question: str
     answerable: bool
     # Which refusal it is; None for an answer.
     refusal_kind: RefusalKind | None
+    # The uncovered group it joined; None for an answer, a Test my bot
+    # question, or a refusal no group holds.
+    uncovered: UncoveredNoteOut | None
     # The answer, or the fixed refusal.
     answer: str
     language: Locale

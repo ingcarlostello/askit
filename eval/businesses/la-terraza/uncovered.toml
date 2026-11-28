@@ -1,0 +1,206 @@
+# Refused questions grouped by meaning, to measure the cut that groups
+# uncovered questions (plan, 8.5a1). Synthetic, written the way La Terraza's
+# visitors ask, in Spanish and in English: a group joins wordings that ask for
+# the same thing, so one answer covers them all.
+#
+# The near misses are what the cut has to keep apart: questions that share
+# words but ask for something else, whose answers can differ (the 24th and
+# the 31st, Nequi and Daviplata, a car and a bike, a cake and a bottle of wine).
+#
+# Each group:
+#   id         stable name
+#   questions  its wordings, in any order
+
+[[groups]]
+id = "parking"
+questions = [
+  "¿Tienen parqueadero?",
+  "¿Hay parqueadero cerca?",
+  "¿Dónde puedo parquear el carro?",
+  "Is there parking nearby?",
+  "Do you have parking for customers?",
+]
+
+[[groups]]
+id = "bike-parking"
+questions = [
+  "¿Tienen parqueadero para bicicletas?",
+  "¿Dónde puedo dejar la bicicleta?",
+  "Is there somewhere to lock my bike?",
+]
+
+[[groups]]
+id = "pay-nequi"
+questions = [
+  "¿Aceptan pagos con Nequi?",
+  "¿Puedo pagar por Nequi?",
+  "¿Reciben Nequi?",
+  "Can I pay with Nequi?",
+]
+
+[[groups]]
+id = "pay-daviplata"
+questions = [
+  "¿Aceptan Daviplata?",
+  "¿Puedo pagar con Daviplata?",
+  "Do you take Daviplata?",
+]
+
+[[groups]]
+id = "pay-crypto"
+questions = [
+  "¿Aceptan bitcoin?",
+  "¿Puedo pagar con criptomonedas?",
+  "Do you accept crypto?",
+]
+
+[[groups]]
+id = "christmas-eve"
+questions = [
+  "¿Abren el 24 de diciembre?",
+  "¿El 24 abren?",
+  "¿Qué horario tienen en Nochebuena?",
+  "Are you open on Christmas Eve?",
+]
+
+[[groups]]
+id = "new-years-eve"
+questions = [
+  "¿Abren el 31 de diciembre?",
+  "¿Qué horario tienen el 31?",
+  "Are you open on New Year's Eve?",
+]
+
+[[groups]]
+id = "gluten-free-pasta"
+questions = [
+  "¿Tienen pasta sin gluten?",
+  "¿La pasta puede ser sin gluten?",
+  "Is there gluten-free pasta?",
+]
+
+[[groups]]
+id = "vegan"
+questions = [
+  "¿Tienen opciones veganas?",
+  "¿Hay platos sin productos animales?",
+  "Do you have vegan dishes?",
+]
+
+[[groups]]
+id = "own-cake"
+questions = [
+  "¿Puedo llevar mi propio pastel?",
+  "¿Puedo traer una torta de cumpleaños?",
+  "Can I bring my own birthday cake?",
+]
+
+[[groups]]
+id = "own-wine"
+questions = [
+  "¿Puedo llevar mi propio vino?",
+  "¿Cobran descorche?",
+  "Can I bring my own wine?",
+]
+
+[[groups]]
+id = "airport-delivery"
+questions = [
+  "¿Hacen domicilios al aeropuerto?",
+  "¿Llevan pedidos al aeropuerto?",
+  "Do you deliver to the airport?",
+]
+
+[[groups]]
+id = "kids-menu"
+questions = [
+  "¿Tienen menú para niños?",
+  "¿Hay platos infantiles?",
+  "Do you have a kids' menu?",
+]
+
+[[groups]]
+id = "high-chair"
+questions = [
+  "¿Tienen sillas para bebé?",
+  "¿Hay silla alta para niños pequeños?",
+  "Do you have high chairs?",
+]
+
+[[groups]]
+id = "wifi-password"
+questions = [
+  "¿Cuál es la clave del wifi?",
+  "¿Me das la contraseña del wifi?",
+  "What's the wifi password?",
+]
+
+[[groups]]
+id = "phone-charging"
+questions = [
+  "¿Tienen enchufes para cargar el celular?",
+  "¿Puedo cargar mi teléfono en la mesa?",
+  "Is there anywhere to charge my phone?",
+]
+
+[[groups]]
+id = "big-groups"
+questions = [
+  "¿Hacen reservas para grupos grandes?",
+  "¿Puedo reservar para 15 personas?",
+  "Can I book a table for 15 people?",
+]
+
+[[groups]]
+id = "private-events"
+questions = [
+  "¿Alquilan el salón para eventos privados?",
+  "¿Puedo cerrar el restaurante para una fiesta?",
+  "Can I rent the place for a private party?",
+]
+
+[[groups]]
+id = "live-music"
+questions = [
+  "¿Tienen música en vivo?",
+  "¿Hay show de música los fines de semana?",
+  "Do you have live music?",
+]
+
+[[groups]]
+id = "hiring"
+questions = [
+  "¿Están contratando meseros?",
+  "¿Tienen vacantes?",
+  "Are you hiring?",
+]
+
+[[groups]]
+id = "risotto-recipe"
+questions = [
+  "¿Me pasan la receta del risotto?",
+  "¿Cómo preparan el risotto?",
+  "Can you share the risotto recipe?",
+]
+
+[[groups]]
+id = "world-cup-2022"
+questions = [
+  "¿Quién ganó el Mundial de 2022?",
+  "¿Quién fue campeón del Mundial de Qatar?",
+  "Who won the 2022 World Cup?",
+]
+
+[[groups]]
+id = "world-cup-2018"
+questions = [
+  "¿Quién ganó el Mundial de 2018?",
+  "Who won the 2018 World Cup?",
+]
+
+[[groups]]
+id = "dinosaurs"
+questions = [
+  "¿Cuándo se extinguieron los dinosaurios?",
+  "What year did the dinosaurs go extinct?",
+]

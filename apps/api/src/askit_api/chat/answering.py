@@ -99,6 +99,10 @@ class DocumentsAnswer:
     passages: list[PassageOut]
     usage: AnswerUsage
     timings: AnswerTimings
+    # The question's vector and its model, from the search: a refusal joins its
+    # uncovered group with it (plan, 8.5a2). Never logged.
+    question_embedding: list[float]
+    embedding_model: str
 
 
 @dataclass(frozen=True)
@@ -223,6 +227,8 @@ class AnswerService:
                 model_ms=totals.model_ms,
                 total_ms=total_ms,
             ),
+            question_embedding=found.embedding,
+            embedding_model=found.embedding_model,
         )
 
     async def answer_without_documents(self, question: str) -> AnswerWithoutDocuments | None:

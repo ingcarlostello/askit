@@ -1,11 +1,12 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { DetailTitle } from "@/components/DetailTitle";
 import { LoadError } from "@/components/LoadError";
 import { appIcons, Card } from "@/components/ui";
+import { dayOf } from "@/utils/day.utils";
 import { CHANNEL_ICONS } from "../conversations.constants";
-import { dayOf, messageLanguages } from "../conversations.helpers";
+import { messageLanguages } from "../conversations.helpers";
 import { getConversation } from "../conversations.service";
 import { ConversationMessages } from "./ConversationMessages";
-import { DetailTitle } from "./DetailTitle";
 
 const TITLE_ID = "conversation-title";
 
