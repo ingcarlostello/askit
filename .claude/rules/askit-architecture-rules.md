@@ -183,7 +183,7 @@ apps/web/
     └── utils/                           Generic pure functions
 ```
 
-Expected features: `waitlist`, `demo`, `chat`, `documents`, `conversations`, `assistant`, `widget`, `test-bot`, `uncovered-questions`, `usage`, `billing`, `account`.
+Features so far: `landing`, `legal`, `waitlist`, `demo`, `dashboard` (the shell), `overview`, `documents`, `conversations`, `assistant`, `test-bot`, `uncovered`, `widget-link` (the section), `link` and `widget` (the visitors' pages) and `billing`; still to come, `usage` (8.6) and `account` (8.7). The chat pieces the demo, Test my bot and the visitors share live in `components/chat`.
 
 - **Always** put a feature's code inside its folder in `features/`. If two or more features use it, move it up to `components/` or `utils/`.
 - **Never** put business logic inside `app/`. A `page.tsx` composes, it doesn't compute.

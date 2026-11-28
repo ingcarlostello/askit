@@ -1405,6 +1405,68 @@
       "section": "Sección «{section}»"
     }
   },
+  "overview": {
+    "metaTitle": "Resumen · Askit",
+    "title": "Resumen",
+    "loading": "Cargando tu resumen",
+    "loadError": "No pudimos cargar tu resumen. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "kpis": {
+      "questions": "Preguntas de este periodo",
+      "periodMonth": "de {limit} en {month} (mes calendario en UTC)",
+      "periodCycle": "de {limit} del {start} al {end}",
+      "periodEnds": "de {limit} hasta el {end}, cuando termina tu plan",
+      "answered": "Respondidas con fuente",
+      "answeredShare": "{share, number, percent} de las preguntas del periodo",
+      "noQuestions": "Aún no hay preguntas en este periodo",
+      "notDocumented": "No está en tus documentos",
+      "notDocumentedCaption": "Revísalas en Preguntas sin responder"
+    },
+    "days": {
+      "title": "Preguntas por día",
+      "caption": "Las de tus clientes en este periodo, en tu hora. Hoy va rayado.",
+      "total": "{count, number} en este periodo",
+      "label": "{count, plural, one {# pregunta} other {# preguntas}} de clientes en este periodo; hoy, {today, number}"
+    },
+    "checklist": {
+      "title": "Pon a punto tu asistente",
+      "progress": "{done} de {total}",
+      "steps": {
+        "readyDocument": "Sube un documento",
+        "nameAndGreeting": "Ponle nombre y un saludo",
+        "contact": "Agrega un canal de contacto",
+        "tested": "Pruébalo en Probar mi bot",
+        "shared": "Comparte tu enlace o tu widget"
+      },
+      "done": "hecho",
+      "pending": "pendiente"
+    },
+    "uncovered": {
+      "title": "Aún sin cubrir",
+      "caption": "Lo que tus clientes preguntan y tus documentos no responden, lo más preguntado primero.",
+      "times": "{count, plural, one {1 vez} other {# veces}}",
+      "empty": "No hay nada abierto en «No está en tus documentos».",
+      "all": "Ver todas"
+    },
+    "latest": {
+      "title": "Últimas preguntas de tus clientes",
+      "empty": "Aún no hay preguntas de clientes. Comparte tu enlace o tu widget y aparecerán aquí.",
+      "share": "Ir a Widget y enlace",
+      "all": "Ver conversaciones",
+      "when": "{day}, {time}",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "channel": {
+        "link": "Enlace",
+        "widget": "Widget"
+      },
+      "result": {
+        "answered": "Con fuente",
+        "notDocumented": "No está en tus documentos",
+        "offTopic": "Fuera de tema"
+      }
+    }
+  },
   "conversations": {
     "metaTitle": "Conversaciones · Askit",
     "title": "Conversaciones",

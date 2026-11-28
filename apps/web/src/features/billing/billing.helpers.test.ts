@@ -130,7 +130,7 @@ describe("dashboardEntry", () => {
   });
 
   it("takes an account with one to its state: the dashboard, setup or Billing", () => {
-    expect(dashboardEntry({ ...STATUS, access: "open" })).toEqual({ kind: "dashboard", href: "/documents" });
+    expect(dashboardEntry({ ...STATUS, access: "open" })).toEqual({ kind: "dashboard", href: "/overview" });
     expect(dashboardEntry({ ...STATUS, access: "pending" })).toEqual({ kind: "dashboard", href: "/pro/setup" });
     expect(dashboardEntry({ ...STATUS, access: "limited" })).toEqual({ kind: "dashboard", href: "/billing" });
   });

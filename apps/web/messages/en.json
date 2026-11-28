@@ -1405,6 +1405,68 @@
       "section": "Section “{section}”"
     }
   },
+  "overview": {
+    "metaTitle": "Overview · Askit",
+    "title": "Overview",
+    "loading": "Loading your overview",
+    "loadError": "We couldn’t load your overview. Try again in a moment.",
+    "retry": "Try again",
+    "kpis": {
+      "questions": "Questions this period",
+      "periodMonth": "of {limit} in {month} (calendar month, UTC)",
+      "periodCycle": "of {limit} from {start} to {end}",
+      "periodEnds": "of {limit} until {end}, when your plan ends",
+      "answered": "Answered with a source",
+      "answeredShare": "{share, number, percent} of this period’s questions",
+      "noQuestions": "No questions yet this period",
+      "notDocumented": "Not in your documents",
+      "notDocumentedCaption": "Review them in Uncovered questions"
+    },
+    "days": {
+      "title": "Questions per day",
+      "caption": "Your customers’ questions this period, in your time zone. Today is hatched.",
+      "total": "{count, number} this period",
+      "label": "{count, plural, one {# customer question} other {# customer questions}} this period; {today, number} today"
+    },
+    "checklist": {
+      "title": "Set up your assistant",
+      "progress": "{done} of {total}",
+      "steps": {
+        "readyDocument": "Upload a document",
+        "nameAndGreeting": "Give it a name and a greeting",
+        "contact": "Add a contact channel",
+        "tested": "Try it in Test my bot",
+        "shared": "Share your link or your widget"
+      },
+      "done": "done",
+      "pending": "to do"
+    },
+    "uncovered": {
+      "title": "Not covered yet",
+      "caption": "What your customers ask and your documents don’t answer, the most asked first.",
+      "times": "{count, plural, one {once} other {# times}}",
+      "empty": "Nothing open in “Not in your documents”.",
+      "all": "See all"
+    },
+    "latest": {
+      "title": "Your customers’ latest questions",
+      "empty": "No customer questions yet. Share your link or your widget and they’ll show up here.",
+      "share": "Go to Widget & link",
+      "all": "See conversations",
+      "when": "{day}, {time}",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "channel": {
+        "link": "Link",
+        "widget": "Widget"
+      },
+      "result": {
+        "answered": "With a source",
+        "notDocumented": "Not in your documents",
+        "offTopic": "Off topic"
+      }
+    }
+  },
   "conversations": {
     "metaTitle": "Conversations · Askit",
     "title": "Conversations",
