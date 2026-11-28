@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6b. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6c. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.6b</li>
-      <li>Plan v162</li>
+      <li>Through 8.6c</li>
+      <li>Plan v163</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -251,7 +251,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.3</span><span class="name">Widget</span><span class="state">Done</span></li>
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">8.6a–8.6b done: the API and the warnings</span></li>
+      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">8.6a–8.6c done: the API, the warnings and the chart pieces</span></li>
       <li class="later"><span class="num">8.7</span><span class="name">Account</span><span class="state">Later</span></li>
     </ol>
     <p class="prose muted">The dashboard has Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing and Uncovered questions. Overview and Usage come in 8.6, whose API already answers <code>/usage</code> and <code>/overview</code>, and Account in 8.7.</p>
@@ -996,6 +996,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <dt>(visitor)</dt><dd><code>/c/[slug]</code> and <code>/embed/[key]</code>, with no Clerk, no time-zone cookie and no Web Analytics</dd>
           <dt>Route handlers</dt><dd><code>/api/widget/[key]</code> and <code>/logos/[key]</code></dd>
           <dt>features/</dt><dd>assistant, billing, conversations, dashboard, demo, documents, landing, legal, link, test-bot, uncovered, waitlist, widget, widget-link</dd>
+          <dt>components/ui</dt><dd>The design system's base components, among them the dashboard's <code>KpiRow</code>, <code>BarChart</code> and <code>ProgressBar</code>, shown in both themes on <code>/design-system</code></dd>
           <dt>lib/</dt><dd>The one API client, typed by <code>schema.d.ts</code>; auth, env and monitoring</dd>
         </dl>
       </div>

@@ -57,7 +57,29 @@
       "components": {
         "title": "Components",
         "description": "Base components for the panel, the demo and the widget. Every label comes from the translation files."
+      },
+      "charts": {
+        "title": "Charts and figures",
+        "description": "The dashboard's KPI row, its bar chart and its progress bar, in both themes. A view has at most one dark card."
       }
+    },
+    "charts": {
+      "storage": "Space used",
+      "storageValue": "{value} <unit>MB</unit>",
+      "storageOf": "of {limit} MB",
+      "answered": "Answered with a source",
+      "answeredShare": "{share, number, percent} of this period’s questions",
+      "notDocumented": "Not in your documents",
+      "notDocumentedCaption": "In Uncovered questions",
+      "barTitle": "Questions per day",
+      "barSpec": "Solid bars from one baseline, no axis or grid; today hatched with its value; a day without questions is a thin line",
+      "barLabel": "{count, plural, one {# question} other {# questions}} in the last {days} days",
+      "today": "Today",
+      "progressTitle": "Progress bar",
+      "progressSpec": "6 px and rounded: lime for space and uploads; the text color or grey for a passage’s relevance",
+      "progressUsage": "{used} MB of {total} MB used",
+      "progressCited": "A cited passage’s relevance",
+      "progressOther": "The relevance of a passage that wasn’t cited"
     },
     "colors": {
       "groups": {
@@ -326,11 +348,6 @@
         "spec": "48 × 28; lime when on, grey when off",
         "sources": "Show sources",
         "emails": "Email alerts"
-      },
-      "valueTag": {
-        "title": "Value tag and charts",
-        "spec": "No Y axis or grid; one highlighted bar with hatch and a lime tag",
-        "chartLabel": "Questions per day"
       },
       "toast": {
         "title": "Toast",

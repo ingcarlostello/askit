@@ -57,7 +57,29 @@
       "components": {
         "title": "Componentes",
         "description": "Componentes base para el panel, la demo y el widget. Todos los textos salen de los archivos de traducción."
+      },
+      "charts": {
+        "title": "Gráficos y cifras",
+        "description": "La fila de KPI del panel, su gráfico de barras y su barra de progreso, en los dos temas. Una vista tiene a lo sumo una tarjeta oscura."
       }
+    },
+    "charts": {
+      "storage": "Espacio usado",
+      "storageValue": "{value} <unit>MB</unit>",
+      "storageOf": "de {limit} MB",
+      "answered": "Respondidas con fuente",
+      "answeredShare": "{share, number, percent} de las preguntas del periodo",
+      "notDocumented": "No está en tus documentos",
+      "notDocumentedCaption": "En Preguntas sin responder",
+      "barTitle": "Preguntas por día",
+      "barSpec": "Barras sólidas desde una línea base, sin eje ni cuadrícula; hoy rayado con su valor; un día sin preguntas es una línea fina",
+      "barLabel": "{count, plural, one {# pregunta} other {# preguntas}} en los últimos {days} días",
+      "today": "Hoy",
+      "progressTitle": "Barra de progreso",
+      "progressSpec": "6 px y redondeada: lima para el espacio y las subidas; color del texto o gris para la relevancia de un pasaje",
+      "progressUsage": "{used} MB de {total} MB usados",
+      "progressCited": "Relevancia de un pasaje citado",
+      "progressOther": "Relevancia de un pasaje que no se citó"
     },
     "colors": {
       "groups": {
@@ -326,11 +348,6 @@
         "spec": "48 × 28; lima encendido, gris apagado",
         "sources": "Mostrar fuentes",
         "emails": "Avisos por correo"
-      },
-      "valueTag": {
-        "title": "Etiqueta de valor y gráficos",
-        "spec": "Sin eje Y ni grid; una sola barra destacada con rayado y etiqueta lima",
-        "chartLabel": "Preguntas por día"
       },
       "toast": {
         "title": "Toast",

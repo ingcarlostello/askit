@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useId } from "react";
-import { appIcons, CitedPassage } from "@/components/ui";
+import { appIcons, CitedPassage, ProgressBar } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { locationLabel, splitAroundQuote } from "@/utils/citations.helpers";
 import type { ChatNamespace, ChatPassage } from "./chat.types";
@@ -48,7 +48,10 @@ export function PassageItem({ namespace, passage, isOpen, onToggle }: PassageIte
               {tc(`long.${label.key}`, label.values)}
             </span>
           )}
-          {relevance !== undefined && <RelevanceBar relevance={relevance} isCited={passage.cited} />}
+          {relevance !== undefined && (
+            // A cosine can dip below 0: the bar stays in its track.
+            <ProgressBar value={relevance} tone={passage.cited ? "fg" : "neutral"} className="mt-0.5" />
+          )}
         </span>
         {(relevance !== undefined || passage.cited) && (
           <span className="flex shrink-0 flex-col items-end gap-1">
@@ -88,18 +91,5 @@ export function PassageItem({ namespace, passage, isOpen, onToggle }: PassageIte
         </CitedPassage>
       </div>
     </li>
-  );
-}
-
-// Relevance goes from 0 to 1, but a cosine can dip below 0: the bar stays in its track.
-function RelevanceBar({ relevance, isCited }: { relevance: number; isCited: boolean }) {
-  const width = Math.round(Math.min(Math.max(relevance, 0), 1) * 100);
-  return (
-    <span aria-hidden className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-raised">
-      <span
-        className={cx("block h-full rounded-full", isCited ? "bg-fg" : "bg-neutral")}
-        style={{ width: `${width}%` }}
-      />
-    </span>
   );
 }

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { appIcons, IconButton, StatusBadge } from "@/components/ui";
+import { appIcons, IconButton, ProgressBar, StatusBadge } from "@/components/ui";
 import { fileExtension, fileSize } from "../documents.helpers";
 import type { UploadItem } from "../hooks/use-document-uploads";
 import { FORMAT_CHIP, NAME_BLOCK, ROW } from "./DocumentRow";
@@ -16,9 +16,7 @@ export function UploadRow({ upload, onCancel }: { upload: UploadItem; onCancel: 
       <div className={NAME_BLOCK}>
         <span className="text-body wrap-anywhere">{upload.name}</span>
         <span className="text-caption text-fg-muted">{t(`row.size.${size.unit}`, { value: size.value })}</span>
-        <span aria-hidden className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-raised">
-          <span className="block h-full rounded-full bg-lime" style={{ width: `${upload.sent * 100}%` }} />
-        </span>
+        <ProgressBar value={upload.sent} className="mt-1.5" />
       </div>
       <StatusBadge status="processing" on="inset" className="shrink-0">
         {t("upload.uploading", { sent: upload.sent })}
