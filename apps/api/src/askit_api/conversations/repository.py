@@ -223,6 +223,31 @@ async def list_all_messages(
     return [(row.Conversation, row.Message) for row in await session.execute(statement)]
 
 
+async def list_latest_questions(
+    session: AsyncSession, business_id: UUID, *, channels: Sequence[str], limit: int
+) -> list[tuple[str, Message]]:
+    """The most recent questions asked in `channels`, each with its channel."""
+    statement = (
+        select(Conversation.channel, Message)
+        .join(
+            Conversation,
+            and_(
+                Conversation.business_id == Message.business_id,
+                Conversation.id == Message.conversation_id,
+            ),
+        )
+        .where(
+            Message.business_id == business_id,
+            Conversation.business_id == business_id,
+            Conversation.channel.in_(channels),
+        )
+        # The id breaks ties, so two reads give the same order.
+        .order_by(Message.created_at.desc(), Message.id)
+        .limit(limit)
+    )
+    return [(row.channel, row.Message) for row in await session.execute(statement)]
+
+
 async def list_messages(
     session: AsyncSession, business_id: UUID, conversation_id: UUID
 ) -> Sequence[Message]:

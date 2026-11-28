@@ -161,11 +161,12 @@ async def list_groups(
     *,
     kind: str,
     status: str,
-    since: datetime,
+    since: datetime | None,
     limit: int,
 ) -> list[GroupSummary]:
-    """A list's groups with a question asked since `since`, counted over those
-    questions: the most asked first, then the most recently asked."""
+    """A list's groups with a question asked since `since` (any, with None),
+    counted over those questions: the most asked first, then the most recently
+    asked."""
     return await _summaries(
         session,
         business_id,

@@ -20,6 +20,16 @@ async def count_test_questions(session: AsyncSession, business_id: UUID, day: da
     return (await session.scalar(statement)) or 0
 
 
+async def has_test_questions(session: AsyncSession, business_id: UUID) -> bool:
+    """Whether the business ever asked Test my bot, on any day."""
+    statement = select(
+        select(TestQuestionCount.business_id)
+        .where(TestQuestionCount.business_id == business_id, TestQuestionCount.questions > 0)
+        .exists()
+    )
+    return bool(await session.scalar(statement))
+
+
 async def reserve_test_question(
     session: AsyncSession, business_id: UUID, day: date, per_day: int
 ) -> int | None:

@@ -421,6 +421,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Overview
+         * @description The dashboard's home, for the customers only: the period's count
+         *     against the limit and its results, its questions by day in the owner's
+         *     time zone (`tz`), the setup checklist, the most asked open groups of "Not
+         *     in your documents", and the latest link and widget questions.
+         */
+        get: operations["get_overview_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/suggested-questions": {
         parameters: {
             query?: never;
@@ -964,6 +987,22 @@ export interface components {
             widget: number;
         };
         /**
+         * ChecklistOut
+         * @description Overview's setup steps (design 2i); it leaves once all are done.
+         */
+        ChecklistOut: {
+            /** Has Ready Document */
+            has_ready_document: boolean;
+            /** Has Name And Greeting */
+            has_name_and_greeting: boolean;
+            /** Has Contact */
+            has_contact: boolean;
+            /** Has Tested */
+            has_tested: boolean;
+            /** Is Shared */
+            is_shared: boolean;
+        };
+        /**
          * CheckoutConfirmOut
          * @description What "Setting up your assistant" shows: `paid` once the subscription is
          *     copied, `processing` while the payment is on its way, `not_paid` for a
@@ -1431,6 +1470,32 @@ export interface components {
             /** Es */
             es: number;
         };
+        /**
+         * LatestQuestionOut
+         * @description A recent question, as Overview lists it; it opens its conversation.
+         */
+        LatestQuestionOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            channel: components["schemas"]["ConversationChannel"];
+            /** Question */
+            question: string;
+            language: components["schemas"]["Locale"];
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
+            /**
+             * Asked At
+             * Format: date-time
+             */
+            asked_at: string;
+        };
         /** @enum {string} */
         LimitLevel: "near" | "reached";
         /** LinkAnswerOut */
@@ -1570,6 +1635,26 @@ export interface components {
             not_documented: number;
             /** Off Topic */
             off_topic: number;
+        };
+        /**
+         * OverviewOut
+         * @description The dashboard's home (plan, 8.6): the customers only.
+         */
+        OverviewOut: {
+            questions: components["schemas"]["MonthlyQuestionsOut"];
+            results: components["schemas"]["ResultCountsOut"];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Days */
+            days: components["schemas"]["DayCountOut"][];
+            checklist: components["schemas"]["ChecklistOut"];
+            /** Uncovered */
+            uncovered: components["schemas"]["GroupSummaryOut"][];
+            /** Latest */
+            latest: components["schemas"]["LatestQuestionOut"][];
         };
         /** @enum {string} */
         OwnerAction: "dismiss" | "restore" | "cover" | "reopen" | "move";
@@ -3108,6 +3193,55 @@ export interface operations {
             };
             /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_overview_overview_get: {
+        parameters: {
+            query: {
+                tz: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

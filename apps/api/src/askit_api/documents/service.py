@@ -84,6 +84,11 @@ class DocumentsService:
         used = await repository.storage_used(self._session, business_id)
         return StorageUse(used_bytes=used, limit_bytes=self._limit)
 
+    async def has_ready_document(self, business_id: UUID) -> bool:
+        """Whether the assistant has anything to answer from (Overview's
+        checklist, plan 8.6)."""
+        return await repository.has_ready_document(self._session, business_id)
+
     async def requeue_stuck(self, business_id: UUID) -> Sequence[UUID]:
         """Queues again this business's documents whose processing was lost (a
         restart) or failed for a passing reason, and returns their ids to

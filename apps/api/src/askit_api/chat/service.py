@@ -53,6 +53,10 @@ class TestChatService:
         used = await limits.count_test_questions(self._session, business_id, utc_day(now))
         return self._quota(used, now)
 
+    async def has_asked(self, business_id: UUID) -> bool:
+        """Whether the owner ever tried Test my bot (Overview's checklist)."""
+        return await limits.has_test_questions(self._session, business_id)
+
     async def answer(
         self, business_id: UUID, request: TestQuestionRequest, now: datetime
     ) -> TestAnswerOut:

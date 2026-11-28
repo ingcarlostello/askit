@@ -6,8 +6,10 @@ from datetime import date, datetime
 from pydantic import BaseModel
 
 from askit_api.billing.schemas import PeriodKind
+from askit_api.conversations.schemas import LatestQuestionOut
 from askit_api.limits.helpers import LimitLevel
 from askit_api.limits.schemas import DailyQuotaOut
+from askit_api.uncovered.schemas import GroupSummaryOut
 
 
 class PeriodOut(BaseModel):
@@ -65,6 +67,35 @@ class NotCountedOut(BaseModel):
 
     test: int
     demo: int
+
+
+class ChecklistOut(BaseModel):
+    """Overview's setup steps (design 2i); it leaves once all are done."""
+
+    has_ready_document: bool
+    # A name and a greeting in either language.
+    has_name_and_greeting: bool
+    has_contact: bool
+    # A Test my bot question, ever.
+    has_tested: bool
+    # The link on with its address, or the widget on with a site.
+    is_shared: bool
+
+
+class OverviewOut(BaseModel):
+    """The dashboard's home (plan, 8.6): the customers only."""
+
+    questions: MonthlyQuestionsOut
+    # The period's customer questions by result: the KPIs.
+    results: ResultCountsOut
+    # As in Usage: today and every day of the period, in the owner's zone.
+    today: date
+    days: list[DayCountOut]
+    checklist: ChecklistOut
+    # "Not covered yet": the most asked open groups of "Not in your documents".
+    uncovered: list[GroupSummaryOut]
+    # The latest link and widget questions.
+    latest: list[LatestQuestionOut]
 
 
 class UsageOut(BaseModel):

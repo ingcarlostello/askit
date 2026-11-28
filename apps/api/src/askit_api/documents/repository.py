@@ -51,6 +51,15 @@ async def storage_used(session: AsyncSession, business_id: UUID) -> int:
     return int((await session.execute(statement)).scalar_one())
 
 
+async def has_ready_document(session: AsyncSession, business_id: UUID) -> bool:
+    statement = select(
+        select(Document.id)
+        .where(Document.business_id == business_id, Document.status == "ready")
+        .exists()
+    )
+    return bool(await session.scalar(statement))
+
+
 async def list_documents(session: AsyncSession, business_id: UUID) -> list[Document]:
     statement = (
         select(Document)

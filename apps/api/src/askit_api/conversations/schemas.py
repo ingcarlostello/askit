@@ -80,6 +80,19 @@ class MessageOut(BaseModel):
     created_at: datetime
 
 
+class LatestQuestionOut(BaseModel):
+    """A recent question, as Overview lists it; it opens its conversation."""
+
+    message_id: UUID
+    conversation_id: UUID
+    channel: ConversationChannel
+    question: str
+    language: Locale
+    # Which refusal it is; None for an answer.
+    refusal_kind: RefusalKind | None
+    asked_at: datetime
+
+
 class ConversationOut(BaseModel):
     id: UUID
     channel: ConversationChannel
