@@ -1,0 +1,1016 @@
+<meta charset="utf-8">
+<title>Askit architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+<style>
+/* Layout: the Askit canvas with one reading column for text; each figure sits in a white card as wide as the page, and scrolls sideways on a phone. */
+:root {
+  --canvas: #e4e4e4;
+  --card: #ffffff;
+  --control: #f2f2f2;
+  --edge: rgb(0 0 0 / 0.1);
+  --fg: #1c1c1c;
+  --muted: #5e5e5e;
+  --wire: #6b6b6b;
+  --line: #8c8c8c;
+  --sep: #dcdcdc;
+  --lime: #c7f33c;
+  --lime-pale: #e1f2ae;
+  --on-lime: #000000;
+  --on-lime-muted: rgb(0 0 0 / 0.68);
+  --danger: #e5484d;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0f0f0f;
+    --card: #1a1a1a;
+    --control: #2e2e2e;
+    --edge: rgb(255 255 255 / 0.06);
+    --fg: #f5f5f5;
+    --muted: #a3a3a3;
+    --wire: #9a9a9a;
+    --line: #737373;
+    --sep: #2e2e2e;
+    --lime-pale: rgb(199 243 60 / 0.22);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0f0f0f;
+  --card: #1a1a1a;
+  --control: #2e2e2e;
+  --edge: rgb(255 255 255 / 0.06);
+  --fg: #f5f5f5;
+  --muted: #a3a3a3;
+  --wire: #9a9a9a;
+  --line: #737373;
+  --sep: #2e2e2e;
+  --lime-pale: rgb(199 243 60 / 0.22);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 44px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 64px;
+}
+.wrap > * { min-width: 0; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em; }
+h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+.prose { max-width: 68ch; }
+.muted { color: var(--muted); }
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--control);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+
+.hero { display: grid; gap: 16px; }
+.hero .lead { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.pills li {
+  font-size: 13px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--card);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; list-style: none; padding: 0; margin: 0; }
+.toc a, .foot a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.toc a:hover, .foot a:hover { border-bottom-color: var(--fg); }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+
+section { display: grid; gap: 18px; scroll-margin-top: 24px; }
+.head { display: grid; gap: 8px; }
+
+.phases, .deliveries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.phases { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); }
+.deliveries { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.phases li, .deliveries li {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-width: 0;
+}
+.phases .num, .deliveries .num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.phases .name, .deliveries .name { font-weight: 500; line-height: 1.3; }
+.phases .state, .deliveries .state { font-size: 13px; color: var(--muted); }
+.phases .now, .deliveries .now { background: var(--lime-pale); }
+.phases .now .state, .deliveries .now .state { color: var(--fg); }
+.phases .later, .deliveries .later { background: transparent; border: 1px dashed var(--line); }
+.sub-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.fig {
+  margin: 0;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+.scroll { overflow-x: auto; }
+figcaption { color: var(--muted); font-size: 14px; max-width: 82ch; }
+
+.tbl {
+  overflow-x: auto;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 6px 20px 10px;
+}
+table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 14px 8px 0;
+}
+td { padding: 10px 14px 10px 0; border-top: 1px solid var(--sep); vertical-align: top; }
+td:first-child { font-weight: 500; white-space: nowrap; }
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.cols > div { background: var(--card); border-radius: 18px; padding: 18px 20px; min-width: 0; display: grid; gap: 10px; align-content: start; }
+dl { margin: 0; display: grid; gap: 2px; }
+dt { font-weight: 500; font-size: 14px; }
+dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+
+.foot { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.foot p { max-width: 80ch; }
+
+/* The diagrams: every color comes from the tokens above, so both themes read. */
+.d { display: block; width: 100%; height: auto; min-width: 980px; }
+.d text { font-family: var(--font); }
+.d .t { font-size: 13px; font-weight: 500; fill: var(--fg); }
+.d .s { font-size: 11.5px; font-weight: 400; fill: var(--muted); }
+.d .l { font-size: 11px; font-weight: 400; fill: var(--muted); }
+.d .num { font-weight: 500; fill: var(--fg); }
+.d .cl { font-size: 12px; font-weight: 500; fill: var(--fg); }
+.d .mono { font-family: var(--mono); }
+.d .on { fill: var(--on-lime); }
+.d .on2 { fill: var(--on-lime-muted); }
+.d .n { fill: var(--control); stroke: var(--edge); stroke-width: 1; }
+.d .k { fill: var(--lime); }
+.d .hub { fill: var(--lime-pale); }
+.d .chip { fill: var(--lime-pale); }
+.d .c { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.d .w { fill: none; stroke: var(--wire); stroke-width: 1.4; }
+.d .dsh { stroke-dasharray: 5 4; }
+.d .ah { fill: var(--wire); }
+.d .dot { fill: var(--danger); }
+.d .life { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 5; }
+.d .key { fill: var(--lime); }
+</style>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1>Askit architecture</h1>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through delivery 8.5. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <ul class="pills" aria-label="Version">
+      <li>Through 8.5</li>
+      <li>Plan v157</li>
+      <li>Updated 2026-11-28</li>
+    </ul>
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#progress">Where the project is</a></li>
+        <li><a href="#map">The system</a></li>
+        <li><a href="#callers">Who calls the API</a></li>
+        <li><a href="#answer">Answering a question</a></li>
+        <li><a href="#documents">From upload to searchable</a></li>
+        <li><a href="#widget">The widget</a></li>
+        <li><a href="#billing">Access and billing</a></li>
+        <li><a href="#isolation">Isolation</a></li>
+        <li><a href="#shipping">Shipping</a></li>
+        <li><a href="#code">Where the code lives</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="progress" aria-labelledby="progress-h">
+    <div class="head">
+      <h2 id="progress-h">Where the project is</h2>
+      <p class="prose muted">The plan's phases, in order. Phase 8 reaches production one delivery at a time.</p>
+    </div>
+    <ol class="phases">
+      <li><span class="num">Phase 0</span><span class="name">Definitions</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 1</span><span class="name">Design system</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 2</span><span class="name">UI designs</span><span class="state">2a–2h approved; 2i and 2j to come</span></li>
+      <li><span class="num">Phase 3</span><span class="name">Domain and landing</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 4</span><span class="name">Document ingestion</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 5</span><span class="name">RAG chat with sources</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 6</span><span class="name">Guardrails</span><span class="state">Done</span></li>
+      <li><span class="num">Phase 7</span><span class="name">Evaluation and public demo</span><span class="state">Done</span></li>
+      <li class="now"><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">8.1–8.5 done</span></li>
+      <li class="later"><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Later</span></li>
+    </ol>
+    <p class="sub-label">Phase 8, by delivery</p>
+    <ol class="deliveries">
+      <li><span class="num">8.1</span><span class="name">Assistant</span><span class="state">Done</span></li>
+      <li><span class="num">8.2</span><span class="name">Public link</span><span class="state">Done</span></li>
+      <li><span class="num">8.3</span><span class="name">Widget</span><span class="state">Done</span></li>
+      <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
+      <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
+      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">Next</span></li>
+      <li class="later"><span class="num">8.7</span><span class="name">Account</span><span class="state">Later</span></li>
+    </ol>
+    <p class="prose muted">The dashboard has Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing and Uncovered questions. Overview and Usage come in 8.6, and Account in 8.7.</p>
+  </section>
+
+  <section id="map" aria-labelledby="map-h">
+    <div class="head">
+      <h2 id="map-h">The system: two apps, one owner of the data</h2>
+      <p class="prose muted">The web and the API share no code and talk only over HTTP. The arrows carry what each caller sends to prove who it is.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 540" role="img" aria-label="System map. Four kinds of browser reach askit.site on Vercel. Its server calls the API on Railway with the internal secret and the visitor's IP for link and widget visitors, with the session, the secret and the IP for the demo, and with the Clerk session token for the dashboard. File uploads and Polar's signed webhooks reach the API directly. Only the API reaches Neon, Cloudflare R2, Voyage, DeepSeek, Clerk's keys and Polar. Both apps report errors to Sentry.">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <rect class="n" x="380" y="10" width="426" height="44" rx="10"/>
+          <text class="t" x="593" y="29" text-anchor="middle">Sentry</text>
+          <text class="s" x="593" y="45" text-anchor="middle">errors from both apps, without bodies, questions or documents</text>
+          <line class="w" x1="420" y1="86" x2="420" y2="57" marker-end="url(#a1)"/>
+          <line class="w" x1="766" y1="86" x2="766" y2="57" marker-end="url(#a1)"/>
+
+          <rect class="n" x="16" y="130" width="180" height="44" rx="10"/>
+          <text class="t" x="106" y="148" text-anchor="middle">Widget visitor</text>
+          <text class="s" x="106" y="164" text-anchor="middle">on the business's own site</text>
+          <rect class="n" x="16" y="186" width="180" height="44" rx="10"/>
+          <text class="t" x="106" y="204" text-anchor="middle">Link visitor</text>
+          <text class="s" x="106" y="220" text-anchor="middle">askit.site/c/&lt;address&gt;</text>
+          <rect class="n" x="16" y="238" width="180" height="44" rx="10"/>
+          <text class="t" x="106" y="256" text-anchor="middle">Demo visitor</text>
+          <text class="s" x="106" y="272" text-anchor="middle">signed in with Clerk</text>
+          <rect class="n" x="16" y="314" width="180" height="44" rx="10"/>
+          <text class="t" x="106" y="332" text-anchor="middle">Owner</text>
+          <text class="s" x="106" y="348" text-anchor="middle">dashboard, signed in</text>
+
+          <line class="w" x1="196" y1="152" x2="294" y2="152" marker-end="url(#a1)"/>
+          <text class="l" x="245" y="145" text-anchor="middle">visitor cookie</text>
+          <line class="w" x1="196" y1="208" x2="294" y2="208" marker-end="url(#a1)"/>
+          <text class="l" x="245" y="201" text-anchor="middle">visitor cookie</text>
+          <line class="w" x1="196" y1="260" x2="294" y2="260" marker-end="url(#a1)"/>
+          <text class="l" x="245" y="253" text-anchor="middle">Clerk session</text>
+          <line class="w" x1="196" y1="336" x2="294" y2="336" marker-end="url(#a1)"/>
+          <text class="l" x="245" y="329" text-anchor="middle">Clerk session</text>
+
+          <rect class="c" x="296" y="86" width="240" height="420" rx="14"/>
+          <text class="t" x="312" y="110">askit.site</text>
+          <text class="s" x="312" y="126">Vercel · Next.js 16</text>
+          <rect class="n" x="312" y="140" width="208" height="48" rx="10"/>
+          <text class="t" x="416" y="160" text-anchor="middle">proxy.ts</text>
+          <text class="s" x="416" y="176" text-anchor="middle">sign-in, /c, /embed CSP</text>
+          <rect class="n" x="312" y="200" width="208" height="48" rx="10"/>
+          <text class="t" x="416" y="220" text-anchor="middle">Server Components</text>
+          <text class="s" x="416" y="236" text-anchor="middle">read data with the session</text>
+          <rect class="n" x="312" y="260" width="208" height="48" rx="10"/>
+          <text class="t" x="416" y="280" text-anchor="middle">Server actions</text>
+          <text class="s" x="416" y="296" text-anchor="middle">questions, saves, deletes</text>
+          <rect class="n" x="312" y="320" width="208" height="48" rx="10"/>
+          <text class="t" x="416" y="340" text-anchor="middle">Route handlers</text>
+          <text class="s" x="416" y="356" text-anchor="middle">/api/widget, /logos</text>
+          <rect class="n" x="312" y="380" width="208" height="48" rx="10"/>
+          <text class="t" x="416" y="400" text-anchor="middle">widget.js</text>
+          <text class="s" x="416" y="416" text-anchor="middle">the loader, built by Vite</text>
+
+          <line class="w" x1="536" y1="180" x2="664" y2="180" marker-end="url(#a1)"/>
+          <text class="l" x="600" y="173" text-anchor="middle">secret + visitor IP</text>
+          <line class="w" x1="536" y1="260" x2="664" y2="260" marker-end="url(#a1)"/>
+          <text class="l" x="600" y="253" text-anchor="middle">session, secret, IP</text>
+          <line class="w" x1="536" y1="336" x2="664" y2="336" marker-end="url(#a1)"/>
+          <text class="l" x="600" y="329" text-anchor="middle">Clerk session token</text>
+
+          <rect class="hub" x="666" y="86" width="240" height="420" rx="14"/>
+          <text class="t" x="682" y="110">api.askit.site</text>
+          <text class="s" x="682" y="126">Railway · FastAPI · one process</text>
+          <rect class="n" x="690" y="136" width="200" height="88" rx="10"/>
+          <text class="t" x="790" y="164" text-anchor="middle">Visitor endpoints</text>
+          <text class="s" x="790" y="181" text-anchor="middle">/visitor/link, /visitor/widget</text>
+          <text class="s" x="790" y="197" text-anchor="middle">/logos/&lt;key&gt;</text>
+          <rect class="n" x="690" y="238" width="200" height="44" rx="10"/>
+          <text class="t" x="790" y="256" text-anchor="middle">Demo</text>
+          <text class="s" x="790" y="272" text-anchor="middle">/demo, /chat/demo</text>
+          <rect class="n" x="690" y="296" width="200" height="80" rx="10"/>
+          <text class="t" x="790" y="318" text-anchor="middle">Dashboard endpoints</text>
+          <text class="s" x="790" y="335" text-anchor="middle">documents, assistant, widget</text>
+          <text class="s" x="790" y="350" text-anchor="middle">conversations, uncovered</text>
+          <text class="s" x="790" y="365" text-anchor="middle">billing, test chat</text>
+          <rect class="n" x="690" y="390" width="200" height="44" rx="10"/>
+          <text class="t" x="790" y="408" text-anchor="middle">Background tasks</text>
+          <text class="s" x="790" y="424" text-anchor="middle">document processing</text>
+          <rect class="n" x="690" y="448" width="200" height="44" rx="10"/>
+          <text class="t" x="790" y="466" text-anchor="middle">Polar webhook</text>
+          <text class="s" x="790" y="482" text-anchor="middle">/billing/webhooks/polar</text>
+
+          <line class="w" x1="906" y1="150" x2="1008" y2="150" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="143" text-anchor="middle">askit_app · RLS</text>
+          <line class="w" x1="906" y1="210" x2="1008" y2="210" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="203" text-anchor="middle">originals</text>
+          <line class="w" x1="906" y1="270" x2="1008" y2="270" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="263" text-anchor="middle">embeddings</text>
+          <line class="w" x1="906" y1="330" x2="1008" y2="330" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="323" text-anchor="middle">answers, JSON</text>
+          <line class="w" x1="906" y1="390" x2="1008" y2="390" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="383" text-anchor="middle">fetches JWKS</text>
+          <line class="w" x1="906" y1="456" x2="1008" y2="456" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="449" text-anchor="middle">checkout, portal</text>
+          <line class="w" x1="1008" y1="478" x2="908" y2="478" marker-end="url(#a1)"/>
+          <text class="l" x="958" y="493" text-anchor="middle">signed webhooks</text>
+
+          <rect class="n" x="1010" y="128" width="160" height="44" rx="10"/>
+          <text class="t" x="1090" y="146" text-anchor="middle">Neon</text>
+          <text class="s" x="1090" y="162" text-anchor="middle">Postgres 18 + pgvector</text>
+          <rect class="n" x="1010" y="188" width="160" height="44" rx="10"/>
+          <text class="t" x="1090" y="206" text-anchor="middle">Cloudflare R2</text>
+          <text class="s" x="1090" y="222" text-anchor="middle">private bucket</text>
+          <rect class="n" x="1010" y="248" width="160" height="44" rx="10"/>
+          <text class="t" x="1090" y="266" text-anchor="middle">Voyage</text>
+          <text class="s" x="1090" y="282" text-anchor="middle">voyage-4, 1,024 dims</text>
+          <rect class="n" x="1010" y="308" width="160" height="44" rx="10"/>
+          <text class="t" x="1090" y="326" text-anchor="middle">DeepSeek</text>
+          <text class="s" x="1090" y="342" text-anchor="middle">deepseek-flash</text>
+          <rect class="n" x="1010" y="368" width="160" height="44" rx="10"/>
+          <text class="t" x="1090" y="386" text-anchor="middle">Clerk</text>
+          <text class="s" x="1090" y="402" text-anchor="middle">sign-in, session tokens</text>
+          <rect class="n" x="1010" y="436" width="160" height="60" rx="10"/>
+          <text class="t" x="1090" y="456" text-anchor="middle">Polar</text>
+          <text class="s" x="1090" y="472" text-anchor="middle">checkout, portal</text>
+          <text class="s" x="1090" y="487" text-anchor="middle">merchant of record</text>
+
+          <path class="w" d="M106 358V524H678V336H688" marker-end="url(#a1)"/>
+          <text class="l" x="392" y="518" text-anchor="middle">file uploads go straight to the API, with the session token (CORS)</text>
+        </svg>
+      </div>
+      <figcaption>The browser only talks to askit.site, and askit.site's server calls the API with the credential each caller has. Two calls skip the web server: file uploads, which need upload progress, and Polar's signed webhooks. The API, tinted, is the only part that touches Postgres, R2 and the providers. Resend isn't drawn: until 8.6, only the owner-role launch-email script uses it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="callers" aria-labelledby="callers-h">
+    <div class="head">
+      <h2 id="callers-h">Who calls the API, and how it proves it</h2>
+      <p class="prose muted">Every endpoint belongs to one kind of caller. The user id comes only from a verified Clerk token, and a business never comes from the caller, except on the evaluation endpoint, which production doesn't have.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Caller</th><th>Endpoints</th><th>Proves itself with</th><th>Then</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Owner's dashboard</td>
+            <td><code>/businesses/me</code>, <code>/documents</code>, <code>/assistant</code>, <code>/suggested-questions</code>, <code>/chat/test</code>, <code>/conversations</code>, <code>/widget</code>, <code>/uncovered-questions</code></td>
+            <td>The Clerk session token, sent by askit.site's server; uploads send it from the browser</td>
+            <td><code>get_dashboard_owner</code> lets open access through; anyone else gets 403 <code>SUBSCRIPTION_PENDING</code>, <code>SUBSCRIPTION_ENDED</code> or <code>DASHBOARD_NOT_AVAILABLE</code>, and no business</td>
+          </tr>
+          <tr>
+            <td>Billing</td>
+            <td><code>/billing/status</code>, <code>/billing/checkout</code>, <code>/billing/checkout/confirm</code>, <code>/billing/portal</code></td>
+            <td>The Clerk session; the checkout also carries the internal secret and the buyer's IP</td>
+            <td>Open to any signed-in account, so a lapsed one can still pay</td>
+          </tr>
+          <tr>
+            <td>Demo</td>
+            <td><code>/demo</code>, <code>/chat/demo</code></td>
+            <td>The Clerk session; a question also carries <code>INTERNAL_API_SECRET</code> and <code>X-Client-IP</code></td>
+            <td>The business is found by its <code>demo_slug</code>; spam guard, 50 an hour per IP, 10 a day per account</td>
+          </tr>
+          <tr>
+            <td>Link and widget</td>
+            <td><code>/visitor/link/…</code>, <code>/visitor/widget/…</code>, <code>/logos/…</code></td>
+            <td>The internal secret and the visitor's IP, plus a visitor token (<code>v1</code>, 24 h); the widget adds an embed token (<code>e1</code>, 12 h)</td>
+            <td>Spam guard, 60 an hour per IP and business, the owner's access, 2,000 questions a period</td>
+          </tr>
+          <tr>
+            <td>Landing</td>
+            <td><code>POST /waitlist</code></td>
+            <td>The internal secret and the visitor's IP</td>
+            <td>Honeypot, and 5 sign-ups per IP every 10 minutes</td>
+          </tr>
+          <tr>
+            <td>Polar</td>
+            <td><code>POST /billing/webhooks/polar</code></td>
+            <td>The Standard Webhooks signature, checked on the raw body</td>
+            <td>Each <code>webhook-id</code> once; the newest <code>modified_at</code> wins</td>
+          </tr>
+          <tr>
+            <td>Evaluation</td>
+            <td><code>/eval/ask</code>, <code>/eval/similarities</code></td>
+            <td>The internal secret</td>
+            <td>Registered only with <code>EVAL_ENDPOINT_ENABLED</code>, never in production</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="answer" aria-labelledby="answer-h">
+    <div class="head">
+      <h2 id="answer-h">Answering a question</h2>
+      <p class="prose muted">Three doors lead to one engine, <code>chat/answering.py</code>. Each door runs its own checks first, and all of them come before the model.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 40 1186 430" role="img" aria-label="Answering a question. Link and widget questions pass the business, the spam guard, 60 an hour per IP, whether the channel is open, and the month's 2,000. Demo questions pass the business, the spam guard, 50 an hour per IP and 10 a day per account. Test my bot passes the dashboard access and 10 a day. All three reach the same engine: embed and search the top 8, the 0.18 threshold, DeepSeek and the citation check. A refusal is Askit's fixed reply. The message is then stored, and refusals from the link, the widget and the demo join an uncovered-questions group.">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <text class="t" x="16" y="64">Link and widget<tspan class="s" dx="10">through askit.site's server</tspan></text>
+          <rect class="n" x="16" y="76" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="110" cy="83" r="3"/>
+          <text class="t" x="66" y="96" text-anchor="middle">Business</text>
+          <text class="s" x="66" y="112" text-anchor="middle">address or key</text>
+          <rect class="n" x="134" y="76" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="228" cy="83" r="3"/>
+          <text class="t" x="184" y="96" text-anchor="middle">Spam guard</text>
+          <text class="s" x="184" y="112" text-anchor="middle">visitor and IP</text>
+          <rect class="n" x="252" y="76" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="346" cy="83" r="3"/>
+          <text class="t" x="302" y="96" text-anchor="middle">Per IP</text>
+          <text class="s" x="302" y="112" text-anchor="middle">60 an hour</text>
+          <rect class="n" x="370" y="76" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="464" cy="83" r="3"/>
+          <text class="t" x="420" y="96" text-anchor="middle">Channel</text>
+          <text class="s" x="420" y="112" text-anchor="middle">on, access open</text>
+          <rect class="n" x="488" y="76" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="582" cy="83" r="3"/>
+          <text class="t" x="538" y="96" text-anchor="middle">Month</text>
+          <text class="s" x="538" y="112" text-anchor="middle">2,000 reserved</text>
+          <line class="w" x1="116" y1="100" x2="132" y2="100" marker-end="url(#a2)"/>
+          <line class="w" x1="234" y1="100" x2="250" y2="100" marker-end="url(#a2)"/>
+          <line class="w" x1="352" y1="100" x2="368" y2="100" marker-end="url(#a2)"/>
+          <line class="w" x1="470" y1="100" x2="486" y2="100" marker-end="url(#a2)"/>
+
+          <text class="t" x="16" y="144">Demo<tspan class="s" dx="10">a signed-in account</tspan></text>
+          <rect class="n" x="16" y="156" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="110" cy="163" r="3"/>
+          <text class="t" x="66" y="176" text-anchor="middle">Business</text>
+          <text class="s" x="66" y="192" text-anchor="middle">its demo slug</text>
+          <rect class="n" x="134" y="156" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="228" cy="163" r="3"/>
+          <text class="t" x="184" y="176" text-anchor="middle">Spam guard</text>
+          <text class="s" x="184" y="192" text-anchor="middle">account and IP</text>
+          <rect class="n" x="252" y="156" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="346" cy="163" r="3"/>
+          <text class="t" x="302" y="176" text-anchor="middle">Per IP</text>
+          <text class="s" x="302" y="192" text-anchor="middle">50 an hour</text>
+          <rect class="n" x="370" y="156" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="464" cy="163" r="3"/>
+          <text class="t" x="420" y="176" text-anchor="middle">Day</text>
+          <text class="s" x="420" y="192" text-anchor="middle">10 per account</text>
+          <line class="w" x1="116" y1="180" x2="132" y2="180" marker-end="url(#a2)"/>
+          <line class="w" x1="234" y1="180" x2="250" y2="180" marker-end="url(#a2)"/>
+          <line class="w" x1="352" y1="180" x2="368" y2="180" marker-end="url(#a2)"/>
+
+          <text class="t" x="16" y="224">Test my bot<tspan class="s" dx="10">the owner, in the dashboard</tspan></text>
+          <rect class="n" x="16" y="236" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="110" cy="243" r="3"/>
+          <text class="t" x="66" y="256" text-anchor="middle">Access</text>
+          <text class="s" x="66" y="272" text-anchor="middle">comp or Pro</text>
+          <rect class="n" x="134" y="236" width="100" height="48" rx="9"/>
+          <circle class="dot" cx="228" cy="243" r="3"/>
+          <text class="t" x="184" y="256" text-anchor="middle">Day</text>
+          <text class="s" x="184" y="272" text-anchor="middle">10 per business</text>
+          <line class="w" x1="116" y1="260" x2="132" y2="260" marker-end="url(#a2)"/>
+
+          <line class="w" x1="588" y1="100" x2="610" y2="100"/>
+          <line class="w" x1="470" y1="180" x2="610" y2="180"/>
+          <line class="w" x1="234" y1="260" x2="610" y2="260"/>
+          <line class="w" x1="610" y1="100" x2="610" y2="260"/>
+          <line class="w" x1="610" y1="180" x2="630" y2="180" marker-end="url(#a2)"/>
+
+          <text class="s" x="900" y="142" text-anchor="middle">answering.py · one engine for every channel</text>
+          <rect class="n" x="632" y="154" width="122" height="52" rx="10"/>
+          <text class="t" x="693" y="176" text-anchor="middle">Embed + search</text>
+          <text class="s" x="693" y="193" text-anchor="middle">Voyage · top 8</text>
+          <rect class="n" x="770" y="154" width="122" height="52" rx="10"/>
+          <text class="t" x="831" y="176" text-anchor="middle">Threshold</text>
+          <text class="s" x="831" y="193" text-anchor="middle">relevance ≥ 0.18</text>
+          <rect class="k" x="908" y="154" width="122" height="52" rx="10"/>
+          <text class="t on" x="969" y="176" text-anchor="middle">DeepSeek</text>
+          <text class="s on2" x="969" y="193" text-anchor="middle">JSON, one retry</text>
+          <rect class="n" x="1046" y="154" width="122" height="52" rx="10"/>
+          <text class="t" x="1107" y="176" text-anchor="middle">Citations</text>
+          <text class="s" x="1107" y="193" text-anchor="middle">none invented</text>
+          <line class="w" x1="754" y1="180" x2="768" y2="180" marker-end="url(#a2)"/>
+          <line class="w" x1="892" y1="180" x2="906" y2="180" marker-end="url(#a2)"/>
+          <line class="w" x1="1030" y1="180" x2="1044" y2="180" marker-end="url(#a2)"/>
+
+          <line class="w dsh" x1="831" y1="206" x2="831" y2="260" marker-end="url(#a2)"/>
+          <text class="l" x="837" y="238">none reach it</text>
+          <line class="w dsh" x1="969" y1="206" x2="969" y2="260" marker-end="url(#a2)"/>
+          <text class="l" x="975" y="238">can't answer</text>
+          <path class="w dsh" d="M1080 206V284H1032" marker-end="url(#a2)"/>
+          <text class="l" x="1086" y="238">invented</text>
+          <rect class="n" x="770" y="262" width="260" height="44" rx="10"/>
+          <text class="t" x="900" y="280" text-anchor="middle">Fixed refusal</text>
+          <text class="s" x="900" y="296" text-anchor="middle">the business's name, its contact if set</text>
+
+          <path class="w" d="M1150 206V340H752V376" marker-end="url(#a2)"/>
+          <line class="w" x1="900" y1="306" x2="900" y2="340"/>
+          <text class="l" x="1144" y="300" text-anchor="end">answer</text>
+          <text class="l" x="1025" y="334" text-anchor="middle">answer or refusal</text>
+
+          <rect class="n" x="632" y="378" width="240" height="60" rx="10"/>
+          <text class="t" x="752" y="398" text-anchor="middle">Store the message</text>
+          <text class="s" x="752" y="414" text-anchor="middle">its conversation and channel</text>
+          <text class="s" x="752" y="429" text-anchor="middle">model, tokens, cost, latency</text>
+          <line class="w" x1="872" y1="408" x2="910" y2="408" marker-end="url(#a2)"/>
+          <rect class="n" x="912" y="378" width="256" height="60" rx="10"/>
+          <text class="t" x="1040" y="398" text-anchor="middle">Uncovered questions</text>
+          <text class="s" x="1040" y="414" text-anchor="middle">a refusal joins its group (≥ 0.84)</text>
+          <text class="s" x="1040" y="429" text-anchor="middle">an answer with a source: a hit</text>
+          <text class="l" x="912" y="458">link, widget and demo; never Test my bot</text>
+
+          <circle class="dot" cx="22" cy="326" r="4"/>
+          <text class="s" x="34" y="330">a check that can stop the question, with its own code</text>
+          <rect class="key" x="16" y="346" width="14" height="12" rx="3"/>
+          <text class="s" x="38" y="356">the model, the only step that writes an answer</text>
+          <line class="w dsh" x1="16" y1="378" x2="30" y2="378"/>
+          <text class="s" x="38" y="382">a refusal: Askit's fixed reply, never an invented one</text>
+        </svg>
+      </div>
+      <figcaption>If no passage reaches 0.18, Askit sends its fixed refusal and DeepSeek is never called. The model's JSON gets one retry, and a citation of a passage that wasn't found turns the answer into a refusal. A failure after a question is counted gives it back, to the month or the day and to the spam guard. Recording an uncovered question is best effort, in its own transaction, after the reply is stored.</figcaption>
+    </figure>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Check</th><th>Stops the question with</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Business not found</td><td>404 <code>LINK_NOT_FOUND</code>, <code>WIDGET_NOT_FOUND</code> or <code>DEMO_BUSINESS_NOT_FOUND</code></td></tr>
+          <tr><td>Spam guard</td><td>429 <code>SPAM_BLOCKED</code>, with when it lifts: more than 8 messages a minute, the same one 3 times, or more than 30 a minute from one IP</td></tr>
+          <tr><td>Per-IP backup</td><td>429 <code>RATE_LIMITED</code></td></tr>
+          <tr><td>Channel closed, or month used</td><td>403 <code>CHAT_NOT_AVAILABLE</code>, the same for every reason and without the business's contact</td></tr>
+          <tr><td>Widget window</td><td>403 <code>EMBED_TOKEN_EXPIRED</code> or <code>SITE_NOT_ALLOWED</code>, never counted</td></tr>
+          <tr><td>Daily limits</td><td>429 <code>DEMO_LIMIT_REACHED</code> or <code>TEST_LIMIT_REACHED</code>, reset at 00:00 UTC</td></tr>
+          <tr><td>Dashboard access</td><td>403 <code>SUBSCRIPTION_PENDING</code>, <code>SUBSCRIPTION_ENDED</code> or <code>DASHBOARD_NOT_AVAILABLE</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="documents" aria-labelledby="documents-h">
+    <div class="head">
+      <h2 id="documents-h">From upload to searchable</h2>
+      <p class="prose muted">The request only stores the original and queues the work. A background run, which takes nothing but ids, does the rest and can safely run twice.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 432" role="img" aria-label="From upload to searchable. A file upload, a pasted text or an uncovered question's answer is validated by extension, real content and the 10 MB account total, stored in R2 and saved as a pending row; the request returns. A background task then claims the document, reads the original, extracts, chunks, embeds with Voyage and swaps the chunks in one transaction to ready. A problem with the file ends in error with its code; any other failure goes back to pending, and after three attempts ends in PROCESSING_FAILED. Listing the documents queues stuck ones again.">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <rect class="n" x="16" y="30" width="190" height="44" rx="10"/>
+          <text class="t" x="111" y="49" text-anchor="middle">File upload</text>
+          <text class="s" x="111" y="65" text-anchor="middle">browser → API, with progress</text>
+          <rect class="n" x="16" y="86" width="190" height="44" rx="10"/>
+          <text class="t" x="111" y="105" text-anchor="middle">Pasted text</text>
+          <text class="s" x="111" y="121" text-anchor="middle">server action</text>
+          <rect class="n" x="16" y="142" width="190" height="44" rx="10"/>
+          <text class="t" x="111" y="161" text-anchor="middle">Answer it</text>
+          <text class="s" x="111" y="177" text-anchor="middle">an uncovered question's FAQ</text>
+          <line class="w" x1="206" y1="52" x2="232" y2="52"/>
+          <line class="w" x1="206" y1="108" x2="232" y2="108"/>
+          <line class="w" x1="206" y1="164" x2="232" y2="164"/>
+          <line class="w" x1="232" y1="52" x2="232" y2="164"/>
+          <line class="w" x1="232" y1="108" x2="256" y2="108" marker-end="url(#a3)"/>
+
+          <rect class="n" x="258" y="78" width="180" height="60" rx="10"/>
+          <text class="t" x="348" y="98" text-anchor="middle">Validate</text>
+          <text class="s" x="348" y="114" text-anchor="middle">extension and real content</text>
+          <text class="s" x="348" y="129" text-anchor="middle">10 MB per account, in total</text>
+          <line class="w" x1="438" y1="108" x2="472" y2="108" marker-end="url(#a3)"/>
+          <rect class="n" x="474" y="78" width="200" height="60" rx="10"/>
+          <text class="t" x="574" y="98" text-anchor="middle">Original to R2</text>
+          <text class="s" x="574" y="114" text-anchor="middle">businesses/&lt;id&gt;/documents/&lt;id&gt;</text>
+          <text class="s" x="574" y="129" text-anchor="middle">private bucket</text>
+          <line class="w" x1="674" y1="108" x2="708" y2="108" marker-end="url(#a3)"/>
+          <rect class="n" x="710" y="78" width="180" height="60" rx="10"/>
+          <text class="t" x="800" y="98" text-anchor="middle">Row: pending</text>
+          <text class="s" x="800" y="114" text-anchor="middle">the request returns at once</text>
+          <text class="s" x="800" y="129" text-anchor="middle">201 Created</text>
+
+          <path class="w dsh" d="M800 138V206H108V236" marker-end="url(#a3)"/>
+          <text class="l" x="454" y="200" text-anchor="middle">BackgroundTasks, with ids only</text>
+
+          <rect class="n" x="22" y="238" width="172" height="60" rx="10"/>
+          <text class="t" x="108" y="258" text-anchor="middle">Claim</text>
+          <text class="s" x="108" y="274" text-anchor="middle">pending → processing</text>
+          <text class="s" x="108" y="289" text-anchor="middle">attempts + 1</text>
+          <rect class="n" x="216" y="238" width="172" height="60" rx="10"/>
+          <text class="t" x="302" y="258" text-anchor="middle">Read the original</text>
+          <text class="s" x="302" y="274" text-anchor="middle">from R2</text>
+          <text class="s" x="302" y="289" text-anchor="middle">no transaction held</text>
+          <rect class="n" x="410" y="238" width="172" height="60" rx="10"/>
+          <text class="t" x="496" y="258" text-anchor="middle">Extract</text>
+          <text class="s" x="496" y="274" text-anchor="middle">one extractor per format</text>
+          <text class="s" x="496" y="289" text-anchor="middle">7 formats</text>
+          <rect class="n" x="604" y="238" width="172" height="60" rx="10"/>
+          <text class="t" x="690" y="258" text-anchor="middle">Chunk</text>
+          <text class="s" x="690" y="274" text-anchor="middle">≤ 1,500 characters</text>
+          <text class="s" x="690" y="289" text-anchor="middle">rows repeat their headers</text>
+          <rect class="n" x="798" y="238" width="172" height="60" rx="10"/>
+          <text class="t" x="884" y="258" text-anchor="middle">Embed</text>
+          <text class="s" x="884" y="274" text-anchor="middle">Voyage, document mode</text>
+          <text class="s" x="884" y="289" text-anchor="middle">1,024 dimensions</text>
+          <rect class="k" x="992" y="238" width="172" height="60" rx="10"/>
+          <text class="t on" x="1078" y="258" text-anchor="middle">Ready</text>
+          <text class="s on2" x="1078" y="274" text-anchor="middle">chunks swapped</text>
+          <text class="s on2" x="1078" y="289" text-anchor="middle">in one transaction</text>
+          <line class="w" x1="194" y1="268" x2="214" y2="268" marker-end="url(#a3)"/>
+          <line class="w" x1="388" y1="268" x2="408" y2="268" marker-end="url(#a3)"/>
+          <line class="w" x1="582" y1="268" x2="602" y2="268" marker-end="url(#a3)"/>
+          <line class="w" x1="776" y1="268" x2="796" y2="268" marker-end="url(#a3)"/>
+          <line class="w" x1="970" y1="268" x2="990" y2="268" marker-end="url(#a3)"/>
+
+          <rect class="n" x="22" y="344" width="366" height="56" rx="10"/>
+          <text class="t" x="205" y="366" text-anchor="middle">GET /documents recovers stuck ones</text>
+          <text class="s" x="205" y="384" text-anchor="middle">pending &gt; 2 min, processing &gt; 15 min: queued again</text>
+          <line class="w dsh" x1="108" y1="344" x2="108" y2="300" marker-end="url(#a3)"/>
+          <text class="l" x="114" y="326">queues again</text>
+
+          <line class="w dsh" x1="496" y1="298" x2="496" y2="342" marker-end="url(#a3)"/>
+          <rect class="n" x="410" y="344" width="172" height="56" rx="10"/>
+          <circle class="dot" cx="572" cy="353" r="3.5"/>
+          <text class="t" x="496" y="364" text-anchor="middle">error</text>
+          <text class="s" x="496" y="380" text-anchor="middle">the file is the problem</text>
+          <text class="s" x="496" y="394" text-anchor="middle">NO_EXTRACTABLE_TEXT, …</text>
+
+          <line class="w dsh" x1="884" y1="298" x2="884" y2="342" marker-end="url(#a3)"/>
+          <rect class="n" x="798" y="344" width="172" height="56" rx="10"/>
+          <text class="t" x="884" y="364" text-anchor="middle">back to pending</text>
+          <text class="s" x="884" y="380" text-anchor="middle">Voyage, R2 or a bug</text>
+          <text class="s" x="884" y="394" text-anchor="middle">after 3: PROCESSING_FAILED</text>
+          <path class="w dsh" d="M884 400V420H300V402" marker-end="url(#a3)"/>
+          <text class="l" x="592" y="415" text-anchor="middle">waits as pending until the next poll</text>
+        </svg>
+      </div>
+      <figcaption>A run claims the document with one <code>UPDATE … WHERE status = 'pending'</code>, so a second run finds nothing to do. It ends by marking the document ready and swapping its chunks in one transaction, so a question finds the old chunks or the new ones, never a mix. The Documents page reads the list every 4 seconds while anything is in progress, and each read lets the API recover that business's stuck documents without crossing businesses (ADR 0003).</figcaption>
+    </figure>
+  </section>
+
+  <section id="widget" aria-labelledby="widget-h">
+    <div class="head">
+      <h2 id="widget-h">The widget: a public key and two barriers</h2>
+      <p class="prose muted">The snippet's key is public, so anyone can copy it to another site. Two checks keep a business's questions to the sites it listed.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 650" role="img" aria-label="The widget, step by step. The business's page loads widget.js, which asks askit.site whether its origin is listed; askit.site asks the API and returns the bubble's settings only to that origin. On the first click the loader creates the iframe. The embed page asks the API again whether the site is listed, gets the page data and a 12-hour embed token, and is served with frame-ancestors naming only that site, which is the first barrier. Each question carries the embed token, and the API checks that the token's site is still listed, which is the second barrier. The answer comes back with the visitor token.">
+          <defs>
+            <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <rect class="n" x="20" y="16" width="200" height="52" rx="10"/>
+          <text class="t" x="120" y="38" text-anchor="middle">Business's site</text>
+          <text class="s" x="120" y="55" text-anchor="middle">a page with the loader</text>
+          <rect class="n" x="280" y="16" width="200" height="52" rx="10"/>
+          <text class="t" x="380" y="38" text-anchor="middle">Widget window</text>
+          <text class="s" x="380" y="55" text-anchor="middle">an iframe, after the click</text>
+          <rect class="n" x="600" y="16" width="200" height="52" rx="10"/>
+          <text class="t" x="700" y="38" text-anchor="middle">askit.site</text>
+          <text class="s" x="700" y="55" text-anchor="middle">proxy, route handler, pages</text>
+          <rect class="n" x="940" y="16" width="200" height="52" rx="10"/>
+          <text class="t" x="1040" y="38" text-anchor="middle">API</text>
+          <text class="s" x="1040" y="55" text-anchor="middle">/visitor/widget/{key}</text>
+
+          <line class="life" x1="120" y1="68" x2="120" y2="640"/>
+          <line class="life" x1="380" y1="262" x2="380" y2="640"/>
+          <line class="life" x1="700" y1="68" x2="700" y2="640"/>
+          <line class="life" x1="1040" y1="68" x2="1040" y2="640"/>
+
+          <line class="w" x1="120" y1="104" x2="698" y2="104" marker-end="url(#a4)"/>
+          <text class="l" x="409" y="97" text-anchor="middle"><tspan class="num">1</tspan> GET /widget.js, cached 5 minutes</text>
+          <line class="w" x1="120" y1="144" x2="698" y2="144" marker-end="url(#a4)"/>
+          <text class="l" x="409" y="137" text-anchor="middle"><tspan class="num">2</tspan> GET /api/widget/&lt;key&gt;, with the page's Origin</text>
+          <line class="w" x1="700" y1="184" x2="1038" y2="184" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="177" text-anchor="middle"><tspan class="num">3</tspan> GET /visitor/widget/{key}/frame</text>
+          <line class="w dsh" x1="700" y1="224" x2="122" y2="224" marker-end="url(#a4)"/>
+          <text class="l" x="409" y="217" text-anchor="middle"><tspan class="num">4</tspan> the bubble's settings, readable only by that origin</text>
+          <text class="l" x="409" y="238" text-anchor="middle">a site not on the list gets no body, and no bubble shows</text>
+
+          <line class="w" x1="120" y1="268" x2="378" y2="268" marker-end="url(#a4)"/>
+          <text class="l" x="249" y="261" text-anchor="middle"><tspan class="num">5</tspan> first click: create the iframe</text>
+          <line class="w" x1="380" y1="308" x2="698" y2="308" marker-end="url(#a4)"/>
+          <text class="l" x="540" y="301" text-anchor="middle"><tspan class="num">6</tspan> GET /{locale}/embed/&lt;key&gt;?site=&lt;origin&gt;</text>
+          <line class="w" x1="700" y1="348" x2="1038" y2="348" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="341" text-anchor="middle"><tspan class="num">7</tspan> /frame again: is that site listed?</text>
+          <line class="w" x1="700" y1="388" x2="1038" y2="388" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="381" text-anchor="middle"><tspan class="num">8</tspan> GET /visitor/widget/{key}?site=&lt;origin&gt;</text>
+          <line class="w dsh" x1="1040" y1="428" x2="702" y2="428" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="421" text-anchor="middle"><tspan class="num">9</tspan> page data and the embed token (e1, 12 h)</text>
+          <line class="w dsh" x1="700" y1="468" x2="382" y2="468" marker-end="url(#a4)"/>
+          <text class="l" x="541" y="461" text-anchor="middle"><tspan class="num">10</tspan> the page, with frame-ancestors &lt;origin&gt;</text>
+          <text class="l" x="541" y="482" text-anchor="middle">any refusal: 'none', and a 403</text>
+          <rect class="chip" x="228" y="456" width="140" height="24" rx="12"/>
+          <text class="cl" x="298" y="472" text-anchor="middle">Barrier 1 · browser</text>
+
+          <line class="w" x1="380" y1="512" x2="698" y2="512" marker-end="url(#a4)"/>
+          <text class="l" x="540" y="505" text-anchor="middle"><tspan class="num">11</tspan> question + embed token (server action)</text>
+          <line class="w" x1="700" y1="552" x2="1038" y2="552" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="545" text-anchor="middle"><tspan class="num">12</tspan> POST …/questions: is the token's site listed?</text>
+          <rect class="chip" x="1054" y="540" width="116" height="24" rx="12"/>
+          <text class="cl" x="1112" y="556" text-anchor="middle">Barrier 2 · API</text>
+          <line class="w dsh" x1="1040" y1="592" x2="702" y2="592" marker-end="url(#a4)"/>
+          <text class="l" x="870" y="585" text-anchor="middle"><tspan class="num">13</tspan> the answer and the visitor token (v1, 24 h)</text>
+          <line class="w dsh" x1="700" y1="632" x2="382" y2="632" marker-end="url(#a4)"/>
+          <text class="l" x="541" y="625" text-anchor="middle"><tspan class="num">14</tspan> the answer; a new token sets the cookie</text>
+        </svg>
+      </div>
+      <figcaption>The browser won't show the window outside the listed site, because <code>frame-ancestors</code> names only that site. A script that skips the browser still needs an embed token, and the API refuses a question whose token names a site no longer on the list, so removing a site stops the windows already open on it (ADR 0009). The public link takes the same path without the frame: the proxy rewrites <code>/c/&lt;address&gt;</code> to the browser's language, and the page reads <code>GET /visitor/link/{slug}</code> (ADR 0008).</figcaption>
+    </figure>
+  </section>
+
+  <section id="billing" aria-labelledby="billing-h">
+    <div class="head">
+      <h2 id="billing-h">Access and billing</h2>
+      <p class="prose muted">Polar charges and keeps the truth. Askit keeps a copy, and one pure helper decides what each account may use, with no call to Polar.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 292" role="img" aria-label="Access and billing. Polar's signed webhook and the confirm call write Askit's copy of the subscriptions; the checkout records a started checkout and sends the owner to pay on Polar. The pure helper account_access reads the copy, the comp list in DASHBOARD_OWNER_IDS and the started checkout, and returns open, limited, pending or none. The dashboard, the link and the widget, and the billing page each act on that state.">
+          <defs>
+            <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <rect class="n" x="16" y="40" width="160" height="52" rx="10"/>
+          <text class="t" x="96" y="62" text-anchor="middle">Polar</text>
+          <text class="s" x="96" y="79" text-anchor="middle">merchant of record</text>
+          <line class="w" x1="176" y1="66" x2="204" y2="66" marker-end="url(#a5)"/>
+
+          <rect class="n" x="206" y="34" width="240" height="64" rx="10"/>
+          <text class="t" x="326" y="54" text-anchor="middle">Webhook</text>
+          <text class="s" x="326" y="70" text-anchor="middle">POST /billing/webhooks/polar</text>
+          <text class="s" x="326" y="85" text-anchor="middle">signature, each id once, newest wins</text>
+          <rect class="n" x="206" y="128" width="240" height="52" rx="10"/>
+          <text class="t" x="326" y="150" text-anchor="middle">Confirm</text>
+          <text class="s" x="326" y="167" text-anchor="middle">/pro/setup, if the webhook is late</text>
+          <rect class="n" x="206" y="210" width="240" height="52" rx="10"/>
+          <text class="t" x="326" y="232" text-anchor="middle">Checkout</text>
+          <text class="s" x="326" y="249" text-anchor="middle">POST /billing/checkout, with consent</text>
+          <path class="w dsh" d="M206 236H96V94" marker-end="url(#a5)"/>
+          <text class="l" x="102" y="229">pays on Polar</text>
+
+          <line class="w" x1="446" y1="66" x2="484" y2="66" marker-end="url(#a5)"/>
+          <line class="w" x1="446" y1="148" x2="497" y2="95" marker-end="url(#a5)"/>
+          <line class="w" x1="446" y1="236" x2="484" y2="236" marker-end="url(#a5)"/>
+
+          <rect class="n" x="486" y="40" width="180" height="52" rx="10"/>
+          <text class="t mono" x="576" y="62" text-anchor="middle">subscriptions</text>
+          <text class="s" x="576" y="79" text-anchor="middle">Askit's copy, no email</text>
+          <rect class="n" x="486" y="128" width="180" height="52" rx="10"/>
+          <text class="t mono" x="576" y="150" text-anchor="middle">DASHBOARD_OWNER_IDS</text>
+          <text class="s" x="576" y="167" text-anchor="middle">comp accounts</text>
+          <rect class="n" x="486" y="210" width="180" height="52" rx="10"/>
+          <text class="t" x="576" y="232" text-anchor="middle">Checkout started</text>
+          <text class="s" x="576" y="249" text-anchor="middle">waits one hour</text>
+
+          <line class="w" x1="666" y1="66" x2="708" y2="128" marker-end="url(#a5)"/>
+          <line class="w" x1="666" y1="154" x2="708" y2="154" marker-end="url(#a5)"/>
+          <line class="w" x1="666" y1="236" x2="708" y2="180" marker-end="url(#a5)"/>
+
+          <rect class="k" x="710" y="110" width="200" height="88" rx="12"/>
+          <text class="t mono on" x="810" y="142" text-anchor="middle">account_access</text>
+          <text class="s on2" x="810" y="160" text-anchor="middle">billing/helpers.py</text>
+          <text class="s on2" x="810" y="176" text-anchor="middle">pure, with now as a parameter</text>
+          <text class="l" x="810" y="218" text-anchor="middle">open · limited · pending · none</text>
+
+          <line class="w" x1="910" y1="140" x2="958" y2="62" marker-end="url(#a5)"/>
+          <line class="w" x1="910" y1="154" x2="958" y2="154" marker-end="url(#a5)"/>
+          <line class="w" x1="910" y1="168" x2="958" y2="246" marker-end="url(#a5)"/>
+
+          <rect class="n" x="960" y="30" width="210" height="60" rx="10"/>
+          <text class="t" x="1065" y="50" text-anchor="middle">Dashboard</text>
+          <text class="s mono" x="1065" y="66" text-anchor="middle">get_dashboard_owner</text>
+          <text class="s" x="1065" y="81" text-anchor="middle">open passes, else a 403</text>
+          <rect class="n" x="960" y="124" width="210" height="60" rx="10"/>
+          <text class="t" x="1065" y="144" text-anchor="middle">Link and widget</text>
+          <text class="s" x="1065" y="160" text-anchor="middle">answer only while open</text>
+          <text class="s" x="1065" y="175" text-anchor="middle">count by Polar's period</text>
+          <rect class="n" x="960" y="218" width="210" height="60" rx="10"/>
+          <text class="t" x="1065" y="238" text-anchor="middle">Billing page</text>
+          <text class="s" x="1065" y="254" text-anchor="middle">GET /billing/status</text>
+          <text class="s" x="1065" y="269" text-anchor="middle">any signed-in account</text>
+        </svg>
+      </div>
+      <figcaption>Access is computed from dates when it's read, never stored, so the grace and the retention end on time even when no event arrives. The business is created by the first dashboard request with access, never by the webhook (ADR 0010).</figcaption>
+    </figure>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>Access</th><th>When</th><th>Dashboard</th><th>Link and widget</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>open</td><td>A comp account; an active Pro plan; one canceled, until its period ends; 7 days of grace after a failed renewal</td><td>Open</td><td>Answer, counted by Polar's period; comp counts the calendar month in UTC</td></tr>
+          <tr><td>limited</td><td>Grace passed; unpaid or paused; an ended plan while its data is kept, 30 days</td><td>Only Billing, with 403 <code>SUBSCRIPTION_ENDED</code> elsewhere</td><td>Closed: <code>CHAT_NOT_AVAILABLE</code></td></tr>
+          <tr><td>pending</td><td>A checkout started in the last hour with no subscription yet</td><td>403 <code>SUBSCRIPTION_PENDING</code>; the web waits on <code>/pro/setup</code></td><td>Closed</td></tr>
+          <tr><td>none</td><td>Never paid, or 30 days after the plan ended</td><td>403 <code>DASHBOARD_NOT_AVAILABLE</code>; the web sends it to the demo</td><td>Closed; <code>delete_business.py</code> removes the data</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="isolation" aria-labelledby="isolation-h">
+    <div class="head">
+      <h2 id="isolation-h">Isolation between businesses</h2>
+      <p class="prose muted">Every business's data is filtered twice: by the query, and by Postgres itself in case a query forgets.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 450" role="img" aria-label="Isolation between businesses. A request names its business, which is bound to the session and set in every transaction with set_config and true. Barrier one is the query's own business_id filter; barrier two is the Row-Level Security policy that compares business_id with the transaction's setting. The API connects as askit_app, which owns nothing and can't bypass the policies. Migrations and owner-role scripts connect as askit_owner, which the policies don't apply to. Tables without business_id are protected by grants.">
+          <defs>
+            <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+
+          <rect class="n" x="360" y="16" width="466" height="48" rx="10"/>
+          <text class="t" x="593" y="36" text-anchor="middle">A request names its business</text>
+          <text class="s" x="593" y="53" text-anchor="middle">from the session, a demo slug, a link address or a widget key</text>
+          <line class="w" x1="593" y1="64" x2="593" y2="88" marker-end="url(#a6)"/>
+          <rect class="n" x="360" y="90" width="466" height="48" rx="10"/>
+          <text class="t mono" x="593" y="110" text-anchor="middle">bind_business(session, business_id)</text>
+          <text class="s" x="593" y="127" text-anchor="middle">kept in session.info</text>
+          <line class="w" x1="593" y1="138" x2="593" y2="162" marker-end="url(#a6)"/>
+          <rect class="n" x="360" y="164" width="466" height="48" rx="10"/>
+          <text class="t" x="593" y="184" text-anchor="middle">Every transaction</text>
+          <text class="s mono" x="593" y="201" text-anchor="middle">set_config('app.business_id', id, true) on each begin</text>
+          <line class="w" x1="593" y1="212" x2="593" y2="236" marker-end="url(#a6)"/>
+          <rect class="n" x="360" y="238" width="466" height="48" rx="10"/>
+          <text class="t" x="593" y="258" text-anchor="middle">Barrier 1 · the query</text>
+          <text class="s mono" x="593" y="275" text-anchor="middle">WHERE business_id = :business_id</text>
+          <line class="w" x1="593" y1="286" x2="593" y2="310" marker-end="url(#a6)"/>
+          <rect class="k" x="360" y="312" width="466" height="48" rx="10"/>
+          <text class="t on" x="593" y="332" text-anchor="middle">Barrier 2 · Row-Level Security</text>
+          <text class="s mono on2" x="593" y="349" text-anchor="middle">business_id = current_setting('app.business_id')</text>
+          <line class="w" x1="593" y1="360" x2="593" y2="384" marker-end="url(#a6)"/>
+          <rect class="n" x="360" y="386" width="466" height="48" rx="10"/>
+          <text class="t" x="593" y="406" text-anchor="middle">Business tables</text>
+          <text class="s" x="593" y="423" text-anchor="middle">businesses, documents, chunks, conversations, messages, uncovered…</text>
+
+          <rect class="n" x="16" y="232" width="270" height="60" rx="10"/>
+          <text class="t mono" x="151" y="253" text-anchor="middle">askit_app</text>
+          <text class="s" x="151" y="269" text-anchor="middle">the API's role, DATABASE_URL</text>
+          <text class="s" x="151" y="284" text-anchor="middle">owns nothing, no BYPASSRLS</text>
+          <line class="w" x1="286" y1="262" x2="358" y2="262" marker-end="url(#a6)"/>
+          <text class="l" x="322" y="255" text-anchor="middle">both apply</text>
+
+          <rect class="n" x="16" y="360" width="270" height="80" rx="10"/>
+          <text class="t" x="151" y="380" text-anchor="middle">No business_id: grants only</text>
+          <text class="s" x="151" y="396" text-anchor="middle">waitlist, demo counts, accounts,</text>
+          <text class="s" x="151" y="411" text-anchor="middle">subscriptions, webhook events,</text>
+          <text class="s" x="151" y="426" text-anchor="middle">tombstones, retired addresses</text>
+
+          <rect class="n" x="900" y="232" width="270" height="60" rx="10"/>
+          <text class="t mono" x="1035" y="253" text-anchor="middle">askit_owner</text>
+          <text class="s" x="1035" y="269" text-anchor="middle">migrations, owner-role scripts</text>
+          <text class="s" x="1035" y="284" text-anchor="middle">no FORCE: the policies skip it</text>
+          <path class="w dsh" d="M1035 292V410H828" marker-end="url(#a6)"/>
+          <text class="l" x="1041" y="356">not subject to RLS</text>
+        </svg>
+      </div>
+      <figcaption>The business is set per transaction with <code>set_config(..., true)</code>, the form of <code>SET LOCAL</code> that takes bind parameters, so it never reaches the next request through the connection pool, and a session with no business bound sees nothing (ADR 0001). The search filters by business inside its SQL, with no vector index, so it never returns another business's passages (ADR 0006).</figcaption>
+    </figure>
+    <p class="prose muted">Deleting a business always goes through one function, <code>businesses.service.delete_owner_data</code>: the R2 originals go first, under the business's storage lock, then the rows go in one commit, and a rerun repeats both. Until 8.7 it runs from the owner-role scripts.</p>
+  </section>
+
+  <section id="shipping" aria-labelledby="shipping-h">
+    <div class="head">
+      <h2 id="shipping-h">From a pull request to production</h2>
+      <p class="prose muted">Each phase lives on its own branch and reaches <code>main</code> through a pull request that Carlos reviews and merges.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg class="d" viewBox="0 0 1186 180" role="img" aria-label="From a pull request to production. A pull request runs CI: the web's checks, the API's checks and tests against Postgres with pgvector, and a check that schema.d.ts matches the OpenAPI. Carlos merges into main once CI passes and the new variables are set. Railway runs the migration in its pre-deploy and starts the new API; Vercel builds main, with widget.js built in its prebuild. Then production is checked, read-only.">
+          <defs>
+            <marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+          <rect class="n" x="16" y="60" width="180" height="60" rx="10"/>
+          <text class="t" x="106" y="80" text-anchor="middle">Pull request</text>
+          <text class="s" x="106" y="96" text-anchor="middle">a branch per phase</text>
+          <text class="s" x="106" y="111" text-anchor="middle">pushed by Carlos</text>
+          <line class="w" x1="196" y1="90" x2="234" y2="90" marker-end="url(#a7)"/>
+          <rect class="n" x="236" y="52" width="240" height="76" rx="10"/>
+          <text class="t" x="356" y="72" text-anchor="middle">CI</text>
+          <text class="s" x="356" y="88" text-anchor="middle">web: lint, types, i18n, Vitest, build</text>
+          <text class="s" x="356" y="103" text-anchor="middle">API: ruff, mypy, pytest on pgvector</text>
+          <text class="s" x="356" y="118" text-anchor="middle">schema.d.ts matches the OpenAPI</text>
+          <line class="w" x1="476" y1="90" x2="514" y2="90" marker-end="url(#a7)"/>
+          <rect class="k" x="516" y="60" width="180" height="60" rx="10"/>
+          <text class="t on" x="606" y="80" text-anchor="middle">Merge into main</text>
+          <text class="s on2" x="606" y="96" text-anchor="middle">once CI passes</text>
+          <text class="s on2" x="606" y="111" text-anchor="middle">variables set first</text>
+          <line class="w" x1="696" y1="80" x2="744" y2="46" marker-end="url(#a7)"/>
+          <line class="w" x1="696" y1="100" x2="744" y2="134" marker-end="url(#a7)"/>
+          <rect class="n" x="746" y="12" width="240" height="60" rx="10"/>
+          <text class="t" x="866" y="32" text-anchor="middle">Railway</text>
+          <text class="s" x="866" y="48" text-anchor="middle">pre-deploy runs the migration</text>
+          <text class="s" x="866" y="63" text-anchor="middle">then the new API starts</text>
+          <rect class="n" x="746" y="108" width="240" height="60" rx="10"/>
+          <text class="t" x="866" y="128" text-anchor="middle">Vercel</text>
+          <text class="s" x="866" y="144" text-anchor="middle">builds main</text>
+          <text class="s" x="866" y="159" text-anchor="middle">widget.js in prebuild</text>
+          <line class="w" x1="986" y1="46" x2="1024" y2="80" marker-end="url(#a7)"/>
+          <line class="w" x1="986" y1="134" x2="1024" y2="100" marker-end="url(#a7)"/>
+          <rect class="n" x="1026" y="60" width="144" height="60" rx="10"/>
+          <text class="t" x="1098" y="80" text-anchor="middle">Checked</text>
+          <text class="s" x="1098" y="96" text-anchor="middle">read-only</text>
+          <text class="s" x="1098" y="111" text-anchor="middle">EN · ES · 3 widths</text>
+        </svg>
+      </div>
+      <figcaption>Without a required variable the new API refuses to start while the old one keeps serving, so the release notes' variables go into Railway and Vercel before the merge. CI holds no secrets: the API's tests run against a throwaway Postgres container, where a missing database fails the run instead of skipping its tests.</figcaption>
+    </figure>
+  </section>
+
+  <section id="code" aria-labelledby="code-h">
+    <div class="head">
+      <h2 id="code-h">Where the code lives</h2>
+      <p class="prose muted">Each API package keeps the same roles: router, service, repository, models, schemas and exceptions. The web keeps routes in <code>app/</code> and logic in <code>features/</code>.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>API · <code>apps/api/src/askit_api</code></h3>
+        <dl>
+          <dt>core</dt><dd>Settings, sessions bound to a business, Clerk tokens, errors, Sentry, rate limits, security headers</dd>
+          <dt>documents, ingestion</dt><dd>Upload, paste, replace and delete; the extractors, chunking and the background run</dd>
+          <dt>storage, embeddings, llm, email</dt><dd>The only modules that call R2, Voyage, DeepSeek and Resend</dd>
+          <dt>retrieval, chat, prompts</dt><dd>The exact search, <code>answering.py</code> and the versioned prompts (<code>answer.v3</code>)</dd>
+          <dt>conversations, suggestions, assistant</dt><dd>Messages with their usage; suggested questions, written by the model when documents change; name, greeting and contact</dd>
+          <dt>demo, limits</dt><dd>The demo; every counter, the spam guard and the limits' constants</dd>
+          <dt>visitor, channels, widget</dt><dd>The link's and the widget's path and tokens; channel settings; logos</dd>
+          <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook and <code>account_access</code></dd>
+          <dt>uncovered</dt><dd>The recorder, the groups, "Answer it" FAQs and hits</dd>
+          <dt>waitlist, eval</dt><dd>The landing's form; the evaluation endpoints, development only</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Web · <code>apps/web/src</code></h3>
+        <dl>
+          <dt>(marketing), (legal)</dt><dd>The landing; terms, privacy, data policy, refunds and the processing agreement</dd>
+          <dt>(auth), (demo)</dt><dd>Sign-in and sign-up; <code>/demo</code>, <code>/pro</code> and <code>/pro/setup</code></dd>
+          <dt>(panel)</dt><dd>Documents, test, conversations, assistant, widget, billing and uncovered</dd>
+          <dt>(visitor)</dt><dd><code>/c/[slug]</code> and <code>/embed/[key]</code>, with no Clerk, no time-zone cookie and no Web Analytics</dd>
+          <dt>Route handlers</dt><dd><code>/api/widget/[key]</code> and <code>/logos/[key]</code></dd>
+          <dt>features/</dt><dd>assistant, billing, conversations, dashboard, demo, documents, landing, legal, link, test-bot, uncovered, waitlist, widget, widget-link</dd>
+          <dt>lib/</dt><dd>The one API client, typed by <code>schema.d.ts</code>; auth, env and monitoring</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Data and operations</h3>
+        <dl>
+          <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions</dd>
+          <dt>Owner-role scripts</dt><dd><code>set_demo_business</code>, <code>set_public_link</code>, <code>reindex_documents</code>, <code>send_launch_email</code>, <code>delete_business</code>, <code>export_business</code>, <code>backfill_uncovered_questions</code></dd>
+          <dt>Docs</dt><dd>The plan, the architecture rules, ADRs 0001–0010 and <code>DEPLOYMENT.md</code></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Keeping this page current.</strong> At the end of every phase or sub-phase, this page is updated to match what was built and republished at the same link (CLAUDE.md, Phase workflow, step 6). Its source is <code>docs/architecture.html</code>.</p>
+    <p>Sources: the plan (<code>docs/chatbot-atencion-cliente.md</code>), the architecture rules, the ADRs in <code>docs/adr/</code>, <code>docs/DEPLOYMENT.md</code> and the code.</p>
+  </footer>
+</main>
