@@ -11,6 +11,10 @@ from askit_api.core.i18n import Locale
 # a payment on its way (pending); only Billing (limited); the demo (none).
 Access = Literal["open", "pending", "limited", "none"]
 
+# What an account's customers' questions count over (plan, 8.4): the calendar
+# month in UTC without a subscription (comp), Polar's billing cycle with one.
+PeriodKind = Literal["calendar_month", "billing_cycle"]
+
 # Polar's subscription statuses (API 2026-10). Migration 0012 allows the same.
 SubscriptionStatus = Literal[
     "incomplete",

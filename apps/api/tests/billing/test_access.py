@@ -49,7 +49,9 @@ def access(
 
 
 def test_comp_is_open_and_counts_by_the_calendar_month() -> None:
-    assert access(None, is_comp=True) == AccountAccess("open", NOVEMBER)
+    assert access(None, is_comp=True) == AccountAccess(
+        "open", NOVEMBER, period_kind="calendar_month"
+    )
 
 
 def test_comp_is_open_whatever_its_subscription_says() -> None:
@@ -59,11 +61,12 @@ def test_comp_is_open_whatever_its_subscription_says() -> None:
 
 
 def test_without_a_subscription_theres_no_access() -> None:
-    assert access(None) == AccountAccess("none", NOVEMBER)
+    assert access(None) == AccountAccess("none", NOVEMBER, period_kind="calendar_month")
 
 
 def test_an_active_subscription_is_open_and_counts_by_polars_period() -> None:
-    assert access() == AccountAccess("open", POLAR_PERIOD)
+    assert access() == AccountAccess("open", POLAR_PERIOD, period_kind="billing_cycle")
+    assert not access().ends_with_its_period
 
 
 def test_a_renewal_that_hasnt_arrived_yet_counts_from_where_polars_next_period_starts() -> None:
@@ -87,6 +90,8 @@ def test_a_canceled_plan_already_says_until_when_its_data_will_be_kept() -> None
     assert access(canceling) == AccountAccess(
         "open", POLAR_PERIOD, data_kept_until=END + timedelta(days=30)
     )
+    # No period follows this one (Usage, plan 8.6).
+    assert access(canceling).ends_with_its_period
     # Kept again in Polar's portal: no end, so no date.
     assert (
         access(replace(canceling, cancel_at_period_end=False, ends_at=None)).data_kept_until is None

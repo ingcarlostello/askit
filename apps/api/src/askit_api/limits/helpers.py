@@ -3,6 +3,13 @@ daily count starts again at 00:00 UTC, the same for everyone."""
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Literal
+
+from askit_api.limits.constants import NEAR_LIMIT_PERCENT
+
+# How close a business is to its period's questions (plan, 8.6): past 80 %, or
+# at the limit, when its link and widget stop answering.
+type LimitLevel = Literal["near", "reached"]
 
 
 @dataclass(frozen=True)
@@ -35,3 +42,16 @@ def utc_month(now: datetime) -> Period:
 
 def questions_left(used: int, per_day: int) -> int:
     return max(per_day - used, 0)
+
+
+def near_limit_threshold(limit: int) -> int:
+    """The first count at 80 % of the limit or more: 1,600 of 2,000."""
+    return -(-limit * NEAR_LIMIT_PERCENT // 100)
+
+
+def limit_level(used: int, limit: int) -> LimitLevel | None:
+    if used >= limit:
+        return "reached"
+    if used >= near_limit_threshold(limit):
+        return "near"
+    return None

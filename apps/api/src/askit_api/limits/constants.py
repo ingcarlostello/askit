@@ -6,6 +6,10 @@ from typing import Final
 # question back first: the person is told it didn't count, and it didn't.
 ANSWER_TIME_CAP_SECONDS: Final = 50.0
 
+# Where the owner is first told the period's questions are running out, in
+# the dashboard and by email (plan, 8.6); the second notice comes at 100 %.
+NEAR_LIMIT_PERCENT: Final = 80
+
 # The spam guard (plan, 10.3), to tune with real use. How long it blocks is
 # SPAM_BLOCK_MINUTES, an environment variable (rules, 10).
 SPAM_WINDOW: Final = timedelta(minutes=1)

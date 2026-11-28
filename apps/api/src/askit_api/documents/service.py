@@ -47,6 +47,12 @@ class DocumentList:
 
 
 @dataclass(frozen=True)
+class StorageUse:
+    used_bytes: int
+    limit_bytes: int
+
+
+@dataclass(frozen=True)
 class _ValidFile:
     file_name: str
     document_format: DocumentFormat
@@ -71,6 +77,12 @@ class DocumentsService:
         # keep a database connection meanwhile.
         await self._session.commit()
         return DocumentList(documents, used, self._limit)
+
+    async def storage_use(self, business_id: UUID) -> StorageUse:
+        """The space the business's originals take, as Documents counts it
+        (Usage, plan 8.6)."""
+        used = await repository.storage_used(self._session, business_id)
+        return StorageUse(used_bytes=used, limit_bytes=self._limit)
 
     async def requeue_stuck(self, business_id: UUID) -> Sequence[UUID]:
         """Queues again this business's documents whose processing was lost (a

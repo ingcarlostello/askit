@@ -21,6 +21,7 @@ dependencies = [
     "python-pptx>=1.0",
     "sentry-sdk>=2.74.0",
     "sqlalchemy[asyncio]>=2.0.44",
+    "tzdata>=2026.6",
     "uvicorn[standard]>=0.38",
 ]
 

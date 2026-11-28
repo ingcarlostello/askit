@@ -14,7 +14,7 @@ from askit_api.billing.constants import (
     PAYMENT_GRACE,
     USER_ID_MAX_LENGTH,
 )
-from askit_api.billing.schemas import Access
+from askit_api.billing.schemas import Access, PeriodKind
 from askit_api.core.config import CLERK_USER_ID_PATTERN
 from askit_api.limits.helpers import Period, utc_month
 
@@ -68,6 +68,12 @@ class AccountAccess:
     # Once the plan ended, or is canceled for its period's end: until when its
     # data is kept.
     data_kept_until: datetime | None = None
+    period_kind: PeriodKind = "billing_cycle"
+
+    @property
+    def ends_with_its_period(self) -> bool:
+        """Open, but canceled for its period's end: no period follows (Usage)."""
+        return self.state == "open" and self.data_kept_until is not None
 
 
 def account_access(
@@ -81,9 +87,9 @@ def account_access(
     a checkout started in the last hour has no subscription from it yet: the
     payment is on its way."""
     if is_comp:
-        return AccountAccess("open", utc_month(now))
+        return AccountAccess("open", utc_month(now), period_kind="calendar_month")
     access = (
-        AccountAccess("none", utc_month(now))
+        AccountAccess("none", utc_month(now), period_kind="calendar_month")
         if subscription is None
         else _subscription_access(subscription, now)
     )

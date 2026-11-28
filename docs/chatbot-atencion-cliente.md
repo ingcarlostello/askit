@@ -1,6 +1,6 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete) v157 (the architecture diagram) and v158 (8.5 in production) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved) and v160 (8.6a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
@@ -566,7 +566,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2f** ✅ | The widget (the bubble and the window, full screen on mobile) and the Widget & link section: the Public link card with its QR, the snippet, allowed domains, appearance, and a static preview. On mobile, the link comes first | 8.3 |
 | **2g** ✅ | The payment flow: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing. Approved on 2026-11-23: canvas "Askit · Fase 2g · Pagos" | 8.4 |
 | **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
-| **2i** | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component | 8.6 |
+| **2i** ✅ | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component. Approved on 2026-11-28: canvas "Askit · Fase 2i · Resumen y uso" | 8.6 |
 | **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Assistant, Widget & link, Billing, Uncovered questions, Usage with Overview, and Account in Phase 8, one delivery each (Uncovered questions was planned for Phase 6 and moved to 8.5). This keeps each phase within the reviewable size.
@@ -1601,7 +1601,7 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 - **Usage** shows the three limits: 2,000 customer questions per period, 10 MB, and Test my bot's 10 a day.
 - **At 80% and 100%** of the 2,000, the owner gets a dashboard notice and one email per level and period, sent by the API through Resend.
 
-**Design 2i (approved before any code):**
+**Design 2i (approved before any code; approved on 2026-11-28, canvas "Askit · Fase 2i · Resumen y uso", v159):** it starts from the Pro 1 and Pro 8 boards of the "Askit UI concept" canvas. EN and ES, at 1440, 834 and 390 px.
 - **Overview:**
   - three KPIs: answered with a source, not in your documents, and questions this period (X of 2,000);
   - questions per day as bars, with today hatched;
@@ -1621,7 +1621,8 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.6a** | API: migration 0014 and `usage/`: `GET /usage`, `GET /overview` (each with the owner's time zone) and `GET /usage/notice`, over link and widget questions only. `core/time_zones.py` with `tzdata`: an unknown zone is a 422, never a 500. Rules 17 reworded: Usage shows no LLM cost. At the cap (~600 lines); if it passes, `/overview` moves to **8.6a2** |
+| **8.6a** ✅ | API: migration 0014 and `usage/`: `GET /usage` (with the owner's time zone) and `GET /usage/notice`, over link and widget questions only. `core/time_zones.py` with `tzdata`: an unknown zone is a 422, never a 500. Rules 17 reworded: Usage shows no LLM cost. At the cap (~525 lines), so `/overview` moved to 8.6a2 (v160) |
+| **8.6a2** | API: `GET /overview` (with the owner's time zone): the period's customer KPIs and days, the setup checklist, the 3 most asked open "not documented" groups, and the latest 5 customer questions, each figure from its own feature's service |
 | **8.6b** | API: the warning emails. **A refactor commit first:** the launch email's HTML shell extracted with its output unchanged, and Resend's pacing under a lock. **Then:** `RESEND_API_KEY` and `EMAIL_FROM` in `Settings`; the EN / ES template; a background task scheduled after a link or widget answer is stored (never after a question given back); a `--test-to` command for a test send. Logs carry only ids and reasons |
 | **8.6c** | Web: `BarChart`, `KpiRow` and `ProgressBar` move into `components/ui` with no visible change, and onto the design-system page in light and dark. `BarChart` replaces the page's inline bars and 8.5's day bars |
 | **8.6d** | Web: Overview at `/[locale]/overview`, the new `DASHBOARD_HOME_PATH`, which the logo and Clerk's sign-in fallback follow; server components only |
@@ -1636,6 +1637,30 @@ The monthly cap is checked in development with `MONTHLY_QUESTION_LIMIT=2`.
   - **Who gets them:** the account's stored email (8.4), in `accounts.locale`, or in English if it's empty.
     - A comp owner's email is stored at their first dashboard visit after 8.4.
     - The hooks run for comp businesses too.
+- **Decided in design 2i (2026-11-28, v159; Carlos approved Claude's four recommendations):**
+  - **Overview's bars cover the current period:** one bar per local day from its first to its last, the days still to come empty and today hatched, so the bars, the KPIs and "X of 2,000" count the same questions.
+  - **Usage's curve uses the same `BarChart`:** cumulative bars per day, a line at the limit and a dashed one at 80 %. One chart component.
+  - **"Not covered yet"** shows the 3 most asked open groups of "Not in your documents" only.
+  - **The checklist** leaves Overview once its five steps are done: a ready document; the name and a greeting; the contact channel; a Test my bot question; the link on, or the widget with a site.
+  - **Proposed in the brief and approved with it:**
+    - no comparison with the previous period;
+    - the notices can't be dismissed and show only on Overview and Usage; elsewhere the bell is the signal;
+    - the meters keep their bar neutral, with amber or red only as the 8 px dot beside the title, with text (rules 13);
+    - a plan canceled for its period's end says "Your plan ends on …" instead of the reset, with a link to Billing, in the meter, the notice and the email;
+    - "Not counted toward your plan" has Test my bot's questions, and the demo's only for a demo business;
+    - Usage shows no LLM cost.
+  - **The reset in local time:** a comp account's month ends at 00:00 UTC, which Bogotá sees as 19:00 the evening before. It reads that way on purpose (rules 14).
+- **The two emails' text, approved on 2026-11-28** (Spanish; the English is its translation). Plain HTML like the launch email (7k), with no images or tracking, a button to Usage and the reset as a date in UTC:
+  - **80 %,** subject «Tus clientes ya hicieron el 80 % de las preguntas de este periodo»:
+    > Hola: Tus clientes ya le hicieron a tu asistente {umbral} de las {límite} preguntas que incluye tu plan en este periodo. Si llegan a {límite} antes del {reinicio} (UTC), tu enlace y tu widget dejarán de responder y mostrarán «El chat no está disponible en este momento» hasta esa fecha. Ese día el conteo vuelve a cero y tu asistente responde de nuevo solo. [Ver el uso] Carlos, de Askit. *Recibes este correo porque tienes el plan Pro de Askit. Solo te escribimos al llegar al 80 % y al 100 % de las preguntas de cada periodo.*
+  - **100 %,** subject «Tu asistente llegó a las {límite} preguntas de este periodo»:
+    > Hola: Tus clientes ya le hicieron a tu asistente las {límite} preguntas que incluye tu plan en este periodo. Hasta el {reinicio} (UTC), tu enlace y tu widget muestran «El chat no está disponible en este momento», sin tu canal de contacto. Ese día el conteo vuelve a cero y tu asistente responde de nuevo solo. Mientras tanto tu panel sigue abierto: puedes revisar tus conversaciones, mejorar tus documentos y usar Probar mi bot. [Ver el uso] Carlos, de Askit. *(the same footer)*
+  - **A plan canceled for its period's end:** «…hasta el {fecha}, cuando termina tu plan. Si quieres seguir, puedes mantenerlo en Facturación.»
+- **Decided at 8.6a (v160):**
+  - **8.6a splits in two** (the plan's fallback): `/usage` and `/usage/notice` (8.6a), then `/overview` (8.6a2).
+  - **The period's kind and whether it renews** come from billing's `AccountAccess` (`period_kind`, `ends_with_its_period`), the one helper that decides access.
+  - **The days are counted in Python** from each customer question's time (at most the period's limit), in the owner's zone: exact in any zone, half-hour ones included, and never relying on Postgres's own zone names.
+  - **`/usage/notice` takes no time zone:** its period is two instants, which the web formats.
 - **Data:** migration 0014.
   - It adds the index `ix_messages_business_id_created_at` on `messages (business_id, created_at)`.
   - It adds `limit_80_notified_at` and `limit_100_notified_at` on `monthly_question_counts`.
@@ -4806,6 +4831,35 @@ Prices are set after validating the scope with potential clients (they depend on
     - checking the cut again on real questions.
 
   Next: 8.6 (Usage and Overview), in a new session.
+
+- **2026-11-28 (v159)** — 8.6's kick-off, and design 2i approved by Carlos: canvas "Askit · Fase 2i · Resumen y uso".
+  - **The kick-off:**
+    - the branch `feat/8.6-usage-overview`, created by Carlos from `main`;
+    - **the legal check answers yes** (Carlos confirmed): the data policy already names, among its purposes, emailing the owner when the assistant nears or reaches its monthly limit; the privacy policy keeps the Pro account's email and names Resend for "the Pro plan's notices". No legal text changes.
+  - **Decided by Carlos, in the brief** (Claude's four recommendations): Overview's bars cover the current period; Usage's curve uses the same `BarChart`, cumulative; "Not covered yet" shows only "Not in your documents"; the checklist leaves Overview once done. The rest of the brief and the two emails' text approved with it (8.6, "Decided in design 2i").
+  - As in 2a–2h, the canvas is drawn in light mode only, and dark mode is checked in code.
+
+- **2026-11-28 (v160)** — 8.6a done on `feat/8.6-usage-overview`: Usage's reads in the API.
+  - **Migration 0014:**
+    - the index `ix_messages_business_id_created_at`, for the period's counts; building it briefly blocks writes to `messages`;
+    - `limit_80_notified_at` and `limit_100_notified_at` on `monthly_question_counts`, empty until 8.6b claims them;
+    - no new table, grant or policy. The downgrade was run on the test database, then the upgrade again.
+  - **`GET /usage?tz=`** (`usage/`, behind `get_current_business`):
+    - the period's customer questions from the counter the limit enforces, the limit, and the level: `near` from 80 % (rounded up: 1,600 of 2,000), `reached` at the limit;
+    - the period: its start and end, its kind (the calendar month in UTC for comp, Polar's billing cycle for a subscriber) and whether it renews (not for a plan canceled for its end);
+    - the space the originals take, from Documents (`DocumentsService.storage_use`), and Test my bot's day, from its own service;
+    - the link's and the widget's questions on every local day of the period, first to last, and today's date in the owner's zone;
+    - the period's customer questions by channel, language and result (with a source, not documented, off topic), and the Test my bot and demo questions apart. No LLM cost.
+  - **`GET /usage/notice`:** the count, the limit, the level and the period, for the notice and the bell.
+  - **`core/time_zones.py`** with `tzdata` (2026.6): `tz` must be an IANA name tzdata knows; anything else, or none, is a 422 `VALIDATION_ERROR` naming `tz`. 8.7 reuses it.
+  - **Billing's `AccountAccess`** carries the period's kind and says whether it ends with its period, so Usage asks the one helper that decides access.
+  - **Rules 17** reworded: Test my bot shows each answer's tokens and cost; Usage counts questions against the plan's limits and shows no LLM cost.
+  - **`schema.d.ts`** regenerated.
+  - **Tests:** the month's customers by local day (the month's first hours on Oct 31 in Bogotá, a question from October left out), channel, language and result, with test and demo apart; a subscriber's period from its first instant, and a canceled plan that doesn't renew; the notice at 7, 8 and 10 of 10; an unknown, too long or missing zone; another business's questions, count and documents never shown, through the API and through the reads without Row-Level Security; an account without the dashboard; the days in Bogotá, UTC, Kolkata (+5:30) and Polar's period; the 80 % threshold rounded up; the zone names.
+  - **Checks:** API: ruff, format, mypy, pytest (1068 tests). Web: lint, type check, i18n (1484 keys), Vitest (791 tests) and the build.
+  - **Size:** about 470 new lines outside tests plus 55 changed, so `/overview` moved to 8.6a2, as the plan's fallback says.
+
+  Next: 8.6a2 (`GET /overview`).
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

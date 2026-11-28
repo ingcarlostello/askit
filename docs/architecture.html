@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through delivery 8.5. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6a. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.5</li>
-      <li>Plan v157</li>
+      <li>Through 8.6a</li>
+      <li>Plan v160</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -235,13 +235,13 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     <ol class="phases">
       <li><span class="num">Phase 0</span><span class="name">Definitions</span><span class="state">Done</span></li>
       <li><span class="num">Phase 1</span><span class="name">Design system</span><span class="state">Done</span></li>
-      <li><span class="num">Phase 2</span><span class="name">UI designs</span><span class="state">2a–2h approved; 2i and 2j to come</span></li>
+      <li><span class="num">Phase 2</span><span class="name">UI designs</span><span class="state">2a–2i approved; 2j to come</span></li>
       <li><span class="num">Phase 3</span><span class="name">Domain and landing</span><span class="state">Done</span></li>
       <li><span class="num">Phase 4</span><span class="name">Document ingestion</span><span class="state">Done</span></li>
       <li><span class="num">Phase 5</span><span class="name">RAG chat with sources</span><span class="state">Done</span></li>
       <li><span class="num">Phase 6</span><span class="name">Guardrails</span><span class="state">Done</span></li>
       <li><span class="num">Phase 7</span><span class="name">Evaluation and public demo</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">8.1–8.5 done</span></li>
+      <li class="now"><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">8.1–8.5 done; 8.6 in progress</span></li>
       <li class="later"><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Later</span></li>
     </ol>
     <p class="sub-label">Phase 8, by delivery</p>
@@ -251,10 +251,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.3</span><span class="name">Widget</span><span class="state">Done</span></li>
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">Next</span></li>
+      <li class="now"><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">8.6a done: Usage's API</span></li>
       <li class="later"><span class="num">8.7</span><span class="name">Account</span><span class="state">Later</span></li>
     </ol>
-    <p class="prose muted">The dashboard has Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing and Uncovered questions. Overview and Usage come in 8.6, and Account in 8.7.</p>
+    <p class="prose muted">The dashboard has Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing and Uncovered questions. Overview and Usage come in 8.6, whose API already answers <code>/usage</code>, and Account in 8.7.</p>
   </section>
 
   <section id="map" aria-labelledby="map-h">
@@ -337,7 +337,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <text class="t" x="790" y="318" text-anchor="middle">Dashboard endpoints</text>
           <text class="s" x="790" y="335" text-anchor="middle">documents, assistant, widget</text>
           <text class="s" x="790" y="350" text-anchor="middle">conversations, uncovered</text>
-          <text class="s" x="790" y="365" text-anchor="middle">billing, test chat</text>
+          <text class="s" x="790" y="365" text-anchor="middle">billing, usage, test chat</text>
           <rect class="n" x="690" y="390" width="200" height="44" rx="10"/>
           <text class="t" x="790" y="408" text-anchor="middle">Background tasks</text>
           <text class="s" x="790" y="424" text-anchor="middle">document processing</text>
@@ -401,7 +401,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
         <tbody>
           <tr>
             <td>Owner's dashboard</td>
-            <td><code>/businesses/me</code>, <code>/documents</code>, <code>/assistant</code>, <code>/suggested-questions</code>, <code>/chat/test</code>, <code>/conversations</code>, <code>/widget</code>, <code>/uncovered-questions</code></td>
+            <td><code>/businesses/me</code>, <code>/documents</code>, <code>/assistant</code>, <code>/suggested-questions</code>, <code>/chat/test</code>, <code>/conversations</code>, <code>/widget</code>, <code>/uncovered-questions</code>, <code>/usage</code></td>
             <td>The Clerk session token, sent by askit.site's server; uploads send it from the browser</td>
             <td><code>get_dashboard_owner</code> lets open access through; anyone else gets 403 <code>SUBSCRIPTION_PENDING</code>, <code>SUBSCRIPTION_ENDED</code> or <code>DASHBOARD_NOT_AVAILABLE</code>, and no business</td>
           </tr>
@@ -838,7 +838,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <text class="s" x="1065" y="269" text-anchor="middle">any signed-in account</text>
         </svg>
       </div>
-      <figcaption>Access is computed from dates when it's read, never stored, so the grace and the retention end on time even when no event arrives. The business is created by the first dashboard request with access, never by the webhook (ADR 0010).</figcaption>
+      <figcaption>Access is computed from dates when it's read, never stored, so the grace and the retention end on time even when no event arrives. Usage asks the same helper for the period, its kind and whether it renews. The business is created by the first dashboard request with access, never by the webhook (ADR 0010).</figcaption>
     </figure>
     <div class="tbl">
       <table>
@@ -974,7 +974,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <div>
         <h3>API · <code>apps/api/src/askit_api</code></h3>
         <dl>
-          <dt>core</dt><dd>Settings, sessions bound to a business, Clerk tokens, errors, Sentry, rate limits, security headers</dd>
+          <dt>core</dt><dd>Settings, sessions bound to a business, Clerk tokens, errors, Sentry, rate limits, security headers, time zones (tzdata)</dd>
           <dt>documents, ingestion</dt><dd>Upload, paste, replace and delete; the extractors, chunking and the background run</dd>
           <dt>storage, embeddings, llm, email</dt><dd>The only modules that call R2, Voyage, DeepSeek and Resend</dd>
           <dt>retrieval, chat, prompts</dt><dd>The exact search, <code>answering.py</code> and the versioned prompts (<code>answer.v3</code>)</dd>
@@ -983,6 +983,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <dt>visitor, channels, widget</dt><dd>The link's and the widget's path and tokens; channel settings; logos</dd>
           <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook and <code>account_access</code></dd>
           <dt>uncovered</dt><dd>The recorder, the groups, "Answer it" FAQs and hits</dd>
+          <dt>usage</dt><dd>The plan's limits for the dashboard: the period's count and level (80 %, 100 %), its days in the owner's time zone and its breakdowns; no LLM cost</dd>
           <dt>waitlist, eval</dt><dd>The landing's form; the evaluation endpoints, development only</dd>
         </dl>
       </div>
@@ -1001,7 +1002,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <div>
         <h3>Data and operations</h3>
         <dl>
-          <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions</dd>
+          <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions · 0014 usage (messages by time, the warnings' markers)</dd>
           <dt>Owner-role scripts</dt><dd><code>set_demo_business</code>, <code>set_public_link</code>, <code>reindex_documents</code>, <code>send_launch_email</code>, <code>delete_business</code>, <code>export_business</code>, <code>backfill_uncovered_questions</code></dd>
           <dt>Docs</dt><dd>The plan, the architecture rules, ADRs 0001–0010 and <code>DEPLOYMENT.md</code></dd>
         </dl>

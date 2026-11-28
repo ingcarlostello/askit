@@ -48,3 +48,7 @@ class MonthlyQuestionCount(Base):
     period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
     period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     questions: Mapped[int] = mapped_column(Integer)
+    # When the period's 80 % and 100 % warnings were claimed (plan, 8.6b): each
+    # email goes at most once a period. Empty until then (migration 0014).
+    limit_80_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    limit_100_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
