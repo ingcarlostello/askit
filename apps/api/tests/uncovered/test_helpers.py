@@ -1,10 +1,11 @@
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from typing import get_args
 from uuid import UUID
 
 import pytest
 
-from askit_api.conversations.schemas import RefusalKind
+from askit_api.conversations.schemas import RefusalKind, UncoveredNoteOut
 from askit_api.uncovered.constants import GroupStatus, OwnerAction
 from askit_api.uncovered.helpers import (
     GroupFields,
@@ -167,6 +168,13 @@ def test_an_faq_is_named_by_its_question_cut_to_fit_a_title() -> None:
     assert faq_title("¿Tienen parqueadero?") == "FAQ · ¿Tienen parqueadero?"
     assert len(faq_title(long_question)) == 120
     assert faq_title(long_question).endswith("a…")
+
+
+def test_conversations_note_knows_every_group_status() -> None:
+    # Written out in the conversations package, which this one depends on.
+    note_status = UncoveredNoteOut.model_fields["status"].annotation
+
+    assert get_args(note_status) == get_args(GroupStatus.__value__)
 
 
 def test_an_faq_keeps_its_question_as_the_heading_of_its_answer() -> None:

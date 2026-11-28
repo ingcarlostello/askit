@@ -119,6 +119,18 @@ class HourCount:
     count: int
 
 
+@dataclass(frozen=True)
+class MessageGroup:
+    """The group a refused message joined, as Conversations' note shows it."""
+
+    message_id: UUID
+    group_id: UUID
+    kind: str
+    status: str
+    # All the group's questions, whenever they came.
+    times: int
+
+
 def _group_kind() -> ColumnElement[str]:
     """The list a group is in: the owner's choice, else the one its refusals
     gave."""
@@ -161,6 +173,54 @@ async def list_groups(
         conditions=(UncoveredGroup.status == status, _group_kind() == kind),
         limit=limit,
     )
+
+
+async def find_message_groups(
+    session: AsyncSession, business_id: UUID, message_ids: Sequence[UUID]
+) -> list[MessageGroup]:
+    """The groups these messages joined, each with its list, its status and all
+    its questions counted. A message no group holds has none."""
+    if not message_ids:
+        return []
+    asked = aliased(UncoveredQuestion)
+    times = (
+        select(func.count())
+        .select_from(UncoveredQuestion)
+        .where(
+            UncoveredQuestion.business_id == business_id,
+            UncoveredQuestion.group_id == UncoveredGroup.id,
+        )
+        .correlate(UncoveredGroup)
+        .scalar_subquery()
+    )
+    statement = (
+        select(
+            asked.message_id,
+            UncoveredGroup.id.label("group_id"),
+            _group_kind().label("kind"),
+            UncoveredGroup.status,
+            times.label("times"),
+        )
+        .select_from(asked)
+        .join(
+            UncoveredGroup,
+            and_(
+                UncoveredGroup.business_id == asked.business_id,
+                UncoveredGroup.id == asked.group_id,
+            ),
+        )
+        .where(asked.business_id == business_id, asked.message_id.in_(message_ids))
+    )
+    return [
+        MessageGroup(
+            message_id=row.message_id,
+            group_id=row.group_id,
+            kind=row.kind,
+            status=row.status,
+            times=row.times,
+        )
+        for row in await session.execute(statement)
+    ]
 
 
 async def find_group(

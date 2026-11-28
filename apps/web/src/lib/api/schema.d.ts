@@ -320,7 +320,8 @@ export interface paths {
         /**
          * Get Uncovered Group
          * @description A group with all its questions: how it was asked, where, and how it was
-         *     resolved.
+         *     resolved. As when listing documents, those whose processing was lost are
+         *     queued again first (ADR 0003), so an FAQ the detail waits for gets done.
          */
         get: operations["get_uncovered_group_uncovered_questions__group_id__get"];
         put?: never;
@@ -1453,6 +1454,7 @@ export interface components {
             /** Answerable */
             answerable: boolean;
             refusal_kind: components["schemas"]["RefusalKind"] | null;
+            uncovered: components["schemas"]["UncoveredNoteOut"] | null;
             /** Answer */
             answer: string;
             language: components["schemas"]["Locale"];
@@ -1691,6 +1693,27 @@ export interface components {
         TypedSites: string[];
         /** @enum {string} */
         UncoveredChannel: "link" | "widget" | "demo";
+        /**
+         * UncoveredNoteOut
+         * @description Where a refused question went in Uncovered questions (plan, 8.5d3): its
+         *     group, the group's list and status, and how many times the group's
+         *     questions were asked, for the note that opens it.
+         */
+        UncoveredNoteOut: {
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            kind: components["schemas"]["RefusalKind"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "resolved" | "dismissed";
+            /** Times */
+            times: number;
+        };
         /**
          * WidgetAndLinkOut
          * @description The Widget & link section (plan, 8.3).
