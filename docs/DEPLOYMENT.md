@@ -34,6 +34,7 @@ The browser never calls the API for the waitlist: the web server does, with a sh
   - **Never create `askit_app` from the Neon console, CLI or API:** roles made there get `BYPASSRLS` and membership in `neon_superuser`, which reads and writes every table. Migration `0001` creates it in SQL, without login.
 - **Connection strings:** use the **direct** (non-pooled) one for both roles, with `?sslmode=require`.
 - **Extensions:** `vector` (pgvector), created by migration `0003` as `askit_owner`. Nothing to enable in the console.
+- **History (the restore window):** 6 hours, the free plan's, with no snapshots. The privacy policy, the data policy and the processing agreement say a deleted account's data stays in the database's backups for 6 hours at most (8.7f). Raising the retention, a paid plan's, or adding snapshots changes those texts first. **Check:** the project's `history_retention_seconds` is `21600`, and `main` has no snapshots and no snapshot schedule.
 
 Set up a new branch (or rebuild one):
 
@@ -363,6 +364,7 @@ Askit sends two kinds of email, both from the API's code; the web never holds a 
 - **The limit warnings** (plan, 8.6b): when a business's customers reach 80 % and then 100 % of the period's questions, its owner gets one email per level and period, at the email the account stored, in its language (English if it has none). The API sends them in the background after a link or widget answer, with `RESEND_API_KEY` from Railway. Each is claimed in `monthly_question_counts` before it goes, so it goes at most once; if Resend refuses it, the dashboard's notice remains. Its logs carry only ids and reasons (`limit_warning_sent`, `limit_warning_skipped reason=no_email`, `limit_warning_failed`), never the address.
 
 - **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
+- **Retention:** Resend keeps each sent email (its content, metadata, events and logs) 30 days, on every plan (its docs, read 2026-11-29). The privacy and data policies say so for a deleted account's emails (8.7f): if Resend's retention changes, they change too.
 - **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `rsend.askit.site` (7k's test emails went through it), with `send` as its sending infrastructure. Verified on 2026-11-12. Its DNS records are in the Hostinger table above, and both CNAMEs are needed.
   - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
   - **Receiving:** off. The root's MX stays ImprovMX's (above).

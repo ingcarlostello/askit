@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks) and v176 (the whole deletion in development) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development) and v177 (8.7f done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v176
+> **Version:** v177
 > **Last updated:** 2026-11-29
 
 ---
@@ -1748,7 +1748,7 @@ Phase 8's close follows this release.
 | **8.7d** ✅ | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
 | **8.7e1** ✅ | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
 | **8.7e2** ✅ | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
-| **8.7f** | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
+| **8.7f** ✅ | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
 
 - **Decided (2026-11-13):**
   - **The theme switcher** goes in Account → Appearance, for the dashboard only.
@@ -1844,6 +1844,19 @@ Phase 8's close follows this release.
   - **`ConfirmDialog` gains two props:** `details`, under the description, and `confirmWord`, which keeps the confirm button off until the word is typed in any case (ELIMINAR, DELETE). The word's field takes the focus when the dialog opens, even when a link in the details comes first (v175).
   - **The plan's note:** for a plan that charges or could charge (active, canceled for its end, or a failed renewal), the dialog says it's canceled at once and the current period isn't refunded. It also says that a first payment under 5 business days old gets its refund asked for before deleting, with a link to Refunds. The person knows when they paid, so the note is shown whole instead of computing business days.
   - **Once deleted,** the card says so, the browser's session is signed out and the landing opens; if Clerk refuses the sign-out, the landing opens anyway.
+- **Decided at 8.7f (v177; texts approved by Carlos on 2026-11-29, with Claude's five recommendations):**
+  - **Five documents, not three:**
+    - besides the terms and both policies, Refunds says deleting the account cancels the plan at once, and to ask for the first payment's refund before (the delete dialog links there);
+    - the processing agreement offers the copy from Account and says what deleting removes;
+    - Billing's card for an ended plan points to Account for the copy, not to the email.
+  - **What stays a while, each with its figure:**
+    - Polar's orders: Polar hashes the email and the name and clears the billing address; a buyer with a tax ID keeps the name;
+    - the database's history, 6 hours (Neon's free plan, with no snapshots; `DEPLOYMENT.md` says raising it changes the texts);
+    - Resend's copy of the emails, 30 days (its retention on every plan);
+    - the tombstone, 30 days, and the retired address, 12 months.
+  - **The profile photo:** production's Clerk has no name fields, so a photo is all that Account's "Edit profile" can add; both policies name it.
+  - **`askit_tz`:** dashboard pages read it while Account's zone is "Automatic".
+  - **The date:** 2026-11-30, the planned merge day. If the merge falls on another day, all five documents and `DATA_POLICY_VERSION` move to it, the API first. No re-acceptance: the purposes don't change.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -1853,9 +1866,9 @@ Phase 8's close follows this release.
   - **Variables:** none new. `CLERK_SECRET_KEY` (Vercel) now also deletes the Clerk user, and `POLAR_ACCESS_TOKEN` has had `customers:write` since 8.4.
   - **The migration:** 0015. No script.
   - **Clerk, both instances:** self-deletion still off, and `fva` in the session tokens.
-  - **Legal dates:** move to the merge day.
+  - **Legal dates:** 2026-11-30 (8.7f); if the merge falls on another day, they move to it, the API first.
   - **Before the merge:**
-    - 2j and 8.7f's texts approved, Spanish first;
+    - 2j and 8.7f's texts approved, Spanish first (done: 2j on 2026-11-28, 8.7f's on 2026-11-29);
     - a throwaway production account for the deletion check: added to `DASHBOARD_OWNER_IDS`, with a synthetic document and a `/c` address, and taken off the list afterwards.
   - Claude says 8.7 is ready to merge into `main` and deploy.
   - **After the deploy, read-only:** the `/account` endpoints in `openapi.json`, then "Done when", with Carlos deleting the throwaway account.
@@ -1878,7 +1891,7 @@ Phase 8's close follows this release.
   - 8.7f `chore(api)` (the policy's version), then `feat(legal)`.
   - Each one with the plan's update.
 - **Needs from Carlos:**
-  - approving 2j and 8.7f's texts;
+  - approving 2j and 8.7f's texts (done);
   - asking the lawyer whether a minimal record of what a deleted account accepted must be kept;
   - the Clerk and Polar checks;
   - a throwaway production account;
@@ -5290,6 +5303,26 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** none; the code didn't change.
 
   Next: 8.7f, the legal texts.
+
+- **2026-11-29 (v177)** — 8.7f done on `feat/8.7-account`: the legal texts, approved by Carlos with Claude's five recommendations (8.7, "Decided at 8.7f").
+  - **What they now say,** in ES and EN:
+    - the terms: Account's copy and deletion, while a demo-only account still writes to delete it; deleting is final, cancels the plan at once and doesn't refund the current period;
+    - the privacy policy: the dashboard's preferences, the profile photo, `askit_tz` in the dashboard, and what deleting removes and what stays a while;
+    - the data policy: the same, plus Account's two requests (the ZIP, put together on the spot and not kept; the deletion, with ELIMINAR and a recent verification) and Polar's anonymization;
+    - Refunds and the processing agreement, a paragraph each; Billing's card for an ended plan points to Account.
+  - **The facts behind them,** read-only:
+    - Neon's history is 6 hours, with no snapshots; `dev` and `test` hold no copy of production (branched on 2026-11-03, before any data);
+    - Resend keeps sent emails 30 days on every plan;
+    - what Polar's `anonymize` does;
+    - production's Clerk has no name fields.
+  - **`DEPLOYMENT.md`:** Neon's history and Resend's retention, each with what changing it means for the texts.
+  - **The date:** 2026-11-30, in the API (`DATA_POLICY_VERSION`, its own commit, first) and on the five pages.
+  - **Checked in the browser:** every changed section of the five pages, in ES and EN, renders with no raw tag and the new date. Billing's card wasn't opened: only its text changed, and the type check covers the call.
+  - **Checks:**
+    - API: ruff, format, mypy (360 files) and pytest (1163 tests, with the Docker database, none skipped);
+    - Web: lint, type check, i18n (1664 keys), Vitest (832 tests) and the build.
+
+  Next: 8.7's release: `fva` in production's session tokens and the deletion with a throwaway production account, then Claude says 8.7 is ready to merge.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

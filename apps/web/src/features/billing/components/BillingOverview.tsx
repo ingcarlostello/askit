@@ -44,7 +44,7 @@ async function BillingSideCard({ plan }: { plan: Exclude<BillingPlan, { kind: "c
       <SideCard
         icon={Database}
         title={t("data.title")}
-        paragraphs={[t("data.copy", { date, email: CONTACT_EMAIL }), t("data.deletion")]}
+        paragraphs={[t("data.copy", { date }), t("data.deletion")]}
       />
     );
   }
