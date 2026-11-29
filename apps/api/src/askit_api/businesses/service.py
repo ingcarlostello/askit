@@ -124,6 +124,11 @@ class BusinessService:
     async def list_demo(self) -> list[Business]:
         return await repository.list_demo_businesses(self._session)
 
+    async def find_for_owner(self, owner_user_id: str) -> Business | None:
+        """The owner's business if it has one; unlike ensure_for_owner, never
+        creates it (the account's export, plan 8.7d)."""
+        return await repository.find_by_owner(self._session, owner_user_id)
+
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
         """The owner's business, created on their first dashboard request with
         access (comp or paid; ADR 0010), never by the webhook.

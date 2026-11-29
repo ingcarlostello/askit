@@ -25,6 +25,7 @@ from askit_api.billing.helpers import (
     is_allowed_return_url,
     is_clerk_user_id,
 )
+from askit_api.billing.models import Account, Subscription
 from askit_api.billing.polar import NewCheckout, PaymentsProvider
 from askit_api.billing.schemas import (
     BillingStatusOut,
@@ -61,6 +62,14 @@ DEFAULT_PREFERENCES: Final = AccountPreferences(
 class AccountContact:
     email: str
     locale: Locale
+
+
+@dataclass(frozen=True)
+class AccountRecord:
+    """What billing keeps of an account, for its export (plan, 8.7d)."""
+
+    account: Account | None
+    subscriptions: list[Subscription]
 
 
 @dataclass(frozen=True)
@@ -118,6 +127,12 @@ class BillingService:
     async def is_deleted(self, user_id: str) -> bool:
         """Whether the account was deleted with its data (8.4d's tombstone)."""
         return await repository.is_deleted_account(self._session, user_id)
+
+    async def account_record(self, user_id: str) -> AccountRecord:
+        return AccountRecord(
+            account=await repository.find_account(self._session, user_id),
+            subscriptions=await repository.list_subscriptions(self._session, user_id),
+        )
 
     async def preferences(self, user_id: str) -> AccountPreferences:
         """The account's settings from Account (plan, 8.7), or the defaults

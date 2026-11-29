@@ -1,22 +1,69 @@
-from typing import Annotated
+from datetime import datetime
+from typing import Annotated, Any, Final
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query, Request, Response
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.account.dependencies import ACCOUNT_ERRORS, get_account_owner
 from askit_api.account.schemas import AccountOut, PreferencesIn
-from askit_api.account.service import AccountService
+from askit_api.account.service import AccountExporter, AccountService, ExportSources
+from askit_api.assistant.service import AssistantService
 from askit_api.billing.router import get_billing_service
 from askit_api.billing.service import BillingService
+from askit_api.businesses.service import BusinessService
+from askit_api.conversations.service import ConversationsService
 from askit_api.core.auth import AuthenticatedUser
-from askit_api.core.errors import INVALID_REQUEST
+from askit_api.core.db import get_session
+from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
+from askit_api.core.i18n import Locale
+from askit_api.core.rate_limit import SlidingWindowRateLimiter
+from askit_api.documents.router import get_documents_service
+from askit_api.documents.service import DocumentsService
+from askit_api.limits.dependencies import get_now
+from askit_api.uncovered.router import get_uncovered_service
+from askit_api.uncovered.service import UncoveredService
+from askit_api.widget.router import get_widget_service
+from askit_api.widget.service import WidgetService
 
 router = APIRouter(prefix="/account", tags=["account"])
+
+# Any: FastAPI's `responses` mapping is untyped.
+EXPORT_RESPONSES: Final[dict[int | str, dict[str, Any]]] = {
+    200: {"content": {"application/zip": {}}, "description": "The account's data, one ZIP"},
+    429: {"model": ErrorResponse, "description": "RATE_LIMITED"},
+}
 
 
 def get_account_service(
     billing: Annotated[BillingService, Depends(get_billing_service)],
 ) -> AccountService:
     return AccountService(billing)
+
+
+def get_export_rate_limiter(request: Request) -> SlidingWindowRateLimiter:
+    limiter: SlidingWindowRateLimiter = request.app.state.export_rate_limiter
+    return limiter
+
+
+def get_account_exporter(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    billing: Annotated[BillingService, Depends(get_billing_service)],
+    documents: Annotated[DocumentsService, Depends(get_documents_service)],
+    widget: Annotated[WidgetService, Depends(get_widget_service)],
+    uncovered: Annotated[UncoveredService, Depends(get_uncovered_service)],
+    rate_limiter: Annotated[SlidingWindowRateLimiter, Depends(get_export_rate_limiter)],
+) -> AccountExporter:
+    sources = ExportSources(
+        session=session,
+        billing=billing,
+        businesses=BusinessService(session),
+        assistant=AssistantService(session),
+        widget=widget,
+        documents=documents,
+        conversations=ConversationsService(session),
+        uncovered=uncovered,
+    )
+    return AccountExporter(sources, rate_limiter)
 
 
 AccountOwner = Annotated[AuthenticatedUser, Depends(get_account_owner)]
@@ -37,3 +84,27 @@ async def save_preferences(body: PreferencesIn, user: AccountOwner, service: Ser
     dashboard and the emails use its language. An unknown time zone is a 422
     that names the field, never its value."""
     return await service.save_preferences(user.user_id, body)
+
+
+@router.get(
+    "/export",
+    response_class=Response,
+    responses=EXPORT_RESPONSES | ACCOUNT_ERRORS | INVALID_REQUEST,
+)
+async def export_account_data(
+    user: AccountOwner,
+    locale: Annotated[Locale, Query()],
+    exporter: Annotated[AccountExporter, Depends(get_account_exporter)],
+    now: Annotated[datetime, Depends(get_now)],
+) -> Response:
+    """ "Download my data" (design 2j; Ley 1581): a ZIP with the account, its
+    subscription and demo counts, and its business's settings, documents,
+    originals, passages, conversations and uncovered questions, named and
+    headed in `locale`. The browser asks it directly, like an upload. At most
+    5 an hour per account (RATE_LIMITED, with the seconds to wait)."""
+    export = await exporter.export(user.user_id, locale, now)
+    return Response(
+        export.data,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{export.file_name}"'},
+    )

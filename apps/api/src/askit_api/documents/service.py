@@ -20,6 +20,7 @@ from askit_api.documents.exceptions import (
 )
 from askit_api.documents.helpers import clean_file_name, storage_key
 from askit_api.documents.models import Document
+from askit_api.documents.repository import Passage
 from askit_api.documents.schemas import DocumentSource
 from askit_api.ingestion.constants import DocumentFormat
 from askit_api.ingestion.detection import detect_format
@@ -69,6 +70,16 @@ class DocumentsService:
         self._session = session
         self._storage = storage
         self._limit = storage_limit_bytes
+
+    # Before `list`, which hides the built-in in the class's annotations.
+    async def passages(self, business_id: UUID) -> list[Passage]:
+        """Every passage of the business, without its vector, for the
+        account's export (plan, 8.7d)."""
+        return await repository.list_passages(self._session, business_id)
+
+    async def original(self, business_id: UUID, document_id: UUID) -> bytes:
+        """A document's file as the owner uploaded it, from R2."""
+        return await self._storage.get(storage_key(business_id, document_id))
 
     async def list(self, business_id: UUID) -> DocumentList:
         documents = await repository.list_documents(self._session, business_id)

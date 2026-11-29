@@ -14,6 +14,7 @@ from askit_api.conversations.helpers import (
     encode_cursor,
     refusal_kind,
 )
+from askit_api.conversations.models import Conversation, Message
 from askit_api.conversations.repository import NewMessage
 from askit_api.conversations.schemas import (
     AnswerFilter,
@@ -101,6 +102,11 @@ class ConversationsService:
             )
             for channel, message in found
         ]
+
+    async def all_messages(self, business_id: UUID) -> list[tuple[Conversation, Message]]:
+        """Every question and answer of the business with its conversation,
+        for the account's export (plan, 8.7d)."""
+        return await repository.list_all_messages(self._session, business_id)
 
     async def list(
         self,

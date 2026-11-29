@@ -102,10 +102,10 @@ MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delet
 - It refuses a demo business: take its mark off first.
 - **In production, the simplest place is the API's own container** (Railway > the service > Console), which already has production's variables: `uv run python scripts/delete_business.py --owner-user-id user_xxx --with-account`, with no env file and no URL to paste. Same for `export_business.py`; its ZIP lands in the container's `exports/` and is gone at the next deploy, so take it out first if it has to be sent, then `rm` it. Used for the 8.4 purchase test (2026-11-26).
 
-A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, and its customers' conversations. CSV cells a spreadsheet would run as formulas start with `'`.
+A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, its conversations and its uncovered questions. CSV cells a spreadsheet would run as formulas start with `'`. It's the same ZIP the owner downloads from Account → Your data (8.7d, at most 5 an hour), named and headed in `--locale`; the script is for a request made by email.
 
 ```bash
-MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx --locale es
 ```
 
 The ZIP lands in `apps/api/exports/`, which git ignores: send it to the person, then delete it.

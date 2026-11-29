@@ -39,7 +39,7 @@ from askit_api.uncovered.helpers import (
     is_asked_again,
     is_period_start,
 )
-from askit_api.uncovered.repository import GroupSummary
+from askit_api.uncovered.repository import ExportedQuestion, GroupSummary
 from askit_api.uncovered.schemas import (
     FaqOut,
     GroupListOut,
@@ -297,6 +297,11 @@ class UncoveredService:
             limit=limit,
         )
         return [GroupSummaryOut.model_validate(_summary_fields(summary)) for summary in summaries]
+
+    async def all_questions(self, business_id: UUID) -> list[ExportedQuestion]:
+        """Every uncovered question with its group, for the account's export
+        (plan, 8.7d)."""
+        return await repository.list_all_questions(self._session, business_id)
 
     async def list(
         self,

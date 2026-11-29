@@ -17,6 +17,7 @@ from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.demo import repository
 from askit_api.demo.constants import UNKNOWN_CLIENT, VISITOR_PASSAGE_FIELDS
 from askit_api.demo.exceptions import DemoBusinessNotFoundError, DemoLimitReachedError
+from askit_api.demo.models import DemoQuestionCount
 from askit_api.demo.schemas import (
     DemoAnswerOut,
     DemoBusinessOut,
@@ -32,6 +33,12 @@ from askit_api.limits.spam import SpamGuard, SpamMessage
 from askit_api.uncovered.service import UncoveredRecorder
 
 logger = logging.getLogger(__name__)
+
+
+async def daily_counts(session: AsyncSession, user_id: str) -> list[DemoQuestionCount]:
+    """The account's questions to the demo, day by day, for its export (plan,
+    8.7d). They're the account's, not a business's (rules, 16)."""
+    return await repository.list_counts(session, user_id)
 
 
 class DemoService:
