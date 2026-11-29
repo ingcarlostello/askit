@@ -94,6 +94,30 @@ async def test_a_refusal_or_an_unexpected_body_is_a_payments_error(
         await client.create_checkout(NEW)
 
 
+@pytest.mark.parametrize("status", [204, 404])
+async def test_deletes_the_customer_anonymized_or_finds_none_to_delete(status: int) -> None:
+    sent: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(status)
+
+    await payments(httpx.MockTransport(handle)).delete_customer("user_tester")
+
+    [request] = sent
+    assert request.method == "DELETE"
+    assert str(request.url) == (
+        "https://sandbox-api.polar.sh/v1/customers/external/user_tester?anonymize=true"
+    )
+
+
+async def test_a_customer_polar_wont_delete_is_a_payments_error() -> None:
+    client = payments(httpx.MockTransport(lambda request: httpx.Response(500, json={})))
+
+    with pytest.raises(PaymentsError):
+        await client.delete_customer("user_tester")
+
+
 async def test_polar_unreachable_is_a_payments_error() -> None:
     def handle(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectTimeout("timed out", request=request)

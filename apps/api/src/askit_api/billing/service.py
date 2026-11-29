@@ -195,6 +195,18 @@ class BillingService:
         return access, subscription
 
 
+async def forget_customer(payments: PaymentsProvider | None, user_id: str) -> None:
+    """Deletes the account's Polar customer, anonymized, which cancels its plan
+    at once so nothing is charged again (plan, 8.7e1). The first step of
+    deleting an account: a failure stops it before anything of Askit's goes.
+    Without Polar's settings, billing isn't configured here."""
+    if payments is None:
+        logger.warning("polar_customer_kept reason=not_configured")
+        return
+    await payments.delete_customer(user_id)
+    logger.info("polar_customer_deleted")
+
+
 def _subscription_out(subscription: SubscriptionCopy) -> SubscriptionOut:
     return SubscriptionOut(
         status=STATUS.validate_python(subscription.status),

@@ -874,7 +874,16 @@ export interface paths {
         get: operations["get_account_account_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete Account
+         * @description Deletes the account and everything of it (plan, 8.7e1; Ley 1581): its
+         *     Polar customer, anonymized, which cancels its plan at once; its business's
+         *     originals in R2 and every row; its account's rows, leaving a tombstone. It
+         *     needs a first factor from the last 10 minutes (REVERIFICATION_REQUIRED).
+         *     An account already deleted may call it again: a retry finishes a deletion
+         *     that stopped halfway. The web deletes the Clerk user next.
+         */
+        delete: operations["delete_account_account_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4464,6 +4473,51 @@ export interface operations {
             };
             /** @description ACCOUNT_DELETED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_account_account_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description REVERIFICATION_REQUIRED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS_OWNER */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

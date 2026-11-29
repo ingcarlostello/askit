@@ -7,21 +7,26 @@ from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.account.constants import CONTACT_EMAIL
+from askit_api.account.exceptions import DemoOwnerError, ReverificationRequiredError
 from askit_api.account.export import AccountData, BusinessData, export_files, zip_of
 from askit_api.account.export_texts import EXPORT_TEXTS, ExportTexts
+from askit_api.account.helpers import is_recently_verified
 from askit_api.account.schemas import AccountOut, PreferencesIn
 from askit_api.assistant.service import AssistantService
 from askit_api.billing.helpers import AccountPreferences
-from askit_api.billing.service import BillingService
+from askit_api.billing.polar import PaymentsProvider
+from askit_api.billing.service import BillingService, forget_customer
 from askit_api.businesses.models import Business
-from askit_api.businesses.service import BusinessService
+from askit_api.businesses.service import BusinessService, delete_owner_data
 from askit_api.conversations.service import ConversationsService
+from askit_api.core.auth import AuthenticatedUser
 from askit_api.core.db import bind_business
 from askit_api.core.errors import RateLimitedError
 from askit_api.core.i18n import Locale
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
 from askit_api.demo.service import daily_counts
 from askit_api.documents.service import DocumentsService
+from askit_api.storage.base import FileStorage
 from askit_api.uncovered.service import UncoveredService
 from askit_api.widget.service import WidgetService
 
@@ -132,3 +137,34 @@ async def _business_data(sources: ExportSources, business: Business) -> Business
 
 def _archive(data: AccountData, texts: ExportTexts, now: datetime) -> bytes:
     return zip_of(export_files(data, texts, exported_at=now, contact_email=CONTACT_EMAIL))
+
+
+class AccountDeleter:
+    """Deleting the account from Account (plan, 8.7e1; ADR 0011), in one order:
+    Polar's customer first, anonymized, which cancels the plan; then 8.4's
+    deletion core with the account: the R2 originals under the storage lock,
+    then the business, the account's rows, its tombstone and its link's
+    retired address in one commit. A retry repeats every step, finding less
+    each time. The web deletes the Clerk user last (8.7e2)."""
+
+    def __init__(
+        self, session: AsyncSession, storage: FileStorage, payments: PaymentsProvider | None
+    ) -> None:
+        self._session = session
+        self._storage = storage
+        self._payments = payments
+
+    async def delete(self, user: AuthenticatedUser, now: datetime) -> None:
+        """Raises ReverificationRequiredError without a first factor from the
+        last minutes, and DemoOwnerError for a demo business's owner, both
+        before anything goes."""
+        if not is_recently_verified(user.first_factor_age_minutes):
+            raise ReverificationRequiredError()
+        business = await BusinessService(self._session).find_for_owner(user.user_id)
+        if business is not None and business.demo_slug is not None:
+            raise DemoOwnerError()
+        await forget_customer(self._payments, user.user_id)
+        await delete_owner_data(
+            self._session, self._storage, user.user_id, with_account=True, now=now
+        )
+        logger.info("account_deleted had_business=%s", business is not None)

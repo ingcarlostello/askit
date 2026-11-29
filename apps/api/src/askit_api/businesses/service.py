@@ -17,6 +17,7 @@ from askit_api.businesses.exceptions import (
 )
 from askit_api.businesses.helpers import public_slug_problem
 from askit_api.businesses.models import Business
+from askit_api.core.db import bind_business
 from askit_api.demo import repository as demo_repository
 from askit_api.documents import repository as documents_repository
 from askit_api.documents.helpers import storage_prefix
@@ -61,6 +62,8 @@ async def delete_owner_data(
     if business is not None:
         if business.demo_slug is not None:
             raise DemoBusinessError()
+        # As the app role, Row-Level Security lets it delete only the bound business.
+        await bind_business(session, business.id)
         await documents_repository.lock_storage(session, business.id)
         originals = await storage.delete_prefix(storage_prefix(business.id))
         retired_slug = business.public_slug

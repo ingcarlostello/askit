@@ -47,6 +47,31 @@ async def test_an_email_claim_that_isnt_one_is_left_out(email: object) -> None:
     assert user.email is None
 
 
+@pytest.mark.parametrize(
+    ("fva", "age"),
+    [
+        ([3, -1], 3),
+        ([0, 0], 0),
+        # The first factor was never verified in this session.
+        ([-1, -1], None),
+        (None, None),
+        ([], None),
+        (["3", -1], None),
+        ([True, -1], None),
+    ],
+)
+async def test_reads_how_long_ago_the_first_factor_was_verified(
+    fva: object, age: int | None
+) -> None:
+    user = await verify_session_token(
+        issue_token("user_123", claims={"fva": fva}),
+        StaticSigningKeySource(),
+        AUTHORIZED_PARTIES,
+    )
+
+    assert user.first_factor_age_minutes == age
+
+
 async def test_accepts_a_token_without_an_authorized_party() -> None:
     user = await verify_session_token(
         issue_token("user_123", claims={"azp": None}), StaticSigningKeySource(), AUTHORIZED_PARTIES

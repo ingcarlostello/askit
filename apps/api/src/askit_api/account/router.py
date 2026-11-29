@@ -4,11 +4,17 @@ from typing import Annotated, Any, Final
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.account.dependencies import ACCOUNT_ERRORS, get_account_owner
+from askit_api.account.dependencies import ACCOUNT_ERRORS, get_account_owner, get_leaving_owner
 from askit_api.account.schemas import AccountOut, PreferencesIn
-from askit_api.account.service import AccountExporter, AccountService, ExportSources
+from askit_api.account.service import (
+    AccountDeleter,
+    AccountExporter,
+    AccountService,
+    ExportSources,
+)
 from askit_api.assistant.service import AssistantService
-from askit_api.billing.router import get_billing_service
+from askit_api.billing.polar import PaymentsProvider
+from askit_api.billing.router import get_billing_service, get_payments
 from askit_api.billing.service import BillingService
 from askit_api.businesses.service import BusinessService
 from askit_api.conversations.service import ConversationsService
@@ -17,9 +23,10 @@ from askit_api.core.db import get_session
 from askit_api.core.errors import INVALID_REQUEST, ErrorResponse
 from askit_api.core.i18n import Locale
 from askit_api.core.rate_limit import SlidingWindowRateLimiter
-from askit_api.documents.router import get_documents_service
+from askit_api.documents.router import get_documents_service, get_file_storage
 from askit_api.documents.service import DocumentsService
 from askit_api.limits.dependencies import get_now
+from askit_api.storage.base import FileStorage
 from askit_api.uncovered.router import get_uncovered_service
 from askit_api.uncovered.service import UncoveredService
 from askit_api.widget.router import get_widget_service
@@ -32,6 +39,22 @@ EXPORT_RESPONSES: Final[dict[int | str, dict[str, Any]]] = {
     200: {"content": {"application/zip": {}}, "description": "The account's data, one ZIP"},
     429: {"model": ErrorResponse, "description": "RATE_LIMITED"},
 }
+DELETE_RESPONSES: Final[dict[int | str, dict[str, Any]]] = {
+    401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
+    403: {
+        "model": ErrorResponse,
+        "description": "REVERIFICATION_REQUIRED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING",
+    },
+    409: {"model": ErrorResponse, "description": "DEMO_BUSINESS_OWNER"},
+}
+
+
+def get_account_deleter(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    storage: Annotated[FileStorage, Depends(get_file_storage)],
+    payments: Annotated[PaymentsProvider | None, Depends(get_payments)],
+) -> AccountDeleter:
+    return AccountDeleter(session, storage, payments)
 
 
 def get_account_service(
@@ -108,3 +131,19 @@ async def export_account_data(
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="{export.file_name}"'},
     )
+
+
+@router.delete("", status_code=204, response_class=Response, responses=DELETE_RESPONSES)
+async def delete_account(
+    user: Annotated[AuthenticatedUser, Depends(get_leaving_owner)],
+    deleter: Annotated[AccountDeleter, Depends(get_account_deleter)],
+    now: Annotated[datetime, Depends(get_now)],
+) -> Response:
+    """Deletes the account and everything of it (plan, 8.7e1; Ley 1581): its
+    Polar customer, anonymized, which cancels its plan at once; its business's
+    originals in R2 and every row; its account's rows, leaving a tombstone. It
+    needs a first factor from the last 10 minutes (REVERIFICATION_REQUIRED).
+    An account already deleted may call it again: a retry finishes a deletion
+    that stopped halfway. The web deletes the Clerk user next."""
+    await deleter.delete(user, now)
+    return Response(status_code=204)

@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v172
+> **Version:** v173
 > **Last updated:** 2026-11-28
 
 ---
@@ -1746,7 +1746,7 @@ Phase 8's close follows this release.
 | **8.7b** ✅ | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
 | **8.7c** ✅ | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
 | **8.7d** ✅ | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
-| **8.7e1** | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
+| **8.7e1** ✅ | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
 | **8.7e2** | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
 | **8.7f** | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
 
@@ -1824,6 +1824,17 @@ Phase 8's close follows this release.
   - **The limit:** 5 an hour per account, in the API's memory like the other limiters; past it, `RATE_LIMITED` with the seconds to wait, and the card says until when in the account's zone.
   - **The download:** the browser asks the API with the owner's session (`lib/api/download.ts`), like an upload. The API exposes `Content-Disposition` to the browser, which saves the ZIP under that name. The file's address in memory is freed a minute later: freed at once, Chrome dropped the download halfway (found in the check).
   - **The size:** about 600 lines of code and 290 of approved copy, at the cap like 8.4g's copy. It's given as two commits, the API first, rather than two sub-phases, since the card needs the endpoint.
+- **Decided at 8.7e1 (v173; ADR 0011):**
+  - **The order:**
+    1. Polar's customer, deleted by its external id with `anonymize=true`, which cancels the plan at once. A 404 (never bought) counts as done. Polar failing stops it before anything of Askit's goes.
+    2. 8.4's deletion core with the account. It now binds the business itself, so `askit_app` deletes as migration 0015 allows, and the owner-role script runs it unchanged.
+    3. The web deletes the Clerk user last (8.7e2).
+  - **The recent first factor:** the API reads the token's `fva` (`first_factor_age_minutes`). At most 10 minutes; older, `-1` or missing is 403 `REVERIFICATION_REQUIRED`.
+  - **Who may delete** (`get_leaving_owner`): Account's accounts, and one already deleted, so a retry finishes a partial run. A demo business's owner gets 409 `DEMO_BUSINESS_OWNER`, before Polar.
+  - **Without Polar's settings** (development without them), the Polar step is skipped and logged.
+  - **The Clerk gate:**
+    - development's session tokens are v2 and carry `fva` (checked 2026-11-29); production's are checked before the merge;
+    - the sandbox token may delete customers (a made-up id answered 404, not 403).
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -5193,6 +5204,30 @@ Prices are set after validating the scope with potential clients (they depend on
     - Web, with `schema.d.ts` regenerated: lint, type check, i18n (1639 keys), Vitest (826 tests) and the build.
 
   Next: 8.7e1, deleting the account in the API, with ADR 0011. Before it, `fva` in both Clerk instances' session tokens.
+
+- **2026-11-29 (v173)** — 8.7e1 done on `feat/8.7-account`: deleting the account in the API, with ADR 0011.
+  - **`DELETE /account`** (`AccountDeleter`):
+    - Polar's customer first, anonymized, which cancels the plan;
+    - then the R2 originals under the storage lock;
+    - then, in one commit, the business and its rows, the account's rows, the tombstone and the link's retired address;
+    - 204, and a retry finishes a run that stopped halfway.
+  - **It asks for a first factor from the last 10 minutes** (`fva`), else 403 `REVERIFICATION_REQUIRED`. A demo business's owner gets 409 `DEMO_BUSINESS_OWNER`.
+  - **Polar's client** gains `delete_customer`: 204 and 404 are done; anything else is a `PaymentsError`.
+  - **ADR 0011:** the order and why, what goes where, and what stays a while (Polar's orders, Neon's recovery window, Resend's logs, the tombstone, the retired address).
+  - **Rules 8; `DEPLOYMENT.md`'s Clerk section** names `fva` and its check.
+  - **Tests:**
+    - as `askit_app`: everything of the account goes and only the other business's R2 file and rows stay; the tombstone and the retired address stay; the dashboard and Account then refuse the session;
+    - no deletion without a recent first factor (11 minutes, `-1`, none);
+    - Polar failing stops it before R2 and the rows;
+    - R2 failing leaves every row, a retry finishes, and a third call still answers 204;
+    - a demo owner is refused before Polar; an account without a dashboard deletes nothing;
+    - `fva` read from the token (seven shapes);
+    - the Polar client's DELETE with `anonymize=true`, its 204 and 404, and a refusal.
+  - **Checks:**
+    - API: ruff, format, mypy (360 files) and pytest (1163 tests, with the Docker database, none skipped);
+    - Web, with `schema.d.ts` regenerated: lint, type check, i18n (1639 keys), Vitest (826 tests) and the build.
+
+  Next: 8.7e2, the delete flow on the web: the dialog with its typed word, Clerk's reverification, and deleting the Clerk user.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

@@ -21,12 +21,12 @@ ACCOUNT_ERRORS: Final[dict[int | str, dict[str, Any]]] = {
     },
 }
 
+CurrentUser = Annotated[AuthenticatedUser, Depends(get_current_user)]
+Billing = Annotated[BillingService, Depends(get_billing_service)]
+Now = Annotated[datetime, Depends(get_now)]
 
-async def get_account_owner(
-    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
-    billing: Annotated[BillingService, Depends(get_billing_service)],
-    now: Annotated[datetime, Depends(get_now)],
-) -> AuthenticatedUser:
+
+async def get_account_owner(user: CurrentUser, billing: Billing, now: Now) -> AuthenticatedUser:
     """Dependency for Account's endpoints (plan, 8.7): the signed-in user, if
     the account has or had the dashboard. That's comp, or a subscription that
     gives access or ended while its data is kept, so a lapsed account can
@@ -35,9 +35,23 @@ async def get_account_owner(
     anything is read or written."""
     if await billing.is_deleted(user.user_id):
         raise AccountDeletedError()
+    await _check_access(user, billing, now)
+    return user
+
+
+async def get_leaving_owner(user: CurrentUser, billing: Billing, now: Now) -> AuthenticatedUser:
+    """Dependency for deleting the account (plan, 8.7e1): the same accounts as
+    Account's, and one already deleted whose session outlived it, so a retry
+    finishes a deletion that stopped halfway (8.7e2's last step is Clerk's)."""
+    if await billing.is_deleted(user.user_id):
+        return user
+    await _check_access(user, billing, now)
+    return user
+
+
+async def _check_access(user: AuthenticatedUser, billing: BillingService, now: datetime) -> None:
     access = await billing.access_for(user.user_id, now)
     if access.state == "pending":
         raise SubscriptionPendingError()
     if access.state == "none":
         raise DashboardNotAvailableError()
-    return user
