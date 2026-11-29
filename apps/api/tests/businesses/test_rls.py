@@ -1,8 +1,9 @@
-"""Row-Level Security and grants on businesses (migration 0011). askit_app still
-finds any business before binding one, as the dashboard, the demo and the link
-do, and creates the owner's. Bound to its business, it only sets that
-business's link address, once, and nothing else of it (plan, 8.3). The queries
-here are deliberately unfiltered, so only the policy keeps businesses apart
+"""Row-Level Security and grants on businesses (migrations 0011 and 0015).
+askit_app still finds any business before binding one, as the dashboard, the
+demo and the link do, and creates the owner's. Bound to its business, it only
+sets that business's link address, once, and nothing else of it (plan, 8.3),
+and it deletes only that business, never a demo one (8.7). The queries here
+are deliberately unfiltered, so only the policy keeps businesses apart
 (rules, 16)."""
 
 import re
@@ -16,7 +17,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from askit_api.businesses.constants import PUBLIC_KEY_PATTERN
 from askit_api.businesses.service import BusinessService
 from askit_api.core.db import bind_business
-from tests.suggestions.seed import seed_business
+from tests.assistant.seed import seed_settings
+from tests.suggestions.seed import seed_business, seed_document
 
 pytestmark = pytest.mark.db
 
@@ -137,12 +139,79 @@ async def test_nothing_else_of_a_business_can_change(
             await session.execute(text(statement))
 
 
-async def test_a_business_cannot_be_deleted(
-    app_sessions: Sessions, three_businesses: tuple[UUID, UUID, UUID]
+async def delete_businesses(session: AsyncSession, other_than: UUID | None = None) -> list[UUID]:
+    """Deletes every business the policy lets through, or only those other
+    than `other_than`: the ids it deleted."""
+    if other_than is None:
+        return list(await session.scalars(text("DELETE FROM businesses RETURNING id")))
+    statement = text("DELETE FROM businesses WHERE id <> :id RETURNING id")
+    return list(await session.scalars(statement, {"id": other_than}))
+
+
+async def remaining(db_engine: AsyncEngine, query: str) -> set[UUID]:
+    async with db_engine.connect() as connection:
+        return set(await connection.scalars(text(query)))
+
+
+async def test_a_bound_session_deletes_its_business_and_everything_of_it(
+    app_sessions: Sessions, db_engine: AsyncEngine, three_businesses: tuple[UUID, UUID, UUID]
+) -> None:
+    terraza, fogon, demo = three_businesses
+    async with db_engine.begin() as connection:
+        for business_id, name in ((terraza, "La Terraza"), (fogon, "El Fogón")):
+            await seed_settings(connection, business_id, name)
+            await seed_document(connection, business_id, "carta.md", ["Risotto de hongos"])
+
+    async with app_sessions() as session:
+        await bind_business(session, terraza)
+        deleted = await delete_businesses(session)
+        await session.commit()
+
+    assert deleted == [terraza]
+    assert await remaining(db_engine, "SELECT id FROM businesses") == {fogon, demo}
+    # Its rows follow by cascade, which Postgres runs as the tables' owner.
+    for query in (
+        "SELECT business_id FROM assistant_settings",
+        "SELECT business_id FROM documents",
+        "SELECT business_id FROM chunks",
+    ):
+        assert await remaining(db_engine, query) == {fogon}, query
+
+
+async def test_an_unbound_session_deletes_no_business(
+    app_sessions: Sessions, db_engine: AsyncEngine, three_businesses: tuple[UUID, UUID, UUID]
+) -> None:
+    async with app_sessions() as session:
+        deleted = await delete_businesses(session)
+        await session.commit()
+
+    assert deleted == []
+    assert await remaining(db_engine, "SELECT id FROM businesses") == set(three_businesses)
+
+
+async def test_a_bound_session_never_deletes_another_business(
+    app_sessions: Sessions, db_engine: AsyncEngine, three_businesses: tuple[UUID, UUID, UUID]
 ) -> None:
     terraza, _, _ = three_businesses
 
     async with app_sessions() as session:
         await bind_business(session, terraza)
-        with pytest.raises(DBAPIError, match="permission denied"):
-            await session.execute(text("DELETE FROM businesses"))
+        deleted = await delete_businesses(session, other_than=terraza)
+        await session.commit()
+
+    assert deleted == []
+    assert await remaining(db_engine, "SELECT id FROM businesses") == set(three_businesses)
+
+
+async def test_a_demo_business_is_never_deleted_even_when_bound(
+    app_sessions: Sessions, db_engine: AsyncEngine, three_businesses: tuple[UUID, UUID, UUID]
+) -> None:
+    _, _, demo = three_businesses
+
+    async with app_sessions() as session:
+        await bind_business(session, demo)
+        deleted = await delete_businesses(session)
+        await session.commit()
+
+    assert deleted == []
+    assert await remaining(db_engine, "SELECT id FROM businesses") == set(three_businesses)

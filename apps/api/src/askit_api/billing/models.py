@@ -5,12 +5,23 @@ from uuid import UUID
 from sqlalchemy import CheckConstraint, DateTime, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
-from askit_api.billing.constants import USER_ID_MAX_LENGTH, WEBHOOK_ID_MAX_LENGTH
-from askit_api.billing.schemas import SubscriptionStatus
+from askit_api.billing.constants import (
+    DEFAULT_CARD_SHADOW,
+    DEFAULT_THEME,
+    USER_ID_MAX_LENGTH,
+    WEBHOOK_ID_MAX_LENGTH,
+)
+from askit_api.billing.schemas import CardShadow, SubscriptionStatus, Theme
 from askit_api.core.auth import EMAIL_MAX_LENGTH
 from askit_api.core.db import Base
+from askit_api.core.time_zones import TIME_ZONE_MAX_LENGTH
 
-STATUSES = ", ".join(f"'{status}'" for status in get_args(SubscriptionStatus))
+
+def _quoted(values: tuple[str, ...]) -> str:
+    return ", ".join(f"'{value}'" for value in values)
+
+
+STATUSES = _quoted(get_args(SubscriptionStatus))
 
 
 class Subscription(Base):
@@ -43,8 +54,9 @@ class Subscription(Base):
 
 class Account(Base):
     """An account that started a checkout or has the dashboard (plan, 8.4): its
-    email and language, stored once it has access, and its consent to the Pro
-    texts. No business_id, as for Subscription."""
+    email and language, stored once it has access, its consent to the Pro
+    texts, and its own settings from Account (8.7). No business_id, as for
+    Subscription."""
 
     __tablename__ = "accounts"
     __table_args__ = (
@@ -52,22 +64,30 @@ class Account(Base):
         CheckConstraint(
             "(consent_version IS NULL) = (consented_at IS NULL)", name="consent_complete"
         ),
+        CheckConstraint(f"theme IN ({_quoted(get_args(Theme))})", name="theme"),
+        CheckConstraint(f"card_shadow IN ({_quoted(get_args(CardShadow))})", name="card_shadow"),
     )
 
     user_id: Mapped[str] = mapped_column(String(USER_ID_MAX_LENGTH), primary_key=True)
     email: Mapped[str | None] = mapped_column(String(EMAIL_MAX_LENGTH))
-    # Set once (8.4b); from 8.7, the account's own setting.
+    # Set once (8.4b); from 8.7, the account's own setting, which the dashboard
+    # and the emails follow.
     locale: Mapped[str | None] = mapped_column(String(2))
     consent_version: Mapped[str | None] = mapped_column(String(20))
     # When the account last started a checkout (8.4c).
     consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Account's settings (8.7). No zone: automatic, the browser's.
+    time_zone: Mapped[str | None] = mapped_column(String(TIME_ZONE_MAX_LENGTH))
+    theme: Mapped[str] = mapped_column(String(10), server_default=DEFAULT_THEME)
+    card_shadow: Mapped[str] = mapped_column(String(10), server_default=DEFAULT_CARD_SHADOW)
 
 
 class DeletedAccount(Base):
     """The tombstone of an account deleted with its data (plan, 8.4d): the
-    webhook ignores its later events. Purged after DATA_KEPT_FOR. The app role
-    reads it; the owner role writes it until 8.7."""
+    webhook ignores its later events, and the dashboard, Billing and Account
+    refuse it (8.7). Purged after DATA_KEPT_FOR, as the owner role. The app
+    role reads it, and writes it from 8.7 (migration 0015)."""
 
     __tablename__ = "deleted_accounts"
 

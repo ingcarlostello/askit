@@ -1,5 +1,6 @@
 """Billing rows for tests, written as the owner role: a subscription as the
-webhook would keep it, and a checkout's consent as 8.4c will record it."""
+webhook would keep it, a checkout's consent as 8.4c records it, and a deleted
+account's tombstone."""
 
 from datetime import UTC, datetime
 from uuid import uuid4
@@ -37,6 +38,13 @@ async def seed_subscription(
             "ended_at": ended_at,
             "past_due_at": past_due_at,
         },
+    )
+
+
+async def seed_tombstone(connection: AsyncConnection, user_id: str) -> None:
+    """An account deleted with its data, as the deletion core leaves it."""
+    await connection.execute(
+        text("INSERT INTO deleted_accounts (user_id) VALUES (:user_id)"), {"user_id": user_id}
     )
 
 

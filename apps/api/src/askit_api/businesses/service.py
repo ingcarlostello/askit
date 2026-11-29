@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing import repository as billing_repository
+from askit_api.billing.exceptions import AccountDeletedError
 from askit_api.billing.service import BillingService
 from askit_api.businesses import repository
 from askit_api.businesses.constants import RETIRED_SLUG_FOR
@@ -51,8 +52,9 @@ async def delete_owner_data(
     first. Then, in one commit: the business, whose every table follows by
     cascade; its link's address, retired; and with the account, its billing
     and demo rows and its tombstone. A failure anywhere leaves the rows, and a
-    rerun repeats both, finding fewer objects or none. As the owner role
-    until 8.7. Raises DemoBusinessError."""
+    rerun repeats both, finding fewer objects or none. As the owner role from
+    8.4d's script; from Account (8.7e1) as the app role, which migration 0015
+    lets delete only the session's bound business. Raises DemoBusinessError."""
     business = await repository.find_by_owner(session, owner_user_id)
     originals = 0
     retired_slug = None
@@ -128,10 +130,16 @@ class BusinessService:
 
         Two first requests at once still create a single business: the losing
         insert waits for the other one to commit and then finds its row.
+
+        Raises AccountDeletedError for an account deleted with its data: its
+        session may outlive the deletion (plan, 8.7), and an empty business
+        must not come back for it.
         """
         business = await repository.find_by_owner(self._session, owner_user_id)
         if business is not None:
             return business
+        if await billing_repository.is_deleted_account(self._session, owner_user_id):
+            raise AccountDeletedError()
 
         created = await repository.insert_unless_owned(self._session, owner_user_id)
         if created is None:

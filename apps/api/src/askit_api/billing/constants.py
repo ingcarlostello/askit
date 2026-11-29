@@ -27,6 +27,11 @@ URL_MAX_LENGTH: Final = 2083
 WEBHOOK_ID_MAX_LENGTH: Final = 255
 USER_ID_MAX_LENGTH: Final = 255
 
+# The dashboard's look until the account picks another in Account (plan,
+# 8.7; migration 0015's defaults): light, with no card shadow (plan, v24).
+DEFAULT_THEME: Final = "light"
+DEFAULT_CARD_SHADOW: Final = "none"
+
 # Polar's subscription events, each of which carries the whole subscription
 # (API 2026-10). Any other event is only recorded.
 SUBSCRIPTION_EVENT_TYPES: Final = frozenset(

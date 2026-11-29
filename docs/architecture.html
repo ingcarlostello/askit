@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.6, in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.7a; 8.6 is in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.6</li>
-      <li>Plan v166</li>
+      <li>Through 8.7a</li>
+      <li>Plan v169</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -235,13 +235,13 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     <ol class="phases">
       <li><span class="num">Phase 0</span><span class="name">Definitions</span><span class="state">Done</span></li>
       <li><span class="num">Phase 1</span><span class="name">Design system</span><span class="state">Done</span></li>
-      <li><span class="num">Phase 2</span><span class="name">UI designs</span><span class="state">2a–2i approved; 2j to come</span></li>
+      <li><span class="num">Phase 2</span><span class="name">UI designs</span><span class="state">Done: 2a–2j approved</span></li>
       <li><span class="num">Phase 3</span><span class="name">Domain and landing</span><span class="state">Done</span></li>
       <li><span class="num">Phase 4</span><span class="name">Document ingestion</span><span class="state">Done</span></li>
       <li><span class="num">Phase 5</span><span class="name">RAG chat with sources</span><span class="state">Done</span></li>
       <li><span class="num">Phase 6</span><span class="name">Guardrails</span><span class="state">Done</span></li>
       <li><span class="num">Phase 7</span><span class="name">Evaluation and public demo</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">8.1–8.6 done; 8.7 next</span></li>
+      <li class="now"><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">8.1–8.6 done; 8.7 in progress</span></li>
       <li class="later"><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Later</span></li>
     </ol>
     <p class="sub-label">Phase 8, by delivery</p>
@@ -252,9 +252,9 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
       <li><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">Next</span></li>
+      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">8.7a done; the page next</span></li>
     </ol>
-    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account comes in 8.7.</p>
+    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account comes in 8.7: its settings and its access are in the API (8.7a), and its page, export and deletion follow.</p>
   </section>
 
   <section id="map" aria-labelledby="map-h">
@@ -403,13 +403,19 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
             <td>Owner's dashboard</td>
             <td><code>/businesses/me</code>, <code>/documents</code>, <code>/assistant</code>, <code>/suggested-questions</code>, <code>/chat/test</code>, <code>/conversations</code>, <code>/widget</code>, <code>/uncovered-questions</code>, <code>/usage</code>, <code>/overview</code></td>
             <td>The Clerk session token, sent by askit.site's server; uploads send it from the browser</td>
-            <td><code>get_dashboard_owner</code> lets open access through; anyone else gets 403 <code>SUBSCRIPTION_PENDING</code>, <code>SUBSCRIPTION_ENDED</code> or <code>DASHBOARD_NOT_AVAILABLE</code>, and no business</td>
+            <td><code>get_dashboard_owner</code> lets open access through; anyone else gets 403 <code>SUBSCRIPTION_PENDING</code>, <code>SUBSCRIPTION_ENDED</code> or <code>DASHBOARD_NOT_AVAILABLE</code>, and no business; a deleted account, <code>ACCOUNT_DELETED</code></td>
+          </tr>
+          <tr>
+            <td>Account</td>
+            <td><code>/account</code>, <code>/account/preferences</code></td>
+            <td>The Clerk session token, sent by askit.site's server</td>
+            <td><code>get_account_owner</code> lets comp, open and limited through, so a lapsed account can still export or delete; a payment on its way gets <code>SUBSCRIPTION_PENDING</code>, anyone else <code>DASHBOARD_NOT_AVAILABLE</code>, a deleted account <code>ACCOUNT_DELETED</code>, and no row</td>
           </tr>
           <tr>
             <td>Billing</td>
             <td><code>/billing/status</code>, <code>/billing/checkout</code>, <code>/billing/checkout/confirm</code>, <code>/billing/portal</code></td>
             <td>The Clerk session; the checkout also carries the internal secret and the buyer's IP</td>
-            <td>Open to any signed-in account, so a lapsed one can still pay</td>
+            <td>Open to any signed-in account, so a lapsed one can still pay; a deleted one gets 403 <code>ACCOUNT_DELETED</code></td>
           </tr>
           <tr>
             <td>Demo</td>
@@ -773,7 +779,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     </div>
     <figure class="fig">
       <div class="scroll">
-        <svg class="d" viewBox="0 0 1186 292" role="img" aria-label="Access and billing. Polar's signed webhook and the confirm call write Askit's copy of the subscriptions; the checkout records a started checkout and sends the owner to pay on Polar. The pure helper account_access reads the copy, the comp list in DASHBOARD_OWNER_IDS and the started checkout, and returns open, limited, pending or none. The dashboard, the link and the widget, and the billing page each act on that state.">
+        <svg class="d" viewBox="0 0 1186 386" role="img" aria-label="Access and billing. Polar's signed webhook and the confirm call write Askit's copy of the subscriptions; the checkout records a started checkout and sends the owner to pay on Polar. The pure helper account_access reads the copy, the comp list in DASHBOARD_OWNER_IDS and the started checkout, and returns open, limited, pending or none. The dashboard, the link and the widget, the billing page and Account each act on that state. Account lets open and limited accounts in, never a deleted one.">
           <defs>
             <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
           </defs>
@@ -823,6 +829,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <line class="w" x1="910" y1="140" x2="958" y2="62" marker-end="url(#a5)"/>
           <line class="w" x1="910" y1="154" x2="958" y2="154" marker-end="url(#a5)"/>
           <line class="w" x1="910" y1="168" x2="958" y2="246" marker-end="url(#a5)"/>
+          <line class="w" x1="910" y1="182" x2="958" y2="340" marker-end="url(#a5)"/>
 
           <rect class="n" x="960" y="30" width="210" height="60" rx="10"/>
           <text class="t" x="1065" y="50" text-anchor="middle">Dashboard</text>
@@ -836,9 +843,13 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <text class="t" x="1065" y="238" text-anchor="middle">Billing page</text>
           <text class="s" x="1065" y="254" text-anchor="middle">GET /billing/status</text>
           <text class="s" x="1065" y="269" text-anchor="middle">any signed-in account</text>
+          <rect class="n" x="960" y="312" width="210" height="60" rx="10"/>
+          <text class="t" x="1065" y="332" text-anchor="middle">Account</text>
+          <text class="s mono" x="1065" y="348" text-anchor="middle">get_account_owner</text>
+          <text class="s" x="1065" y="363" text-anchor="middle">open or limited, never deleted</text>
         </svg>
       </div>
-      <figcaption>Access is computed from dates when it's read, never stored, so the grace and the retention end on time even when no event arrives. Usage asks the same helper for the period, its kind and whether it renews. The business is created by the first dashboard request with access, never by the webhook (ADR 0010).</figcaption>
+      <figcaption>Access is computed from dates when it's read, never stored, so the grace and the retention end on time even when no event arrives. Usage asks the same helper for the period, its kind and whether it renews. The business is created by the first dashboard request with access, never by the webhook (ADR 0010). A deleted account's tombstone turns it away from the dashboard, Billing and Account, so a session that outlives the deletion writes nothing again (8.7a).</figcaption>
     </figure>
     <div class="tbl">
       <table>
@@ -847,7 +858,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
         </thead>
         <tbody>
           <tr><td>open</td><td>A comp account; an active Pro plan; one canceled, until its period ends; 7 days of grace after a failed renewal</td><td>Open</td><td>Answer, counted by Polar's period; comp counts the calendar month in UTC</td></tr>
-          <tr><td>limited</td><td>Grace passed; unpaid or paused; an ended plan while its data is kept, 30 days</td><td>Only Billing, with 403 <code>SUBSCRIPTION_ENDED</code> elsewhere</td><td>Closed: <code>CHAT_NOT_AVAILABLE</code></td></tr>
+          <tr><td>limited</td><td>Grace passed; unpaid or paused; an ended plan while its data is kept, 30 days</td><td>Only Billing and Account, with 403 <code>SUBSCRIPTION_ENDED</code> elsewhere</td><td>Closed: <code>CHAT_NOT_AVAILABLE</code></td></tr>
           <tr><td>pending</td><td>A checkout started in the last hour with no subscription yet</td><td>403 <code>SUBSCRIPTION_PENDING</code>; the web waits on <code>/pro/setup</code></td><td>Closed</td></tr>
           <tr><td>none</td><td>Never paid, or 30 days after the plan ended</td><td>403 <code>DASHBOARD_NOT_AVAILABLE</code>; the web sends it to the demo</td><td>Closed; <code>delete_business.py</code> removes the data</td></tr>
         </tbody>
@@ -914,7 +925,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       </div>
       <figcaption>The business is set per transaction with <code>set_config(..., true)</code>, the form of <code>SET LOCAL</code> that takes bind parameters, so it never reaches the next request through the connection pool, and a session with no business bound sees nothing (ADR 0001). The search filters by business inside its SQL, with no vector index, so it never returns another business's passages (ADR 0006).</figcaption>
     </figure>
-    <p class="prose muted">Deleting a business always goes through one function, <code>businesses.service.delete_owner_data</code>: the R2 originals go first, under the business's storage lock, then the rows go in one commit, and a rerun repeats both. Until 8.7 it runs from the owner-role scripts.</p>
+    <p class="prose muted">Deleting a business always goes through one function, <code>businesses.service.delete_owner_data</code>: the R2 originals go first, under the business's storage lock, then the rows go in one commit, and a rerun repeats both. Today it runs from the owner-role scripts. From 8.7e1, Account runs it as <code>askit_app</code>, which migration 0015 lets delete only the bound business, never a demo one, plus the account's own rows, its tombstone and its retired address.</p>
   </section>
 
   <section id="shipping" aria-labelledby="shipping-h">
@@ -981,7 +992,8 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <dt>conversations, suggestions, assistant</dt><dd>Messages with their usage; suggested questions, written by the model when documents change; name, greeting and contact</dd>
           <dt>demo, limits</dt><dd>The demo; every counter, the spam guard, the limits' constants and the 80 % and 100 % warnings, claimed once and sent in the background</dd>
           <dt>visitor, channels, widget</dt><dd>The link's and the widget's path and tokens; channel settings; logos</dd>
-          <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook and <code>account_access</code></dd>
+          <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook, <code>account_access</code>, and the accounts row with its settings and tombstone</dd>
+          <dt>account</dt><dd>Account: the settings (language, time zone, theme, card shadow) through billing's service, and who gets in (<code>get_account_owner</code>); export and deletion to come</dd>
           <dt>uncovered</dt><dd>The recorder, the groups, "Answer it" FAQs and hits</dd>
           <dt>usage</dt><dd>The plan's limits for the dashboard: the period's count and level (80 %, 100 %), its days in the owner's time zone and its breakdowns; no LLM cost. Overview, the dashboard's home, reads each figure from its own feature's service</dd>
           <dt>waitlist, eval</dt><dd>The landing's form; the evaluation endpoints, development only</dd>
@@ -1003,7 +1015,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <div>
         <h3>Data and operations</h3>
         <dl>
-          <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions · 0014 usage (messages by time, the warnings' markers)</dd>
+          <dt>Migrations</dt><dd>0001 waitlist · 0002 businesses · 0003 documents and chunks · 0004 processing attempts · 0005 conversations · 0006 suggested questions · 0007 demo · 0008 launch email · 0009 assistant and test counts · 0010 public link · 0011 widget · 0012 billing · 0013 uncovered questions · 0014 usage (messages by time, the warnings' markers) · 0015 account (its settings; <code>askit_app</code> deletes the bound business and an account's rows)</dd>
           <dt>Owner-role scripts</dt><dd><code>set_demo_business</code>, <code>set_public_link</code>, <code>reindex_documents</code>, <code>send_launch_email</code>, <code>delete_business</code>, <code>export_business</code>, <code>backfill_uncovered_questions</code>; with the API's variables, <code>send_limit_warning --test-to</code></dd>
           <dt>Docs</dt><dd>The plan, the architecture rules, ADRs 0001–0010 and <code>DEPLOYMENT.md</code></dd>
         </dl>

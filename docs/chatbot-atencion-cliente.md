@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v157
+> **Version:** v169
 > **Last updated:** 2026-11-28
 
 ---
@@ -567,7 +567,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2g** ✅ | The payment flow: the "Create your assistant" CTAs, the page before Polar's checkout, "Setting up your assistant", the dashboard's pending, payment-failed and limited states, Billing, and the landing's live pricing. Approved on 2026-11-23: canvas "Askit · Fase 2g · Pagos" | 8.4 |
 | **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
 | **2i** ✅ | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component. Approved on 2026-11-28: canvas "Askit · Fase 2i · Resumen y uso" | 8.6 |
-| **2j** | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion | 8.7 |
+| **2j** ✅ | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion. Approved on 2026-11-28: the brief and Claude's four recommendations (v168) | 8.7 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Assistant, Widget & link, Billing, Uncovered questions, Usage with Overview, and Account in Phase 8, one delivery each (Uncovered questions was planned for Phase 6 and moved to 8.5). This keeps each phase within the reviewable size.
 
@@ -850,9 +850,9 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **8.1** Assistant ✅ | Name, greeting and contact channel in ES / EN, the suggested questions edited by the owner, Test my bot's 10 a day | 2d | 4 (6 commits) | 0009 |
 | **8.2** Public link ✅ | `askit.site/c/<business>`, the 2,000 a month, the spam block (the demo's too), the visitors' legal texts | 2e | 6 | 0010 |
 | **8.3** Widget ✅ | The `<script>` widget and the Widget & link section: address, QR, snippet, allowed domains, appearance | 2f | 11 | 0011 |
-| **8.4** Billing | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
-| **8.5** Uncovered questions | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
-| **8.6** Usage and Overview | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
+| **8.4** Billing ✅ | Polar's checkout and webhooks, the business after payment, Billing, the "Create your assistant" CTAs, the live pricing, the Pro legal texts. Merged with billing off; opened after Polar's approval | 2g | 8 | 0012 |
+| **8.5** Uncovered questions ✅ | Section 6.1: refused questions grouped, "Answer it", upload, dismiss, resolved | 2h | 4 | 0013 |
+| **8.6** Usage and Overview ✅ | Overview, Usage, and the 80% / 100% notices by email and in the dashboard | 2i | 5 (+1 if needed) | 0014 |
 | **8.7** Account | Dashboard language, time zone, appearance (card shadow and theme), export and account deletion | 2j | 7 | 0015 |
 
 **How each delivery runs (decided 2026-11-13):**
@@ -916,6 +916,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
   - 8.4: 8, 14 and 16.
   - 8.5: 8.
   - 8.6: 4 and 17.
+  - 8.7: 8 and 16.
 - **Deletion,** from 8.4 on, always in one order (ADR 0010, kept by 0011): the R2 originals first, under the business's storage lock; then the rows, in one commit. A retry repeats both.
 
 **What the outline asked for, and where it's built:**
@@ -1724,7 +1725,7 @@ The 80% and 100% path is checked in development with a limit of 5, so production
 
 Phase 8's close follows this release.
 
-**Design 2j (approved before any code):**
+**Design 2j (approved before any code; approved on 2026-11-28, the brief and Claude's four recommendations, v168):**
 - **Cards:**
   - Profile, Language and time zone, Appearance, Notifications, and Your data;
   - Delete, in a danger card: a 3 px red left border with text (rules 13).
@@ -1741,7 +1742,7 @@ Phase 8's close follows this release.
 
 | Sub-phase | What it delivers |
 |---|---|
-| **8.7a** | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
+| **8.7a** ✅ | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
 | **8.7b** | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
 | **8.7c** | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
 | **8.7d** | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
@@ -1755,6 +1756,33 @@ Phase 8's close follows this release.
   - **Deleting the account cancels the subscription at once** and anonymizes the Polar customer, so nothing is charged again.
   - **Self-service deletion is only for dashboard accounts.** A demo-only account keeps the email procedure.
   - **Clerk's account screens in «tú»** stay outside Phase 8.
+- **Decided in design 2j (2026-11-28, v168; Carlos approved Claude's four recommendations):**
+  - **Profile:** a card with Clerk's photo, name and email, and "Edit profile", which opens Clerk's profile in a modal (`openUserProfile`) dressed in Askit's tokens. Not `<UserProfile />` inside the page, which brings its own navigation.
+  - **Time zone:** a native `Select` grouped by region, with "Automatic · America/Bogota (detected)" first. No new combobox component.
+  - **Appearance:** two `SegmentedControl`s, the theme (light, dark, system) and the card shadow (none, typical, optimized), applied at once. No separate preview: the page itself changes.
+  - **Deleting with a recent payment:** the dialog says deleting cancels the plan at once and doesn't refund the current period. Within 5 business days of the first payment (10.3), it says to ask for the refund before deleting, with a link to Refunds.
+  - **Proposed in the brief and approved with it:**
+    - Language is the dashboard's only ES / EN switcher. It rules the dashboard and the emails (`accounts.locale`), and a link in the other language redirects before the page draws.
+    - Notifications is a text card: only the 80 % and 100 % warnings of each period, and why they can't be turned off.
+    - A limited account sees all of Account next to Billing, so it can export or delete.
+    - A changed setting applies at once; if saving it fails, it goes back and an error toast says so.
+    - **The delete flow:**
+      - the dialog says what goes and what stays a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address;
+      - DELETE / ELIMINAR typed to enable the button;
+      - Clerk's reverification when the sign-in is over 10 minutes old;
+      - busy, a failure with a retry (what's deleted stays deleted, and the rest completes), then "Account deleted", the sign-out and the landing.
+    - `ConfirmDialog`'s new props (details and a typed confirmation) go on the design-system board.
+  - **The export's README and CSV headers,** in both languages: Claude drafts them for Carlos's review with 8.7d.
+- **Decided at 8.7a (v169):**
+  - **A new `account/` package** (router, service, schemas, dependencies). The settings live on billing's `accounts` row, so the package reads and keeps them through `BillingService` (rules 16).
+  - **`GET /account`** returns the defaults without writing while the account saved nothing: no language yet, no zone (automatic), light, no shadow.
+  - **`PUT /account/preferences`** takes the four settings whole, as the page sends them on each change. A comp account whose session carries no email may have no row yet, so it gets one.
+  - **Who gets in** (`get_account_owner`): comp, or an open or limited subscription. A payment on its way gets `SUBSCRIPTION_PENDING`; anyone else, `DASHBOARD_NOT_AVAILABLE`.
+  - **The tombstone stops Account too,** checked first: without it, saving a setting would write a row for a deleted account. The plan named only `ensure_for_owner` and `GET /billing/status`.
+  - **Account's language is kept:** `GET /billing/status` only fills it while it's empty (8.4b), so the warnings (8.6b) follow Account.
+  - **Two refinements to 0015's plan:**
+    - Writing the tombstone and the retired address are upserts that a rerun repeats, so `askit_app` also gets UPDATE of their one timestamp (`deleted_at`, `retired_at`). It still deletes neither.
+    - `businesses`' DELETE policy also leaves out a demo business: the demo binds La Terraza on every question, so a bound session must never be able to delete it. A demo only loses its mark as the owner role.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -4996,6 +5024,69 @@ Prices are set after validating the scope with potential clients (they depend on
     - the logs named only ids, levels and Resend's email ids, never the address.
   - **The limited account,** simulated (the account out of `DASHBOARD_OWNER_IDS` and a subscription ended two days before): it reached Billing, «Terminado» with «Reactivar», with every other section locked and no bell. The simulation was removed after.
   - **Left to Carlos:** confirming that both emails arrived, in Spanish, in his inbox; the Resend production key in Railway; deleting `askit-prod-launch`; the DMARC report address.
+
+- **2026-11-28 (v167)** — 8.6 in production: its release steps and part of its "Done when", checked by Claude with Carlos's OK.
+  - **Before the merge:**
+    - both development emails arrived in Spanish in Carlos's inbox (he confirmed);
+    - Resend's production key `askit-production` (sending access, `askit.site` only) was created by Carlos and set in Railway as `RESEND_API_KEY`;
+    - `askit-prod-launch` no longer appears among Resend's keys.
+  - **Release:**
+    - Railway's deploy of PR #29 is live;
+    - its pre-deploy ran 0013 → 0014 on Neon `main`, and the API started with no `email_disabled` in its log;
+    - `openapi.json` has `/usage`, `/usage/notice` and `/overview`.
+  - **Checked on askit.site,** with Carlos's comp account, in Spanish, light, at 1568 px:
+    - Usage shows the three meters (customer questions with the reset «30 nov, 19:00», the space, Test my bot today), the cumulative curve with its lines at 2000 and 1600, Test my bot's questions apart, and the breakdowns by channel, language and result;
+    - the header has Overview and the bell.
+  - **The test send** (Carlos's OK): from Railway's console, `send_limit_warning.py --test-to` sent the four emails (80 % and 100 %, ES and EN) with the production key. All four reached Carlos's inbox, not spam.
+  - **The diagram** marks 8.6 done (`docs/8.6-in-production`, merged).
+  - **Still open:**
+    - Overview, and a link question adding one to both pages, not checked in production;
+    - English, dark mode, 834 and 390 px in production;
+    - Sentry and Railway's logs not read;
+    - the DMARC report address, Carlos's.
+  - **Recorded on `feat/8.7-account`,** with 8.7a's commit, not in a `docs/8.6-close` pull request: the diagram's pull request was merged and 8.7's branch created before this entry.
+  - **Follow-ups:**
+    - copy v100–v169 to the Spanish plan;
+    - the warnings' reset is a date in UTC; Account's time zone could show it in local time (8.6's note), but no 8.7 sub-phase does it.
+
+- **2026-11-28 (v168)** — 8.7's kick-off, and design 2j approved by Carlos.
+  - **The kick-off:**
+    - the branch `feat/8.7-account`, created by Carlos from `main`;
+    - **the legal check answers no,** as the plan expected: the policies don't cover the preferences, self-service export and deletion, or `askit_tz` in the dashboard. 8.7f changes them, Spanish first.
+  - **Confirmed in the code:**
+    - 0015 is free;
+    - `accounts` has `locale`, but no zone, theme or shadow;
+    - Account is in the navigation as "coming soon", open in the limited dashboard;
+    - `globals.css` already has `data-theme` (light, dark, system) and `data-card-shadow` (none, typical, optimized);
+    - the zone comes only from the `askit_tz` cookie;
+    - `ConfirmDialog` has no details or typed confirmation;
+    - 8.4's `export_business.py` and `delete_business.py` are in place.
+  - **Decided by Carlos, in the brief** (Claude's four recommendations): Clerk's profile in a modal; a native `Select` for the zone; two segmented controls for the look, with no preview; the refund note in the delete dialog. The rest of the brief approved with it (8.7, "Decided in design 2j").
+  - **Gates ahead:**
+    - before 8.7e1, `fva` in both Clerk instances' session tokens, and Clerk's self-deletion still off;
+    - before the merge, 8.7f's texts approved and a throwaway production account for the deletion check.
+
+- **2026-11-28 (v169)** — 8.7a done on `feat/8.7-account`: Account's settings in the API, and what `askit_app` needs to delete an account.
+  - **Migration 0015:**
+    - `accounts` gains `time_zone` (empty: automatic), `theme` (default `light`) and `card_shadow` (default `none`), each checked against its list;
+    - `businesses` gains `delete_bound`: `askit_app` deletes only the bound business, never a demo one, and the tables with its `business_id` follow by cascade;
+    - `askit_app` deletes from `accounts`, `subscriptions` and `demo_question_counts`, and writes the tombstone and the retired address, with UPDATE of their timestamp only;
+    - the downgrade was run on the test database, then the upgrade again.
+  - **`account/`,** a new package:
+    - `GET /account`: the language, the zone, the theme and the shadow, or the defaults without writing anything;
+    - `PUT /account/preferences`: the four at once. An unknown zone, a value out of its list or an extra field is a 422 that names the field, never its value;
+    - both through `get_account_owner`: comp and an open or limited subscription get in; a payment on its way, `SUBSCRIPTION_PENDING`; anyone else, `DASHBOARD_NOT_AVAILABLE` and no row; a deleted account, `ACCOUNT_DELETED` first.
+  - **The tombstone** also stops `GET /billing/status` and the creation of a business (`ensure_for_owner`): 403 `ACCOUNT_DELETED`, and nothing written.
+  - **Rules 8 and 16:** who gets Account, a deleted account staying deleted, and `askit_app`'s new grants.
+  - **Tests:**
+    - Account: the defaults without a row, a save that keeps the email, a comp account without a row, the language its emails use, seven refused values, a limited account, and the demo-only, data-gone, pending and deleted accounts;
+    - `GET /billing/status` and the dashboard refuse a deleted account and write nothing;
+    - as `askit_app`: a bound delete cascades; unbound, another business's and a demo's remove nothing; an account's rows go; the tombstone and the retired address are written twice; deliveries, tombstones and retired addresses can't be deleted.
+  - **Checks:**
+    - API: ruff, format, mypy (354 files) and pytest (1134 tests, with the Docker database, none skipped);
+    - Web, for the regenerated `schema.d.ts`: lint, type check, i18n (1589 keys), Vitest (802 tests) and the build.
+
+  Next: 8.7b, the Account page with Profile, Language and Time zone.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

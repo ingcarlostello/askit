@@ -82,8 +82,9 @@ async def is_slug_retired(session: AsyncSession, slug: str, since: datetime) -> 
 
 
 async def retire_slug(session: AsyncSession, slug: str, retired_at: datetime) -> None:
-    """Keeps a deleted business's address from anyone else for a while. As
-    the owner role (migration 0012); retiring it again starts it over."""
+    """Keeps a deleted business's address from anyone else for a while;
+    retiring it again starts it over. As the owner role (migration 0012), and
+    as the app role from Account (migration 0015)."""
     insertion = insert(RetiredPublicSlug).values(slug=slug, retired_at=retired_at)
     await session.execute(
         insertion.on_conflict_do_update(
@@ -95,7 +96,8 @@ async def retire_slug(session: AsyncSession, slug: str, retired_at: datetime) ->
 
 async def delete_business(session: AsyncSession, business_id: UUID) -> None:
     """Deletes the business; every table with its business_id follows by its
-    foreign key's cascade. As the owner role until 8.7."""
+    foreign key's cascade. As the owner role, or as the app role bound to
+    this business, never a demo one (migration 0015's policy)."""
     await session.execute(delete(Business).where(Business.id == business_id))
 
 

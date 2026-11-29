@@ -123,7 +123,10 @@ _SIGNED_IN: dict[int | str, dict[str, Any]] = {
 }
 
 
-@router.get("/status", responses=_SIGNED_IN)
+@router.get(
+    "/status",
+    responses={**_SIGNED_IN, 403: {"model": ErrorResponse, "description": "ACCOUNT_DELETED"}},
+)
 async def get_billing_status(
     user: CurrentUser,
     locale: Annotated[Locale, Query()],
@@ -132,7 +135,8 @@ async def get_billing_status(
 ) -> BillingStatusOut:
     """The signed-in account's plan and access, for any account: a lapsed one
     can still see it and pay. `locale` is the page's language, kept the first
-    time the account has access."""
+    time the account has access. An account deleted with its data gets
+    ACCOUNT_DELETED, and nothing of it is kept again."""
     return await service.status(user, locale, now)
 
 

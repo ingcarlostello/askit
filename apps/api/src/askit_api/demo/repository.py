@@ -46,7 +46,7 @@ async def list_counts(session: AsyncSession, user_id: str) -> list[DemoQuestionC
 
 async def delete_counts(session: AsyncSession, user_id: str) -> None:
     """An account's daily counts, deleted with the account (plan, 8.4d). As
-    the owner role until 8.7."""
+    the owner role, and as the app role from Account (migration 0015)."""
     await session.execute(delete(DemoQuestionCount).where(DemoQuestionCount.user_id == user_id))
 
 

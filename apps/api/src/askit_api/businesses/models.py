@@ -23,7 +23,8 @@ class Business(Base):
     Its id is the business_id of everything it owns. Only the businesses
     service reaches this table (rules, 16). Row-Level Security (migration 0011)
     lets the app role find and create any business, and update only its bound
-    business's link address, while it has none.
+    business's link address, while it has none. From migration 0015 it also
+    deletes its bound business, never a demo one, for Account (plan, 8.7).
     """
 
     __tablename__ = "businesses"
@@ -62,8 +63,9 @@ class Business(Base):
 
 class RetiredPublicSlug(Base):
     """A deleted business's link address, which no business takes for
-    RETIRED_SLUG_MONTHS (plan, 8.4d; migration 0012). The app role reads it;
-    only the owner role writes it, through the deletion core, until 8.7."""
+    RETIRED_SLUG_MONTHS (plan, 8.4d; migration 0012). Only the deletion core
+    writes it: as the owner role, or as the app role from Account (migration
+    0015), which never deletes it."""
 
     __tablename__ = "retired_public_slugs"
     __table_args__ = (

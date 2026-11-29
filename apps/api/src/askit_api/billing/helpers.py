@@ -14,8 +14,9 @@ from askit_api.billing.constants import (
     PAYMENT_GRACE,
     USER_ID_MAX_LENGTH,
 )
-from askit_api.billing.schemas import Access, PeriodKind
+from askit_api.billing.schemas import Access, CardShadow, PeriodKind, Theme
 from askit_api.core.config import CLERK_USER_ID_PATTERN
+from askit_api.core.i18n import Locale
 from askit_api.limits.helpers import Period, utc_month
 
 
@@ -53,6 +54,19 @@ class SubscriptionCopy:
     ended_at: datetime | None
     past_due_at: datetime | None
     modified_at: datetime
+
+
+@dataclass(frozen=True)
+class AccountPreferences:
+    """The account's own settings from Account (plan, 8.7), on its accounts
+    row: its language, which the dashboard and the emails follow; its time
+    zone, an IANA name, or None for automatic (the browser's); and the
+    dashboard's look."""
+
+    locale: Locale | None
+    time_zone: str | None
+    theme: Theme
+    card_shadow: CardShadow
 
 
 @dataclass(frozen=True)
