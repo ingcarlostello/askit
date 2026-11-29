@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { appIcons, buttonStyles } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { BILLING_PATH } from "../billing.constants";
 
 // In place of a section once only Billing is open (design 2g): the plan
@@ -12,7 +12,7 @@ export async function PlanLockedCard({ dataKeptUntil }: { dataKeptUntil: string 
   const [t, format, timeZone] = await Promise.all([
     getTranslations("billing.locked"),
     getFormatter(),
-    getTimeZone(),
+    getOwnerTimeZone(),
   ]);
   const date = dataKeptUntil && format.dateTime(new Date(dataKeptUntil), { dateStyle: "long", timeZone });
 

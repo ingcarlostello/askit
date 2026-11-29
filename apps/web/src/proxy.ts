@@ -1,8 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
-import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
+import { type NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { PRO_PATH } from "./features/billing/billing.constants";
-import { DASHBOARD_PATHS } from "./features/dashboard/dashboard.constants";
+import { DASHBOARD_PATHS, PAGE_PATH_HEADER } from "./features/dashboard/dashboard.constants";
 import { dashboardPathLocale } from "./features/dashboard/dashboard.helpers";
 import { linkPagePath } from "./features/link/link.helpers";
 import { embedPath, embedRefusal, embedSite, frameAncestors } from "./features/widget/widget.helpers";
@@ -28,7 +28,9 @@ const withClerk = clerkMiddleware(async (auth, request) => {
   // /pro and its setup page, like the demo's, ask a signed-out visitor to sign up first.
   const demoLocale = dashboardPathLocale(pathname, routing.locales, [DEMO_PATH, PRO_PATH]);
   if (dashboardLocale === null && demoLocale === null) return handleI18nRouting(request);
-  if ((await auth()).userId) return handleI18nRouting(request);
+  if ((await auth()).userId) {
+    return handleI18nRouting(dashboardLocale !== null && isPageLoad(request) ? withPagePath(request) : request);
+  }
 
   if (dashboardLocale !== null) {
     return NextResponse.redirect(new URL(`/${dashboardLocale}${SIGN_IN_PATH}`, request.url));
@@ -42,6 +44,16 @@ const withClerk = clerkMiddleware(async (auth, request) => {
 // included): a server action posts to the page's path and needs no check here.
 function isPageLoad(request: NextRequest): boolean {
   return request.method === "GET" || request.method === "HEAD";
+}
+
+// A dashboard page's load, with its path and query for the layout, which
+// sends a page in another language to the account's (plan, 8.7b). next-intl
+// passes the request's headers on. Only for a load: a server action's body
+// stays with its own request.
+function withPagePath(request: NextRequest): NextRequest {
+  const headers = new Headers(request.headers);
+  headers.set(PAGE_PATH_HEADER, `${request.nextUrl.pathname}${request.nextUrl.search}`);
+  return new NextRequest(request, { headers });
 }
 
 function withFrameAncestors(response: NextResponse, site: string | null): NextResponse {

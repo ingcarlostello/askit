@@ -5,7 +5,7 @@ import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { GROUP_STATUSES, LIST_LABELS, PERIODS, UNCOVERED_LISTS } from "../uncovered.constants";
 import { dailyCounts, periodStart, viewHref } from "../uncovered.helpers";
 import { chosenGroupSchema, uncoveredViewSchema } from "../uncovered.schemas";
@@ -34,7 +34,7 @@ export async function UncoveredOverview({ searchParams }: { searchParams: Search
   const params = await searchParams;
   const view = uncoveredViewSchema.parse(params);
   const chosenId = chosenGroupSchema.parse(params.group);
-  const [timeZone, t] = await Promise.all([getTimeZone(), getTranslations("uncovered")]);
+  const [timeZone, t] = await Promise.all([getOwnerTimeZone(), getTranslations("uncovered")]);
   // The period ends now, which only the request knows: a prefetch that already
   // has the cookies and the URL stops here (Cache Components).
   await connection();

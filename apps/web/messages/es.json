@@ -2388,6 +2388,48 @@
       "action": "Ir a Facturación"
     }
   },
+  "account": {
+    "metaTitle": "Cuenta · Askit",
+    "title": "Cuenta",
+    "loading": "Cargando tu cuenta",
+    "loadError": "No pudimos cargar tu cuenta. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "profile": {
+      "title": "Perfil",
+      "subtitle": "Tu foto, tu nombre y el correo con el que entras a Askit.",
+      "edit": "Editar perfil"
+    },
+    "languageZone": {
+      "title": "Idioma y zona horaria",
+      "language": "Idioma",
+      "languages": {
+        "es": "Español",
+        "en": "English"
+      },
+      "languageHint": "Tu panel y los correos de Askit usan este idioma.",
+      "zone": "Zona horaria",
+      "automatic": "Automática",
+      "automaticDetected": "Automática · {zone} (detectada)",
+      "zoneHint": "Las horas del panel y los reinicios de tus límites se muestran en esta zona.",
+      "regions": {
+        "Africa": "África",
+        "America": "América",
+        "Antarctica": "Antártida",
+        "Arctic": "Ártico",
+        "Asia": "Asia",
+        "Atlantic": "Atlántico",
+        "Australia": "Australia",
+        "Europe": "Europa",
+        "Indian": "Océano Índico",
+        "Pacific": "Pacífico",
+        "Other": "Otras"
+      },
+      "notices": {
+        "saved": "Cambio guardado.",
+        "failed": "No pudimos guardar el cambio. Inténtalo de nuevo."
+      }
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Algo salió mal",

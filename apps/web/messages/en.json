@@ -2388,6 +2388,48 @@
       "action": "Go to Billing"
     }
   },
+  "account": {
+    "metaTitle": "Account · Askit",
+    "title": "Account",
+    "loading": "Loading your account",
+    "loadError": "We couldn’t load your account. Try again in a moment.",
+    "retry": "Try again",
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Your photo, your name and the email you sign in to Askit with.",
+      "edit": "Edit profile"
+    },
+    "languageZone": {
+      "title": "Language and time zone",
+      "language": "Language",
+      "languages": {
+        "es": "Español",
+        "en": "English"
+      },
+      "languageHint": "Your dashboard and Askit’s emails use this language.",
+      "zone": "Time zone",
+      "automatic": "Automatic",
+      "automaticDetected": "Automatic · {zone} (detected)",
+      "zoneHint": "The dashboard’s times and your limits’ resets show in this zone.",
+      "regions": {
+        "Africa": "Africa",
+        "America": "Americas",
+        "Antarctica": "Antarctica",
+        "Arctic": "Arctic",
+        "Asia": "Asia",
+        "Atlantic": "Atlantic",
+        "Australia": "Australia",
+        "Europe": "Europe",
+        "Indian": "Indian Ocean",
+        "Pacific": "Pacific",
+        "Other": "Other"
+      },
+      "notices": {
+        "saved": "Change saved.",
+        "failed": "We couldn’t save that change. Try again."
+      }
+    }
+  },
   "errorPages": {
     "error": {
       "title": "Something went wrong",

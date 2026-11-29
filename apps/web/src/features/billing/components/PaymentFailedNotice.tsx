@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { appIcons, buttonStyles } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { BILLING_PATH } from "../billing.constants";
 
 // Above each dashboard section while a failed renewal is in its 7 days of
@@ -11,7 +11,7 @@ export async function PaymentFailedNotice({ answersUntil }: { answersUntil: stri
   const [t, format, timeZone] = await Promise.all([
     getTranslations("billing.notice"),
     getFormatter(),
-    getTimeZone(),
+    getOwnerTimeZone(),
   ]);
   const date = format.dateTime(new Date(answersUntil), { dateStyle: "long", timeZone });
 

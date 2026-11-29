@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { LoadError } from "@/components/LoadError";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { getUsage } from "../usage.service";
 import { NotCounted } from "./NotCounted";
 import { QuestionsSoFar } from "./QuestionsSoFar";
@@ -14,7 +14,7 @@ import { UsageTitle } from "./UsageTitle";
 // plan's three limits, the period's questions so far against the limit, what
 // doesn't count, and where the customers' questions came from.
 export async function UsageHome() {
-  const [timeZone, t] = await Promise.all([getTimeZone(), getTranslations("usage")]);
+  const [timeZone, t] = await Promise.all([getOwnerTimeZone(), getTranslations("usage")]);
   const result = await getUsage(timeZone);
   if (!result.ok) {
     return (

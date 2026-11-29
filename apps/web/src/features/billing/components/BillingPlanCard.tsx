@@ -3,7 +3,7 @@ import { buttonStyles, type Status, StatusBadge } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { PRO_PLAN } from "@/lib/plan.constants";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { PRO_PATH } from "../billing.constants";
 import type { BillingPlan } from "../billing.types";
 import { PortalButtons } from "./PortalButtons";
@@ -26,7 +26,7 @@ type PlanView = {
 // The plan, its state and its dates (design 2g), with the buttons to Polar's
 // portal, or "Reactivate" to /pro once it ended.
 export async function BillingPlanCard({ plan }: { plan: BillingPlan }) {
-  const [t, format, timeZone] = await Promise.all([getTranslations("billing"), getFormatter(), getTimeZone()]);
+  const [t, format, timeZone] = await Promise.all([getTranslations("billing"), getFormatter(), getOwnerTimeZone()]);
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "long", timeZone });
   const dated = (label: string, iso: string | null): Row[] => (iso === null ? [] : [{ label, value: date(iso) }]);
   const questions = (renewal: "questionsPaid" | "questionsComp"): Row => ({

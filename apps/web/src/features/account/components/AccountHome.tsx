@@ -1,0 +1,49 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { connection } from "next/server";
+import { LoadError } from "@/components/LoadError";
+import { getBrowserTimeZone } from "@/lib/time-zone";
+import { zoneGroups } from "../account.helpers";
+import { getAccount } from "../account.service";
+import { AccountTitle } from "./AccountTitle";
+import { LanguageZoneCard } from "./LanguageZoneCard";
+import { ProfileCard } from "./ProfileCard";
+
+export const ACCOUNT_CARDS = "grid items-start gap-3 sm:gap-4 lg:grid-cols-2";
+
+// Account (design 2j), for any account that has or had the dashboard, a
+// limited one included: Clerk's profile, and the dashboard's language and time
+// zone, which apply at once.
+export async function AccountHome() {
+  const [account, detectedZone, locale, t] = await Promise.all([
+    getAccount(),
+    getBrowserTimeZone(),
+    getLocale(),
+    getTranslations("account"),
+  ]);
+  if (!account.ok) {
+    return (
+      <div className="flex flex-col gap-3 sm:gap-7">
+        <AccountTitle />
+        <LoadError message={t("loadError")} retryLabel={t("retry")} />
+      </div>
+    );
+  }
+
+  // Each zone reads with its offset from UTC now, which only the request
+  // knows (Cache Components).
+  await connection();
+  const settings = account.value;
+  const zones = zoneGroups(Intl.supportedValuesOf("timeZone"), settings.time_zone, new Date());
+  // Until the account saves a language, the page's is its own.
+  const preferences = { ...settings, locale: settings.locale ?? (locale === "es" ? "es" : "en") };
+
+  return (
+    <div className="flex flex-col gap-3 sm:gap-7">
+      <AccountTitle />
+      <div className={ACCOUNT_CARDS}>
+        <ProfileCard />
+        <LanguageZoneCard preferences={preferences} zoneGroups={zones} detectedZone={detectedZone} />
+      </div>
+    </div>
+  );
+}

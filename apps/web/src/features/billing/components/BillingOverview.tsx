@@ -3,7 +3,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/LoadError";
 import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { billingPlan } from "../billing.helpers";
 import { getBillingStatus } from "../billing.service";
 import type { BillingPlan } from "../billing.types";
@@ -37,7 +37,7 @@ export async function BillingOverview() {
 }
 
 async function BillingSideCard({ plan }: { plan: Exclude<BillingPlan, { kind: "comp" }> }) {
-  const [t, format, timeZone] = await Promise.all([getTranslations("billing"), getFormatter(), getTimeZone()]);
+  const [t, format, timeZone] = await Promise.all([getTranslations("billing"), getFormatter(), getOwnerTimeZone()]);
   if (plan.kind === "ended") {
     const date = format.dateTime(new Date(plan.dataKeptUntil), { dateStyle: "long", timeZone });
     return (

@@ -31,7 +31,7 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "uncovered", icon: "uncovered", href: "/uncovered" },
   { key: "usage", icon: "usage", href: "/usage" },
   { key: "billing", icon: "billing", href: BILLING_PATH, isOpenWhenLimited: true },
-  { key: "account", icon: "account", href: null, isOpenWhenLimited: true },
+  { key: "account", icon: "account", href: "/account", isOpenWhenLimited: true },
 ];
 
 // Where a page puts its own actions in the mobile bottom bar (BottomBar).
@@ -42,3 +42,8 @@ export const BOTTOM_BAR_ACTIONS_ID = "bottom-bar-actions";
 export const DASHBOARD_PATHS: readonly string[] = [...DASHBOARD_SECTIONS, ...DASHBOARD_TOOLS]
   .map(({ href }) => href)
   .filter((href) => href !== null);
+
+// The page a dashboard request asks for, its path and query with the locale,
+// which src/proxy.ts hands the dashboard's layout: only the request knows it,
+// and the layout sends a page in another language to the account's (plan, 8.7b).
+export const PAGE_PATH_HEADER = "x-askit-page-path";

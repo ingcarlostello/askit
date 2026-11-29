@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v169
+> **Version:** v170
 > **Last updated:** 2026-11-28
 
 ---
@@ -1743,7 +1743,7 @@ Phase 8's close follows this release.
 | Sub-phase | What it delivers |
 |---|---|
 | **8.7a** ✅ | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
-| **8.7b** | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
+| **8.7b** ✅ | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
 | **8.7c** | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
 | **8.7d** | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
 | **8.7e1** | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
@@ -1783,6 +1783,23 @@ Phase 8's close follows this release.
   - **Two refinements to 0015's plan:**
     - Writing the tombstone and the retired address are upserts that a rerun repeats, so `askit_app` also gets UPDATE of their one timestamp (`deleted_at`, `retired_at`). It still deletes neither.
     - `businesses`' DELETE policy also leaves out a demo business: the demo binds La Terraza on every question, so a bound session must never be able to delete it. A demo only loses its mark as the owner role.
+- **Decided at 8.7b (v170):**
+  - **How a page in the other language moves:**
+    - on a dashboard page's load (GET or HEAD), `src/proxy.ts` hands the layout the page's path and query in a request header (`x-askit-page-path`), since only the request knows them. Never on a server action, whose body stays with its own request;
+    - the layout reads `GET /account` beside the plan. When the account's language isn't the page's, it sends the page to the same page and query in it (`hrefForLocale`), as it already does for access, before the page draws;
+    - without the header, or with a language still empty, the page stays as it is.
+  - **`getOwnerTimeZone`** lives in `features/account`. The dashboard's nine readers of dates use it: Overview, Usage, Conversations, Uncovered questions, Test my bot and Billing's four parts. The demo keeps the browser's zone (`getTimeZone`).
+  - **The zones:**
+    - Intl's list, on the server, grouped by IANA's regions (their names translated), each zone with its offset now: «Bogota (GMT-5)»;
+    - the saved zone is always among them;
+    - "Automatic" names the zone the browser told (`askit_tz`): «Automática · America/Bogota (detectada)».
+  - **Saving:**
+    - one server action with Zod sends the four settings whole;
+    - a new language moves the page to it; a new zone shows "Change saved." and reaches each page as it opens;
+    - a failure goes back and shows an error toast;
+    - one change at a time.
+  - **Profile:** Clerk's `useUser` in the browser, so a change made in Clerk's modal shows at once. The photo comes straight from Clerk's image service (`next/image`, unoptimized), and "Edit profile" opens `openUserProfile` with the provider's appearance.
+  - **The web README** names `requireSignedIn`, and says how the language and the zone reach the dashboard.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -5087,6 +5104,29 @@ Prices are set after validating the scope with potential clients (they depend on
     - Web, for the regenerated `schema.d.ts`: lint, type check, i18n (1589 keys), Vitest (802 tests) and the build.
 
   Next: 8.7b, the Account page with Profile, Language and Time zone.
+
+- **2026-11-28 (v170)** — 8.7b done on `feat/8.7-account`: the Account page with Profile, Language and Time zone.
+  - **`/[locale]/account`** (`features/account/`), among the tools, open in the limited dashboard too, like Billing (no `PlanGate`):
+    - **Profile:** Clerk's photo, name and email, and "Edit profile", which opens Clerk's own screens in a modal;
+    - **Language and time zone:**
+      - the language, a segmented control (Español / English): the dashboard's only switch, and its emails' language;
+      - the zone, a native select grouped by region, with "Automatic" first;
+      - each change applies at once (8.7, "Decided at 8.7b").
+  - **The account's language rules the dashboard:** a page in the other language goes to the same page and query in the account's, before it draws (the proxy's page path and the layout's redirect).
+  - **The account's zone:** the dashboard's dates and resets follow it (`getOwnerTimeZone`), or the browser's until it picks one; the demo keeps the browser's.
+  - **Checked in the browser,** against the local API with the Docker database, with Carlos's development account (comp):
+    - `/en/usage?from=test` opened `/es/usage?from=test`, in Spanish;
+    - picking Madrid showed "Cambio guardado.", and Usage's reset read «1 dic, 1:00» instead of «30 nov, 19:00»;
+    - picking English moved the page to `/en/account`, and `/es/overview` then opened `/en/overview`;
+    - "Edit profile" opened Clerk's modal, with no account deletion in it;
+    - with the API down, a change went back and the error toast said so;
+    - the limited dashboard (simulated, then removed) opened Account with every section locked but Billing and Account;
+    - light and dark, and 390, 834 and 1568 px, in Spanish and English.
+    - The account was left in Spanish, with the zone automatic.
+  - **Tests:** `hrefForLocale` (the same page and query; nothing for a page already in it, another page, another site or an unknown language), the dashboard's paths with Account, and the zones' groups, labels and offsets with daylight saving.
+  - **Checks:** Web: lint, type check, i18n (1619 keys), Vitest (818 tests) and the build. The API didn't change.
+
+  Next: 8.7c, Appearance and Notifications.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
