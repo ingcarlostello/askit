@@ -40,6 +40,7 @@ export function ConfirmDialog({
   confirmWord,
 }: ConfirmDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const wordRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
   const descriptionId = useId();
   const [typed, setTyped] = useState("");
@@ -48,7 +49,11 @@ export function ConfirmDialog({
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // The word comes next, even when a link in the details comes first.
+      wordRef.current?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -81,6 +86,7 @@ export function ConfirmDialog({
         {details}
         {confirmWord && (
           <TextInput
+            ref={wordRef}
             label={confirmWord.label}
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
