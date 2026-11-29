@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { Button, Card, Textarea, TextInput } from "@/components/ui";
 import { pasteTextAction } from "../actions/paste-text.action";
 import { PASTE_SECTION_ID, PASTE_TEXT_MAX_CHARS, PASTE_TITLE_MAX_LENGTH } from "../documents.constants";
-import { toMegabytes } from "../documents.helpers";
+import { toMegabytes } from "@/utils/megabytes.utils";
 import type { PasteTextState } from "../documents.types";
 import { useDocumentsWorkspace } from "./DocumentsWorkspace";
 

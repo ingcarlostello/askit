@@ -1467,6 +1467,74 @@
       }
     }
   },
+  "usage": {
+    "metaTitle": "Uso · Askit",
+    "title": "Uso",
+    "loading": "Cargando tu uso",
+    "loadError": "No pudimos cargar tu uso. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "notice": {
+      "near": "Tus clientes ya hicieron {used} de las {limit} preguntas de este periodo. Si llegan a {limit}, tu enlace y tu widget dejan de responder hasta el {until}.",
+      "nearEnds": "Tus clientes ya hicieron {used} de las {limit} preguntas de este periodo. Si llegan a {limit}, tu enlace y tu widget dejan de responder hasta el {until}, cuando termina tu plan.",
+      "reached": "Tus clientes hicieron las {limit} preguntas de este periodo. Tu enlace y tu widget muestran «El chat no está disponible en este momento» hasta el {until}. Probar mi bot sigue funcionando.",
+      "reachedEnds": "Tus clientes hicieron las {limit} preguntas de este periodo. Tu enlace y tu widget muestran «El chat no está disponible en este momento» hasta el {until}, cuando termina tu plan. Probar mi bot sigue funcionando.",
+      "action": "Ver uso"
+    },
+    "bell": {
+      "label": "Uso",
+      "near": "Uso: tus clientes pasaron el 80 % de las preguntas de este periodo",
+      "reached": "Uso: tus clientes llegaron al límite de preguntas de este periodo"
+    },
+    "meters": {
+      "questions": "Preguntas de clientes",
+      "questionsResets": "de {limit} · se reinicia el {when}",
+      "questionsEnds": "de {limit} · tu plan termina el {when}: <billing>mantenlo en Facturación</billing>",
+      "storage": "Espacio usado",
+      "storageValue": "{value, number, ::.#}<unit>MB</unit>",
+      "storageCaption": "de {limit, number} MB · se libera al borrar documentos",
+      "test": "Probar mi bot hoy",
+      "testResetsToday": "de {limit} · se reinicia hoy a las {time}",
+      "testResetsTomorrow": "de {limit} · se reinicia mañana a las {time}",
+      "level": {
+        "near": "más del 80 % usado",
+        "reached": "límite alcanzado"
+      }
+    },
+    "curve": {
+      "title": "Preguntas acumuladas",
+      "caption": "Las de tus clientes en este periodo, día a día, frente a las {limit} de tu plan. La línea punteada marca el 80 %; hoy va rayado.",
+      "label": "{count, plural, one {# pregunta} other {# preguntas}} de clientes en este periodo, de {limit, number}"
+    },
+    "notCounted": {
+      "title": "No cuentan para tu plan",
+      "caption": "Tus pruebas y la demo no se descuentan de tus {limit} preguntas.",
+      "test": "Probar mi bot",
+      "demo": "Demo",
+      "count": "{count, plural, one {# pregunta} other {# preguntas}}"
+    },
+    "breakdowns": {
+      "title": "De dónde vienen",
+      "caption": "Las preguntas de tus clientes en este periodo.",
+      "empty": "Aún no hay preguntas de clientes en este periodo.",
+      "countShare": "{count} · {share, number, percent}",
+      "channels": {
+        "title": "Por canal",
+        "link": "Enlace",
+        "widget": "Widget"
+      },
+      "languages": {
+        "title": "Por idioma",
+        "es": "Español",
+        "en": "Inglés"
+      },
+      "results": {
+        "title": "Por resultado",
+        "answered": "Con fuente",
+        "notDocumented": "No está en tus documentos",
+        "offTopic": "Fuera de tema"
+      }
+    }
+  },
   "conversations": {
     "metaTitle": "Conversaciones · Askit",
     "title": "Conversaciones",

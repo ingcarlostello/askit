@@ -29,7 +29,7 @@ export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
 export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "test", icon: "test", href: "/test" },
   { key: "uncovered", icon: "uncovered", href: "/uncovered" },
-  { key: "usage", icon: "usage", href: null },
+  { key: "usage", icon: "usage", href: "/usage" },
   { key: "billing", icon: "billing", href: BILLING_PATH, isOpenWhenLimited: true },
   { key: "account", icon: "account", href: null, isOpenWhenLimited: true },
 ];

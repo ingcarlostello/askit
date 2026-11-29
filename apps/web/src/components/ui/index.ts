@@ -1,6 +1,6 @@
 // Lime / Neutral base components (plan 1.2). No visible text is hardcoded:
 // every label comes in through props from the messages files.
-export { BarChart, type BarChartBar } from "./BarChart";
+export { BarChart, type BarChartBar, type BarChartLine } from "./BarChart";
 export { Button, buttonStyles } from "./Button";
 export { Card } from "./Card";
 export { ColorField } from "./ColorField";

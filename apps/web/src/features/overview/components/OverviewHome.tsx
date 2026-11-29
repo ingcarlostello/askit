@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { LoadError } from "@/components/LoadError";
+import { UsageNotice } from "@/features/usage/components/UsageNotice";
 import { getTimeZone } from "@/lib/time-zone";
 import { checklistProgress } from "../overview.helpers";
 import { getOverview } from "../overview.service";
@@ -12,7 +13,8 @@ import { QuestionsPerDay } from "./QuestionsPerDay";
 import { SetupChecklist } from "./SetupChecklist";
 
 // The dashboard's home (design 2i), read with the owner's session, for the
-// customers only: the period's figures, its questions per day, the setup
+// customers only: Usage's notice past 80 %, the period's figures, its
+// questions per day, the setup
 // checklist until it's done, the latest questions and what the documents
 // don't cover yet. On desktop the rows reuse the figures' three columns.
 export async function OverviewHome() {
@@ -39,6 +41,7 @@ export async function OverviewHome() {
     <div className="flex flex-col gap-3 sm:gap-7">
       <OverviewTitle />
       <div className="flex flex-col gap-3 sm:gap-4">
+        <UsageNotice questions={overview.questions} timeZone={timeZone} withLink />
         <OverviewKpis questions={overview.questions} results={overview.results} timeZone={timeZone} />
         <div className="flex flex-col gap-3 sm:gap-4 lg:grid lg:grid-cols-3">
           <QuestionsPerDay

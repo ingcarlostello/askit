@@ -1467,6 +1467,74 @@
       }
     }
   },
+  "usage": {
+    "metaTitle": "Usage · Askit",
+    "title": "Usage",
+    "loading": "Loading your usage",
+    "loadError": "We couldn’t load your usage. Try again in a moment.",
+    "retry": "Try again",
+    "notice": {
+      "near": "Your customers have asked {used} of the {limit} questions of this period. If they reach {limit}, your link and your widget stop answering until {until}.",
+      "nearEnds": "Your customers have asked {used} of the {limit} questions of this period. If they reach {limit}, your link and your widget stop answering until {until}, when your plan ends.",
+      "reached": "Your customers have asked all {limit} questions of this period. Your link and your widget show “Chat isn’t available right now” until {until}. Test my bot still works.",
+      "reachedEnds": "Your customers have asked all {limit} questions of this period. Your link and your widget show “Chat isn’t available right now” until {until}, when your plan ends. Test my bot still works.",
+      "action": "See usage"
+    },
+    "bell": {
+      "label": "Usage",
+      "near": "Usage: your customers passed 80% of this period’s questions",
+      "reached": "Usage: your customers reached this period’s question limit"
+    },
+    "meters": {
+      "questions": "Customer questions",
+      "questionsResets": "of {limit} · starts again on {when}",
+      "questionsEnds": "of {limit} · your plan ends on {when}: <billing>keep it in Billing</billing>",
+      "storage": "Space used",
+      "storageValue": "{value, number, ::.#}<unit>MB</unit>",
+      "storageCaption": "of {limit, number} MB · freed when you delete documents",
+      "test": "Test my bot today",
+      "testResetsToday": "of {limit} · starts again today at {time}",
+      "testResetsTomorrow": "of {limit} · starts again tomorrow at {time}",
+      "level": {
+        "near": "over 80% used",
+        "reached": "limit reached"
+      }
+    },
+    "curve": {
+      "title": "Questions so far",
+      "caption": "Your customers’ questions this period, day by day, against your plan’s {limit}. The dashed line marks 80%; today is hatched.",
+      "label": "{count, plural, one {# customer question} other {# customer questions}} this period, of {limit, number}"
+    },
+    "notCounted": {
+      "title": "Not counted toward your plan",
+      "caption": "Your tests and the demo don’t count toward your {limit} questions.",
+      "test": "Test my bot",
+      "demo": "Demo",
+      "count": "{count, plural, one {# question} other {# questions}}"
+    },
+    "breakdowns": {
+      "title": "Where they come from",
+      "caption": "Your customers’ questions this period.",
+      "empty": "No customer questions yet this period.",
+      "countShare": "{count} · {share, number, percent}",
+      "channels": {
+        "title": "By channel",
+        "link": "Link",
+        "widget": "Widget"
+      },
+      "languages": {
+        "title": "By language",
+        "es": "Spanish",
+        "en": "English"
+      },
+      "results": {
+        "title": "By result",
+        "answered": "With a source",
+        "notDocumented": "Not in your documents",
+        "offTopic": "Off topic"
+      }
+    }
+  },
   "conversations": {
     "metaTitle": "Conversations · Askit",
     "title": "Conversations",

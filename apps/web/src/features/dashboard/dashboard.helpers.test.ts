@@ -39,6 +39,7 @@ describe("DASHBOARD_PATHS", () => {
       "/widget",
       "/test",
       "/uncovered",
+      "/usage",
       "/billing",
     ]);
   });

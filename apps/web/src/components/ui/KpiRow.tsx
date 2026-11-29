@@ -7,8 +7,10 @@ import { Card } from "./Card";
 // (design 2a).
 const ROW =
   "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:gap-4 sm:overflow-visible sm:p-0 lg:grid lg:grid-cols-3";
+// Relative, so text only screen readers get (`sr-only`, absolutely placed)
+// stays inside the swiping row instead of widening the page.
 const CARD =
-  "flex min-h-37.5 w-59 shrink-0 snap-start flex-col gap-3 sm:min-h-45 sm:w-auto sm:shrink sm:grow sm:basis-65 sm:gap-4";
+  "relative flex min-h-37.5 w-59 shrink-0 snap-start flex-col gap-3 sm:min-h-45 sm:w-auto sm:shrink sm:grow sm:basis-65 sm:gap-4";
 const NUMBER = "text-display sm:text-kpi-hero";
 
 export function KpiRow({ className, ...props }: ComponentProps<"div">) {

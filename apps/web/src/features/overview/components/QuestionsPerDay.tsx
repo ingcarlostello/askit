@@ -1,7 +1,8 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { BarChart, Card, ValueTag } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { periodBars, tickDays } from "../overview.helpers";
+import { firstMiddleLast } from "@/utils/list.utils";
+import { periodBars } from "../overview.helpers";
 import type { DayCount } from "../overview.types";
 
 const TITLE_ID = "overview-days-title";
@@ -38,7 +39,7 @@ export function QuestionsPerDay({ days, today, className }: QuestionsPerDayProps
           ...bar,
           tag: bar.isPending ? undefined : <ValueTag>{format.number(bar.value)}</ValueTag>,
         }))}
-        ticks={tickDays(days).map(date)}
+        ticks={firstMiddleLast(days).map(({ day }) => date(day))}
       />
     </Card>
   );

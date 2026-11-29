@@ -1,4 +1,5 @@
 // Pure helpers of the Documents screen: no I/O, no clock (rules, 9).
+import { toMegabytes } from "@/utils/megabytes.utils";
 import {
   ACCEPTED_EXTENSIONS,
   BYTES_PER_KB,
@@ -69,12 +70,6 @@ export function parseStatusFilter(value: string | null): StatusFilter {
 // Whether the list should keep refreshing.
 export function isAnyInProgress(documents: readonly { status: DocumentStatus }[]): boolean {
   return documents.some((d) => IN_PROGRESS.includes(d.status));
-}
-
-// One decimal; a few kilobytes still count as 0.1 MB rather than 0.
-export function toMegabytes(bytes: number): number {
-  if (bytes <= 0) return 0;
-  return Math.max(0.1, Math.round((bytes / BYTES_PER_MB) * 10) / 10);
 }
 
 // A file's size in whole KB, or in MB from 1 MB up.

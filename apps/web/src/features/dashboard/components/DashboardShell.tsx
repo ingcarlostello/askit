@@ -1,8 +1,9 @@
 import { UserButton } from "@clerk/nextjs";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { TimeZoneSync } from "@/components/TimeZoneSync";
 import { ProBadge } from "@/features/billing/components/ProBadge";
+import { BellLink, UsageBell } from "@/features/usage/components/UsageBell";
 import { Link } from "@/i18n/navigation";
 import { DASHBOARD_HOME_PATH } from "@/lib/auth/auth.constants";
 import { BottomBar } from "./BottomBar";
@@ -14,7 +15,8 @@ import { ToolsRail } from "./ToolsRail";
 // The Pro dashboard's frame (plan, Phase 2; design 2a). Sections: top tabs on
 // desktop and tablet (their own row on tablet), the bottom bar on mobile.
 // Tools: the side rail on desktop, the side menu on tablet and mobile. On the
-// right, the Pro badge, the business and the account menu (designs 2d, 2g).
+// right, Usage's bell, the Pro badge, the business and the account menu
+// (designs 2d, 2g and 2i).
 // In the limited dashboard every section and tool but Billing and Account
 // shows a lock.
 export function DashboardShell({ isLimited, children }: { isLimited: boolean; children: ReactNode }) {
@@ -33,6 +35,12 @@ export function DashboardShell({ isLimited, children }: { isLimited: boolean; ch
         />
         {/* Below desktop it takes the row's free space, so a long name is cut instead of wrapping. */}
         <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3 lg:flex-none">
+          {/* Usage's bell, only while the dashboard is open (design 2i). */}
+          {!isLimited && (
+            <Suspense fallback={<BellLink level={null} />}>
+              <UsageBell />
+            </Suspense>
+          )}
           <ProBadge />
           <BusinessChip />
           {/* The account menu (profile, sign out); its 44px box keeps the header steady while Clerk loads. */}

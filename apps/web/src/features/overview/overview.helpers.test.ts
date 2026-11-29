@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answeredShare, checklistProgress, periodBars, tickDays } from "./overview.helpers";
+import { answeredShare, checklistProgress, periodBars } from "./overview.helpers";
 
 const NOTHING_DONE = {
   has_ready_document: false,
@@ -49,16 +49,5 @@ describe("periodBars", () => {
   it("compares days across a month and a year", () => {
     const bars = periodBars([{ day: "2026-12-31", questions: 1 }, { day: "2027-01-01", questions: 0 }], "2026-12-31");
     expect(bars.map((bar) => bar.isPending)).toEqual([false, true]);
-  });
-});
-
-describe("tickDays", () => {
-  it("names the period's first, middle and last days", () => {
-    const days = ["2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04"].map((day) => ({
-      day,
-      questions: 0,
-    }));
-    expect(tickDays(days)).toEqual(["2026-10-31", "2026-11-02", "2026-11-04"]);
-    expect(tickDays([])).toEqual([]);
   });
 });

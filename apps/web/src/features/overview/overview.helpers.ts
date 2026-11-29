@@ -25,9 +25,3 @@ export function periodBars(days: DayCount[], today: string) {
     isPending: day > today,
   }));
 }
-
-// The days the ticks name: the period's first, middle and last.
-export function tickDays(days: DayCount[]): string[] {
-  if (days.length === 0) return [];
-  return [days[0].day, days[Math.floor((days.length - 1) / 2)].day, days[days.length - 1].day];
-}

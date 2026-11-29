@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Kpi, KpiRow, ProgressBar } from "@/components/ui";
-import { summarizeDocuments, toMegabytes, usedPercent } from "../documents.helpers";
+import { toMegabytes } from "@/utils/megabytes.utils";
+import { summarizeDocuments, usedPercent } from "../documents.helpers";
 import type { DocumentList } from "../documents.types";
 
 // Space used (the one dark card of the view), passages the assistant can
