@@ -3,6 +3,7 @@
 import { Lock, Upload } from "lucide-react";
 import { useState, type DragEvent, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
+import { ProgressBar } from "./ProgressBar";
 
 type UploadZoneProps = {
   /** "Drag or choose files" */
@@ -98,12 +99,7 @@ export function UploadZone({
       {usageLabel !== undefined && usage !== undefined && (
         <div className="flex flex-col gap-2">
           <span className="text-caption text-fg-muted">{usageLabel}</span>
-          <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-raised">
-            <span
-              className="block h-full rounded-full bg-lime"
-              style={{ width: `${Math.min(Math.max(usage, 0), 1) * 100}%` }}
-            />
-          </span>
+          <ProgressBar value={usage} />
         </div>
       )}
     </div>

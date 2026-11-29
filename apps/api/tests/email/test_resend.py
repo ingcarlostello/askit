@@ -1,7 +1,10 @@
 """The Resend client against a fake HTTP transport: tests never send real email
 (rules, 18)."""
 
+import asyncio
+import itertools
 import json
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
@@ -113,6 +116,29 @@ async def test_gives_up_after_its_retries() -> None:
             await sender.send(MESSAGE)
 
     assert len(fake.requests) == 3
+
+
+async def test_emails_sent_at_once_still_start_the_pause_apart() -> None:
+    """Background tasks send at the same time (plan, 8.6b): Resend's rate
+    limit holds across them. Without the lock, the second and the third
+    waited for the same pause and started together."""
+    starts: list[float] = []
+
+    def timed(request: httpx.Request) -> httpx.Response:
+        starts.append(time.monotonic())
+        return accepted(request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(FakeResend(timed))) as http:
+        sender = ResendEmailSender(
+            http, api_key="re_test", sender="Askit <hola@askit.site>", min_interval_seconds=0.2
+        )
+        await asyncio.gather(*(sender.send(MESSAGE) for _ in range(3)))
+
+    assert len(starts) == 3
+    assert [later - earlier >= 0.19 for earlier, later in itertools.pairwise(starts)] == [
+        True,
+        True,
+    ]
 
 
 async def test_rejects_an_answer_without_the_emails_id() -> None:

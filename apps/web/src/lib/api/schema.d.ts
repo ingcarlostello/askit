@@ -376,6 +376,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Usage
+         * @description The plan's three limits: the period's customer questions (link and
+         *     widget, from the counter the limit enforces), the space the documents
+         *     take, and Test my bot's day. Also the period's customer questions by day
+         *     in the owner's time zone (`tz`, an IANA name), by channel, language and
+         *     result, and the test and demo questions that don't count. No LLM cost.
+         */
+        get: operations["get_usage_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/usage/notice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Usage Notice
+         * @description The period's customer questions against the limit, and whether they
+         *     passed 80 % (`near`) or reached it: the dashboard's notice and bell.
+         */
+        get: operations["get_usage_notice_usage_notice_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Overview
+         * @description The dashboard's home, for the customers only: the period's count
+         *     against the limit and its results, its questions by day in the owner's
+         *     time zone (`tz`), the setup checklist, the most asked open groups of "Not
+         *     in your documents", and the latest link and widget questions.
+         */
+        get: operations["get_overview_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/suggested-questions": {
         parameters: {
             query?: never;
@@ -911,6 +979,29 @@ export interface components {
             /** Latency Ms */
             latency_ms: number;
         };
+        /** ChannelCountsOut */
+        ChannelCountsOut: {
+            /** Link */
+            link: number;
+            /** Widget */
+            widget: number;
+        };
+        /**
+         * ChecklistOut
+         * @description Overview's setup steps (design 2i); it leaves once all are done.
+         */
+        ChecklistOut: {
+            /** Has Ready Document */
+            has_ready_document: boolean;
+            /** Has Name And Greeting */
+            has_name_and_greeting: boolean;
+            /** Has Contact */
+            has_contact: boolean;
+            /** Has Tested */
+            has_tested: boolean;
+            /** Is Shared */
+            is_shared: boolean;
+        };
         /**
          * CheckoutConfirmOut
          * @description What "Setting up your assistant" shows: `paid` once the subscription is
@@ -1071,6 +1162,16 @@ export interface components {
              * Format: date-time
              */
             resets_at: string;
+        };
+        /** DayCountOut */
+        DayCountOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Questions */
+            questions: number;
         };
         /** DemoAnswerOut */
         DemoAnswerOut: {
@@ -1362,6 +1463,41 @@ export interface components {
              */
             consent: true;
         };
+        /** LanguageCountsOut */
+        LanguageCountsOut: {
+            /** En */
+            en: number;
+            /** Es */
+            es: number;
+        };
+        /**
+         * LatestQuestionOut
+         * @description A recent question, as Overview lists it; it opens its conversation.
+         */
+        LatestQuestionOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            channel: components["schemas"]["ConversationChannel"];
+            /** Question */
+            question: string;
+            language: components["schemas"]["Locale"];
+            refusal_kind: components["schemas"]["RefusalKind"] | null;
+            /**
+             * Asked At
+             * Format: date-time
+             */
+            asked_at: string;
+        };
+        /** @enum {string} */
+        LimitLevel: "near" | "reached";
         /** LinkAnswerOut */
         LinkAnswerOut: {
             /**
@@ -1469,6 +1605,28 @@ export interface components {
             created_at: string;
         };
         /**
+         * MonthlyQuestionsOut
+         * @description The period's customer questions, from the counter the limit enforces.
+         */
+        MonthlyQuestionsOut: {
+            /** Used */
+            used: number;
+            /** Limit */
+            limit: number;
+            level: components["schemas"]["LimitLevel"] | null;
+            period: components["schemas"]["PeriodOut"];
+        };
+        /**
+         * NotCountedOut
+         * @description The period's questions that don't count toward the plan.
+         */
+        NotCountedOut: {
+            /** Test */
+            test: number;
+            /** Demo */
+            demo: number;
+        };
+        /**
          * OpenCountsOut
          * @description Each list's open groups, whatever the period: the tabs' counts.
          */
@@ -1477,6 +1635,26 @@ export interface components {
             not_documented: number;
             /** Off Topic */
             off_topic: number;
+        };
+        /**
+         * OverviewOut
+         * @description The dashboard's home (plan, 8.6): the customers only.
+         */
+        OverviewOut: {
+            questions: components["schemas"]["MonthlyQuestionsOut"];
+            results: components["schemas"]["ResultCountsOut"];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Days */
+            days: components["schemas"]["DayCountOut"][];
+            checklist: components["schemas"]["ChecklistOut"];
+            /** Uncovered */
+            uncovered: components["schemas"]["GroupSummaryOut"][];
+            /** Latest */
+            latest: components["schemas"]["LatestQuestionOut"][];
         };
         /** @enum {string} */
         OwnerAction: "dismiss" | "restore" | "cover" | "reopen" | "move";
@@ -1537,6 +1715,29 @@ export interface components {
             /** Text */
             text: string;
         };
+        /**
+         * PeriodOut
+         * @description What the customers' questions count over, from the account's access.
+         */
+        PeriodOut: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "calendar_month" | "billing_cycle";
+            /** Renews */
+            renews: boolean;
+        };
         PersonName: string;
         /** PortalOut */
         PortalOut: {
@@ -1568,6 +1769,15 @@ export interface components {
         };
         /** @enum {string} */
         ResolvedBy: "faq" | "covered" | "answer";
+        /** ResultCountsOut */
+        ResultCountsOut: {
+            /** Answered */
+            answered: number;
+            /** Not Documented */
+            not_documented: number;
+            /** Off Topic */
+            off_topic: number;
+        };
         /** RowLocation */
         RowLocation: {
             /**
@@ -1607,6 +1817,16 @@ export interface components {
         StateRequest: {
             action: components["schemas"]["OwnerAction"];
             kind?: components["schemas"]["RefusalKind"] | null;
+        };
+        /**
+         * StorageOut
+         * @description The space the documents' originals take, as Documents counts it.
+         */
+        StorageOut: {
+            /** Used Bytes */
+            used_bytes: number;
+            /** Limit Bytes */
+            limit_bytes: number;
         };
         /** SubscriptionOut */
         SubscriptionOut: {
@@ -1713,6 +1933,23 @@ export interface components {
             status: "open" | "resolved" | "dismissed";
             /** Times */
             times: number;
+        };
+        /** UsageOut */
+        UsageOut: {
+            questions: components["schemas"]["MonthlyQuestionsOut"];
+            storage: components["schemas"]["StorageOut"];
+            test_today: components["schemas"]["DailyQuotaOut"];
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Days */
+            days: components["schemas"]["DayCountOut"][];
+            channels: components["schemas"]["ChannelCountsOut"];
+            languages: components["schemas"]["LanguageCountsOut"];
+            results: components["schemas"]["ResultCountsOut"];
+            not_counted: components["schemas"]["NotCountedOut"];
         };
         /**
          * WidgetAndLinkOut
@@ -2860,6 +3097,142 @@ export interface operations {
             };
             /** @description UNCOVERED_GROUP_CHANGED */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_usage_usage_get: {
+        parameters: {
+            query: {
+                tz: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_usage_notice_usage_notice_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyQuestionsOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_overview_overview_get: {
+        parameters: {
+            query: {
+                tz: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

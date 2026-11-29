@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Card, UploadZone } from "@/components/ui";
 import { cx } from "@/lib/cx";
 import { ACCEPTED_EXTENSIONS } from "../documents.constants";
-import { toMegabytes } from "../documents.helpers";
+import { toMegabytes } from "@/utils/megabytes.utils";
 import { useDocumentsWorkspace } from "./DocumentsWorkspace";
 import { UploadNotices } from "./UploadNotices";
 

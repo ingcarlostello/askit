@@ -68,6 +68,8 @@ class Message(Base):
         # Target of the uncovered questions' foreign key (migration 0013), so an
         # uncovered question can only point at a message of its own business.
         UniqueConstraint("business_id", "id"),
+        # Usage's and Overview's counts over a period (migration 0014).
+        Index("ix_messages_business_id_created_at", "business_id", "created_at"),
         CheckConstraint("position >= 0", name="position_not_negative"),
         CheckConstraint("language IN ('en', 'es')", name="language"),
         CheckConstraint("answerable = (refusal_reason IS NULL)", name="reason_when_refused"),

@@ -57,7 +57,29 @@
       "components": {
         "title": "Componentes",
         "description": "Componentes base para el panel, la demo y el widget. Todos los textos salen de los archivos de traducción."
+      },
+      "charts": {
+        "title": "Gráficos y cifras",
+        "description": "La fila de KPI del panel, su gráfico de barras y su barra de progreso, en los dos temas. Una vista tiene a lo sumo una tarjeta oscura."
       }
+    },
+    "charts": {
+      "storage": "Espacio usado",
+      "storageValue": "{value} <unit>MB</unit>",
+      "storageOf": "de {limit} MB",
+      "answered": "Respondidas con fuente",
+      "answeredShare": "{share, number, percent} de las preguntas del periodo",
+      "notDocumented": "No está en tus documentos",
+      "notDocumentedCaption": "En Preguntas sin responder",
+      "barTitle": "Preguntas por día",
+      "barSpec": "Barras sólidas desde una línea base, sin eje ni cuadrícula; hoy rayado con su valor; un día sin preguntas es una línea fina",
+      "barLabel": "{count, plural, one {# pregunta} other {# preguntas}} en los últimos {days} días",
+      "today": "Hoy",
+      "progressTitle": "Barra de progreso",
+      "progressSpec": "6 px y redondeada: lima para el espacio y las subidas; color del texto o gris para la relevancia de un pasaje",
+      "progressUsage": "{used} MB de {total} MB usados",
+      "progressCited": "Relevancia de un pasaje citado",
+      "progressOther": "Relevancia de un pasaje que no se citó"
     },
     "colors": {
       "groups": {
@@ -326,11 +348,6 @@
         "spec": "48 × 28; lima encendido, gris apagado",
         "sources": "Mostrar fuentes",
         "emails": "Avisos por correo"
-      },
-      "valueTag": {
-        "title": "Etiqueta de valor y gráficos",
-        "spec": "Sin eje Y ni grid; una sola barra destacada con rayado y etiqueta lima",
-        "chartLabel": "Preguntas por día"
       },
       "toast": {
         "title": "Toast",
@@ -1386,6 +1403,136 @@
       "row": "Fila {row}",
       "sheetRow": "Hoja «{sheet}» · fila {row}",
       "section": "Sección «{section}»"
+    }
+  },
+  "overview": {
+    "metaTitle": "Resumen · Askit",
+    "title": "Resumen",
+    "loading": "Cargando tu resumen",
+    "loadError": "No pudimos cargar tu resumen. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "kpis": {
+      "questions": "Preguntas de este periodo",
+      "periodMonth": "de {limit} en {month} (mes calendario en UTC)",
+      "periodCycle": "de {limit} del {start} al {end}",
+      "periodEnds": "de {limit} hasta el {end}, cuando termina tu plan",
+      "answered": "Respondidas con fuente",
+      "answeredShare": "{share, number, percent} de las preguntas del periodo",
+      "noQuestions": "Aún no hay preguntas en este periodo",
+      "notDocumented": "No está en tus documentos",
+      "notDocumentedCaption": "Revísalas en Preguntas sin responder"
+    },
+    "days": {
+      "title": "Preguntas por día",
+      "caption": "Las de tus clientes en este periodo, en tu hora. Hoy va rayado.",
+      "total": "{count, number} en este periodo",
+      "label": "{count, plural, one {# pregunta} other {# preguntas}} de clientes en este periodo; hoy, {today, number}"
+    },
+    "checklist": {
+      "title": "Pon a punto tu asistente",
+      "progress": "{done} de {total}",
+      "steps": {
+        "readyDocument": "Sube un documento",
+        "nameAndGreeting": "Ponle nombre y un saludo",
+        "contact": "Agrega un canal de contacto",
+        "tested": "Pruébalo en Probar mi bot",
+        "shared": "Comparte tu enlace o tu widget"
+      },
+      "done": "hecho",
+      "pending": "pendiente"
+    },
+    "uncovered": {
+      "title": "Aún sin cubrir",
+      "caption": "Lo que tus clientes preguntan y tus documentos no responden, lo más preguntado primero.",
+      "times": "{count, plural, one {1 vez} other {# veces}}",
+      "empty": "No hay nada abierto en «No está en tus documentos».",
+      "all": "Ver todas"
+    },
+    "latest": {
+      "title": "Últimas preguntas de tus clientes",
+      "empty": "Aún no hay preguntas de clientes. Comparte tu enlace o tu widget y aparecerán aquí.",
+      "share": "Ir a Widget y enlace",
+      "all": "Ver conversaciones",
+      "when": "{day}, {time}",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "channel": {
+        "link": "Enlace",
+        "widget": "Widget"
+      },
+      "result": {
+        "answered": "Con fuente",
+        "notDocumented": "No está en tus documentos",
+        "offTopic": "Fuera de tema"
+      }
+    }
+  },
+  "usage": {
+    "metaTitle": "Uso · Askit",
+    "title": "Uso",
+    "loading": "Cargando tu uso",
+    "loadError": "No pudimos cargar tu uso. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "notice": {
+      "near": "Tus clientes ya hicieron {used} de las {limit} preguntas de este periodo. Si llegan a {limit}, tu enlace y tu widget dejan de responder hasta el {until}.",
+      "nearEnds": "Tus clientes ya hicieron {used} de las {limit} preguntas de este periodo. Si llegan a {limit}, tu enlace y tu widget dejan de responder hasta el {until}, cuando termina tu plan.",
+      "reached": "Tus clientes hicieron las {limit} preguntas de este periodo. Tu enlace y tu widget muestran «El chat no está disponible en este momento» hasta el {until}. Probar mi bot sigue funcionando.",
+      "reachedEnds": "Tus clientes hicieron las {limit} preguntas de este periodo. Tu enlace y tu widget muestran «El chat no está disponible en este momento» hasta el {until}, cuando termina tu plan. Probar mi bot sigue funcionando.",
+      "action": "Ver uso"
+    },
+    "bell": {
+      "label": "Uso",
+      "near": "Uso: tus clientes pasaron el 80 % de las preguntas de este periodo",
+      "reached": "Uso: tus clientes llegaron al límite de preguntas de este periodo"
+    },
+    "meters": {
+      "questions": "Preguntas de clientes",
+      "questionsResets": "de {limit} · se reinicia el {when}",
+      "questionsEnds": "de {limit} · tu plan termina el {when}: <billing>mantenlo en Facturación</billing>",
+      "storage": "Espacio usado",
+      "storageValue": "{value, number, ::.#}<unit>MB</unit>",
+      "storageCaption": "de {limit, number} MB · se libera al borrar documentos",
+      "test": "Probar mi bot hoy",
+      "testResetsToday": "de {limit} · se reinicia hoy a las {time}",
+      "testResetsTomorrow": "de {limit} · se reinicia mañana a las {time}",
+      "level": {
+        "near": "más del 80 % usado",
+        "reached": "límite alcanzado"
+      }
+    },
+    "curve": {
+      "title": "Preguntas acumuladas",
+      "caption": "Las de tus clientes en este periodo, día a día, frente a las {limit} de tu plan. La línea punteada marca el 80 %; hoy va rayado.",
+      "label": "{count, plural, one {# pregunta} other {# preguntas}} de clientes en este periodo, de {limit, number}"
+    },
+    "notCounted": {
+      "title": "No cuentan para tu plan",
+      "caption": "Tus pruebas y la demo no se descuentan de tus {limit} preguntas.",
+      "test": "Probar mi bot",
+      "demo": "Demo",
+      "count": "{count, plural, one {# pregunta} other {# preguntas}}"
+    },
+    "breakdowns": {
+      "title": "De dónde vienen",
+      "caption": "Las preguntas de tus clientes en este periodo.",
+      "empty": "Aún no hay preguntas de clientes en este periodo.",
+      "countShare": "{count} · {share, number, percent}",
+      "channels": {
+        "title": "Por canal",
+        "link": "Enlace",
+        "widget": "Widget"
+      },
+      "languages": {
+        "title": "Por idioma",
+        "es": "Español",
+        "en": "Inglés"
+      },
+      "results": {
+        "title": "Por resultado",
+        "answered": "Con fuente",
+        "notDocumented": "No está en tus documentos",
+        "offTopic": "Fuera de tema"
+      }
     }
   },
   "conversations": {

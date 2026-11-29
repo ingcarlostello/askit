@@ -283,6 +283,21 @@ class UncoveredService:
             raise UncoveredGroupNotFoundError()
         return fields
 
+    # Before `list`, which hides the built-in in the class's annotations.
+    async def most_asked_open(self, business_id: UUID, *, limit: int) -> list[GroupSummaryOut]:
+        """The open groups of "Not in your documents", the most asked first,
+        with all their questions counted: Overview's "Not covered yet" (plan,
+        8.6)."""
+        summaries = await repository.list_groups(
+            self._session,
+            business_id,
+            kind="not_documented",
+            status="open",
+            since=None,
+            limit=limit,
+        )
+        return [GroupSummaryOut.model_validate(_summary_fields(summary)) for summary in summaries]
+
     async def list(
         self,
         business_id: UUID,

@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 from datetime import timedelta
@@ -32,6 +33,8 @@ from askit_api.demo.constants import IP_WINDOW, QUESTIONS_PER_IP
 from askit_api.demo.router import router as demo_router
 from askit_api.documents.constants import BYTES_PER_MB, EMBEDDING_DIMENSIONS
 from askit_api.documents.router import router as documents_router
+from askit_api.email.base import EmailSender
+from askit_api.email.resend import ResendEmailSender
 from askit_api.embeddings.voyage import VoyageEmbeddings
 from askit_api.eval.router import router as eval_router
 from askit_api.limits.spam import SpamGuard
@@ -40,6 +43,8 @@ from askit_api.llm.pricing import DeepSeekModel
 from askit_api.storage.r2 import R2Storage
 from askit_api.suggestions.router import router as suggestions_router
 from askit_api.uncovered.router import router as uncovered_router
+from askit_api.usage.router import overview_router
+from askit_api.usage.router import router as usage_router
 from askit_api.visitor.constants import LINK_IP_WINDOW, LINK_QUESTIONS_PER_IP
 from askit_api.visitor.router import router as visitor_router
 from askit_api.visitor.router import widget_router as visitor_widget_router
@@ -48,6 +53,8 @@ from askit_api.waitlist.router import router as waitlist_router
 from askit_api.widget.constants import LOGO_IP_WINDOW, LOGO_REQUESTS_PER_IP
 from askit_api.widget.router import logos_router
 from askit_api.widget.router import router as widget_router
+
+logger = logging.getLogger(__name__)
 
 # Room for the multipart envelope around the largest valid upload.
 UPLOAD_OVERHEAD_BYTES: Final = 64 * 1024
@@ -129,6 +136,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.payments = (
         None if settings.polar is None else PolarPayments(http_client, settings.polar)
     )
+    app.state.email_sender = _email_sender(settings, http_client)
 
     register_exception_handlers(app)
     # No request may be bigger than the whole storage allowance of an account.
@@ -159,6 +167,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(chat_router)
     app.include_router(conversations_router)
     app.include_router(uncovered_router)
+    app.include_router(usage_router)
+    app.include_router(overview_router)
     app.include_router(suggestions_router)
     app.include_router(widget_router)
     app.include_router(logos_router)
@@ -171,3 +181,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.llm_for_model = llm_for
         app.include_router(eval_router)
     return app
+
+
+def _email_sender(settings: Settings, http_client: httpx.AsyncClient) -> EmailSender | None:
+    """Resend, for the limit warnings (plan, 8.6b). Without its key the API
+    still starts, and says once that every warning is skipped."""
+    if settings.resend_api_key is None:
+        logger.warning("email_disabled reason=no_key")
+        return None
+    return ResendEmailSender(
+        http_client,
+        api_key=settings.resend_api_key.get_secret_value(),
+        sender=settings.email_from,
+    )

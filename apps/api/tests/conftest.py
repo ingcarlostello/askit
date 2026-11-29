@@ -25,6 +25,7 @@ from askit_api.core.config import Settings
 from askit_api.core.db import create_engine, create_session_factory
 from askit_api.documents.constants import EMBEDDING_DIMENSIONS
 from askit_api.documents.router import get_embedding_provider, get_file_storage
+from askit_api.email.base import EmailError, EmailMessage
 from askit_api.llm.base import LlmCompletion, LlmError
 from askit_api.main import create_app
 
@@ -202,6 +203,20 @@ class FakeLlm:
             output_tokens=100,
             latency_ms=5,
         )
+
+
+class FakeEmail:
+    """Stands in for Resend (rules, 18): keeps what it was asked to send."""
+
+    def __init__(self) -> None:
+        self.sent: list[EmailMessage] = []
+        # Set by a test: raised by every send, as when Resend refuses it.
+        self.error: EmailError | None = None
+
+    async def send(self, message: EmailMessage) -> None:
+        if self.error is not None:
+            raise self.error
+        self.sent.append(message)
 
 
 def make_settings(database_url: str | None = None) -> Settings:

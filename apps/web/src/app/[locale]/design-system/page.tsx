@@ -6,6 +6,7 @@ import { use, type ReactNode } from "react";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import {
   appIcons,
+  BarChart,
   BotBubble,
   Button,
   Card,
@@ -13,6 +14,9 @@ import {
   CustomerBubble,
   EmptyState,
   IconButton,
+  Kpi,
+  KpiRow,
+  ProgressBar,
   SegmentedControl,
   Skeleton,
   SourceChip,
@@ -137,8 +141,8 @@ const uiShadows = [
   { key: "widget", className: "shadow-widget" },
 ] as const;
 
-const chartBars = [38, 52, 44, 70, 96, 60, 48];
-const chartFocus = 4;
+// Two weeks of questions, the last one today.
+const chartDays = [3, 5, 2, 0, 6, 8, 4, 7, 9, 5, 0, 6, 10, 7];
 
 export default function DesignSystemPage({
   params,
@@ -543,33 +547,6 @@ export default function DesignSystemPage({
             </div>
           </Demo>
 
-          <Demo title={t("components.valueTag.title")} spec={t("components.valueTag.spec")}>
-            <div className="flex flex-col gap-2">
-              <span className="text-label">{t("components.valueTag.chartLabel")}</span>
-              <div className="flex h-40 items-end gap-2">
-                {chartBars.map((value, i) => (
-                  <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                    {i === chartFocus && <ValueTag>{format.number(value)}</ValueTag>}
-                    <span
-                      className={cx("w-full rounded-md", i === chartFocus ? "bg-hatch" : "bg-inset")}
-                      style={{ height: `${value}%` }}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                {chartBars.map((_, i) => (
-                  <span key={i} className="flex-1 text-center text-caption text-fg-muted">
-                    {format.dateTime(new Date(Date.UTC(2026, 10, 2 + i)), {
-                      weekday: "short",
-                      timeZone: "UTC",
-                    })}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Demo>
-
           <Demo title={t("components.toast.title")} spec={t("components.toast.spec")}>
             <ToastDemo />
           </Demo>
@@ -623,7 +600,97 @@ export default function DesignSystemPage({
         </div>
         <p className="text-caption text-fg-muted">{t("components.cards.rule")}</p>
       </Section>
+
+      {/* Charts and figures, in both themes */}
+      <Section id="charts" title={t("sections.charts.title")} description={t("sections.charts.description")}>
+        <div className="flex flex-col gap-3 sm:gap-4">
+          {(["light", "dark"] as const).map((theme) => (
+            <div
+              key={theme}
+              data-theme={theme}
+              className="flex min-w-0 flex-col gap-3 rounded-2xl bg-canvas p-4 text-fg outline-1 -outline-offset-1 outline-fg/10 sm:gap-4 sm:p-5"
+            >
+              <span className="text-label text-fg-muted">{t(`theme.${theme}`)}</span>
+              <ChartsSample />
+            </div>
+          ))}
+        </div>
+      </Section>
     </main>
+  );
+}
+
+// The KPI row, the bar chart and the progress bar, as the dashboard uses them.
+function ChartsSample() {
+  const t = useTranslations("DesignSystem.charts");
+  const format = useFormatter();
+  const total = chartDays.reduce((sum, value) => sum + value, 0);
+  const today = chartDays.length - 1;
+  const day = (index: number) =>
+    format.dateTime(new Date(Date.UTC(2026, 10, 15 + index)), {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
+
+  return (
+    <>
+      <KpiRow>
+        <Kpi
+          tone="dark"
+          label={t("storage")}
+          value={t.rich("storageValue", {
+            value: format.number(2.4, { maximumFractionDigits: 1 }),
+            unit: (chunks) => <span className="ml-1.5 text-unit">{chunks}</span>,
+          })}
+          caption={t("storageOf", { limit: format.number(10) })}
+          footer={<ProgressBar value={0.24} on="dark" />}
+        />
+        <Kpi
+          label={t("answered")}
+          value={format.number(142)}
+          caption={t("answeredShare", { share: 0.78 })}
+        />
+        <Kpi label={t("notDocumented")} value={format.number(23)} caption={t("notDocumentedCaption")} />
+      </KpiRow>
+      <Card className="flex flex-col gap-3.5">
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-card-title">{t("barTitle")}</h3>
+          <p className="text-caption text-fg-muted">{t("barSpec")}</p>
+        </div>
+        <BarChart
+          label={t("barLabel", { count: total, days: chartDays.length })}
+          bars={chartDays.map((value, index) => ({
+            key: String(index),
+            value,
+            isHighlighted: index === today,
+          }))}
+          highlightTag={<ValueTag>{format.number(chartDays[today] ?? 0)}</ValueTag>}
+          ticks={[day(0), day(Math.floor(today / 2)), t("today")]}
+        />
+      </Card>
+      <Card className="flex flex-col gap-4">
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-card-title">{t("progressTitle")}</h3>
+          <p className="text-caption text-fg-muted">{t("progressSpec")}</p>
+        </div>
+        <div className="flex flex-col gap-2 rounded-lg bg-inset p-3">
+          <span className="text-caption text-fg-muted">
+            {t("progressUsage", {
+              used: format.number(6.4, { maximumFractionDigits: 1 }),
+              total: format.number(10),
+            })}
+          </span>
+          <ProgressBar value={0.64} />
+        </div>
+        <div className="flex flex-col gap-2 rounded-lg bg-control p-3">
+          <span className="text-caption text-fg-muted">{t("progressCited")}</span>
+          <ProgressBar value={0.82} tone="fg" />
+          <span className="text-caption text-fg-muted">{t("progressOther")}</span>
+          <ProgressBar value={0.41} tone="neutral" />
+        </div>
+      </Card>
+    </>
   );
 }
 

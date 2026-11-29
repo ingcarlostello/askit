@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 import type { UploadErrorKey } from "../documents.constants";
-import { fileExtension, toMegabytes, uploadErrorKey } from "../documents.helpers";
+import { toMegabytes } from "@/utils/megabytes.utils";
+import { fileExtension, uploadErrorKey } from "../documents.helpers";
 import { useDocumentsWorkspace } from "./DocumentsWorkspace";
 
 // Reasons about the file's format, which come with the list of formats.

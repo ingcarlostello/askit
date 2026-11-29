@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Card, Skeleton } from "@/components/ui";
+import { Card, KpiCard, KpiRow, Skeleton } from "@/components/ui";
 import { cx } from "@/lib/cx";
-import { SUMMARY_CARD, SUMMARY_ROW } from "./DocumentsSummary";
 
 const ROWS = [0, 1, 2, 3, 4];
 // On the dark card the blocks are a light tint of its text color.
@@ -13,20 +12,20 @@ export async function DocumentsSkeleton() {
 
   return (
     <div role="status" aria-label={t("loading")} className="flex flex-col gap-3 sm:gap-4">
-      <div className={SUMMARY_ROW}>
-        <Card tone="dark" className={SUMMARY_CARD}>
+      <KpiRow>
+        <KpiCard tone="dark">
           <span aria-hidden className={cx(ON_DARK, "h-4 w-1/3")} />
           <span aria-hidden className={cx(ON_DARK, "mt-auto h-10 w-1/2")} />
           <span aria-hidden className={cx(ON_DARK, "h-1.5 w-full")} />
-        </Card>
+        </KpiCard>
         {[0, 1].map((card) => (
-          <Card key={card} className={SUMMARY_CARD}>
+          <KpiCard key={card}>
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="mt-auto h-10 w-1/3" />
             <Skeleton className="h-3 w-2/3" />
-          </Card>
+          </KpiCard>
         ))}
-      </div>
+      </KpiRow>
       <Card className="flex flex-col gap-4">
         <Skeleton className="h-6 w-48" />
         <Skeleton className="h-12 w-full" />

@@ -183,7 +183,7 @@ apps/web/
     └── utils/                           Generic pure functions
 ```
 
-Expected features: `waitlist`, `demo`, `chat`, `documents`, `conversations`, `assistant`, `widget`, `test-bot`, `uncovered-questions`, `usage`, `billing`, `account`.
+Features so far: `landing`, `legal`, `waitlist`, `demo`, `dashboard` (the shell), `overview`, `documents`, `conversations`, `assistant`, `test-bot`, `uncovered`, `widget-link` (the section), `link` and `widget` (the visitors' pages) and `billing`; still to come, `usage` (8.6) and `account` (8.7). The chat pieces the demo, Test my bot and the visitors share live in `components/chat`.
 
 - **Always** put a feature's code inside its folder in `features/`. If two or more features use it, move it up to `components/` or `utils/`.
 - **Never** put business logic inside `app/`. A `page.tsx` composes, it doesn't compute.
@@ -564,7 +564,7 @@ The query path is written by hand (plan 7.2). Ingestion uses **each format's lib
 - **Always** treat document text and visitor questions as **untrusted data**: the system prompt says so, and nothing in a document or question can change the rules, the business or the output format.
 - **Never** answer from general knowledge. The "without documents" mode exists only in the Test my bot comparison and is marked as such in the UI.
 - **Always** version prompts as files (`prompts/<name>.v<n>.md`), never as loose strings in code. A prompt change is a new version, and its eval result goes in the PR.
-- **Always** record model, prompt version, tokens, cost and latency of every LLM call per question (feeds Usage and Test my bot), without the question text in logs. This **usage table is the record**: there is no external LLM tracing service.
+- **Always** record model, prompt version, tokens, cost and latency of every LLM call per question, without the question text in logs. Test my bot shows them; Usage counts questions against the plan's limits and shows no LLM cost (plan, 8.6). This **usage table is the record**: there is no external LLM tracing service.
 - **Prefer** deterministic code over the model for anything that can be computed: limits, counts, costs, grouping thresholds.
 
 ---

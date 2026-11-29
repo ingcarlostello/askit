@@ -57,7 +57,29 @@
       "components": {
         "title": "Components",
         "description": "Base components for the panel, the demo and the widget. Every label comes from the translation files."
+      },
+      "charts": {
+        "title": "Charts and figures",
+        "description": "The dashboard's KPI row, its bar chart and its progress bar, in both themes. A view has at most one dark card."
       }
+    },
+    "charts": {
+      "storage": "Space used",
+      "storageValue": "{value} <unit>MB</unit>",
+      "storageOf": "of {limit} MB",
+      "answered": "Answered with a source",
+      "answeredShare": "{share, number, percent} of this period’s questions",
+      "notDocumented": "Not in your documents",
+      "notDocumentedCaption": "In Uncovered questions",
+      "barTitle": "Questions per day",
+      "barSpec": "Solid bars from one baseline, no axis or grid; today hatched with its value; a day without questions is a thin line",
+      "barLabel": "{count, plural, one {# question} other {# questions}} in the last {days} days",
+      "today": "Today",
+      "progressTitle": "Progress bar",
+      "progressSpec": "6 px and rounded: lime for space and uploads; the text color or grey for a passage’s relevance",
+      "progressUsage": "{used} MB of {total} MB used",
+      "progressCited": "A cited passage’s relevance",
+      "progressOther": "The relevance of a passage that wasn’t cited"
     },
     "colors": {
       "groups": {
@@ -326,11 +348,6 @@
         "spec": "48 × 28; lime when on, grey when off",
         "sources": "Show sources",
         "emails": "Email alerts"
-      },
-      "valueTag": {
-        "title": "Value tag and charts",
-        "spec": "No Y axis or grid; one highlighted bar with hatch and a lime tag",
-        "chartLabel": "Questions per day"
       },
       "toast": {
         "title": "Toast",
@@ -1386,6 +1403,136 @@
       "row": "Row {row}",
       "sheetRow": "Sheet “{sheet}” · row {row}",
       "section": "Section “{section}”"
+    }
+  },
+  "overview": {
+    "metaTitle": "Overview · Askit",
+    "title": "Overview",
+    "loading": "Loading your overview",
+    "loadError": "We couldn’t load your overview. Try again in a moment.",
+    "retry": "Try again",
+    "kpis": {
+      "questions": "Questions this period",
+      "periodMonth": "of {limit} in {month} (calendar month, UTC)",
+      "periodCycle": "of {limit} from {start} to {end}",
+      "periodEnds": "of {limit} until {end}, when your plan ends",
+      "answered": "Answered with a source",
+      "answeredShare": "{share, number, percent} of this period’s questions",
+      "noQuestions": "No questions yet this period",
+      "notDocumented": "Not in your documents",
+      "notDocumentedCaption": "Review them in Uncovered questions"
+    },
+    "days": {
+      "title": "Questions per day",
+      "caption": "Your customers’ questions this period, in your time zone. Today is hatched.",
+      "total": "{count, number} this period",
+      "label": "{count, plural, one {# customer question} other {# customer questions}} this period; {today, number} today"
+    },
+    "checklist": {
+      "title": "Set up your assistant",
+      "progress": "{done} of {total}",
+      "steps": {
+        "readyDocument": "Upload a document",
+        "nameAndGreeting": "Give it a name and a greeting",
+        "contact": "Add a contact channel",
+        "tested": "Try it in Test my bot",
+        "shared": "Share your link or your widget"
+      },
+      "done": "done",
+      "pending": "to do"
+    },
+    "uncovered": {
+      "title": "Not covered yet",
+      "caption": "What your customers ask and your documents don’t answer, the most asked first.",
+      "times": "{count, plural, one {once} other {# times}}",
+      "empty": "Nothing open in “Not in your documents”.",
+      "all": "See all"
+    },
+    "latest": {
+      "title": "Your customers’ latest questions",
+      "empty": "No customer questions yet. Share your link or your widget and they’ll show up here.",
+      "share": "Go to Widget & link",
+      "all": "See conversations",
+      "when": "{day}, {time}",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "channel": {
+        "link": "Link",
+        "widget": "Widget"
+      },
+      "result": {
+        "answered": "With a source",
+        "notDocumented": "Not in your documents",
+        "offTopic": "Off topic"
+      }
+    }
+  },
+  "usage": {
+    "metaTitle": "Usage · Askit",
+    "title": "Usage",
+    "loading": "Loading your usage",
+    "loadError": "We couldn’t load your usage. Try again in a moment.",
+    "retry": "Try again",
+    "notice": {
+      "near": "Your customers have asked {used} of the {limit} questions of this period. If they reach {limit}, your link and your widget stop answering until {until}.",
+      "nearEnds": "Your customers have asked {used} of the {limit} questions of this period. If they reach {limit}, your link and your widget stop answering until {until}, when your plan ends.",
+      "reached": "Your customers have asked all {limit} questions of this period. Your link and your widget show “Chat isn’t available right now” until {until}. Test my bot still works.",
+      "reachedEnds": "Your customers have asked all {limit} questions of this period. Your link and your widget show “Chat isn’t available right now” until {until}, when your plan ends. Test my bot still works.",
+      "action": "See usage"
+    },
+    "bell": {
+      "label": "Usage",
+      "near": "Usage: your customers passed 80% of this period’s questions",
+      "reached": "Usage: your customers reached this period’s question limit"
+    },
+    "meters": {
+      "questions": "Customer questions",
+      "questionsResets": "of {limit} · starts again on {when}",
+      "questionsEnds": "of {limit} · your plan ends on {when}: <billing>keep it in Billing</billing>",
+      "storage": "Space used",
+      "storageValue": "{value, number, ::.#}<unit>MB</unit>",
+      "storageCaption": "of {limit, number} MB · freed when you delete documents",
+      "test": "Test my bot today",
+      "testResetsToday": "of {limit} · starts again today at {time}",
+      "testResetsTomorrow": "of {limit} · starts again tomorrow at {time}",
+      "level": {
+        "near": "over 80% used",
+        "reached": "limit reached"
+      }
+    },
+    "curve": {
+      "title": "Questions so far",
+      "caption": "Your customers’ questions this period, day by day, against your plan’s {limit}. The dashed line marks 80%; today is hatched.",
+      "label": "{count, plural, one {# customer question} other {# customer questions}} this period, of {limit, number}"
+    },
+    "notCounted": {
+      "title": "Not counted toward your plan",
+      "caption": "Your tests and the demo don’t count toward your {limit} questions.",
+      "test": "Test my bot",
+      "demo": "Demo",
+      "count": "{count, plural, one {# question} other {# questions}}"
+    },
+    "breakdowns": {
+      "title": "Where they come from",
+      "caption": "Your customers’ questions this period.",
+      "empty": "No customer questions yet this period.",
+      "countShare": "{count} · {share, number, percent}",
+      "channels": {
+        "title": "By channel",
+        "link": "Link",
+        "widget": "Widget"
+      },
+      "languages": {
+        "title": "By language",
+        "es": "Spanish",
+        "en": "English"
+      },
+      "results": {
+        "title": "By result",
+        "answered": "With a source",
+        "notDocumented": "Not in your documents",
+        "offTopic": "Off topic"
+      }
     }
   },
   "conversations": {

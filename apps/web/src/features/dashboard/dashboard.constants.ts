@@ -18,7 +18,7 @@ export type DashboardLink = {
 
 // Sections 1–5: top tabs on desktop and tablet, the bottom bar on mobile.
 export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
-  { key: "overview", icon: "overview", href: null },
+  { key: "overview", icon: "overview", href: "/overview" },
   { key: "documents", icon: "documents", href: "/documents" },
   { key: "conversations", icon: "conversations", href: "/conversations" },
   { key: "assistant", icon: "assistant", href: "/assistant" },
@@ -29,7 +29,7 @@ export const DASHBOARD_SECTIONS: readonly DashboardLink[] = [
 export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
   { key: "test", icon: "test", href: "/test" },
   { key: "uncovered", icon: "uncovered", href: "/uncovered" },
-  { key: "usage", icon: "usage", href: null },
+  { key: "usage", icon: "usage", href: "/usage" },
   { key: "billing", icon: "billing", href: BILLING_PATH, isOpenWhenLimited: true },
   { key: "account", icon: "account", href: null, isOpenWhenLimited: true },
 ];

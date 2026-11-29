@@ -32,12 +32,14 @@ describe("dashboardPathLocale", () => {
 describe("DASHBOARD_PATHS", () => {
   it("lists only the sections and tools that already have a page", () => {
     expect(DASHBOARD_PATHS).toEqual([
+      "/overview",
       "/documents",
       "/conversations",
       "/assistant",
       "/widget",
       "/test",
       "/uncovered",
+      "/usage",
       "/billing",
     ]);
   });

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
@@ -20,6 +21,7 @@ from askit_api.conversations.schemas import (
     ConversationListOut,
     ConversationOut,
     ConversationSummaryOut,
+    LatestQuestionOut,
     MessageOut,
     UncoveredNoteOut,
 )
@@ -78,6 +80,27 @@ class ConversationsService:
         message_id = await repository.add_message(self._session, conversation, message)
         await self._session.commit()
         return RecordedMessage(conversation_id=conversation.id, message_id=message_id)
+
+    # Before `list`, which hides the built-in in the class's annotations.
+    async def latest_questions(
+        self, business_id: UUID, *, channels: Sequence[str], limit: int
+    ) -> list[LatestQuestionOut]:
+        """The most recent questions asked in `channels` (Overview, plan 8.6)."""
+        found = await repository.list_latest_questions(
+            self._session, business_id, channels=channels, limit=limit
+        )
+        return [
+            LatestQuestionOut(
+                message_id=message.id,
+                conversation_id=message.conversation_id,
+                channel=CHANNEL.validate_python(channel),
+                question=message.question,
+                language=LANGUAGE.validate_python(message.language),
+                refusal_kind=refusal_kind(message.refusal_reason),
+                asked_at=message.created_at,
+            )
+            for channel, message in found
+        ]
 
     async def list(
         self,

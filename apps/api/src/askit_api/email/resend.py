@@ -47,6 +47,9 @@ class ResendEmailSender:
         self._retry_delays = retry_delays
         self._min_interval_seconds = min_interval_seconds
         self._last_started: float | None = None
+        # Background tasks send at the same time (plan, 8.6b): one at a time
+        # through the pause, so two never wait for the same one.
+        self._pace = asyncio.Lock()
 
     async def send(self, message: EmailMessage) -> None:
         response = await self._post(
@@ -93,9 +96,10 @@ class ResendEmailSender:
             await asyncio.sleep(pause)
 
     async def _keep_rate(self) -> None:
-        now = time.monotonic()
-        if self._last_started is not None:
-            wait = self._last_started + self._min_interval_seconds - now
-            if wait > 0:
-                await asyncio.sleep(wait)
-        self._last_started = time.monotonic()
+        async with self._pace:
+            now = time.monotonic()
+            if self._last_started is not None:
+                wait = self._last_started + self._min_interval_seconds - now
+                if wait > 0:
+                    await asyncio.sleep(wait)
+            self._last_started = time.monotonic()
