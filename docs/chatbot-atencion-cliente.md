@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v170
+> **Version:** v171
 > **Last updated:** 2026-11-28
 
 ---
@@ -930,7 +930,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 - [ ] Contact channel in Assistant, added only to the "on topic, but not documented" reply; the off-topic reply and hint name the business (8.1; the button in the visitor's chat in 8.2).
 - [ ] Channel for the business's customers: **public link** (8.2) + **embeddable widget** (8.3). See 5.5.
 - [ ] Dashboard: copy the widget snippet, configure allowed domains and appearance (8.3).
-- [ ] Dashboard: card shadow switcher in Account (no shadow / typical / optimized), saved to the account and applied with `--card-shadow` without reloading (8.7).
+- [x] Dashboard: card shadow switcher in Account (no shadow / typical / optimized), saved to the account and applied with `--card-shadow` without reloading (8.7c).
 - [ ] Plan limits in the backend (see 10.3):
   - 2,000 questions a month (8.2; Polar's cycle in 8.4);
   - 10 test questions a day (8.1);
@@ -1744,7 +1744,7 @@ Phase 8's close follows this release.
 |---|---|
 | **8.7a** ✅ | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
 | **8.7b** ✅ | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
-| **8.7c** | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
+| **8.7c** ✅ | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
 | **8.7d** | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
 | **8.7e1** | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
 | **8.7e2** | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
@@ -1800,6 +1800,16 @@ Phase 8's close follows this release.
     - one change at a time.
   - **Profile:** Clerk's `useUser` in the browser, so a change made in Clerk's modal shows at once. The photo comes straight from Clerk's image service (`next/image`, unoptimized), and "Edit profile" opens `openUserProfile` with the provider's appearance.
   - **The web README** names `requireSignedIn`, and says how the language and the zone reach the dashboard.
+- **Decided at 8.7c (v171):**
+  - **The dashboard's root** is `DashboardAppearance`, a client component around the shell in the panel's layout:
+    - it carries `data-theme` and `data-card-shadow` from `GET /account`, or light and no shadow if they can't be read;
+    - it paints its own canvas and text color, since the body's resolve in light.
+  - **`<html>` wears the theme too** while the dashboard is open, set by an effect: Clerk draws its menu and its screens under `<body>`, outside the root. Leaving the dashboard, to another part or back, takes it off, so the landing, the demo and sign-in stay light. The dashboard's own dialogs are native `<dialog>`s inside the root.
+  - **One hook keeps Account's settings** (`use-account-preferences`), shared by both cards:
+    - a change in one card never undoes another's, since the API takes the four whole;
+    - the theme and the shadow show on the whole dashboard before saving, and go back if saving fails;
+    - one toast for both cards.
+  - **`SegmentedSetting`** holds a setting's name, control and note: the language, the theme and the shadow.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -5127,6 +5137,22 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1619 keys), Vitest (818 tests) and the build. The API didn't change.
 
   Next: 8.7c, Appearance and Notifications.
+
+- **2026-11-28 (v171)** — 8.7c done on `feat/8.7-account`: Appearance and Notifications.
+  - **Appearance** (design 2j): the theme (light, dark, system) and the card shadow (none, typical, optimized), two segmented controls. A pick shows on the whole dashboard at once, Clerk's menu and screens included, and goes back with a toast if saving fails. The landing, the demo and sign-in stay light.
+  - **Notifications:** a text card. Askit writes only at 80 % and 100 % of each period's questions, and the 100 % email can't be turned off, since it says the link and the widget stopped.
+  - **How it's built:** 8.7, "Decided at 8.7c".
+  - **Checked in the browser,** against the local API with the Docker database, with Carlos's development account:
+    - Madrid, then dark: both kept, and after a reload Overview was dark, with the typical shadow on its cards, and Usage's reset read «1 dic, 1:00»;
+    - Clerk's account menu opened in dark;
+    - the landing and the demo stayed light. From the demo into the dashboard and back, `<html>` lost the theme again;
+    - with the API down, light went back to dark, and the error toast said so;
+    - light and dark at 390, 834 and 1568 px, in Spanish and English;
+    - the account was left in Spanish, light, with no shadow and the zone automatic.
+  - **Found, not from 8.7c:** a fresh local API answered one `GET /account` with a 500 when its first fetch of Clerk's keys failed (`PyJWKClientConnectionError`). The page showed its load error, and "Reintentar" loaded it. Follow-up: a failed fetch of Clerk's keys could answer 503, or retry once.
+  - **Checks:** Web: lint, type check, i18n (1633 keys), Vitest (818 tests) and the build. The API didn't change.
+
+  Next: 8.7d, the export.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

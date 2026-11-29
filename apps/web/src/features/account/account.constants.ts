@@ -1,3 +1,5 @@
+import type { Appearance } from "./account.types";
+
 // The longest zone name the API keeps (core/time_zones.py); IANA's are about 30.
 export const TIME_ZONE_MAX_LENGTH = 64;
 
@@ -17,3 +19,11 @@ export const ZONE_REGIONS = [
 ] as const;
 
 export const OTHER_REGION = "Other";
+
+// The dashboard's looks, in the order Account offers them (design 2j).
+export const THEMES = ["light", "dark", "system"] as const;
+export const CARD_SHADOWS = ["none", "typical", "optimized"] as const;
+
+// The dashboard's look until the account picks one, as the API keeps it
+// (migration 0015): light, with no card shadow.
+export const DEFAULT_APPEARANCE = { theme: "light", card_shadow: "none" } as const satisfies Appearance;

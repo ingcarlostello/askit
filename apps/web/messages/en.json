@@ -2423,11 +2423,33 @@
         "Indian": "Indian Ocean",
         "Pacific": "Pacific",
         "Other": "Other"
-      },
-      "notices": {
-        "saved": "Change saved.",
-        "failed": "We couldn’t save that change. Try again."
       }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "subtitle": "Only your dashboard changes. Askit’s site, the demo and sign-in always stay light.",
+      "theme": "Theme",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "themeHint": "“System” follows your device’s mode.",
+      "shadow": "Card shadow",
+      "shadows": {
+        "none": "No shadow",
+        "typical": "Typical",
+        "optimized": "Optimized"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "when": "We email the address on your account only when your customers reach 80 % and 100 % of your plan’s questions in a period.",
+      "why": "These emails can’t be turned off: the 100 % one tells you your link and your widget stopped answering until the reset."
+    },
+    "notices": {
+      "saved": "Change saved.",
+      "failed": "We couldn’t save that change. Try again."
     }
   },
   "errorPages": {

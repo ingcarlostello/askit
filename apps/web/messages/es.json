@@ -2423,11 +2423,33 @@
         "Indian": "Océano Índico",
         "Pacific": "Pacífico",
         "Other": "Otras"
-      },
-      "notices": {
-        "saved": "Cambio guardado.",
-        "failed": "No pudimos guardar el cambio. Inténtalo de nuevo."
       }
+    },
+    "appearance": {
+      "title": "Apariencia",
+      "subtitle": "Solo cambia tu panel. La página de Askit, la demo y el inicio de sesión se ven siempre en claro.",
+      "theme": "Tema",
+      "themes": {
+        "light": "Claro",
+        "dark": "Oscuro",
+        "system": "Sistema"
+      },
+      "themeHint": "«Sistema» sigue el modo de tu dispositivo.",
+      "shadow": "Sombra de las tarjetas",
+      "shadows": {
+        "none": "Sin sombra",
+        "typical": "Típica",
+        "optimized": "Optimizada"
+      }
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "when": "Te escribimos al correo de tu cuenta solo cuando tus clientes llegan al 80 % y al 100 % de las preguntas de tu plan en cada periodo.",
+      "why": "Estos avisos no se pueden apagar: el del 100 % te cuenta que tu enlace y tu widget dejaron de responder hasta el reinicio."
+    },
+    "notices": {
+      "saved": "Cambio guardado.",
+      "failed": "No pudimos guardar el cambio. Inténtalo de nuevo."
     }
   },
   "errorPages": {

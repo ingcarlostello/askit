@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isTimeZone } from "@/utils/time-zone.utils";
-import { TIME_ZONE_MAX_LENGTH } from "./account.constants";
+import { CARD_SHADOWS, THEMES, TIME_ZONE_MAX_LENGTH } from "./account.constants";
 import type { PreferencesInput } from "./account.types";
 
 // Account's settings as the page sends them, whole (design 2j), checked before
@@ -9,6 +9,6 @@ import type { PreferencesInput } from "./account.types";
 export const preferencesSchema = z.object({
   locale: z.enum(["en", "es"]),
   time_zone: z.string().max(TIME_ZONE_MAX_LENGTH).refine(isTimeZone).nullable(),
-  theme: z.enum(["light", "dark", "system"]),
-  card_shadow: z.enum(["none", "typical", "optimized"]),
+  theme: z.enum(THEMES),
+  card_shadow: z.enum(CARD_SHADOWS),
 }) satisfies z.ZodType<PreferencesInput>;
