@@ -115,7 +115,7 @@ In the App Router the **server is the default place** to fetch data. Fetching da
 - **Always** push `"use client"` as far down the tree as possible: the page is a server component and only the interactive upload zone or filter is a client component.
 - **Always** fetch initial data in Server Components through web services (`*.service.ts`), which call the API with the user's Clerk token.
 - **Avoid** `useEffect` to load the app's own initial data. Use it only when it is strictly necessary (for example, data that depends on a browser-only value and can't come from the server or the URL), with a comment explaining why.
-- Client components may call the API directly **only** for interactive flows that need it (sending a chat message, streaming an answer, upload progress), and always through the single API client in `lib/api`.
+- Client components may call the API directly **only** for interactive flows that need it (sending a chat message, streaming an answer, upload progress, the account's export ZIP), and always through the single API client in `lib/api`.
 - **Always** encapsulate non-trivial client logic in custom hooks (`use-*.ts`): chat state, forms, uploads, timers.
 - **Never** pass a Client Component data it won't display. Everything that crosses that boundary reaches the browser.
 

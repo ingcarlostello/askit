@@ -1,5 +1,6 @@
-import { OTHER_REGION, ZONE_REGIONS } from "./account.constants";
-import type { ZoneGroup, ZoneOption } from "./account.types";
+import type { ApiError } from "@/lib/api/errors";
+import { EXPORT_FALLBACK_NAME, OTHER_REGION, ZONE_REGIONS } from "./account.constants";
+import type { DataExportState, ZoneGroup, ZoneOption } from "./account.types";
 
 const REGIONS: readonly string[] = ZONE_REGIONS;
 
@@ -33,6 +34,21 @@ export function zoneLabel(zone: string, now: Date): string {
 export function utcOffset(zone: string, now: Date): string {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(now);
   return parts.find((part) => part.type === "timeZoneName")?.value ?? "GMT+0";
+}
+
+// What a failed export says (design 2j): past the 5 an hour, until when the
+// API says to wait from `now`; anything else, a failure to try again.
+export function exportFailure(error: ApiError, now: number): DataExportState {
+  const wait = error.params?.retry_after_seconds;
+  if (error.code !== "RATE_LIMITED" || typeof wait !== "number") return { kind: "failed" };
+  return { kind: "rateLimited", until: new Date(now + wait * 1000) };
+}
+
+// The ZIP's name from the API's Content-Disposition, in the person's
+// language; a plain one if the header didn't come through.
+export function exportFileName(disposition: string | null): string {
+  const name = disposition?.match(/filename="([^"/\\]+)"/)?.[1];
+  return name ?? EXPORT_FALLBACK_NAME;
 }
 
 function regionOf(zone: string): string {

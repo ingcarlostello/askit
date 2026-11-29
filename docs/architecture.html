@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.7c; 8.6 is in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.7d; 8.6 is in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.7c</li>
-      <li>Plan v171</li>
+      <li>Through 8.7d</li>
+      <li>Plan v172</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -252,9 +252,9 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
       <li><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">8.7a–8.7c done; export next</span></li>
+      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">8.7a–8.7d done; deletion next</span></li>
     </ol>
-    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account (8.7) has its page with Profile, Language and time zone, Appearance and Notifications: the account's language rules the dashboard, its zone the dashboard's dates, and its theme and card shadow the dashboard's look. Export and deletion follow.</p>
+    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account (8.7) has its page with Profile, Language and time zone, Appearance, Notifications and Your data: the account's language rules the dashboard, its zone the dashboard's dates, and its theme and card shadow the dashboard's look; Your data downloads everything as one ZIP. Deletion follows.</p>
   </section>
 
   <section id="map" aria-labelledby="map-h">
@@ -407,8 +407,8 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           </tr>
           <tr>
             <td>Account</td>
-            <td><code>/account</code>, <code>/account/preferences</code></td>
-            <td>The Clerk session token, sent by askit.site's server</td>
+            <td><code>/account</code>, <code>/account/preferences</code>, <code>/account/export</code></td>
+            <td>The Clerk session token, sent by askit.site's server; the export's ZIP goes straight to the browser, like an upload, 5 an hour</td>
             <td><code>get_account_owner</code> lets comp, open and limited through, so a lapsed account can still export or delete; a payment on its way gets <code>SUBSCRIPTION_PENDING</code>, anyone else <code>DASHBOARD_NOT_AVAILABLE</code>, a deleted account <code>ACCOUNT_DELETED</code>, and no row</td>
           </tr>
           <tr>
@@ -992,8 +992,8 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <dt>conversations, suggestions, assistant</dt><dd>Messages with their usage; suggested questions, written by the model when documents change; name, greeting and contact</dd>
           <dt>demo, limits</dt><dd>The demo; every counter, the spam guard, the limits' constants and the 80 % and 100 % warnings, claimed once and sent in the background</dd>
           <dt>visitor, channels, widget</dt><dd>The link's and the widget's path and tokens; channel settings; logos</dd>
-          <dt>businesses, billing</dt><dd>The business, its deletion core and export; Polar's client, the webhook, <code>account_access</code>, and the accounts row with its settings and tombstone</dd>
-          <dt>account</dt><dd>Account: the settings (language, time zone, theme, card shadow) through billing's service, and who gets in (<code>get_account_owner</code>); export and deletion to come</dd>
+          <dt>businesses, billing</dt><dd>The business and its deletion core; Polar's client, the webhook, <code>account_access</code>, and the accounts row with its settings and tombstone</dd>
+          <dt>account</dt><dd>Account: the settings (language, time zone, theme, card shadow) through billing's service, who gets in (<code>get_account_owner</code>), and the export: a ZIP in the person's language, each table read through its own package's service (<code>export.py</code>, <code>export_texts.py</code>); deletion to come</dd>
           <dt>uncovered</dt><dd>The recorder, the groups, "Answer it" FAQs and hits</dd>
           <dt>usage</dt><dd>The plan's limits for the dashboard: the period's count and level (80 %, 100 %), its days in the owner's time zone and its breakdowns; no LLM cost. Overview, the dashboard's home, reads each figure from its own feature's service</dd>
           <dt>waitlist, eval</dt><dd>The landing's form; the evaluation endpoints, development only</dd>

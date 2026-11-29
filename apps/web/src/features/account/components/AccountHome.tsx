@@ -8,12 +8,13 @@ import { AccountPreferences } from "./AccountPreferences";
 import { AccountTitle } from "./AccountTitle";
 import { NotificationsCard } from "./NotificationsCard";
 import { ProfileCard } from "./ProfileCard";
+import { YourDataCard } from "./YourDataCard";
 
 export const ACCOUNT_CARDS = "grid items-start gap-3 sm:gap-4 lg:grid-cols-2";
 
 // Account (design 2j), for any account that has or had the dashboard, a
 // limited one included: Clerk's profile; the dashboard's language, time zone
-// and look, which apply at once; and the emails Askit sends.
+// and look, which apply at once; the emails Askit sends; and the account's data.
 export async function AccountHome() {
   const [account, detectedZone, locale, t] = await Promise.all([
     getAccount(),
@@ -45,6 +46,7 @@ export async function AccountHome() {
         <ProfileCard />
         <AccountPreferences initial={preferences} zoneGroups={zones} detectedZone={detectedZone} />
         <NotificationsCard />
+        <YourDataCard timeZone={settings.time_zone ?? detectedZone ?? undefined} />
       </div>
     </div>
   );

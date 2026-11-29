@@ -13,6 +13,14 @@ export type PreferencesChange = Partial<PreferencesInput>;
 // What saving a change said, in a toast: a key under account.notices.
 export type PreferencesNotice = "saved" | "failed";
 
+// "Download my data" (design 2j): waiting, preparing the ZIP, failed, or past
+// the 5 an hour until a given time.
+export type DataExportState =
+  | { kind: "idle" }
+  | { kind: "preparing" }
+  | { kind: "failed" }
+  | { kind: "rateLimited"; until: Date };
+
 // A time zone to pick in Account (design 2j): its IANA name, and how it reads.
 export type ZoneOption = { value: string; label: string };
 

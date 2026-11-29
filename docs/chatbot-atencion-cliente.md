@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v171
+> **Version:** v172
 > **Last updated:** 2026-11-28
 
 ---
@@ -1745,7 +1745,7 @@ Phase 8's close follows this release.
 | **8.7a** ✅ | API: migration 0015. `GET /account` and `PUT /account/preferences`, for accounts that have or had the dashboard (comp, or with a subscription, limited included); a demo-only account gets 403 `DASHBOARD_NOT_AVAILABLE` and no row. 8.6's `core/time_zones.py` checks the zones. `ensure_for_owner`, and the account sync in `GET /billing/status`, refuse a tombstoned user (403 `ACCOUNT_DELETED`). Tested as `askit_app`: a delete bound to the business cascades, and any other delete removes nothing |
 | **8.7b** ✅ | Web: the Account page with Profile (Clerk's), Language and Time zone. The account's language rules the dashboard: a link in the other language redirects before the page draws. An explicit zone replaces the cookie on dashboard pages (`getOwnerTimeZone`), but not on the demo's. Account opens in the limited dashboard too, next to Billing. The web README names `requireSignedIn`, not `requireOwner`. Near the cap (~580 lines); fallback: the limited dashboard's change apart |
 | **8.7c** ✅ | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
-| **8.7d** | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
+| **8.7d** ✅ | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
 | **8.7e1** | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
 | **8.7e2** | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
 | **8.7f** | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
@@ -1810,6 +1810,20 @@ Phase 8's close follows this release.
     - the theme and the shadow show on the whole dashboard before saving, and go back if saving fails;
     - one toast for both cards.
   - **`SegmentedSetting`** holds a setting's name, control and note: the language, the theme and the shadow.
+- **Decided at 8.7d (v172):**
+  - **The export's texts, approved by Carlos on 2026-11-29** (Claude's four recommendations and the drafts):
+    - the files and their columns are named in the person's language (`cuenta.csv`, `account.csv`), with columns a person reads («Zona horaria»);
+    - the values stay as Askit keeps them (`link`, `ready`, `off_topic`), and the README explains the codes; yes and no in the language;
+    - left out: the vectors, the tokens, the costs and the internal counters;
+    - the README and every header, ES and EN, live in `account/export_texts.py`; the ZIP is `askit-datos-AAAA-MM-DD.zip` or `askit-data-YYYY-MM-DD.zip`.
+  - **What's in it, beyond 8.4d2's:** the account's settings (zone, theme, shadow), each question's language and result, and the uncovered questions with their group's list and state.
+  - **Each table through its own service:**
+    - billing's `account_record`, the demo's `daily_counts`, `BusinessService.find_for_owner` (never creates), `AssistantService.settings`, `WidgetService.get` and `logo`, `DocumentsService.list`, `passages` and `original`, `ConversationsService.all_messages` and `UncoveredService.all_questions`;
+    - the business is bound first, so Row-Level Security shows only its rows, and the ZIP is compressed in a worker thread.
+  - **The builder moves** from `businesses/export.py` to `account/export.py`, pure, and `scripts/export_business.py` calls the same export with `--locale`.
+  - **The limit:** 5 an hour per account, in the API's memory like the other limiters; past it, `RATE_LIMITED` with the seconds to wait, and the card says until when in the account's zone.
+  - **The download:** the browser asks the API with the owner's session (`lib/api/download.ts`), like an upload. The API exposes `Content-Disposition` to the browser, which saves the ZIP under that name. The file's address in memory is freed a minute later: freed at once, Chrome dropped the download halfway (found in the check).
+  - **The size:** about 600 lines of code and 290 of approved copy, at the cap like 8.4g's copy. It's given as two commits, the API first, rather than two sub-phases, since the card needs the endpoint.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -5153,6 +5167,32 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1633 keys), Vitest (818 tests) and the build. The API didn't change.
 
   Next: 8.7d, the export.
+
+- **2026-11-29 (v172)** — 8.7d done on `feat/8.7-account`: Your data, the account's export.
+  - **The texts:** Carlos approved the README, the files' and columns' names in ES and EN, and the card's texts (8.7, "Decided at 8.7d").
+  - **`GET /account/export?locale=`:**
+    - a ZIP with the account, its plan and demo counts, and its business's settings, documents, originals, passages, conversations and uncovered questions, in the person's language;
+    - read through each package's service, with the business bound for Row-Level Security;
+    - at most 5 an hour per account.
+  - **Your data,** a card in Account: «Descargar mis datos (ZIP)», «Preparando tu archivo…», a failure to try again, and «Llegaste a 5 descargas en una hora. Inténtalo de nuevo a las {hora}.».
+  - **`scripts/export_business.py`** calls the same export, with `--locale` (`DEPLOYMENT.md`).
+  - **Checked in the browser,** against the local API with the Docker database, with Carlos's development account:
+    - the ZIP came in Spanish (`cuenta.csv` … `sin_responder.csv`, with its README), through the CORS preflight;
+    - the first try left the download halfway, its file's address freed too soon; fixed, the ZIP came whole;
+    - after five, the card said «Llegaste a 5 descargas en una hora. Inténtalo de nuevo a las 11:13.», an hour after the first in Bogotá's time;
+    - the card read right in English, and the account was left in Spanish.
+  - **Tests:**
+    - the ZIP in Spanish and in English;
+    - only the account's own business's rows and files, as `askit_app`;
+    - an account without a business;
+    - cells never run as formulas, with yes and no in the language;
+    - the endpoint's name and type, the sixth download in an hour, the language required, an account without a dashboard;
+    - on the web, `exportFailure` and `exportFileName`.
+  - **Checks:**
+    - API: ruff, format, mypy (356 files) and pytest (1140 tests, with the Docker database, none skipped);
+    - Web, with `schema.d.ts` regenerated: lint, type check, i18n (1639 keys), Vitest (826 tests) and the build.
+
+  Next: 8.7e1, deleting the account in the API, with ADR 0011. Before it, `fva` in both Clerk instances' session tokens.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

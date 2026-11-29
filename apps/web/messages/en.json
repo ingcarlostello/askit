@@ -2447,6 +2447,14 @@
       "when": "We email the address on your account only when your customers reach 80 % and 100 % of your plan’s questions in a period.",
       "why": "These emails can’t be turned off: the 100 % one tells you your link and your widget stopped answering until the reset."
     },
+    "data": {
+      "title": "Your data",
+      "body": "Download a ZIP with a copy of everything Askit keeps about you: your original documents and their passages, your assistant’s settings, your conversations and uncovered questions, and your account with your subscription.",
+      "download": "Download my data (ZIP)",
+      "preparing": "Preparing your file…",
+      "failed": "We couldn’t prepare your file. Try again.",
+      "rateLimited": "You’ve reached 5 downloads in an hour. Try again at {time}."
+    },
     "notices": {
       "saved": "Change saved.",
       "failed": "We couldn’t save that change. Try again."

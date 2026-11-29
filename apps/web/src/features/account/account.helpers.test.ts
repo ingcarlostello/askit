@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { utcOffset, zoneGroups, zoneLabel } from "./account.helpers";
+import { exportFailure, exportFileName, utcOffset, zoneGroups, zoneLabel } from "./account.helpers";
 
 const JANUARY = new Date("2027-01-15T12:00:00Z");
 const JULY = new Date("2027-07-15T12:00:00Z");
@@ -39,5 +39,32 @@ describe("zoneGroups", () => {
     const groups = zoneGroups(zones, "America/Godthab", JANUARY);
 
     expect(groups[0].zones.map(({ value }) => value)).toContain("America/Godthab");
+  });
+});
+
+describe("exportFailure", () => {
+  const now = Date.UTC(2026, 10, 29, 14, 5);
+
+  it("waits as long as the API says past the 5 an hour", () => {
+    const state = exportFailure({ code: "RATE_LIMITED", params: { retry_after_seconds: 1800 } }, now);
+
+    expect(state).toEqual({ kind: "rateLimited", until: new Date(Date.UTC(2026, 10, 29, 14, 35)) });
+  });
+
+  it.each([{ code: "NETWORK_ERROR" }, { code: "RATE_LIMITED" }, { code: "UNEXPECTED_ERROR" }])(
+    "takes $code as a failure to try again",
+    (error) => {
+      expect(exportFailure(error, now)).toEqual({ kind: "failed" });
+    },
+  );
+});
+
+describe("exportFileName", () => {
+  it("keeps the name the API gives, in the person's language", () => {
+    expect(exportFileName('attachment; filename="askit-datos-2026-11-29.zip"')).toBe("askit-datos-2026-11-29.zip");
+  });
+
+  it.each([null, "attachment", 'attachment; filename="../x.zip"'])("falls back to a plain name for %s", (header) => {
+    expect(exportFileName(header)).toBe("askit.zip");
   });
 });
