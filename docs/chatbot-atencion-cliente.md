@@ -1866,7 +1866,7 @@ Phase 8's close follows this release.
   - **Variables:** none new. `CLERK_SECRET_KEY` (Vercel) now also deletes the Clerk user, and `POLAR_ACCESS_TOKEN` has had `customers:write` since 8.4.
   - **The migration:** 0015. No script.
   - **Clerk, both instances:** self-deletion still off, and `fva` in the session tokens.
-  - **Legal dates:** 2026-11-30 (8.7f); if the merge falls on another day, they move to it, the API first.
+  - **Legal dates:** 2026-11-29, the merge day (moved from 8.7f's 2026-11-30, the API first, v178).
   - **Before the merge:**
     - 2j and 8.7f's texts approved, Spanish first (done: 2j on 2026-11-28, 8.7f's on 2026-11-29);
     - a throwaway production account for the deletion check: added to `DASHBOARD_OWNER_IDS`, with a synthetic document and a `/c` address, and taken off the list afterwards (ready on 2026-11-29, v178).
@@ -5333,6 +5333,8 @@ Prices are set after validating the scope with potential clients (they depend on
     - Claude added its id to `DASHBOARD_OWNER_IDS` in Railway's dashboard (the connector doesn't see the `askit` project), keeping the other two, and the API redeployed healthy;
     - in Carlos's Chrome, signed in as it: the business named «Panadería Prueba», a pasted synthetic document (4 passages), and the link `askit.site/c/prueba-borrado-prod`, on.
   - **After the deploy:** Carlos deletes it from Account; Claude checks, read-only, that nothing of it is left and its link answers «No encontramos este chat», then takes its id off `DASHBOARD_OWNER_IDS` (with Carlos's OK).
+
+  - **The legal dates** move to 2026-11-29, the merge day: `DATA_POLICY_VERSION` in the API, then the five pages. Checks: API: ruff, format, mypy and pytest; Web: lint, type check, i18n, Vitest and the build.
 
   Next: 8.7's merge and deploy, then that check and Phase 8's close.
 
