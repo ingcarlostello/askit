@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12
-> **Version:** v173
+> **Version:** v174
 > **Last updated:** 2026-11-28
 
 ---
@@ -1747,7 +1747,7 @@ Phase 8's close follows this release.
 | **8.7c** ✅ | Web: Appearance. The theme (light, dark, system) and the card shadow (none, typical, optimized) go on the dashboard's root as `data-theme` and `data-card-shadow`. A change applies at once, and reverts with a toast if the save fails. The landing, the demo and sign-in stay light. Notifications is a text card |
 | **8.7d** ✅ | API + web: `GET /account/export`, 5 an hour per account. A ZIP with the originals, the passages without vectors, the business's settings, conversations and uncovered questions as CSV (formula cells neutralized), and the account with its subscription and demo counts. Each table is read through its own service. The ZIP builder of 8.4's `export_business.py` moves into the service, and the script then calls it. The browser fetches the ZIP from the API directly, like uploads (rules 3) |
 | **8.7e1** ✅ | API: `DELETE /account`. It needs a first factor at most 10 minutes old (`fva`; else 403 `REVERIFICATION_REQUIRED`). First, Polar's customer is deleted with `anonymize=true`, which cancels the subscription. Then 8.4's deletion core runs in its order: the R2 prefix under the storage lock, then the rows, the account's rows, the tombstone and the retired address, in one commit. A retry finishes a partial run. ADR 0011 |
-| **8.7e2** | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
+| **8.7e2** ✅ | Web: the delete flow. `ConfirmDialog` gains details and a typed confirmation. The server action runs inside Clerk's reverification, calls `DELETE /account`, then deletes the Clerk user. If that last step fails, a retry repeats both, while the tombstone keeps the account empty. The deleted state signs out |
 | **8.7f** | Legal: the privacy policy, the data policy and the terms cover the preferences, self-service export and deletion, `askit_tz` in the dashboard, and what stays for a while: Polar's orders, Neon's recovery window, Resend's logs, the tombstone and the retired address. `DATA_POLICY_VERSION` (`core/legal.py`) and the web's dates move to the merge day; no re-acceptance |
 
 - **Decided (2026-11-13):**
@@ -1835,6 +1835,15 @@ Phase 8's close follows this release.
   - **The Clerk gate:**
     - development's session tokens are v2 and carry `fva` (checked 2026-11-29); production's are checked before the merge;
     - the sandbox token may delete customers (a made-up id answered 404, not 403).
+- **Decided at 8.7e2 (v174):**
+  - **The server action** (`delete-account.action.ts`):
+    - it runs inside Clerk's reverification: without a first factor from the last 10 minutes (`has({ reverification })`), or when the API asks for one, it answers Clerk's hint, and `useReverification` opens Clerk's screen and calls it again;
+    - it calls `DELETE /account`, then deletes the Clerk user with `CLERK_SECRET_KEY`;
+    - a failure in either is a retry, which runs both again.
+  - **Our dialog closes before the action runs.** It's a native modal `<dialog>`, which makes the rest of the page inert, so Clerk's reverification has to open over the page. The card then shows the progress and the result.
+  - **`ConfirmDialog` gains two props:** `details`, under the description, and `confirmWord`, which keeps the confirm button off until the word is typed in any case (ELIMINAR, DELETE).
+  - **The plan's note:** for a plan that charges or could charge (active, canceled for its end, or a failed renewal), the dialog says it's canceled at once and the current period isn't refunded. It also says that a first payment under 5 business days old gets its refund asked for before deleting, with a link to Refunds. The person knows when they paid, so the note is shown whole instead of computing business days.
+  - **Once deleted,** the card says so, the browser's session is signed out and the landing opens; if Clerk refuses the sign-out, the landing opens anyway.
 - **Data (0015):**
   - `accounts` gains `time_zone` (NULL is Automatic), `card_shadow` (default `none`) and `theme` (default `light`).
   - `businesses`, under RLS since 0011, gains only a DELETE policy for the bound business.
@@ -5228,6 +5237,24 @@ Prices are set after validating the scope with potential clients (they depend on
     - Web, with `schema.d.ts` regenerated: lint, type check, i18n (1639 keys), Vitest (826 tests) and the build.
 
   Next: 8.7e2, the delete flow on the web: the dialog with its typed word, Clerk's reverification, and deleting the Clerk user.
+
+- **2026-11-29 (v174)** — 8.7e2 done on `feat/8.7-account`: the delete flow on the web.
+  - **"Eliminar tu cuenta",** a danger card in Account (a 3 px red left border, with text). Its dialog:
+    - what's deleted now: documents, originals and passages; conversations and uncovered questions; the assistant, link and widget; the account and its sign-in user;
+    - what's kept a while: Polar's orders, anonymized; the database's backups; the emails' records; the deleted-account mark (30 days) and the link's address (12 months);
+    - for a paying plan, the note that it's canceled at once, and where to ask for the first payment's refund first;
+    - ELIMINAR (DELETE in English) typed to enable the button.
+  - **Then:** Clerk's reverification when needed, «Eliminando tu cuenta…», a failure with «Reintentar», or «Cuenta eliminada. Cerrando tu sesión…» and the landing (8.7, "Decided at 8.7e2").
+  - **`DEPLOYMENT.md`:** `CLERK_SECRET_KEY` now also deletes the Clerk user.
+  - **Tests:** `isPaying` for each plan. The flow itself is Clerk's reverification and the browser's session: it's checked by hand, not by unit tests.
+  - **Not checked in the browser yet:** Claude in Chrome disconnected before the check. Still to do before the merge:
+    - the card and its dialog in ES and EN, light and dark, mobile and desktop;
+    - the plan's note, with a simulated subscription;
+    - Clerk's reverification opening over the page and its cancel, with the API stopped, so nothing can be deleted;
+    - the whole deletion, with a throwaway account, in development and in production (8.7's release gate).
+  - **Checks:** Web: lint, type check, i18n (1664 keys), Vitest (832 tests) and the build. The API didn't change.
+
+  Next: the browser checks above, then 8.7f, the legal texts.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

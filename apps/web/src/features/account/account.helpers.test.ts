@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exportFailure, exportFileName, utcOffset, zoneGroups, zoneLabel } from "./account.helpers";
+import { exportFailure, exportFileName, isPaying, utcOffset, zoneGroups, zoneLabel } from "./account.helpers";
 
 const JANUARY = new Date("2027-01-15T12:00:00Z");
 const JULY = new Date("2027-07-15T12:00:00Z");
@@ -55,6 +55,23 @@ describe("exportFailure", () => {
     "takes $code as a failure to try again",
     (error) => {
       expect(exportFailure(error, now)).toEqual({ kind: "failed" });
+    },
+  );
+});
+
+describe("isPaying", () => {
+  it.each([
+    { kind: "active", nextChargeAt: "2026-12-10T09:00:00Z" },
+    { kind: "ending", worksUntil: "2026-12-10T09:00:00Z", dataKeptUntil: null },
+    { kind: "pastDue", failedAt: null, answersUntil: null, isStopped: false },
+  ] as const)("says a $kind plan is canceled on deleting", (plan) => {
+    expect(isPaying(plan)).toBe(true);
+  });
+
+  it.each([{ kind: "comp" }, { kind: "ended", endedAt: null, dataKeptUntil: "2026-12-10T09:00:00Z" }, null] as const)(
+    "says nothing of %o",
+    (plan) => {
+      expect(isPaying(plan)).toBe(false);
     },
   );
 });

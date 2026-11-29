@@ -197,7 +197,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo), `pro` once billing opens (the pricing's CTA to `/pro`, two FAQ items on paying and canceling) | No |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
-| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
+| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret**. From 8.7e2 it also deletes the Clerk user when an owner deletes their account (ADR 0011) | No (secret) |
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999314432` | DSN of Sentry's `askit-web` project. A DSN is public by design. Unset, nothing is sent (see Sentry below) | Yes |
 | `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | `production` | What Sentry files the web's errors under (Preview: `preview`). `development` when unset | Yes |
 | `SENTRY_AUTH_TOKEN` | `sntrys_…` | Sentry organization token, used only while building to upload the source maps (then deleted from the deploy). Type **Secret**, Production only. Without it the build still works, with unreadable stack traces | No (secret) |

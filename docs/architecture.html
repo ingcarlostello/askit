@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.7e1; 8.6 is in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through 8.7e2; 8.6 is in production since 2026-11-28. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through 8.7e1</li>
-      <li>Plan v173</li>
+      <li>Through 8.7e2</li>
+      <li>Plan v174</li>
       <li>Updated 2026-11-28</li>
     </ul>
     <nav aria-label="Sections">
@@ -252,9 +252,9 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">8.4</span><span class="name">Billing</span><span class="state">Done</span></li>
       <li><span class="num">8.5</span><span class="name">Uncovered questions</span><span class="state">Done</span></li>
       <li><span class="num">8.6</span><span class="name">Usage and Overview</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">8.7a–8.7e1 done; the delete flow next</span></li>
+      <li class="now"><span class="num">8.7</span><span class="name">Account</span><span class="state">8.7a–8.7e2 done; legal texts next</span></li>
     </ol>
-    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account (8.7) has its page with Profile, Language and time zone, Appearance, Notifications and Your data: the account's language rules the dashboard, its zone the dashboard's dates, and its theme and card shadow the dashboard's look; Your data downloads everything as one ZIP. Deleting the account is in the API (8.7e1); its page's flow follows.</p>
+    <p class="prose muted">The dashboard has Overview, its home, Documents, Test my bot, Conversations, Assistant, Widget &amp; link, Billing, Uncovered questions and Usage, with a bell in the header past 80 % of the period's questions. Account (8.7) has its page with Profile, Language and time zone, Appearance, Notifications and Your data: the account's language rules the dashboard, its zone the dashboard's dates, and its theme and card shadow the dashboard's look; Your data downloads everything as one ZIP, and «Eliminar tu cuenta» deletes it all after the word typed and Clerk's reverification. The legal texts follow (8.7f).</p>
   </section>
 
   <section id="map" aria-labelledby="map-h">
@@ -925,7 +925,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       </div>
       <figcaption>The business is set per transaction with <code>set_config(..., true)</code>, the form of <code>SET LOCAL</code> that takes bind parameters, so it never reaches the next request through the connection pool, and a session with no business bound sees nothing (ADR 0001). The search filters by business inside its SQL, with no vector index, so it never returns another business's passages (ADR 0006).</figcaption>
     </figure>
-    <p class="prose muted">Deleting a business always goes through one function, <code>businesses.service.delete_owner_data</code>: the R2 originals go first, under the business's storage lock, then the rows go in one commit, and a rerun repeats both. It runs from the owner-role scripts, and from Account (<code>DELETE /account</code>, ADR 0011) as <code>askit_app</code>, which migration 0015 lets delete only the bound business, never a demo one, plus the account's own rows, its tombstone and its retired address. Account deletes Polar's customer first, anonymized, so the plan is canceled before anything of Askit's goes; the web deletes the Clerk user last.</p>
+    <p class="prose muted">Deleting a business always goes through one function, <code>businesses.service.delete_owner_data</code>: the R2 originals go first, under the business's storage lock, then the rows go in one commit, and a rerun repeats both. It runs from the owner-role scripts, and from Account (<code>DELETE /account</code>, ADR 0011) as <code>askit_app</code>, which migration 0015 lets delete only the bound business, never a demo one, plus the account's own rows, its tombstone and its retired address. Account deletes Polar's customer first, anonymized, so the plan is canceled before anything of Askit's goes; then the web's server action, inside Clerk's reverification, deletes the Clerk user last with <code>CLERK_SECRET_KEY</code>, and a failure anywhere is a retry of every step.</p>
   </section>
 
   <section id="shipping" aria-labelledby="shipping-h">

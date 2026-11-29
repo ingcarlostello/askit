@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { apiGet, apiPutAsOwner, type ApiError } from "@/lib/api/client";
+import { apiDeleteAsOwner, apiGet, apiPutAsOwner, type ApiError } from "@/lib/api/client";
 import { getSessionToken } from "@/lib/auth/session";
 import type { Result } from "@/lib/result.types";
 import { getTimeZone } from "@/lib/time-zone";
@@ -25,6 +25,17 @@ export async function getOwnerTimeZone(): Promise<string> {
   const account = await getAccount();
   const zone = account.ok ? account.value.time_zone : null;
   return zone !== null && isTimeZone(zone) ? zone : getTimeZone();
+}
+
+// Deletes the account's data in the API (plan, 8.7e1; ADR 0011): Polar's
+// customer, the originals and every row. "reverify" when the API asks for a
+// fresher first factor than the session's.
+export async function deleteAccountData(): Promise<Result<null, "reverify" | "failed">> {
+  const token = await getSessionToken();
+  if (token === null) return { ok: false, error: "failed" };
+  const result = await apiDeleteAsOwner("/account", token);
+  if (result.ok) return { ok: true, value: null };
+  return { ok: false, error: result.error.code === "REVERIFICATION_REQUIRED" ? "reverify" : "failed" };
 }
 
 // Keeps Account's settings, sent whole (design 2j).

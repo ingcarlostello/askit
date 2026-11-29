@@ -2455,6 +2455,39 @@
       "failed": "We couldn’t prepare your file. Try again.",
       "rateLimited": "You’ve reached 5 downloads in an hour. Try again at {time}."
     },
+    "delete": {
+      "title": "Delete your account",
+      "body": "Deletes your account, your business and everything Askit keeps of them, for good. If you want a copy, download your data first.",
+      "button": "Delete my account",
+      "deleting": "Deleting your account…",
+      "retry": "Try again",
+      "failed": "We couldn’t finish. Try again: what’s already deleted can’t come back, and the rest gets done.",
+      "deleted": "Account deleted. Signing you out…",
+      "dialog": {
+        "title": "Delete your account for good?",
+        "description": "This can’t be undone. If you didn’t sign in recently, we’ll ask you to verify it’s you.",
+        "goesTitle": "Deleted now",
+        "goes": {
+          "documents": "Your documents, their original files and their passages",
+          "conversations": "The conversations and the uncovered questions",
+          "assistant": "Your assistant’s settings, your link and your widget",
+          "account": "Your Askit account and your sign-in user"
+        },
+        "staysTitle": "Kept a while",
+        "stays": {
+          "polar": "Your payment orders in Polar, kept for taxes, with your data anonymized",
+          "backups": "The database’s backups, until they expire",
+          "emails": "The records of the emails we sent you",
+          "marks": "A deleted-account mark for 30 days, and your link’s address, which no one else uses for 12 months"
+        },
+        "plan": "Your Pro plan is canceled now and you won’t be charged again. The current period isn’t refunded.",
+        "refund": "If your first payment was less than 5 business days ago, ask for the refund before deleting your account: <link>Refunds</link>.",
+        "word": "DELETE",
+        "wordLabel": "Type {word} to confirm",
+        "confirm": "Delete my account",
+        "cancel": "Cancel"
+      }
+    },
     "notices": {
       "saved": "Change saved.",
       "failed": "We couldn’t save that change. Try again."

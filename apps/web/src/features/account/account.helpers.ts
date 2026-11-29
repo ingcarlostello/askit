@@ -1,5 +1,6 @@
+import type { BillingPlan } from "@/features/billing/billing.types";
 import type { ApiError } from "@/lib/api/errors";
-import { EXPORT_FALLBACK_NAME, OTHER_REGION, ZONE_REGIONS } from "./account.constants";
+import { EXPORT_FALLBACK_NAME, OTHER_REGION, PAYING_PLANS, ZONE_REGIONS } from "./account.constants";
 import type { DataExportState, ZoneGroup, ZoneOption } from "./account.types";
 
 const REGIONS: readonly string[] = ZONE_REGIONS;
@@ -49,6 +50,13 @@ export function exportFailure(error: ApiError, now: number): DataExportState {
 export function exportFileName(disposition: string | null): string {
   const name = disposition?.match(/filename="([^"/\\]+)"/)?.[1];
   return name ?? EXPORT_FALLBACK_NAME;
+}
+
+// Whether deleting the account cancels a plan that charges or could charge
+// again (design 2j): active, canceled for its period's end, or a failed
+// renewal. Not comp, not one that ended, not one Askit couldn't read.
+export function isPaying(plan: BillingPlan | null): boolean {
+  return plan !== null && PAYING_PLANS.includes(plan.kind);
 }
 
 function regionOf(zone: string): string {

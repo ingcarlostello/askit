@@ -31,6 +31,18 @@ export const EXPORT_FALLBACK_NAME = "askit.zip";
 // browser to take the file.
 export const FILE_URL_LIFETIME_MS = 60_000;
 
+// Deleting the account asks for a first factor this recent, as the API does
+// (plan, 8.7e1; ADR 0011): Clerk asks the person to verify again otherwise.
+export const DELETE_REVERIFICATION = { level: "first_factor", afterMinutes: 10 } as const;
+
+// What the delete dialog lists (design 2j): keys under account.delete.dialog,
+// what goes for good and what stays a while.
+export const DELETE_GOES = ["documents", "conversations", "assistant", "account"] as const;
+export const DELETE_STAYS = ["polar", "backups", "emails", "marks"] as const;
+
+// The plans still charging or able to charge, which deleting cancels at once.
+export const PAYING_PLANS: readonly string[] = ["active", "ending", "pastDue"];
+
 // The dashboard's look until the account picks one, as the API keeps it
 // (migration 0015): light, with no card shadow.
 export const DEFAULT_APPEARANCE = { theme: "light", card_shadow: "none" } as const satisfies Appearance;

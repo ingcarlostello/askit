@@ -21,6 +21,10 @@ export type DataExportState =
   | { kind: "failed" }
   | { kind: "rateLimited"; until: Date };
 
+// Deleting the account (design 2j): confirming it in the dialog, deleting,
+// failed with a retry, or deleted and signing out.
+export type DeleteState = "idle" | "confirming" | "deleting" | "failed" | "deleted";
+
 // A time zone to pick in Account (design 2j): its IANA name, and how it reads.
 export type ZoneOption = { value: string; label: string };
 

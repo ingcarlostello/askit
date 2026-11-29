@@ -2455,6 +2455,39 @@
       "failed": "No pudimos preparar tu archivo. Inténtalo de nuevo.",
       "rateLimited": "Llegaste a 5 descargas en una hora. Inténtalo de nuevo a las {time}."
     },
+    "delete": {
+      "title": "Eliminar tu cuenta",
+      "body": "Borra para siempre tu cuenta, tu negocio y todo lo que Askit guarda de ellos. Si quieres una copia, descarga antes tus datos.",
+      "button": "Eliminar mi cuenta",
+      "deleting": "Eliminando tu cuenta…",
+      "retry": "Reintentar",
+      "failed": "No pudimos terminar. Vuelve a intentarlo: lo ya borrado no se recupera y el resto se completa.",
+      "deleted": "Cuenta eliminada. Cerrando tu sesión…",
+      "dialog": {
+        "title": "¿Eliminar tu cuenta para siempre?",
+        "description": "No se puede deshacer. Si tu inicio de sesión no es reciente, te pediremos verificar que eres tú.",
+        "goesTitle": "Se borra ahora",
+        "goes": {
+          "documents": "Tus documentos, sus archivos originales y sus fragmentos",
+          "conversations": "Las conversaciones y las preguntas sin responder",
+          "assistant": "La configuración de tu asistente, tu enlace y tu widget",
+          "account": "Tu cuenta de Askit y tu usuario para iniciar sesión"
+        },
+        "staysTitle": "Queda un tiempo",
+        "stays": {
+          "polar": "Tus órdenes de pago en Polar, que se guardan por impuestos, con tus datos anonimizados",
+          "backups": "Las copias de seguridad de la base de datos, hasta que expiren",
+          "emails": "Los registros de los correos que te enviamos",
+          "marks": "Una marca de cuenta eliminada por 30 días, y la dirección de tu enlace, que nadie más usa por 12 meses"
+        },
+        "plan": "Tu plan Pro se cancela ahora y no se te cobra de nuevo. El periodo en curso no se reembolsa.",
+        "refund": "Si tu primer pago fue hace menos de 5 días hábiles, pide el reembolso antes de eliminar tu cuenta: <link>Reembolsos</link>.",
+        "word": "ELIMINAR",
+        "wordLabel": "Escribe {word} para confirmar",
+        "confirm": "Eliminar mi cuenta",
+        "cancel": "Cancelar"
+      }
+    },
     "notices": {
       "saved": "Cambio guardado.",
       "failed": "No pudimos guardar el cambio. Inténtalo de nuevo."
