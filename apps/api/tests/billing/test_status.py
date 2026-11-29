@@ -10,7 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from askit_api.limits.dependencies import get_now
-from tests.billing.seed import PERIOD_END, seed_checkout, seed_subscription
+from tests.billing.seed import PERIOD_END, seed_checkout, seed_subscription, seed_tombstone
 from tests.conftest import issue_token
 
 URL = "/billing/status"
@@ -103,6 +103,36 @@ async def test_keeps_the_latest_email_but_only_the_first_language(
 
     assert response.status_code == 200
     assert await accounts(db_engine) == [("user_owner_a", "ana@new.example.com", "es")]
+
+
+@pytest.mark.db
+async def test_a_deleted_account_is_refused_and_never_kept_again(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    # Comp, so it would have access: its session outlived its deletion.
+    async with db_engine.begin() as connection:
+        await seed_tombstone(connection, "user_owner_a")
+
+    response = await client.get(URL, params={"locale": "es"}, headers=session("user_owner_a"))
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "ACCOUNT_DELETED"
+    assert await accounts(db_engine) == []
+
+
+@pytest.mark.db
+async def test_the_dashboard_never_creates_a_business_for_a_deleted_account(
+    client: AsyncClient, db_engine: AsyncEngine
+) -> None:
+    async with db_engine.begin() as connection:
+        await seed_tombstone(connection, "user_owner_a")
+
+    response = await client.get("/businesses/me", headers=session("user_owner_a"))
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "ACCOUNT_DELETED"
+    async with db_engine.connect() as connection:
+        assert await connection.scalar(text("SELECT count(*) FROM businesses")) == 0
 
 
 @pytest.mark.db

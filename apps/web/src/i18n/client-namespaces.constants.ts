@@ -18,6 +18,7 @@ export const CLIENT_NAMESPACES = {
     "testBot",
     "citations",
     "uncovered",
+    "account",
   ],
   // The shared chat reads demo.* and citations; /pro and its setup read pro.*.
   demo: ["LocaleSwitcher", "demo", "citations", "pro"],

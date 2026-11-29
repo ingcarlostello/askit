@@ -105,6 +105,20 @@ class Wording:
 
 
 @dataclass(frozen=True)
+class ExportedQuestion:
+    """An uncovered question as the account's export shows it (plan, 8.7d),
+    with its group's list and state."""
+
+    group_id: UUID
+    kind: str
+    status: str
+    asked_at: datetime
+    channel: str
+    language: str
+    question: str
+
+
+@dataclass(frozen=True)
 class FaqDocument:
     id: UUID
     file_name: str
@@ -317,6 +331,51 @@ async def _summaries(
             hits_since_resolved=row.hits_since_resolved,
             status_changed_at=row.status_changed_at,
             faq_document_id=row.faq_document_id,
+        )
+        for row in await session.execute(statement)
+    ]
+
+
+async def list_all_questions(session: AsyncSession, business_id: UUID) -> list[ExportedQuestion]:
+    """Every uncovered question of the business as it was asked, group by
+    group in the order they started, for an export."""
+    statement = (
+        select(
+            UncoveredQuestion.group_id,
+            _group_kind().label("kind"),
+            UncoveredGroup.status,
+            UncoveredQuestion.asked_at,
+            UncoveredQuestion.channel,
+            UncoveredQuestion.language,
+            Message.question,
+        )
+        .select_from(UncoveredQuestion)
+        .join(
+            UncoveredGroup,
+            and_(
+                UncoveredGroup.business_id == UncoveredQuestion.business_id,
+                UncoveredGroup.id == UncoveredQuestion.group_id,
+            ),
+        )
+        .join(
+            Message,
+            and_(
+                Message.business_id == UncoveredQuestion.business_id,
+                Message.id == UncoveredQuestion.message_id,
+            ),
+        )
+        .where(UncoveredQuestion.business_id == business_id)
+        .order_by(UncoveredGroup.created_at, UncoveredGroup.id, UncoveredQuestion.asked_at)
+    )
+    return [
+        ExportedQuestion(
+            group_id=row.group_id,
+            kind=row.kind,
+            status=row.status,
+            asked_at=row.asked_at,
+            channel=row.channel,
+            language=row.language,
+            question=row.question,
         )
         for row in await session.execute(statement)
     ]

@@ -53,6 +53,8 @@ class FakePayments:
     def __init__(self) -> None:
         self.checkouts: list[NewCheckout] = []
         self.portals: list[tuple[str, str]] = []
+        # The accounts whose customer was deleted, in order.
+        self.deleted_customers: list[str] = []
         self.checkout: PolarCheckout | None = None
         self.subscription: PolarSubscription | None = None
         # Set by a test: raised by every call, as if Polar were down.
@@ -89,6 +91,10 @@ class FakePayments:
         self._fail_if_set()
         self.portals.append((user_id, return_url))
         return "https://sandbox.polar.sh/askit/portal?customer_session_token=test"
+
+    async def delete_customer(self, user_id: str) -> None:
+        self._fail_if_set()
+        self.deleted_customers.append(user_id)
 
     def _fail_if_set(self) -> None:
         if self.error is not None:

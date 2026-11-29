@@ -45,3 +45,21 @@ export function dashboardPathLocale(
   const isDashboard = dashboardPaths.some((base) => path === base || path.startsWith(`${base}/`));
   return isDashboard ? locale : null;
 }
+
+// Where a dashboard page goes when the account's language isn't the one in its
+// path (plan, 8.7b): the same page and query, as an href without the locale
+// ("/en/conversations?c=1" for "es" → "/conversations?c=1"). Null when the
+// page is already in `locale`, or for anything but a dashboard page's path on
+// this site.
+export function hrefForLocale(
+  path: string,
+  locale: string,
+  locales: readonly string[],
+  dashboardPaths: readonly string[],
+): string | null {
+  if (!path.startsWith("/") || path.startsWith("//") || !locales.includes(locale)) return null;
+  const pathname = path.split(/[?#]/)[0];
+  const current = dashboardPathLocale(pathname, locales, dashboardPaths);
+  if (current === null || current === locale) return null;
+  return path.slice(current.length + 1);
+}

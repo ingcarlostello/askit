@@ -21,7 +21,9 @@ DASHBOARD_ERRORS: Final[dict[int | str, dict[str, Any]]] = {
     401: {"model": ErrorResponse, "description": "Missing or invalid session token"},
     403: {
         "model": ErrorResponse,
-        "description": "DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED",
+        "description": (
+            "DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED"
+        ),
     },
 }
 

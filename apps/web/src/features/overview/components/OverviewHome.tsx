@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { LoadError } from "@/components/LoadError";
 import { UsageNotice } from "@/features/usage/components/UsageNotice";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { checklistProgress } from "../overview.helpers";
 import { getOverview } from "../overview.service";
 import { LatestQuestions } from "./LatestQuestions";
@@ -18,7 +18,7 @@ import { SetupChecklist } from "./SetupChecklist";
 // checklist until it's done, the latest questions and what the documents
 // don't cover yet. On desktop the rows reuse the figures' three columns.
 export async function OverviewHome() {
-  const [timeZone, t] = await Promise.all([getTimeZone(), getTranslations("overview")]);
+  const [timeZone, t] = await Promise.all([getOwnerTimeZone(), getTranslations("overview")]);
   const result = await getOverview(timeZone);
   if (!result.ok) {
     return (

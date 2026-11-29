@@ -58,6 +58,14 @@ class SubscriptionNotFoundError(AppError):
     status_code = 404
 
 
+class AccountDeletedError(AppError):
+    """An account deleted with its data, whose session hasn't ended yet (plan,
+    8.7): nothing of it is created or written again."""
+
+    code = "ACCOUNT_DELETED"
+    status_code = 403
+
+
 class SubscriptionEndedError(AppError):
     """The dashboard once the plan ended, or a failed renewal outlived its
     grace: only Billing stays open (plan, 10.3)."""

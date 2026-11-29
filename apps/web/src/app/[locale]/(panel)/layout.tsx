@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { PageViews } from "@/components/PageViews";
+import { DEFAULT_APPEARANCE } from "@/features/account/account.constants";
+import { getAccount } from "@/features/account/account.service";
+import { DashboardAppearance } from "@/features/account/components/DashboardAppearance";
 import { PRO_SETUP_PATH } from "@/features/billing/billing.constants";
 import { getBillingStatus } from "@/features/billing/billing.service";
 import { DashboardShell } from "@/features/dashboard/components/DashboardShell";
-import { NOT_OWNER_HREF } from "@/features/dashboard/dashboard.constants";
+import { DASHBOARD_PATHS, NOT_OWNER_HREF, PAGE_PATH_HEADER } from "@/features/dashboard/dashboard.constants";
+import { hrefForLocale } from "@/features/dashboard/dashboard.helpers";
 import { getDashboardAccess } from "@/features/dashboard/dashboard.service";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { requireSignedIn } from "@/lib/auth/session";
 
@@ -23,27 +29,43 @@ export const metadata: Metadata = { robots: { index: false } };
 // account's (plans 7g and 8.4): anyone without access goes to the demo, which
 // says why, and a payment on its way to "Setting up your assistant". A plan
 // that ended or stopped paying gets the limited dashboard, with only Billing
-// open (design 2g).
+// and Account open (design 2g). The account's language rules the dashboard
+// (plan, 8.7b): a page in the other one goes to the same page in it before
+// anything draws. Its theme and card shadow dress the dashboard (8.7c).
 export const instant = false;
 
 export default async function DashboardLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   await requireSignedIn(locale);
-  // The plan is read alongside, once per request, for the Pro badge and each
-  // section's notice or lock (PlanGate).
-  const [access] = await Promise.all([getDashboardAccess(), getBillingStatus(locale)]);
+  // The plan and the account's settings are read alongside, once per request:
+  // the plan for the Pro badge and each section's notice or lock (PlanGate),
+  // the settings for the language here and the time zone in the pages.
+  const [access, , account] = await Promise.all([getDashboardAccess(), getBillingStatus(locale), getAccount()]);
   if (access === "notOwner") {
     redirect({ href: NOT_OWNER_HREF, locale });
   }
   if (access === "pending") {
     redirect({ href: PRO_SETUP_PATH, locale });
   }
+  const accountLocale = account.ok ? account.value.locale : null;
+  if (accountLocale !== null && accountLocale !== locale) {
+    // src/proxy.ts hands over the page's path on its load; without it, the page stays.
+    const path = (await headers()).get(PAGE_PATH_HEADER);
+    const href = path === null ? null : hrefForLocale(path, accountLocale, routing.locales, DASHBOARD_PATHS);
+    if (href !== null) redirect({ href, locale: accountLocale });
+  }
+  // The account's look (plan, 8.7c), or light with no card shadow if it couldn't be read.
+  const appearance = account.ok
+    ? { theme: account.value.theme, card_shadow: account.value.card_shadow }
+    : DEFAULT_APPEARANCE;
 
   return (
     <AuthProvider locale={locale}>
       <ClientMessages namespaces={CLIENT_NAMESPACES.dashboard}>
-        <DashboardShell isLimited={access === "limited"}>{children}</DashboardShell>
+        <DashboardAppearance initial={appearance}>
+          <DashboardShell isLimited={access === "limited"}>{children}</DashboardShell>
+        </DashboardAppearance>
         <PageViews />
       </ClientMessages>
     </AuthProvider>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DASHBOARD_PATHS } from "./dashboard.constants";
-import { dashboardAccess, dashboardPathLocale, isCurrentPath, isLockedLink } from "./dashboard.helpers";
+import { dashboardAccess, dashboardPathLocale, hrefForLocale, isCurrentPath, isLockedLink } from "./dashboard.helpers";
 
 const LOCALES = ["en", "es"];
 const PATHS = ["/documents", "/conversations"];
@@ -41,7 +41,32 @@ describe("DASHBOARD_PATHS", () => {
       "/uncovered",
       "/usage",
       "/billing",
+      "/account",
     ]);
+  });
+});
+
+describe("hrefForLocale", () => {
+  it.each([
+    ["/en/documents", "/documents"],
+    ["/en/conversations?c=0b6c&period=7d", "/conversations?c=0b6c&period=7d"],
+    ["/en/conversations/0b6c", "/conversations/0b6c"],
+  ])("sends %s to the same page and query in the account's language", (path, href) => {
+    expect(hrefForLocale(path, "es", LOCALES, PATHS)).toBe(href);
+  });
+
+  it.each([
+    ["a page already in it", "/es/documents"],
+    ["a page that isn't the dashboard's", "/en/demo"],
+    ["the landing", "/en"],
+    ["another site", "https://example.com/en/documents"],
+    ["another site without its scheme", "//example.com/en/documents"],
+  ])("leaves %s where it is", (_case, path) => {
+    expect(hrefForLocale(path, "es", LOCALES, PATHS)).toBeNull();
+  });
+
+  it("never sends a page to a language the site doesn't have", () => {
+    expect(hrefForLocale("/en/documents", "fr", LOCALES, PATHS)).toBeNull();
   });
 });
 

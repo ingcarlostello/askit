@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing import repository as billing_repository
+from askit_api.billing.exceptions import AccountDeletedError
 from askit_api.billing.service import BillingService
 from askit_api.businesses import repository
 from askit_api.businesses.constants import RETIRED_SLUG_FOR
@@ -16,6 +17,7 @@ from askit_api.businesses.exceptions import (
 )
 from askit_api.businesses.helpers import public_slug_problem
 from askit_api.businesses.models import Business
+from askit_api.core.db import bind_business
 from askit_api.demo import repository as demo_repository
 from askit_api.documents import repository as documents_repository
 from askit_api.documents.helpers import storage_prefix
@@ -51,14 +53,17 @@ async def delete_owner_data(
     first. Then, in one commit: the business, whose every table follows by
     cascade; its link's address, retired; and with the account, its billing
     and demo rows and its tombstone. A failure anywhere leaves the rows, and a
-    rerun repeats both, finding fewer objects or none. As the owner role
-    until 8.7. Raises DemoBusinessError."""
+    rerun repeats both, finding fewer objects or none. As the owner role from
+    8.4d's script; from Account (8.7e1) as the app role, which migration 0015
+    lets delete only the session's bound business. Raises DemoBusinessError."""
     business = await repository.find_by_owner(session, owner_user_id)
     originals = 0
     retired_slug = None
     if business is not None:
         if business.demo_slug is not None:
             raise DemoBusinessError()
+        # As the app role, Row-Level Security lets it delete only the bound business.
+        await bind_business(session, business.id)
         await documents_repository.lock_storage(session, business.id)
         originals = await storage.delete_prefix(storage_prefix(business.id))
         retired_slug = business.public_slug
@@ -122,16 +127,27 @@ class BusinessService:
     async def list_demo(self) -> list[Business]:
         return await repository.list_demo_businesses(self._session)
 
+    async def find_for_owner(self, owner_user_id: str) -> Business | None:
+        """The owner's business if it has one; unlike ensure_for_owner, never
+        creates it (the account's export, plan 8.7d)."""
+        return await repository.find_by_owner(self._session, owner_user_id)
+
     async def ensure_for_owner(self, owner_user_id: str) -> Business:
         """The owner's business, created on their first dashboard request with
         access (comp or paid; ADR 0010), never by the webhook.
 
         Two first requests at once still create a single business: the losing
         insert waits for the other one to commit and then finds its row.
+
+        Raises AccountDeletedError for an account deleted with its data: its
+        session may outlive the deletion (plan, 8.7), and an empty business
+        must not come back for it.
         """
         business = await repository.find_by_owner(self._session, owner_user_id)
         if business is not None:
             return business
+        if await billing_repository.is_deleted_account(self._session, owner_user_id):
+            raise AccountDeletedError()
 
         created = await repository.insert_unless_owned(self._session, owner_user_id)
         if created is None:

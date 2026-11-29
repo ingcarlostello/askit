@@ -4,6 +4,7 @@
 import logging
 from dataclasses import dataclass
 from typing import Final, Literal, Protocol
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -67,6 +68,7 @@ class PaymentsProvider(Protocol):
         self, checkout_id: UUID, user_id: str
     ) -> PolarSubscription | None: ...
     async def portal_url(self, user_id: str, return_url: str) -> str: ...
+    async def delete_customer(self, user_id: str) -> None: ...
 
 
 class PolarPayments:
@@ -123,6 +125,22 @@ class PolarPayments:
             {"external_customer_id": user_id, "return_url": return_url},
         )
         return _parsed(PolarPortal, response, expected=201).customer_portal_url
+
+    async def delete_customer(self, user_id: str) -> None:
+        """Deletes the account's Polar customer, which cancels its subscription
+        at once, and anonymizes its personal data (plan, 8.7e1). Polar keeps
+        its orders, for taxes. An account that never bought has no customer:
+        nothing to delete."""
+        response = await self._request(
+            "DELETE",
+            f"/v1/customers/external/{quote(user_id, safe='')}",
+            params={"anonymize": "true"},
+        )
+        if response.status_code not in (httpx.codes.NO_CONTENT, httpx.codes.NOT_FOUND):
+            logger.warning(
+                "polar_refused path=/v1/customers/external status=%s", response.status_code
+            )
+            raise PaymentsError(f"status {response.status_code}")
 
     async def _request(
         self,

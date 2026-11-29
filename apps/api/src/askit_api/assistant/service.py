@@ -36,6 +36,10 @@ class AssistantService:
     async def get(self, business_id: UUID) -> AssistantOut:
         return assistant_out(await repository.find_settings(self._session, business_id))
 
+    async def settings(self, business_id: UUID) -> AssistantSettings | None:
+        """The settings as stored, for the account's export (plan, 8.7d)."""
+        return await repository.find_settings(self._session, business_id)
+
     async def save(self, business_id: UUID, changes: AssistantIn) -> AssistantOut:
         values: repository.SettingsValues = {
             "name": changes.name,

@@ -8,7 +8,7 @@ from sqlalchemy import delete, exists, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askit_api.billing.helpers import SubscriptionCopy
+from askit_api.billing.helpers import AccountPreferences, SubscriptionCopy
 from askit_api.billing.models import Account, DeletedAccount, ProcessedWebhookEvent, Subscription
 from askit_api.core.i18n import Locale
 
@@ -78,9 +78,31 @@ async def is_known_account(session: AsyncSession, user_id: str) -> bool:
     return await session.scalar(select(known & ~deleted)) is True
 
 
+async def is_deleted_account(session: AsyncSession, user_id: str) -> bool:
+    """Whether the account was deleted with its data and its tombstone stays."""
+    deleted = exists().where(DeletedAccount.user_id == user_id)
+    return await session.scalar(select(deleted)) is True
+
+
+async def save_preferences(
+    session: AsyncSession, user_id: str, preferences: AccountPreferences
+) -> None:
+    """Keeps the account's settings from Account (plan, 8.7). A comp account
+    whose session carries no email may have no row yet: it gets one."""
+    values = asdict(preferences)
+    insertion = insert(Account).values(user_id=user_id, **values)
+    await session.execute(
+        insertion.on_conflict_do_update(
+            index_elements=[Account.user_id],
+            set_={column: insertion.excluded[column] for column in values},
+        )
+    )
+
+
 async def delete_account(session: AsyncSession, user_id: str) -> None:
     """The account's billing rows: its subscriptions' copy and the account.
-    As the owner role until 8.7."""
+    As the owner role from 8.4d's script, and as the app role from Account
+    (migration 0015)."""
     await session.execute(delete(Subscription).where(Subscription.user_id == user_id))
     await session.execute(delete(Account).where(Account.user_id == user_id))
 
@@ -131,7 +153,7 @@ async def save_consent(
 
 async def save_contact(session: AsyncSession, user_id: str, email: str, locale: Locale) -> None:
     """Keeps the account's current email, and its language the first time
-    only (8.4b): from 8.7 the account changes it in Account."""
+    only (8.4b): from then on the account changes it in Account (8.7)."""
     insertion = insert(Account).values(user_id=user_id, email=email, locale=locale)
     await session.execute(
         insertion.on_conflict_do_update(

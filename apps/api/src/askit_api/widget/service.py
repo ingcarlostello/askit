@@ -98,6 +98,11 @@ class WidgetService:
             widget=_widget_out(settings),
         )
 
+    async def logo(self, business: Business) -> WidgetLogo | None:
+        """The widget's logo as the owner uploaded it, for the account's export
+        (plan, 8.7d)."""
+        return await widget_repository.find_logo(self._session, business.id)
+
     async def save_widget(self, business: Business, changes: WidgetSettingsIn) -> WidgetAndLinkOut:
         """Raises DemoBusinessError, BusinessNameRequiredError and
         InvalidOriginError."""

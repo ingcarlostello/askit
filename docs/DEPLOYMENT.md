@@ -34,6 +34,7 @@ The browser never calls the API for the waitlist: the web server does, with a sh
   - **Never create `askit_app` from the Neon console, CLI or API:** roles made there get `BYPASSRLS` and membership in `neon_superuser`, which reads and writes every table. Migration `0001` creates it in SQL, without login.
 - **Connection strings:** use the **direct** (non-pooled) one for both roles, with `?sslmode=require`.
 - **Extensions:** `vector` (pgvector), created by migration `0003` as `askit_owner`. Nothing to enable in the console.
+- **History (the restore window):** 6 hours, the free plan's, with no snapshots. The privacy policy, the data policy and the processing agreement say a deleted account's data stays in the database's backups for 6 hours at most (8.7f). Raising the retention, a paid plan's, or adding snapshots changes those texts first. **Check:** the project's `history_retention_seconds` is `21600`, and `main` has no snapshots and no snapshot schedule.
 
 Set up a new branch (or rebuild one):
 
@@ -102,10 +103,10 @@ MIGRATIONS_DATABASE_URL="…same…" uv run --env-file .env python scripts/delet
 - It refuses a demo business: take its mark off first.
 - **In production, the simplest place is the API's own container** (Railway > the service > Console), which already has production's variables: `uv run python scripts/delete_business.py --owner-user-id user_xxx --with-account`, with no env file and no URL to paste. Same for `export_business.py`; its ZIP lands in the container's `exports/` and is gone at the next deploy, so take it out first if it has to be sent, then `rm` it. Used for the 8.4 purchase test (2026-11-26).
 
-A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, and its customers' conversations. CSV cells a spreadsheet would run as formulas start with `'`.
+A Ley 1581 access request gets the account's data as one ZIP: the account, its subscription and demo counts, the business's settings, its documents with their originals and passages, its conversations and its uncovered questions. CSV cells a spreadsheet would run as formulas start with `'`. It's the same ZIP the owner downloads from Account → Your data (8.7d, at most 5 an hour), named and headed in `--locale`; the script is for a request made by email.
 
 ```bash
-MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx
+MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run --env-file .env python scripts/export_business.py --owner-user-id user_xxx --locale es
 ```
 
 The ZIP lands in `apps/api/exports/`, which git ignores: send it to the person, then delete it.
@@ -197,7 +198,7 @@ The API validates them at startup (`askit_api.core.config`) and refuses to start
 | `INTERNAL_API_SECRET` | `3f9c…` | Same value as in Railway. Server-only: never with a `NEXT_PUBLIC_` prefix | No (secret) |
 | `LANDING_MODE` | `waitlist` | `waitlist` before launch (form), `live` once the demo is open (CTA to the demo), `pro` once billing opens (the pricing's CTA to `/pro`, two FAQ items on paying and canceling) | No |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_…` | Publishable key of the Clerk production instance (Preview: the development one, `pk_test_…`) | Yes |
-| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret** | No (secret) |
+| `CLERK_SECRET_KEY` | `sk_live_…` | Secret key of the same Clerk instance (Preview: `sk_test_…`). Server-only, type **Secret**. From 8.7e2 it also deletes the Clerk user when an owner deletes their account (ADR 0011) | No (secret) |
 | `NEXT_PUBLIC_SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999314432` | DSN of Sentry's `askit-web` project. A DSN is public by design. Unset, nothing is sent (see Sentry below) | Yes |
 | `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | `production` | What Sentry files the web's errors under (Preview: `preview`). `development` when unset | Yes |
 | `SENTRY_AUTH_TOKEN` | `sntrys_…` | Sentry organization token, used only while building to upload the source maps (then deleted from the deploy). Type **Secret**, Production only. Without it the build still works, with unreadable stack traces | No (secret) |
@@ -231,6 +232,7 @@ Set them for **Production** and **Preview**. The app validates them at startup (
     - **Check:** the sign-up form shows the box with both links, in Spanish and in English, and a new user in Clerk has the date it accepted.
 - **The owner's email in the session token (8.4),** in both instances: Configure → Sessions → Customize session token, the claim `"email": "{{user.primary_email_address}}"`. The API keeps it once an account has the dashboard, for Polar's checkout and the limit warnings (8.6). Development has it since 2026-11-24, production since 2026-11-25; Clerk's instance config holds it as `session.claims`, and an API that doesn't read it ignores it. **Check:** a session token of a signed-in account has an `email` claim equal to its primary email.
 - **Clerk's own account self-deletion off** in both instances since 2026-11-25 (User & authentication → User model → "Allow users to delete their account" off, then "Apply to existing users"; Clerk's instance config doesn't expose it): an account is deleted through Askit (8.7), so its data and Polar's customer go with it. **Check:** the Frontend API's `/v1/environment` (`https://clerk.askit.site/v1/environment` in production) says `user_settings.actions.delete_self: false`.
+- **The first factor's age in the session token (8.7e1),** in both instances: Clerk's session tokens v2 carry `fva`, `[minutes since the first factor, minutes since the second]`, with nothing to configure. Deleting the account (`DELETE /account`) asks for a first factor at most 10 minutes old, else `REVERIFICATION_REQUIRED`, and the web asks Clerk to reverify (ADR 0011). Development's tokens carry it (checked 2026-11-29). **Check:** a session token of a signed-in account has `"v": 2` and an `fva` claim.
 - **API:** `CLERK_JWKS_URL` = the instance's Frontend API URL + `/.well-known/jwks.json`. It is public: only the keys that verify tokens, never a secret.
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
@@ -362,6 +364,7 @@ Askit sends two kinds of email, both from the API's code; the web never holds a 
 - **The limit warnings** (plan, 8.6b): when a business's customers reach 80 % and then 100 % of the period's questions, its owner gets one email per level and period, at the email the account stored, in its language (English if it has none). The API sends them in the background after a link or widget answer, with `RESEND_API_KEY` from Railway. Each is claimed in `monthly_question_counts` before it goes, so it goes at most once; if Resend refuses it, the dashboard's notice remains. Its logs carry only ids and reasons (`limit_warning_sent`, `limit_warning_skipped reason=no_email`, `limit_warning_failed`), never the address.
 
 - **Account:** the owner's Resend account, free plan: 100 emails a day and 3,000 a month. It also holds the owner's other projects' domains.
+- **Retention:** Resend keeps each sent email (its content, metadata, events and logs) 30 days, on every plan (its docs, read 2026-11-29). The privacy and data policies say so for a deleted account's emails (8.7f): if Resend's retention changes, they change too.
 - **Domain:** `askit.site`, region North Virginia (us-east-1), the one the privacy and data policies name; return path `rsend.askit.site` (7k's test emails went through it), with `send` as its sending infrastructure. Verified on 2026-11-12. Its DNS records are in the Hostinger table above, and both CNAMEs are needed.
   - **Tracking:** opens and clicks are off (no tracking subdomain), as the privacy policy says.
   - **Receiving:** off. The root's MX stays ImprovMX's (above).

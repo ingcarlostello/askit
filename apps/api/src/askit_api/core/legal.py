@@ -5,4 +5,4 @@ from typing import Final
 # It's stored with each consent as proof (Ley 1581) and must match the "last
 # updated" date of the web's legal pages (LEGAL_UPDATED_AT), all of them
 # dated together from 8.4g.
-DATA_POLICY_VERSION: Final = "2026-11-25"
+DATA_POLICY_VERSION: Final = "2026-11-29"

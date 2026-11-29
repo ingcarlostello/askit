@@ -39,6 +39,10 @@ class AuthenticatedUser:
     # The primary email, from the `email` claim both Clerk instances add (plan,
     # 8.4). None for an account without one, or an older token.
     email: str | None = None
+    # Minutes since the person last proved who they are with a first factor
+    # (`fva`, Clerk's session tokens v2); None if the token doesn't say.
+    # Deleting the account asks for a recent one (plan, 8.7e1).
+    first_factor_age_minutes: int | None = None
 
 
 class SigningKeySource(Protocol):
@@ -97,7 +101,22 @@ async def verify_session_token(
         raise _rejected("invalid_sub")
     email = claims.get("email")
     is_email = isinstance(email, str) and "@" in email and len(email) <= EMAIL_MAX_LENGTH
-    return AuthenticatedUser(user_id=user_id, email=email if is_email else None)
+    return AuthenticatedUser(
+        user_id=user_id,
+        email=email if is_email else None,
+        first_factor_age_minutes=_first_factor_age(claims.get("fva")),
+    )
+
+
+def _first_factor_age(fva: object) -> int | None:
+    """`fva` is [first factor's age, second factor's age] in minutes, -1 for
+    one never verified in this session."""
+    if not isinstance(fva, list) or not fva:
+        return None
+    age = fva[0]
+    if isinstance(age, bool) or not isinstance(age, int) or age < 0:
+        return None
+    return age
 
 
 def get_signing_key_source(request: Request) -> SigningKeySource:

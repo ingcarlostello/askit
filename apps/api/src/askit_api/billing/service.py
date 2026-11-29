@@ -1,14 +1,16 @@
 import logging
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Literal, Self
+from typing import Final, Literal, Self
 from uuid import UUID
 
 from pydantic import TypeAdapter
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askit_api.billing import repository
+from askit_api.billing.constants import DEFAULT_CARD_SHADOW, DEFAULT_THEME
 from askit_api.billing.exceptions import (
+    AccountDeletedError,
     BillingNotOpenError,
     CheckoutNotFoundError,
     InvalidReturnUrlError,
@@ -17,14 +19,17 @@ from askit_api.billing.exceptions import (
 )
 from askit_api.billing.helpers import (
     AccountAccess,
+    AccountPreferences,
     SubscriptionCopy,
     account_access,
     is_allowed_return_url,
     is_clerk_user_id,
 )
+from askit_api.billing.models import Account, Subscription
 from askit_api.billing.polar import NewCheckout, PaymentsProvider
 from askit_api.billing.schemas import (
     BillingStatusOut,
+    CardShadow,
     CheckoutConfirmOut,
     CheckoutOut,
     CheckoutRequest,
@@ -32,6 +37,7 @@ from askit_api.billing.schemas import (
     PortalOut,
     SubscriptionOut,
     SubscriptionStatus,
+    Theme,
 )
 from askit_api.core.auth import AuthenticatedUser
 from askit_api.core.config import Settings
@@ -42,12 +48,28 @@ logger = logging.getLogger(__name__)
 
 STATUS: TypeAdapter[SubscriptionStatus] = TypeAdapter(SubscriptionStatus)
 LOCALE: TypeAdapter[Locale] = TypeAdapter(Locale)
+THEME: TypeAdapter[Theme] = TypeAdapter(Theme)
+CARD_SHADOW: TypeAdapter[CardShadow] = TypeAdapter(CardShadow)
+
+# Account's settings until the account saves its own (migration 0015's
+# defaults); its language until then is the page's.
+DEFAULT_PREFERENCES: Final = AccountPreferences(
+    locale=None, time_zone=None, theme=DEFAULT_THEME, card_shadow=DEFAULT_CARD_SHADOW
+)
 
 
 @dataclass(frozen=True)
 class AccountContact:
     email: str
     locale: Locale
+
+
+@dataclass(frozen=True)
+class AccountRecord:
+    """What billing keeps of an account, for its export (plan, 8.7d)."""
+
+    account: Account | None
+    subscriptions: list[Subscription]
 
 
 @dataclass(frozen=True)
@@ -102,12 +124,45 @@ class BillingService:
         locale = LOCALE.validate_python(account.locale) if account.locale is not None else "en"
         return AccountContact(email=account.email, locale=locale)
 
+    async def is_deleted(self, user_id: str) -> bool:
+        """Whether the account was deleted with its data (8.4d's tombstone)."""
+        return await repository.is_deleted_account(self._session, user_id)
+
+    async def account_record(self, user_id: str) -> AccountRecord:
+        return AccountRecord(
+            account=await repository.find_account(self._session, user_id),
+            subscriptions=await repository.list_subscriptions(self._session, user_id),
+        )
+
+    async def preferences(self, user_id: str) -> AccountPreferences:
+        """The account's settings from Account (plan, 8.7), or the defaults
+        while it saved none. Reading them writes nothing."""
+        account = await repository.find_account(self._session, user_id)
+        if account is None:
+            return DEFAULT_PREFERENCES
+        return AccountPreferences(
+            locale=None if account.locale is None else LOCALE.validate_python(account.locale),
+            time_zone=account.time_zone,
+            theme=THEME.validate_python(account.theme),
+            card_shadow=CARD_SHADOW.validate_python(account.card_shadow),
+        )
+
+    async def save_preferences(self, user_id: str, preferences: AccountPreferences) -> None:
+        """Keeps the account's settings. From then on its language is the one
+        the dashboard and the emails use: status() no longer sets it."""
+        await repository.save_preferences(self._session, user_id, preferences)
+        await self._session.commit()
+
     async def status(
         self, user: AuthenticatedUser, locale: Locale, now: datetime
     ) -> BillingStatusOut:
         """The account's plan, for Billing and for the web's routing. Once the
         account has access, it also keeps its email and, the first time, its
-        language (8.6's warnings): an abandoned checkout leaves no email."""
+        language (8.6's warnings): an abandoned checkout leaves no email.
+        Raises AccountDeletedError for an account deleted with its data, whose
+        row must not come back (plan, 8.7)."""
+        if await self.is_deleted(user.user_id):
+            raise AccountDeletedError()
         access, subscription = await self._access_and_subscription(user.user_id, now)
         if access.state == "open" and user.email is not None:
             await repository.save_contact(self._session, user.user_id, user.email, locale)
@@ -138,6 +193,18 @@ class BillingService:
             now=now,
         )
         return access, subscription
+
+
+async def forget_customer(payments: PaymentsProvider | None, user_id: str) -> None:
+    """Deletes the account's Polar customer, anonymized, which cancels its plan
+    at once so nothing is charged again (plan, 8.7e1). The first step of
+    deleting an account: a failure stops it before anything of Askit's goes.
+    Without Polar's settings, billing isn't configured here."""
+    if payments is None:
+        logger.warning("polar_customer_kept reason=not_configured")
+        return
+    await payments.delete_customer(user_id)
+    logger.info("polar_customer_deleted")
 
 
 def _subscription_out(subscription: SubscriptionCopy) -> SubscriptionOut:

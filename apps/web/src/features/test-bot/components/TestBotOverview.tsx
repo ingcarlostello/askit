@@ -5,7 +5,7 @@ import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { getMyBusiness } from "@/features/dashboard/dashboard.service";
 import { Link } from "@/i18n/navigation";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { countReadyDocuments, getTestQuota, listSuggestedQuestions } from "../test-bot.service";
 import { TestBotTitle } from "./TestBotTitle";
 import { TestChat } from "./TestChat";
@@ -19,7 +19,7 @@ export async function TestBotOverview() {
     countReadyDocuments(),
     getTestQuota(),
     getMyBusiness(),
-    getTimeZone(),
+    getOwnerTimeZone(),
     getTranslations("testBot"),
   ]);
 

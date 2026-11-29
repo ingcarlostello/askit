@@ -15,6 +15,11 @@ Access = Literal["open", "pending", "limited", "none"]
 # month in UTC without a subscription (comp), Polar's billing cycle with one.
 PeriodKind = Literal["calendar_month", "billing_cycle"]
 
+# The dashboard's look, which the account picks in Account (plan, 8.7) and the
+# web sets as data-theme and data-card-shadow. Migration 0015 allows the same.
+Theme = Literal["light", "dark", "system"]
+CardShadow = Literal["none", "typical", "optimized"]
+
 # Polar's subscription statuses (API 2026-10). Migration 0012 allows the same.
 SubscriptionStatus = Literal[
     "incomplete",

@@ -780,7 +780,8 @@ export interface paths {
          * Get Billing Status
          * @description The signed-in account's plan and access, for any account: a lapsed one
          *     can still see it and pay. `locale` is the page's language, kept the first
-         *     time the account has access.
+         *     time the account has access. An account deleted with its data gets
+         *     ACCOUNT_DELETED, and nothing of it is kept again.
          */
         get: operations["get_billing_status_billing_status_get"];
         put?: never;
@@ -857,10 +858,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Account
+         * @description The signed-in account's own settings (design 2j): its language, its
+         *     time zone and the dashboard's look. For any account that has or had the
+         *     dashboard, a limited one included. Reading them writes nothing.
+         */
+        get: operations["get_account_account_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Account
+         * @description Deletes the account and everything of it (plan, 8.7e1; Ley 1581): its
+         *     Polar customer, anonymized, which cancels its plan at once; its business's
+         *     originals in R2 and every row; its account's rows, leaving a tombstone. It
+         *     needs a first factor from the last 10 minutes (REVERIFICATION_REQUIRED).
+         *     An account already deleted may call it again: a retry finishes a deletion
+         *     that stopped halfway. The web deletes the Clerk user next.
+         */
+        delete: operations["delete_account_account_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/account/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Preferences
+         * @description Keeps Account's settings, sent whole on each change. From then on the
+         *     dashboard and the emails use its language. An unknown time zone is a 422
+         *     that names the field, never its value.
+         */
+        put: operations["save_preferences_account_preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/account/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Account Data
+         * @description "Download my data" (design 2j; Ley 1581): a ZIP with the account, its
+         *     subscription and demo counts, and its business's settings, documents,
+         *     originals, passages, conversations and uncovered questions, named and
+         *     headed in `locale`. The browser asks it directly, like an upload. At most
+         *     5 an hour per account (RATE_LIMITED, with the seconds to wait).
+         */
+        get: operations["export_account_data_account_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AccountOut
+         * @description The account's own settings (design 2j). `locale` is empty until the
+         *     account first opens its dashboard or picks one in Account; an empty
+         *     `time_zone` is automatic, the browser's.
+         */
+        AccountOut: {
+            locale: components["schemas"]["Locale"] | null;
+            /** Time Zone */
+            time_zone: string | null;
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "light" | "dark" | "system";
+            /**
+             * Card Shadow
+             * @enum {string}
+             */
+            card_shadow: "none" | "typical" | "optimized";
+        };
         /** @enum {string} */
         AnswerFilter: "answered" | "not_documented" | "off_topic";
         /** @enum {string} */
@@ -1749,6 +1848,26 @@ export interface components {
             /** Return Url */
             return_url: string;
         };
+        /**
+         * PreferencesIn
+         * @description Account's settings, sent whole on each change. `time_zone` is an IANA
+         *     name, or null for automatic.
+         */
+        PreferencesIn: {
+            locale: components["schemas"]["Locale"];
+            /** Time Zone */
+            time_zone: string | null;
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "light" | "dark" | "system";
+            /**
+             * Card Shadow
+             * @enum {string}
+             */
+            card_shadow: "none" | "typical" | "optimized";
+        };
         /** @enum {string} */
         RefusalKind: "not_documented" | "off_topic";
         /** RepliesByLocaleOut */
@@ -2186,7 +2305,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2224,7 +2343,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2266,7 +2385,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2313,7 +2432,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2355,7 +2474,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2424,7 +2543,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2495,7 +2614,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2569,7 +2688,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2629,7 +2748,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2694,7 +2813,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2736,7 +2855,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2785,7 +2904,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2845,7 +2964,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2895,7 +3014,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2944,7 +3063,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3006,7 +3125,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3077,7 +3196,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3144,7 +3263,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3191,7 +3310,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3231,7 +3350,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3280,7 +3399,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3327,7 +3446,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3365,7 +3484,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3407,7 +3526,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3467,7 +3586,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3527,7 +3646,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3592,7 +3711,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED */
+            /** @description DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING, SUBSCRIPTION_ENDED, ACCOUNT_DELETED */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4122,6 +4241,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description ACCOUNT_DELETED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description VALIDATION_ERROR */
             422: {
                 headers: {
@@ -4307,6 +4435,198 @@ export interface operations {
             };
             /** @description VALIDATION_ERROR, INVALID_RETURN_URL */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_account_account_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ACCOUNT_DELETED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_account_account_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description REVERIFICATION_REQUIRED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description DEMO_BUSINESS_OWNER */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_preferences_account_preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOut"];
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ACCOUNT_DELETED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    export_account_data_account_export_get: {
+        parameters: {
+            query: {
+                locale: components["schemas"]["Locale"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account's data, one ZIP */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": unknown;
+                };
+            };
+            /** @description Missing or invalid session token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ACCOUNT_DELETED, DASHBOARD_NOT_AVAILABLE, SUBSCRIPTION_PENDING */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description VALIDATION_ERROR */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description RATE_LIMITED */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

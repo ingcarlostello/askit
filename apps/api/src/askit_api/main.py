@@ -9,6 +9,8 @@ import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from askit_api.account.constants import EXPORT_WINDOW, EXPORTS_PER_HOUR
+from askit_api.account.router import router as account_router
 from askit_api.assistant.router import router as assistant_router
 from askit_api.billing.polar import PolarPayments
 from askit_api.billing.router import router as billing_router
@@ -78,6 +80,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     link_rate_limiter = SlidingWindowRateLimiter(LINK_QUESTIONS_PER_IP, LINK_IP_WINDOW)
     # Keyed by the visitor's IP, as askit.site's server forwards it.
     logo_rate_limiter = SlidingWindowRateLimiter(LOGO_REQUESTS_PER_IP, LOGO_IP_WINDOW)
+    # Keyed by the account: Account's export (plan, 8.7d).
+    export_rate_limiter = SlidingWindowRateLimiter(EXPORTS_PER_HOUR, EXPORT_WINDOW)
     # Holds visitors and IPs only while they can still be blocked (plan, 10.3).
     spam_guard = SpamGuard(timedelta(minutes=settings.spam_block_minutes))
     limiters: list[ForgetsIdleKeys] = [
@@ -85,6 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         demo_rate_limiter,
         link_rate_limiter,
         logo_rate_limiter,
+        export_rate_limiter,
         spam_guard,
     ]
 
@@ -111,6 +116,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.demo_rate_limiter = demo_rate_limiter
     app.state.link_rate_limiter = link_rate_limiter
     app.state.logo_rate_limiter = logo_rate_limiter
+    app.state.export_rate_limiter = export_rate_limiter
     app.state.spam_guard = spam_guard
     # Fetches Clerk's public keys lazily, on the first dashboard request.
     app.state.signing_key_source = JwksSigningKeySource(settings.clerk_jwks_url)
@@ -152,6 +158,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.allowed_origins,
         allow_methods=["*"],
         allow_headers=["*"],
+        # The export's name, which the browser asks for directly (plan, 8.7d).
+        expose_headers=["Content-Disposition"],
     )
     # Outermost, so every response gets them, the CORS preflights too.
     app.add_middleware(SecurityHeadersMiddleware)
@@ -176,6 +184,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(visitor_router)
     app.include_router(visitor_widget_router)
     app.include_router(billing_router)
+    app.include_router(account_router)
     if settings.eval_endpoint_enabled:
         # Development only: compares models, so it needs a provider for each.
         app.state.llm_for_model = llm_for

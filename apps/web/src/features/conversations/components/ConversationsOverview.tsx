@@ -4,7 +4,7 @@ import { LoadError } from "@/components/LoadError";
 import { appIcons, buttonStyles, Card, EmptyState } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
-import { getTimeZone } from "@/lib/time-zone";
+import { getOwnerTimeZone } from "@/features/account/account.service";
 import { groupByDay, listHref } from "../conversations.helpers";
 import {
   chosenConversationSchema,
@@ -31,7 +31,7 @@ export async function ConversationsOverview({ searchParams }: { searchParams: Se
   const chosenId = chosenConversationSchema.parse(params.conversation);
   const [result, timeZone, t] = await Promise.all([
     listConversations(query),
-    getTimeZone(),
+    getOwnerTimeZone(),
     getTranslations("conversations"),
   ]);
   if (!result.ok) {
