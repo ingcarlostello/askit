@@ -22,7 +22,7 @@ describe("askDemoQuestionSchema", () => {
   });
 
   it.each([
-    ["a business the web has no texts for", { ...VALID, business: "logistica-express" }],
+    ["a business the web has no texts for", { ...VALID, business: "clinica-vida" }],
     ["a blank question", { ...VALID, question: "   " }],
     ["a question of 1,001 characters", { ...VALID, question: "a".repeat(1001) }],
     ["a language the app doesn't have", { ...VALID, locale: "fr" }],

@@ -1,0 +1,1315 @@
+{
+  "label": "bolt-and-byte-suggested-3",
+  "created_at": "2026-11-30T15:19:17+00:00",
+  "question_set": "businesses/bolt-and-byte/questions.toml",
+  "overrides": {},
+  "config": {
+    "top_k": 8,
+    "similarity_threshold": 0.18,
+    "model": "deepseek-flash",
+    "prompt_version": "answer.v3"
+  },
+  "records": [
+    {
+      "id": "easy-anc-en",
+      "category": "easy",
+      "language": "en",
+      "suggested": true,
+      "question": "Do you have noise-cancelling headphones?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "Yes, we have the Quiet One wireless headphones, which feature active noise cancelling and cost 129 USD.",
+        "language": "en",
+        "passages": [
+          {
+            "chunk_id": "6a4db546-aa16-4fe7-a87c-3b2ee86dc74f",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 2
+            },
+            "content": "Product: Quiet One wireless headphones · Category: Headphones · Price (USD): 129 · Warranty: 24 months · In the box: Headphones, USB-C cable, travel case · Details: Active noise cancelling and 40 hours of battery. Bluetooth 5.3. Folds flat.",
+            "relevance": 0.5944775165773202,
+            "cited": true,
+            "quote": "Product: Quiet One wireless headphones · Category: Headphones · Price (USD): 129 · Warranty: 24 months · In the box: Headphones, USB-C cable, travel case · Details: Active noise cancelling and 40 hours of battery."
+          },
+          {
+            "chunk_id": "2b338907-86a7-4ce0-b4bf-5f64fca6bc2a",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 5
+            },
+            "content": "Product: Pocket Buds Sport · Category: Earbuds · Price (USD): 99 · Warranty: 12 months · In the box: Earbuds with ear hooks, charging case, USB-C cable · Details: Wireless, with active noise cancelling. 10 hours per charge. Sweat resistant (IPX5).",
+            "relevance": 0.4998270124145454,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "20f580c1-4afb-4661-beea-4c177610deab",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 3
+            },
+            "content": "Product: Studio Lite wired headphones · Category: Headphones · Price (USD): 59 · Warranty: 12 months · In the box: Headphones, detachable 3.5 mm cable · Details: Over-ear and wired, with no battery and no noise cancelling.",
+            "relevance": 0.499699532967778,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e8199526-e96d-4da6-83d7-67d5b70394e8",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 4
+            },
+            "content": "Product: Pocket Buds · Category: Earbuds · Price (USD): 79 · Warranty: 12 months · In the box: Earbuds, charging case, USB-C cable, ear tips in three sizes · Details: Wireless. 8 hours per charge, 24 more with the case. Water resistant (IPX4).",
+            "relevance": 0.41358286859836024,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e91f9aa8-2ce8-4e75-9036-70347d7cf460",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Earbuds\nFor hygiene reasons, we only take earbuds back if their seal is unbroken, unless they're defective.",
+            "relevance": 0.41266862267273297,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "255e6752-37ea-4c54-9576-fdf348837f8c",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 6
+            },
+            "content": "Product: Boom Mini speaker · Category: Speakers · Price (USD): 45 · Warranty: 12 months · In the box: Speaker, USB-C cable, wrist strap · Details: Bluetooth speaker with 12 hours of battery. Waterproof (IPX7).",
+            "relevance": 0.34766893542799693,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "39745577-6384-4cd1-8d77-54302425c4f2",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "What the warranty doesn't cover\nDrops and other accidents, liquid damage beyond a product's water resistance, normal wear of cables and ear tips, a battery that holds less charge after years of normal use, and products opened or repaired by someone else.",
+            "relevance": 0.33814606027489735,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2674b3c4-06c8-49b5-b75a-76e328b9ecfd",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "Warranty\nEvery product has a warranty against manufacturing defects, starting on the delivery date. Its length is in our catalog: 12 months for most products, 18 months for power banks and the USB-C hub, and 24 months for wall and desk chargers and the Quiet One headphones.",
+            "relevance": 0.3350831072057221,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1559,
+          "cached_input_tokens": 1408,
+          "output_tokens": 116,
+          "cost_micro_usd": 97,
+          "latency_ms": 2096
+        },
+        "timings": {
+          "embedding_ms": 262,
+          "search_ms": 110,
+          "model_ms": 1552,
+          "total_ms": 2096
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2621,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-anc-es",
+      "category": "easy",
+      "language": "es",
+      "suggested": true,
+      "question": "¿Tienen audífonos con cancelación de ruido?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "Sí, tenemos los Quiet One wireless headphones, con cancelación activa de ruido, a 129 USD, y los Pocket Buds Sport, con cancelación activa de ruido, a 99 USD.",
+        "language": "es",
+        "passages": [
+          {
+            "chunk_id": "6a4db546-aa16-4fe7-a87c-3b2ee86dc74f",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 2
+            },
+            "content": "Product: Quiet One wireless headphones · Category: Headphones · Price (USD): 129 · Warranty: 24 months · In the box: Headphones, USB-C cable, travel case · Details: Active noise cancelling and 40 hours of battery. Bluetooth 5.3. Folds flat.",
+            "relevance": 0.5223697268256647,
+            "cited": true,
+            "quote": "Details: Active noise cancelling and 40 hours of battery."
+          },
+          {
+            "chunk_id": "2b338907-86a7-4ce0-b4bf-5f64fca6bc2a",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 5
+            },
+            "content": "Product: Pocket Buds Sport · Category: Earbuds · Price (USD): 99 · Warranty: 12 months · In the box: Earbuds with ear hooks, charging case, USB-C cable · Details: Wireless, with active noise cancelling. 10 hours per charge. Sweat resistant (IPX5).",
+            "relevance": 0.4846573914485395,
+            "cited": true,
+            "quote": "Details: Wireless, with active noise cancelling."
+          },
+          {
+            "chunk_id": "20f580c1-4afb-4661-beea-4c177610deab",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 3
+            },
+            "content": "Product: Studio Lite wired headphones · Category: Headphones · Price (USD): 59 · Warranty: 12 months · In the box: Headphones, detachable 3.5 mm cable · Details: Over-ear and wired, with no battery and no noise cancelling.",
+            "relevance": 0.43276378111623415,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e8199526-e96d-4da6-83d7-67d5b70394e8",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 4
+            },
+            "content": "Product: Pocket Buds · Category: Earbuds · Price (USD): 79 · Warranty: 12 months · In the box: Earbuds, charging case, USB-C cable, ear tips in three sizes · Details: Wireless. 8 hours per charge, 24 more with the case. Water resistant (IPX4).",
+            "relevance": 0.4151496364310061,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e91f9aa8-2ce8-4e75-9036-70347d7cf460",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Earbuds\nFor hygiene reasons, we only take earbuds back if their seal is unbroken, unless they're defective.",
+            "relevance": 0.3666589587919975,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "255e6752-37ea-4c54-9576-fdf348837f8c",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 6
+            },
+            "content": "Product: Boom Mini speaker · Category: Speakers · Price (USD): 45 · Warranty: 12 months · In the box: Speaker, USB-C cable, wrist strap · Details: Bluetooth speaker with 12 hours of battery. Waterproof (IPX7).",
+            "relevance": 0.3269475601033116,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "39745577-6384-4cd1-8d77-54302425c4f2",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "What the warranty doesn't cover\nDrops and other accidents, liquid damage beyond a product's water resistance, normal wear of cables and ear tips, a battery that holds less charge after years of normal use, and products opened or repaired by someone else.",
+            "relevance": 0.30804804193544355,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "d2b914fb-d998-4c43-a4d3-48c61a4bcc36",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 17
+            },
+            "content": "Product: Quiet Keys keyboard · Category: Keyboards · Price (USD): 69 · Warranty: 12 months · In the box: Keyboard, USB-C cable, USB receiver · Details: Wireless, with low-profile keys. Switches between three devices. US English layout only.",
+            "relevance": 0.2737356154603505,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1562,
+          "cached_input_tokens": 1408,
+          "output_tokens": 121,
+          "cost_micro_usd": 100,
+          "latency_ms": 3768
+        },
+        "timings": {
+          "embedding_ms": 318,
+          "search_ms": 406,
+          "model_ms": 2166,
+          "total_ms": 3768
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 4541,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-return-30-en",
+      "category": "easy",
+      "language": "en",
+      "suggested": true,
+      "question": "Can I return a product after 30 days?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "No, after 30 days we can't accept returns, though the warranty still covers manufacturing defects.",
+        "language": "en",
+        "passages": [
+          {
+            "chunk_id": "07db9aed-5355-40e0-9c4a-51e01e270f36",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Bolt & Byte: returns and warranty\nReturns\nYou can return any product within 30 days of delivery, for any reason, as long as it's unused and in its original packaging, with everything that came in the box. After 30 days we can't accept returns, but the warranty still covers manufacturing defects.",
+            "relevance": 0.5807770586940162,
+            "cited": true,
+            "quote": "After 30 days we can't accept returns, but the warranty still covers manufacturing defects."
+          },
+          {
+            "chunk_id": "c7e9da73-398f-433b-9621-48a0e92f5a69",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Refunds\nWhen the product reaches our warehouse, we check it within 3 business days and refund the payment method you used. Your bank may take 5 to 10 business days more to show it. We refund the original shipping cost only if the product was defective or we made a mistake.",
+            "relevance": 0.43495153993079383,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "3169dcff-03a0-4e42-9a0b-a65bfb0dd51d",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "How to return a product\nWrite to returns@boltandbyte.example with your order number. Within 2 business days we send you a return label. Pack the product in its original box and drop it off with the carrier named on the label within 14 days.",
+            "relevance": 0.4260641077256411,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "80c8f5bd-70af-456a-8674-c2330f6cebde",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I change or cancel my order?"
+            },
+            "content": "Can I change or cancel my order?\nYes, within 1 hour of placing it: write to support@boltandbyte.example with your order number. After that the order is already being packed, and you can return it once it arrives.",
+            "relevance": 0.41497301041758483,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "bb4ab3de-f7a1-4ed1-8a52-2b81e9cc94b4",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Exchanges\nWe don't exchange products directly. Return the one you have and place a new order for the one you want.",
+            "relevance": 0.4035847783088684,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e91f9aa8-2ce8-4e75-9036-70347d7cf460",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Earbuds\nFor hygiene reasons, we only take earbuds back if their seal is unbroken, unless they're defective.",
+            "relevance": 0.3718084616546913,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "1359b1f2-8d1b-47c9-8d83-7c8107c9c8d9",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Return shipping\nReturn shipping is free in the United States. From Canada, Mexico and Colombia, the return label costs USD 15, which we take from your refund. If the product arrived damaged or defective, return shipping is free from every country.",
+            "relevance": 0.3688486594647975,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2674b3c4-06c8-49b5-b75a-76e328b9ecfd",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "Warranty\nEvery product has a warranty against manufacturing defects, starting on the delivery date. Its length is in our catalog: 12 months for most products, 18 months for power banks and the USB-C hub, and 24 months for wall and desk chargers and the Quiet One headphones.",
+            "relevance": 0.3266395628452301,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1498,
+          "cached_input_tokens": 1280,
+          "output_tokens": 79,
+          "cost_micro_usd": 84,
+          "latency_ms": 2374
+        },
+        "timings": {
+          "embedding_ms": 778,
+          "search_ms": 247,
+          "model_ms": 841,
+          "total_ms": 2374
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 3987,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-return-30-es",
+      "category": "easy",
+      "language": "es",
+      "suggested": true,
+      "question": "¿Puedo devolver un producto después de 30 días?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "No, pasados 30 días no aceptamos devoluciones, aunque la garantía sigue cubriendo defectos de fabricación.",
+        "language": "es",
+        "passages": [
+          {
+            "chunk_id": "07db9aed-5355-40e0-9c4a-51e01e270f36",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Bolt & Byte: returns and warranty\nReturns\nYou can return any product within 30 days of delivery, for any reason, as long as it's unused and in its original packaging, with everything that came in the box. After 30 days we can't accept returns, but the warranty still covers manufacturing defects.",
+            "relevance": 0.5881903767585922,
+            "cited": true,
+            "quote": "After 30 days we can't accept returns, but the warranty still covers manufacturing defects."
+          },
+          {
+            "chunk_id": "c7e9da73-398f-433b-9621-48a0e92f5a69",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Refunds\nWhen the product reaches our warehouse, we check it within 3 business days and refund the payment method you used. Your bank may take 5 to 10 business days more to show it. We refund the original shipping cost only if the product was defective or we made a mistake.",
+            "relevance": 0.46880114264482153,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "bb4ab3de-f7a1-4ed1-8a52-2b81e9cc94b4",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Exchanges\nWe don't exchange products directly. Return the one you have and place a new order for the one you want.",
+            "relevance": 0.441488183559399,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "80c8f5bd-70af-456a-8674-c2330f6cebde",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I change or cancel my order?"
+            },
+            "content": "Can I change or cancel my order?\nYes, within 1 hour of placing it: write to support@boltandbyte.example with your order number. After that the order is already being packed, and you can return it once it arrives.",
+            "relevance": 0.4362457394600039,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "3169dcff-03a0-4e42-9a0b-a65bfb0dd51d",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "How to return a product\nWrite to returns@boltandbyte.example with your order number. Within 2 business days we send you a return label. Pack the product in its original box and drop it off with the carrier named on the label within 14 days.",
+            "relevance": 0.42965872376141667,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "1359b1f2-8d1b-47c9-8d83-7c8107c9c8d9",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Return shipping\nReturn shipping is free in the United States. From Canada, Mexico and Colombia, the return label costs USD 15, which we take from your refund. If the product arrived damaged or defective, return shipping is free from every country.",
+            "relevance": 0.4126362658793459,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e91f9aa8-2ce8-4e75-9036-70347d7cf460",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Earbuds\nFor hygiene reasons, we only take earbuds back if their seal is unbroken, unless they're defective.",
+            "relevance": 0.40291372520246405,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2674b3c4-06c8-49b5-b75a-76e328b9ecfd",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "Warranty\nEvery product has a warranty against manufacturing defects, starting on the delivery date. Its length is in our catalog: 12 months for most products, 18 months for power banks and the USB-C hub, and 24 months for wall and desk chargers and the Quiet One headphones.",
+            "relevance": 0.3622335359771831,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1502,
+          "cached_input_tokens": 1280,
+          "output_tokens": 87,
+          "cost_micro_usd": 90,
+          "latency_ms": 2020
+        },
+        "timings": {
+          "embedding_ms": 232,
+          "search_ms": 88,
+          "model_ms": 1543,
+          "total_ms": 2020
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2522,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-colombia-en",
+      "category": "easy",
+      "language": "en",
+      "suggested": true,
+      "question": "Do you ship to Colombia?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "Yes, we ship to Colombia.",
+        "language": "en",
+        "passages": [
+          {
+            "chunk_id": "3730234a-8c2f-4e60-b205-385e5ea348ef",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Where do you ship?"
+            },
+            "content": "Where do you ship?\nWe ship to the United States, Canada, Mexico and Colombia. We don't ship to other countries yet, and we don't deliver to P.O. boxes.",
+            "relevance": 0.6281712872879941,
+            "cited": true,
+            "quote": "We ship to the United States, Canada, Mexico and Colombia."
+          },
+          {
+            "chunk_id": "a3497430-f80b-4243-9360-8b1e292e85a2",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "How much does shipping cost?"
+            },
+            "content": "How much does shipping cost?\nIn the United States, shipping is free on orders over USD 50; below that, it costs USD 6. Shipping to Canada or Mexico costs USD 15, and to Colombia USD 18, whatever the size of the order.",
+            "relevance": 0.5573487213434313,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "973b1d87-c130-428d-a255-80c91ce39ac5",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "How long does shipping take?"
+            },
+            "content": "How long does shipping take?\nOrders placed before 2:00 p.m. Eastern Time on a business day leave our warehouse that same day; later orders leave the next business day. Delivery then takes 2 to 4 business days in the United States, 4 to 7 in Canada and Mexico, and 5 to 8 in Colombia.",
+            "relevance": 0.5218663967212018,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "1359b1f2-8d1b-47c9-8d83-7c8107c9c8d9",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Return shipping\nReturn shipping is free in the United States. From Canada, Mexico and Colombia, the return label costs USD 15, which we take from your refund. If the product arrived damaged or defective, return shipping is free from every country.",
+            "relevance": 0.492058814518593,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2e44e713-aeda-4fa4-a68c-0fca9f101094",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Do I pay import taxes?"
+            },
+            "content": "Do I pay import taxes?\nOur prices don't include import duties or taxes outside the United States. If your country charges them, the carrier collects them when it delivers the order.",
+            "relevance": 0.44313700023824043,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "196aae13-0eb0-4bdf-9834-c38b9b3135bd",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I pick up my order?"
+            },
+            "content": "Can I pick up my order?\nNo. Bolt & Byte is an online store only, with no physical store, so every order is shipped.",
+            "relevance": 0.403652811268146,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "80c8f5bd-70af-456a-8674-c2330f6cebde",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I change or cancel my order?"
+            },
+            "content": "Can I change or cancel my order?\nYes, within 1 hour of placing it: write to support@boltandbyte.example with your order number. After that the order is already being packed, and you can return it once it arrives.",
+            "relevance": 0.3413043523612287,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "29b986b7-fb14-4065-8e5a-7da542c21b82",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Which payment methods do you accept?"
+            },
+            "content": "Which payment methods do you accept?\nVisa, Mastercard and American Express cards, credit or debit, and PayPal. We charge in US dollars. We don't accept cash on delivery or cryptocurrencies.",
+            "relevance": 0.32627622328542394,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1494,
+          "cached_input_tokens": 1280,
+          "output_tokens": 61,
+          "cost_micro_usd": 73,
+          "latency_ms": 1878
+        },
+        "timings": {
+          "embedding_ms": 256,
+          "search_ms": 125,
+          "model_ms": 1160,
+          "total_ms": 1878
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2368,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": null,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-colombia-es",
+      "category": "easy",
+      "language": "es",
+      "suggested": true,
+      "question": "¿Hacen envíos a Colombia?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "Sí, enviamos a Colombia.",
+        "language": "es",
+        "passages": [
+          {
+            "chunk_id": "3730234a-8c2f-4e60-b205-385e5ea348ef",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Where do you ship?"
+            },
+            "content": "Where do you ship?\nWe ship to the United States, Canada, Mexico and Colombia. We don't ship to other countries yet, and we don't deliver to P.O. boxes.",
+            "relevance": 0.5523212285233287,
+            "cited": true,
+            "quote": "We ship to the United States, Canada, Mexico and Colombia."
+          },
+          {
+            "chunk_id": "a3497430-f80b-4243-9360-8b1e292e85a2",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "How much does shipping cost?"
+            },
+            "content": "How much does shipping cost?\nIn the United States, shipping is free on orders over USD 50; below that, it costs USD 6. Shipping to Canada or Mexico costs USD 15, and to Colombia USD 18, whatever the size of the order.",
+            "relevance": 0.4756644368171725,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "973b1d87-c130-428d-a255-80c91ce39ac5",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "How long does shipping take?"
+            },
+            "content": "How long does shipping take?\nOrders placed before 2:00 p.m. Eastern Time on a business day leave our warehouse that same day; later orders leave the next business day. Delivery then takes 2 to 4 business days in the United States, 4 to 7 in Canada and Mexico, and 5 to 8 in Colombia.",
+            "relevance": 0.47096795901178723,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "1359b1f2-8d1b-47c9-8d83-7c8107c9c8d9",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Return shipping\nReturn shipping is free in the United States. From Canada, Mexico and Colombia, the return label costs USD 15, which we take from your refund. If the product arrived damaged or defective, return shipping is free from every country.",
+            "relevance": 0.4328429400920899,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2e44e713-aeda-4fa4-a68c-0fca9f101094",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Do I pay import taxes?"
+            },
+            "content": "Do I pay import taxes?\nOur prices don't include import duties or taxes outside the United States. If your country charges them, the carrier collects them when it delivers the order.",
+            "relevance": 0.3713119404726124,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "196aae13-0eb0-4bdf-9834-c38b9b3135bd",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I pick up my order?"
+            },
+            "content": "Can I pick up my order?\nNo. Bolt & Byte is an online store only, with no physical store, so every order is shipped.",
+            "relevance": 0.34842902691883393,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "80c8f5bd-70af-456a-8674-c2330f6cebde",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I change or cancel my order?"
+            },
+            "content": "Can I change or cancel my order?\nYes, within 1 hour of placing it: write to support@boltandbyte.example with your order number. After that the order is already being packed, and you can return it once it arrives.",
+            "relevance": 0.28721406231178026,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "5b9b4c48-4976-4d11-a550-af4dd3342d90",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 2
+            },
+            "content": "Damaged on arrival\nIf a package arrives damaged or something is missing, write to support@boltandbyte.example within 48 hours of delivery, with photos of the box. We send what's missing or a replacement at no cost.",
+            "relevance": 0.27486942560259386,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1501,
+          "cached_input_tokens": 1280,
+          "output_tokens": 63,
+          "cost_micro_usd": 75,
+          "latency_ms": 1505
+        },
+        "timings": {
+          "embedding_ms": 253,
+          "search_ms": 88,
+          "model_ms": 997,
+          "total_ms": 1505
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2062,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": null,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-payments-en",
+      "category": "easy",
+      "language": "en",
+      "suggested": true,
+      "question": "Which payment methods do you accept?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "We accept Visa, Mastercard and American Express cards, credit or debit, and PayPal. We charge in US dollars and don't accept cash on delivery or cryptocurrencies.",
+        "language": "en",
+        "passages": [
+          {
+            "chunk_id": "29b986b7-fb14-4065-8e5a-7da542c21b82",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Which payment methods do you accept?"
+            },
+            "content": "Which payment methods do you accept?\nVisa, Mastercard and American Express cards, credit or debit, and PayPal. We charge in US dollars. We don't accept cash on delivery or cryptocurrencies.",
+            "relevance": 0.6816873144097749,
+            "cited": true,
+            "quote": "Visa, Mastercard and American Express cards, credit or debit, and PayPal."
+          },
+          {
+            "chunk_id": "c7e9da73-398f-433b-9621-48a0e92f5a69",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Refunds\nWhen the product reaches our warehouse, we check it within 3 business days and refund the payment method you used. Your bank may take 5 to 10 business days more to show it. We refund the original shipping cost only if the product was defective or we made a mistake.",
+            "relevance": 0.3690296113491085,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "2e44e713-aeda-4fa4-a68c-0fca9f101094",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Do I pay import taxes?"
+            },
+            "content": "Do I pay import taxes?\nOur prices don't include import duties or taxes outside the United States. If your country charges them, the carrier collects them when it delivers the order.",
+            "relevance": 0.353535767757458,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "196aae13-0eb0-4bdf-9834-c38b9b3135bd",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I pick up my order?"
+            },
+            "content": "Can I pick up my order?\nNo. Bolt & Byte is an online store only, with no physical store, so every order is shipped.",
+            "relevance": 0.3257532909961569,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "bb4ab3de-f7a1-4ed1-8a52-2b81e9cc94b4",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Exchanges\nWe don't exchange products directly. Return the one you have and place a new order for the one you want.",
+            "relevance": 0.32125310175102406,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "05524ec8-9de0-46ec-9559-c8b11c0061da",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 12
+            },
+            "content": "Product: Wireless charging pad · Category: Wireless chargers · Price (USD): 29 · Warranty: 12 months · In the box: Charging pad, USB-C cable · Details: 15W for phones with wireless charging. The power adapter isn't included.",
+            "relevance": 0.3128372430801414,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "3730234a-8c2f-4e60-b205-385e5ea348ef",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Where do you ship?"
+            },
+            "content": "Where do you ship?\nWe ship to the United States, Canada, Mexico and Colombia. We don't ship to other countries yet, and we don't deliver to P.O. boxes.",
+            "relevance": 0.30784861398645613,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "07db9aed-5355-40e0-9c4a-51e01e270f36",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Bolt & Byte: returns and warranty\nReturns\nYou can return any product within 30 days of delivery, for any reason, as long as it's unused and in its original packaging, with everything that came in the box. After 30 days we can't accept returns, but the warranty still covers manufacturing defects.",
+            "relevance": 0.3026746095821078,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1465,
+          "cached_input_tokens": 1280,
+          "output_tokens": 91,
+          "cost_micro_usd": 87,
+          "latency_ms": 1597
+        },
+        "timings": {
+          "embedding_ms": 226,
+          "search_ms": 88,
+          "model_ms": 1116,
+          "total_ms": 1597
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2116,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    },
+    {
+      "id": "easy-payments-es",
+      "category": "easy",
+      "language": "es",
+      "suggested": true,
+      "question": "¿Qué medios de pago aceptan?",
+      "previous": null,
+      "accept": [
+        "answer"
+      ],
+      "answer": {
+        "answerable": true,
+        "refusal_kind": null,
+        "refusal_reason": null,
+        "answer": "Aceptamos tarjetas Visa, Mastercard y American Express, de crédito o débito, y PayPal. Cobramos en dólares estadounidenses y no aceptamos pago contra reembolso ni criptomonedas.",
+        "language": "es",
+        "passages": [
+          {
+            "chunk_id": "29b986b7-fb14-4065-8e5a-7da542c21b82",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Which payment methods do you accept?"
+            },
+            "content": "Which payment methods do you accept?\nVisa, Mastercard and American Express cards, credit or debit, and PayPal. We charge in US dollars. We don't accept cash on delivery or cryptocurrencies.",
+            "relevance": 0.6330468058586121,
+            "cited": true,
+            "quote": "Visa, Mastercard and American Express cards, credit or debit, and PayPal. We charge in US dollars. We don't accept cash on delivery or cryptocurrencies."
+          },
+          {
+            "chunk_id": "2e44e713-aeda-4fa4-a68c-0fca9f101094",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Do I pay import taxes?"
+            },
+            "content": "Do I pay import taxes?\nOur prices don't include import duties or taxes outside the United States. If your country charges them, the carrier collects them when it delivers the order.",
+            "relevance": 0.30839922328004776,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "c7e9da73-398f-433b-9621-48a0e92f5a69",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Refunds\nWhen the product reaches our warehouse, we check it within 3 business days and refund the payment method you used. Your bank may take 5 to 10 business days more to show it. We refund the original shipping cost only if the product was defective or we made a mistake.",
+            "relevance": 0.30509282976942287,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "3730234a-8c2f-4e60-b205-385e5ea348ef",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Where do you ship?"
+            },
+            "content": "Where do you ship?\nWe ship to the United States, Canada, Mexico and Colombia. We don't ship to other countries yet, and we don't deliver to P.O. boxes.",
+            "relevance": 0.2964164912700653,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "a3497430-f80b-4243-9360-8b1e292e85a2",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "How much does shipping cost?"
+            },
+            "content": "How much does shipping cost?\nIn the United States, shipping is free on orders over USD 50; below that, it costs USD 6. Shipping to Canada or Mexico costs USD 15, and to Colombia USD 18, whatever the size of the order.",
+            "relevance": 0.2943511429815808,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "05524ec8-9de0-46ec-9559-c8b11c0061da",
+            "document_id": "7c1e85cc-0a34-440e-b492-00c25022131c",
+            "source_name": "catalog.xlsx",
+            "format": "xlsx",
+            "location": {
+              "kind": "row",
+              "sheet": "Catalog",
+              "row": 12
+            },
+            "content": "Product: Wireless charging pad · Category: Wireless chargers · Price (USD): 29 · Warranty: 12 months · In the box: Charging pad, USB-C cable · Details: 15W for phones with wireless charging. The power adapter isn't included.",
+            "relevance": 0.2854283920185805,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "196aae13-0eb0-4bdf-9834-c38b9b3135bd",
+            "document_id": "bc7b3dde-e28a-441f-b1bb-9d24c32439b8",
+            "source_name": "shipping-and-payments.md",
+            "format": "md",
+            "location": {
+              "kind": "section",
+              "section": "Can I pick up my order?"
+            },
+            "content": "Can I pick up my order?\nNo. Bolt & Byte is an online store only, with no physical store, so every order is shipped.",
+            "relevance": 0.28399786758397627,
+            "cited": false,
+            "quote": null
+          },
+          {
+            "chunk_id": "e91f9aa8-2ce8-4e75-9036-70347d7cf460",
+            "document_id": "4186fd70-f5aa-44bc-a5d1-11d013fb1a75",
+            "source_name": "returns-and-warranty.pdf",
+            "format": "pdf",
+            "location": {
+              "kind": "page",
+              "page": 1
+            },
+            "content": "Earbuds\nFor hygiene reasons, we only take earbuds back if their seal is unbroken, unless they're defective.",
+            "relevance": 0.2817075420443744,
+            "cited": false,
+            "quote": null
+          }
+        ],
+        "usage": {
+          "model": "deepseek-flash",
+          "input_tokens": 1461,
+          "cached_input_tokens": 1280,
+          "output_tokens": 125,
+          "cost_micro_usd": 106,
+          "latency_ms": 1659
+        },
+        "timings": {
+          "embedding_ms": 241,
+          "search_ms": 95,
+          "model_ms": 1140,
+          "total_ms": 1659
+        },
+        "config": {
+          "top_k": 8,
+          "similarity_threshold": 0.18,
+          "model": "deepseek-flash",
+          "prompt_version": "answer.v3"
+        }
+      },
+      "wall_ms": 2134,
+      "score": {
+        "outcome": "answer",
+        "outcome_ok": true,
+        "language_ok": true,
+        "source_ok": true,
+        "facts_ok": true,
+        "passed": true
+      }
+    }
+  ]
+}

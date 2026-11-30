@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Card, Skeleton } from "@/components/ui";
 import { DemoBusinessesOverview } from "@/features/demo/components/DemoBusinessesOverview";
 import { DemoBusinessesTitle } from "@/features/demo/components/DemoBusinessesTitle";
+import { DEMO_BUSINESS_SLUGS } from "@/features/demo/demo.constants";
 
 type Props = PageProps<"/[locale]/demo">;
 
@@ -13,7 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-// Design 2c: the demo's businesses, and the visitor's questions for the day.
+// Designs 2c and 2k: the demo's businesses, and the visitor's questions for the
+// day. While they load, a card's skeleton for each business the web knows.
 export default async function DemoPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -24,13 +26,12 @@ export default async function DemoPage({ params }: Props) {
       fallback={
         <div role="status" aria-label={t("loading")} className="flex flex-col gap-4 sm:gap-6">
           <DemoBusinessesTitle />
-          <div className="flex flex-wrap gap-4">
-            <Card className="h-130 grow-2 basis-140">
-              <Skeleton className="h-full w-full rounded-lg" />
-            </Card>
-            <Card className="h-80 grow basis-70">
-              <Skeleton className="h-full w-full rounded-lg" />
-            </Card>
+          <div className="grid gap-4 xl:grid-cols-3">
+            {DEMO_BUSINESS_SLUGS.map((slug) => (
+              <Card key={slug} className="h-130">
+                <Skeleton className="h-full w-full rounded-lg" />
+              </Card>
+            ))}
           </div>
         </div>
       }

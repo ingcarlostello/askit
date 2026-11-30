@@ -209,6 +209,14 @@ def test_a_section_source_needs_the_same_section() -> None:
         pytest.param({"accept": ["maybe"]}, id="unknown-outcome"),
         pytest.param({"accept": []}, id="nothing-accepted"),
         pytest.param({"accept": ["answer"], "sources": [{"row": 7}]}, id="source-without-file"),
+        pytest.param(
+            {"accept": ["answer"], "sources": [{"file": "a.pdf", "pages": 1}]},
+            id="unknown-source-field",
+        ),
+        pytest.param(
+            {"accept": ["answer"], "sources": [{"file": "a.pdf", "page": "1"}]},
+            id="page-not-a-number",
+        ),
     ],
 )
 def test_a_malformed_question_is_rejected(entry: dict[str, object]) -> None:
@@ -216,6 +224,41 @@ def test_a_malformed_question_is_rejected(entry: dict[str, object]) -> None:
 
     with pytest.raises(ValueError, match=r"."):
         question_from({**base, **entry})
+
+
+@pytest.mark.parametrize(
+    ("source", "cited_location", "expected"),
+    [
+        pytest.param({"page": 1}, {"kind": "page", "page": 1}, True, id="same-page"),
+        pytest.param({"page": 1}, {"kind": "page", "page": 2}, False, id="another-page"),
+        pytest.param({"slide": 6}, {"kind": "slide", "slide": 6}, True, id="same-slide"),
+        pytest.param({"slide": 6}, {"kind": "slide", "slide": 7}, False, id="another-slide"),
+    ],
+)
+def test_a_page_or_slide_source_needs_the_same_place(
+    source: dict[str, int], cited_location: dict[str, str | int | None], *, expected: bool
+) -> None:
+    returns = question_from(
+        {
+            "id": "easy-return-30-en",
+            "category": "easy",
+            "language": "en",
+            "question": "Can I return a product after 30 days?",
+            "accept": ["answer"],
+            "sources": [{"file": "returns.pdf", **source}],
+        }
+    )
+
+    result = score(
+        returns,
+        answer(
+            "Only within 30 days.",
+            [passage("returns.pdf", cited_location, cited=True)],
+            language="en",
+        ),
+    )
+
+    assert result.source_ok is expected
 
 
 def test_source_defaults() -> None:

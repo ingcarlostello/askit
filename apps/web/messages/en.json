@@ -579,8 +579,8 @@
       },
       "text": {
         "waitlist": "Once we open, you can chat for free with La Terraza, our fictional restaurant, for up to {perDay} questions a day. If you like it, turn on the Pro plan and create your business’s assistant.",
-        "live": "Create an account and chat with La Terraza, our fictional restaurant, for free, up to {perDay} questions a day. If it convinces you, you’ll soon be able to upgrade to Pro and build the assistant for your own business.",
-        "pro": "Try it free with La Terraza, up to {perDay} questions a day. Once you’re convinced, get Pro and build your own business’s assistant."
+        "live": "Create an account and chat for free with three fictional businesses, up to {perDay} questions a day. If it convinces you, you’ll soon be able to upgrade to Pro and build the assistant for your own business.",
+        "pro": "Try it free with three fictional businesses, up to {perDay} questions a day. Once you’re convinced, get Pro and build your own business’s assistant."
       },
       "single": "Single plan",
       "perMonth": "/ month",
@@ -653,7 +653,7 @@
       },
       "live": {
         "title": "See it refuse to make things up",
-        "text": "Sign up with your email and chat with La Terraza in under a minute.",
+        "text": "Sign up with your email and chat with our fictional businesses in under a minute.",
         "cta": "Try the demo"
       }
     },
@@ -735,7 +735,7 @@
         },
         "demo": {
           "title": "Free demo",
-          "body": "<p>The demo lets you chat for free with fictional businesses, today La Terraza, a restaurant. Each account has {perDay} questions a day, which reset at 00:00 UTC. Every question sent counts, including those the assistant can’t answer; if one fails because of an error on our side, it doesn’t count. It needs no card.</p><p>The answers come from fictional documents: they don’t describe a real business. Don’t write personal data in your questions. We may change the demo and its limit, or close it, at any time.</p>"
+          "body": "<p>The demo lets you chat for free with fictional businesses. Each account has {perDay} questions a day across all of them, which reset at 00:00 UTC. Every question sent counts, including those the assistant can’t answer; if one fails because of an error on our side, it doesn’t count. It needs no card.</p><p>The answers come from fictional documents: they don’t describe a real business. Don’t write personal data in your questions. We may change the demo and its limit, or close it, at any time.</p>"
         },
         "plan": {
           "title": "Pro plan and payments",
@@ -1109,13 +1109,13 @@
     "signUpIntro": {
       "eyebrow": "Demo",
       "title": "Create your account to try the demo",
-      "detail": "It’s free and takes a minute. Each account gets {perDay} questions a day with La Terraza, a fictional restaurant."
+      "detail": "It’s free and takes a minute. Each account gets {perDay} questions a day to chat with three fictional businesses: a restaurant, an online store and a courier."
     },
     "signUpPro": {
       "eyebrow": "Pro plan",
       "title": "Create your account to get Pro",
       "detail": "It takes a minute. Then you’ll see the plan and pay through Polar: {price} a month, taxes included.",
-      "tryFirst": "Rather try it first? <demo>Chat with La Terraza for free</demo>"
+      "tryFirst": "Rather try it first? <demo>Try the demo for free</demo>"
     }
   },
   "dashboard": {
@@ -2183,6 +2183,79 @@
             "about": "Opening hours and how to get there"
           }
         ]
+      },
+      "bolt-and-byte": {
+        "name": "Bolt & Byte",
+        "initials": "BB",
+        "kind": "Fictional online store",
+        "description": "Answers only from its 3 documents",
+        "greeting": "Hi! I’m Bolt & Byte’s assistant",
+        "welcome": "Ask me about products and their prices, warranties, returns, shipping or payment methods. I only answer from the store’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "English",
+        "suggestions": [
+          "Do you have noise-cancelling headphones?",
+          "Can I return a product after 30 days?",
+          "Do you ship to Colombia?",
+          "Which payment methods do you accept?"
+        ],
+        "about": "An online store of electronics accessories that ships to the US, Canada, Mexico and Colombia. Its assistant knows the catalog and prices, warranties, returns, shipping and payments.",
+        "documentsNote": "Its documents are in English. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "XLSX",
+            "name": "catalog.xlsx",
+            "about": "Catalog with prices and warranties"
+          },
+          {
+            "format": "PDF",
+            "name": "returns-and-warranty.pdf",
+            "about": "Returns, refunds and warranty"
+          },
+          {
+            "format": "MD",
+            "name": "shipping-and-payments.md",
+            "about": "Shipping and payment methods"
+          }
+        ]
+      },
+      "logistica-express": {
+        "name": "Logística Express",
+        "initials": "LE",
+        "kind": "Fictional courier",
+        "description": "Answers only from its 4 documents",
+        "greeting": "Hi! I’m Logística Express’s assistant",
+        "welcome": "Ask me about rates and delivery times, coverage, how to send a package or claims. I only answer from the company’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "Spanish",
+        "suggestions": [
+          "How much does it cost to send a 5 kg package to another city?",
+          "Do you ship to Leticia?",
+          "What can’t I send?",
+          "How do I file a claim for a damaged package?"
+        ],
+        "about": "A courier between Colombia’s cities, and by plane to Leticia, San Andrés and Providencia. Its assistant knows the rates and delivery times, coverage, how to send a package and claims.",
+        "documentsNote": "Its documents are in Spanish. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "MD",
+            "name": "tarifas.md",
+            "about": "Rates and delivery times"
+          },
+          {
+            "format": "XLSX",
+            "name": "cobertura.xlsx",
+            "about": "Cities and delivery days"
+          },
+          {
+            "format": "PPTX",
+            "name": "como-enviar.pptx",
+            "about": "How to send a package"
+          },
+          {
+            "format": "PDF",
+            "name": "reclamos-y-devoluciones.pdf",
+            "about": "Claims and returns"
+          }
+        ]
       }
     },
     "chat": {
@@ -2250,10 +2323,8 @@
       "metaTitle": "Demo · Askit",
       "eyebrow": "Demo",
       "title": "Chat with a fictional business",
-      "detail": "Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
+      "detail": "A restaurant, an online store and a courier. Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
       "knows": "What it knows",
-      "soonTitle": "More businesses soon",
-      "soonDetail": "More fictional businesses are on the way, each with its own documents. None of them sees another’s.",
       "footnote": "All the data here is fictional. We keep the questions asked, never who asked them."
     },
     "entry": {
@@ -2262,7 +2333,7 @@
     },
     "proCard": {
       "title": "Create your business’s assistant",
-      "body": "Upload your documents and answer your customers through a link or a widget on your website, just like La Terraza."
+      "body": "Upload your documents and give your customers an assistant like these, through a link or a widget on your website."
     }
   },
   "pro": {
@@ -2288,7 +2359,7 @@
     "openFailed": "We couldn’t open the payment. Try again in a moment.",
     "polarNote": "We’ll take you to Polar’s payment page; Polar processes the payment and emails your receipt. When you’re done, you come back here.",
     "soonTitle": "The Pro plan opens soon",
-    "soonBody": "We’re putting the finishing touches on it. Meanwhile, keep trying Askit with La Terraza.",
+    "soonBody": "We’re putting the finishing touches on it. Meanwhile, keep trying Askit in the demo.",
     "backDemo": "Back to the demo",
     "includesTitle": "What’s included",
     "stepsTitle": "What happens next",

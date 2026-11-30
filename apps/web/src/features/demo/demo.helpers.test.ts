@@ -17,9 +17,11 @@ describe("demoAskErrorKey", () => {
 describe("isDemoBusiness", () => {
   it("knows the businesses it has texts for", () => {
     expect(isDemoBusiness("la-terraza")).toBe(true);
+    expect(isDemoBusiness("bolt-and-byte")).toBe(true);
+    expect(isDemoBusiness("logistica-express")).toBe(true);
   });
 
   it("doesn't know any other slug", () => {
-    expect(isDemoBusiness("logistica-express")).toBe(false);
+    expect(isDemoBusiness("clinica-vida")).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { isLowOnQuestions } from "@/components/chat/chat.helpers";
 import { LoadError } from "@/components/LoadError";
-import { appIcons, Card } from "@/components/ui";
+import { appIcons } from "@/components/ui";
 import { getTimeZone } from "@/lib/time-zone";
 import { DEMO_BUSINESS_SLUGS } from "../demo.constants";
 import { getDemo } from "../demo.service";
@@ -10,10 +10,10 @@ import { DemoBusinessCard } from "./DemoBusinessCard";
 import { DemoBusinessesTitle } from "./DemoBusinessesTitle";
 import { DemoProCard } from "./DemoProCard";
 
-// The businesses' page (design 2c), read with the visitor's session: for an
-// account without a dashboard, the way to its own assistant (2g); the
-// questions left today, a card for each business the web has texts for and
-// the API marks as a demo, and the room for more (Phase 9).
+// The businesses' page (designs 2c and 2k), read with the visitor's session:
+// for an account without a dashboard, the way to its own assistant (2g); the
+// questions left today, and a card for each business the web has texts for
+// and the API marks as a demo, side by side from xl.
 export async function DemoBusinessesOverview() {
   const [result, t] = await Promise.all([getDemo(), getTranslations("demo")]);
   const marked = new Set(result.ok ? result.value.businesses.map(({ slug }) => slug) : []);
@@ -26,17 +26,10 @@ export async function DemoBusinessesOverview() {
         {result.ok && <QuestionsToday quota={result.value.quota} />}
       </div>
       {result.ok ? (
-        <div className="flex flex-wrap items-stretch gap-4">
+        <div className="grid gap-4 xl:grid-cols-3">
           {DEMO_BUSINESS_SLUGS.filter((slug) => marked.has(slug)).map((slug) => (
             <DemoBusinessCard key={slug} business={slug} />
           ))}
-          <Card aria-labelledby="demo-soon-title" className="flex min-w-0 grow basis-70 flex-col gap-4 sm:p-7">
-            <div aria-hidden className="h-35 rounded-lg bg-hatch opacity-50" />
-            <h2 id="demo-soon-title" className="text-card-title">
-              {t("selector.soonTitle")}
-            </h2>
-            <p className="text-body-sm text-fg-muted">{t("selector.soonDetail")}</p>
-          </Card>
         </div>
       ) : (
         <LoadError message={t("loadError")} retryLabel={t("retry")} />

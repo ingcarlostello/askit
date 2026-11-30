@@ -579,8 +579,8 @@
       },
       "text": {
         "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
-        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio.",
-        "pro": "Pruébalo gratis con La Terraza, hasta {perDay} preguntas al día. Cuando te convenza, activas Pro y creas el asistente de tu negocio."
+        "live": "Crea tu cuenta y chatea gratis con tres negocios ficticios, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio.",
+        "pro": "Pruébalo gratis con tres negocios ficticios, hasta {perDay} preguntas al día. Cuando te convenza, activas Pro y creas el asistente de tu negocio."
       },
       "single": "Plan único",
       "perMonth": "/ mes",
@@ -653,7 +653,7 @@
       },
       "live": {
         "title": "Mírala negarse a inventar",
-        "text": "Crea tu cuenta con tu correo y chatea con La Terraza en menos de un minuto.",
+        "text": "Crea tu cuenta con tu correo y chatea con nuestros negocios ficticios en menos de un minuto.",
         "cta": "Probar la demo"
       }
     },
@@ -735,7 +735,7 @@
         },
         "demo": {
           "title": "Demo gratuita",
-          "body": "<p>La demo permite chatear gratis con negocios ficticios, hoy La Terraza, un restaurante. Cada cuenta tiene {perDay} preguntas al día, que se reinician a las 00:00 UTC. Cuenta toda pregunta enviada, también las que el asistente no puede responder; si una falla por un error nuestro, no cuenta. No pide tarjeta.</p><p>Las respuestas salen de documentos ficticios: no describen un negocio real. No escribas datos personales en tus preguntas. Podemos cambiar la demo y su límite, o cerrarla, en cualquier momento.</p>"
+          "body": "<p>La demo permite chatear gratis con negocios ficticios. Cada cuenta tiene {perDay} preguntas al día entre todos ellos, que se reinician a las 00:00 UTC. Cuenta toda pregunta enviada, también las que el asistente no puede responder; si una falla por un error nuestro, no cuenta. No pide tarjeta.</p><p>Las respuestas salen de documentos ficticios: no describen un negocio real. No escribas datos personales en tus preguntas. Podemos cambiar la demo y su límite, o cerrarla, en cualquier momento.</p>"
         },
         "plan": {
           "title": "Plan Pro y pagos",
@@ -1109,13 +1109,13 @@
     "signUpIntro": {
       "eyebrow": "Demo",
       "title": "Crea tu cuenta para probar la demo",
-      "detail": "Es gratis y toma un minuto. Cada cuenta tiene {perDay} preguntas al día con La Terraza, un restaurante ficticio."
+      "detail": "Es gratis y toma un minuto. Cada cuenta tiene {perDay} preguntas al día para chatear con tres negocios ficticios: un restaurante, una tienda en línea y una empresa de envíos."
     },
     "signUpPro": {
       "eyebrow": "Plan Pro",
       "title": "Crea tu cuenta para activar Pro",
       "detail": "Toma un minuto. Después ves el plan y pagas en Polar: {price} al mes, impuestos incluidos.",
-      "tryFirst": "¿Prefieres probar antes? <demo>Chatea gratis con La Terraza</demo>"
+      "tryFirst": "¿Prefieres probar antes? <demo>Prueba la demo gratis</demo>"
     }
   },
   "dashboard": {
@@ -2183,6 +2183,79 @@
             "about": "Horario y cómo llegar"
           }
         ]
+      },
+      "bolt-and-byte": {
+        "name": "Bolt & Byte",
+        "initials": "BB",
+        "kind": "Tienda en línea ficticia",
+        "description": "Responde solo con sus 3 documentos",
+        "greeting": "¡Hola! Soy el asistente de Bolt & Byte",
+        "welcome": "Pregúntame por los productos y sus precios, garantías, devoluciones, envíos o medios de pago. Solo respondo con los documentos de la tienda y te muestro de dónde sale cada respuesta.",
+        "documentsLanguage": "inglés",
+        "suggestions": [
+          "¿Tienen audífonos con cancelación de ruido?",
+          "¿Puedo devolver un producto después de 30 días?",
+          "¿Hacen envíos a Colombia?",
+          "¿Qué medios de pago aceptan?"
+        ],
+        "about": "Una tienda en línea de accesorios electrónicos que envía a Estados Unidos, Canadá, México y Colombia. Su asistente conoce el catálogo y los precios, las garantías, las devoluciones, los envíos y los pagos.",
+        "documentsNote": "Sus documentos están en inglés. Pregunta en español o en inglés: responde en tu idioma.",
+        "documents": [
+          {
+            "format": "XLSX",
+            "name": "catalog.xlsx",
+            "about": "Catálogo con precios y garantías"
+          },
+          {
+            "format": "PDF",
+            "name": "returns-and-warranty.pdf",
+            "about": "Devoluciones, reembolsos y garantía"
+          },
+          {
+            "format": "MD",
+            "name": "shipping-and-payments.md",
+            "about": "Envíos y medios de pago"
+          }
+        ]
+      },
+      "logistica-express": {
+        "name": "Logística Express",
+        "initials": "LE",
+        "kind": "Empresa de envíos ficticia",
+        "description": "Responde solo con sus 4 documentos",
+        "greeting": "¡Hola! Soy el asistente de Logística Express",
+        "welcome": "Pregúntame por tarifas y tiempos de entrega, cobertura, cómo enviar un paquete o reclamos. Solo respondo con los documentos de la empresa y te muestro de dónde sale cada respuesta.",
+        "documentsLanguage": "español",
+        "suggestions": [
+          "¿Cuánto cuesta enviar un paquete de 5 kg a otra ciudad?",
+          "¿Hacen envíos a Leticia?",
+          "¿Qué cosas no puedo enviar?",
+          "¿Cómo hago un reclamo por un paquete dañado?"
+        ],
+        "about": "Una empresa de envíos entre las ciudades de Colombia, y por avión a Leticia, San Andrés y Providencia. Su asistente conoce las tarifas y los tiempos de entrega, la cobertura, cómo enviar un paquete y los reclamos.",
+        "documentsNote": "Sus documentos están en español. Pregunta en español o en inglés: responde en tu idioma.",
+        "documents": [
+          {
+            "format": "MD",
+            "name": "tarifas.md",
+            "about": "Tarifas y tiempos de entrega"
+          },
+          {
+            "format": "XLSX",
+            "name": "cobertura.xlsx",
+            "about": "Ciudades y días de entrega"
+          },
+          {
+            "format": "PPTX",
+            "name": "como-enviar.pptx",
+            "about": "Cómo enviar un paquete"
+          },
+          {
+            "format": "PDF",
+            "name": "reclamos-y-devoluciones.pdf",
+            "about": "Reclamos y devoluciones"
+          }
+        ]
       }
     },
     "chat": {
@@ -2250,10 +2323,8 @@
       "metaTitle": "Demo · Askit",
       "eyebrow": "Demo",
       "title": "Chatea con un negocio ficticio",
-      "detail": "Cada asistente responde solo con los documentos de su negocio y muestra el pasaje detrás de cada respuesta. Si algo no está, lo dice.",
+      "detail": "Un restaurante, una tienda en línea y una empresa de envíos. Cada asistente responde solo con los documentos de su negocio y muestra el pasaje detrás de cada respuesta. Si algo no está, lo dice.",
       "knows": "Lo que sabe",
-      "soonTitle": "Pronto, más negocios",
-      "soonDetail": "Vienen más negocios ficticios, cada uno con sus propios documentos. Ninguno ve los de otro.",
       "footnote": "Todos los datos de aquí son ficticios. Guardamos las preguntas, nunca quién las hizo."
     },
     "entry": {
@@ -2262,7 +2333,7 @@
     },
     "proCard": {
       "title": "Crea el asistente de tu negocio",
-      "body": "Sube tus documentos y responde a tus clientes con un enlace o un widget en tu web, como La Terraza."
+      "body": "Sube tus documentos y dale a tus clientes un asistente como estos, con un enlace o un widget en tu web."
     }
   },
   "pro": {
@@ -2288,7 +2359,7 @@
     "openFailed": "No pudimos abrir el pago. Inténtalo de nuevo en un momento.",
     "polarNote": "Te llevamos a la página de pago de Polar, que procesa el pago y te envía el recibo. Al terminar, vuelves aquí.",
     "soonTitle": "El plan Pro abre pronto",
-    "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit con La Terraza.",
+    "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit en la demo.",
     "backDemo": "Volver a la demo",
     "includesTitle": "Qué incluye",
     "stepsTitle": "Cómo sigue",

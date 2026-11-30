@@ -240,5 +240,9 @@ def _model_times(records: Sequence[Record]) -> list[int]:
 
 def _where(passage: Passage) -> str:
     location = passage["location"]
-    place = location.get("section") or location.get("row") or location.get("kind")
+    number = location.get("page") or location.get("slide")
+    kind = location.get("kind")
+    place = (
+        location.get("section") or location.get("row") or (f"{kind} {number}" if number else kind)
+    )
     return f"{passage['source_name']} ({place})"

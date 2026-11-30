@@ -22,9 +22,10 @@ function isDocumentText(value: unknown): value is DocumentText {
   );
 }
 
-// A demo business on the businesses' page (design 2c): what it is, the
+// A demo business on the businesses' page (designs 2c and 2k): what it is, the
 // documents its assistant knows, a few questions that open the chat and ask
-// one, and the way into its chat.
+// one, and the way into its chat, at the card's foot so the buttons of cards
+// side by side line up.
 export async function DemoBusinessCard({ business }: { business: DemoBusinessSlug }) {
   const t = await getTranslations("demo");
   const texts = await getTranslations(`demo.businesses.${business}`);
@@ -35,9 +36,9 @@ export async function DemoBusinessCard({ business }: { business: DemoBusinessSlu
   const chatPath = `${DEMO_PATH}/${business}`;
 
   return (
-    <Card aria-labelledby={`${business}-name`} className="flex min-w-0 grow-2 basis-140 flex-col gap-6 sm:p-7">
+    <Card aria-labelledby={`${business}-name`} className="flex min-w-0 flex-col gap-6 sm:p-7">
       <div className="flex items-center gap-4">
-        <BusinessAvatar initials={texts("initials")} className="size-14 text-body" />
+        <BusinessAvatar business={business} initials={texts("initials")} className="size-14 text-body" />
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 id={`${business}-name`} className="text-card-title sm:text-title">
             {name}
@@ -84,7 +85,7 @@ export async function DemoBusinessCard({ business }: { business: DemoBusinessSlu
           </ul>
         </div>
       </div>
-      <Link href={chatPath} className={cx(buttonStyles({ size: "lg" }), "self-stretch sm:self-start")}>
+      <Link href={chatPath} className={cx(buttonStyles({ size: "lg" }), "mt-auto self-stretch sm:self-start")}>
         {t("chat.title", { business: name })}
         <appIcons.send size={18} aria-hidden />
       </Link>

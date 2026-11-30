@@ -18,15 +18,15 @@ Para crear el asistente de tu negocio necesitas el plan Pro, que se compra en as
 
 ## ¿En qué etapa está Askit?
 
-Askit es un producto nuevo. Puedes crear una cuenta gratuita y probar la demo con La Terraza, un restaurante ficticio. Cuando quieras el asistente de tu propio negocio, compras el plan Pro en askit.site/pro. Algunas funciones llegan por etapas: la de las preguntas que tus documentos no cubren está marcada como «Pronto».
+Askit es un producto nuevo. Puedes crear una cuenta gratuita y probar la demo con tres negocios ficticios: un restaurante, una tienda en línea y una empresa de envíos. Cuando quieras el asistente de tu propio negocio, compras el plan Pro en askit.site/pro.
 
 ## ¿Cómo pruebo la demo?
 
-Entra a askit.site, crea una cuenta con tu correo y chatea con La Terraza, un restaurante ficticio con su carta, horarios y políticas. La demo es gratis y no pide tarjeta.
+Entra a askit.site, crea una cuenta con tu correo y chatea con cualquiera de los tres negocios ficticios: La Terraza, un restaurante; Bolt & Byte, una tienda en línea de accesorios electrónicos; y Logística Express, una empresa de envíos. La demo es gratis y no pide tarjeta.
 
 ## ¿Cuántas preguntas puedo hacer en la demo?
 
-Cada cuenta tiene 10 preguntas al día en la demo. Se reinician a las 00:00 UTC, que son las 7:00 p. m. en Colombia. Cuenta toda pregunta enviada, también las que el asistente no puede responder. Si una pregunta falla por un error de Askit, no cuenta.
+Cada cuenta tiene 10 preguntas al día en la demo, entre los tres negocios. Se reinician a las 00:00 UTC, que son las 7:00 p. m. en Colombia. Cuenta toda pregunta enviada, también las que el asistente no puede responder. Si una pregunta falla por un error de Askit, no cuenta.
 
 ## ¿Cuánto cuesta Askit?
 

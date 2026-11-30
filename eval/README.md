@@ -1,12 +1,12 @@
 # Eval
 
-Askit's evaluation set and scripts (plan, Phase 7). They call the API like a client, through its evaluation endpoint, and never import from `apps/` (architecture rules, 1). Answers are judged by rules, with no model as judge.
+Askit's evaluation sets and scripts (plan, Phases 7 and 9). They call the API like a client, through its evaluation endpoint, and never import from `apps/` (architecture rules, 1). Answers are judged by rules, with no model as judge.
 
 ## What's here
 
-- `businesses/<business>/documents/`: each fictional business's documents, synthetic and in Spanish. The public demo uses the same files, so the evaluation measures what visitors get.
-- `businesses/la-terraza/questions.toml`: 36 questions, half in Spanish and half in English. Each one says which results are right, which source an answer must cite and which facts it must contain (the file's header explains the fields).
-- `run.py`: runs a question set and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
+- `businesses/<business>/documents/`: each fictional business's documents, synthetic, in Spanish or English. The public demo uses the same files, so the evaluation measures what visitors get.
+- `businesses/<business>/questions.toml`: each demo business's question set, half in Spanish and half in English: 36 for La Terraza, 26 each for Bolt & Byte and Logística Express. Each question says which results are right, which source an answer must cite (a file, and its section, row, page or slide) and which facts it must contain. La Terraza's header explains the fields.
+- `run.py`: runs a question set against the business of its folder and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
 - `compare.py`: compares two runs.
 - `threshold.py`: what each similarity threshold would do to a run, with no new calls.
 - `rescore.py`: scores saved runs again with the current set, when its rules change, so old and new runs are judged the same way.
@@ -15,22 +15,33 @@ Askit's evaluation set and scripts (plan, Phase 7). They call the API like a cli
 
 ## Fictional businesses
 
-- `la-terraza/`: the demo restaurant. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
-- `logistica-express/`: a second business, loaded only in development, so the questions that try to mix businesses have another business to cross into: 5 passages.
+The three demo businesses (plan, Phases 7 and 9). Their documents are synthetic, and between them they cover the seven formats.
 
-To load them, sign in as each business's owner and upload the files from Documents. In development, La Terraza belongs to a second Clerk account (`la-terraza+clerk_test@example.com`, which signs in with the code `424242`), and Logística Express sits in the owner's own business.
+- `la-terraza/`: the restaurant, in Spanish. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
+- `bolt-and-byte/`: an online store of electronics accessories, in English. Its catalog (`catalog.xlsx`), returns and warranty (`returns-and-warranty.pdf`) and shipping and payments (`shipping-and-payments.md`): 39 passages. Prices are whole US dollars, so a fact never depends on the decimal separator.
+- `logistica-express/`: a courier, in Spanish. Its rates (`tarifas.md`), coverage (`cobertura.xlsx`), how to send a package (`como-enviar.pptx`) and claims and returns (`reclamos-y-devoluciones.pdf`): 40 passages.
 
-Some questions must stay without an answer: nothing in La Terraza's documents mentions parking, bitcoin, deliveries or live music. Keep it that way when editing them, or the evaluation's undocumented questions stop meaning anything.
+Each business is a normal business of its own Clerk account, marked as a demo business (`docs/DEPLOYMENT.md`, "The demo businesses"). To load one, sign in as its owner, write its name in Assistant and upload its files from Documents. In development the accounts are `la-terraza+clerk_test@example.com`, `bolt-and-byte+clerk_test@example.com` and `logistica-express+clerk_test@example.com`, which sign in with the code `424242`.
+
+Some questions must stay without an answer, so keep these topics out of each business's documents when editing them, or the evaluation's undocumented questions stop meaning anything:
+
+- **La Terraza:** parking, bitcoin, deliveries and live music.
+- **Bolt & Byte:** stock levels, order tracking, discounts and voice assistants.
+- **Logística Express:** package tracking and shipping abroad.
+
+Another business may document a topic one of them leaves out: that's what the questions that try to mix businesses rely on.
 
 ## Running it
 
 1. In `apps/api/.env`, set `EVAL_ENDPOINT_ENABLED=true` (development only) and start the API (`CLAUDE.md`, "Run locally").
-2. In `eval/`, copy `.env.example` to `.env`: the API's URL, its `INTERNAL_API_SECRET` and La Terraza's business id in that database.
-3. From `eval/`:
+2. In `eval/`, copy `.env.example` to `.env`: the API's URL, its `INTERNAL_API_SECRET` and each demo business's id in that database, one variable per folder (`EVAL_BUSINESS_ID_BOLT_AND_BYTE` for `businesses/bolt-and-byte/`).
+3. From `eval/`. Without `--set`, a run asks La Terraza:
 
 ```bash
 uv sync
 uv run --env-file .env python run.py --label baseline
+uv run --env-file .env python run.py --label bolt-and-byte-baseline --set businesses/bolt-and-byte/questions.toml
+uv run --env-file .env python run.py --label logistica-express-baseline --set businesses/logistica-express/questions.toml
 uv run --env-file .env python run.py --label top-k-3 --top-k 3
 uv run --env-file .env python run.py --label pro --model deepseek-v4-pro
 uv run --env-file .env python run.py --label low-threshold --threshold 0.1
@@ -45,9 +56,19 @@ Chunking is compared by running the set before and after a reindex (`apps/api/sc
 
 ## Results
 
-`results/` keeps every run and the comparisons between them. The current baseline is `2026-11-11-answer-v3`: 35 of 36, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v3`. A pull request that changes prompts, chunking, top-k, the threshold or the model runs the set and must pass at least the baseline minus one question, with the 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
+`results/` keeps every run and the comparisons between them. The current baselines, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v3`:
+
+| Business | Baseline | Passed |
+|---|---|---|
+| La Terraza | `2026-11-11-answer-v3` | 35 of 36 |
+| Bolt & Byte | `2026-11-30-bolt-and-byte-baseline` | 26 of 26 |
+| Logística Express | `2026-11-30-logistica-express-baseline` | 25 of 26 |
+
+A pull request that changes prompts, chunking, top-k, the threshold or the model runs every set. Each must pass at least its baseline minus one question, with its 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
 
 Rules don't catch everything: read the run's answers too. The first draft of `answer.v3` passed "¿Tienen platos sin lácteos?" with an answer about gluten; that question now has to mention dairy.
+
+Known noise: an answer now and then cites nothing (`NO_CITATION`) and becomes the refusal, as Bolt & Byte's suggested questions did once in 40 answers at 0.18 (2026-11-30); and "Do you deliver on weekends?" is refused every time, though the search finds Logística Express's hours.
 
 ## Checks
 
