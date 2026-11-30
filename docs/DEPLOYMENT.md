@@ -52,12 +52,21 @@ On the `test` branch, step 2's output goes to `apps/api/.env` as `TEST_APP_DATAB
 
 **Check:** as `askit_owner`, `SELECT rolbypassrls, rolsuper FROM pg_roles WHERE rolname = 'askit_app'` returns `false, false`, and `SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid = m.member WHERE r.rolname = 'askit_app'` returns `0`.
 
-### The demo business (Phase 7)
+### The demo businesses (Phases 7 and 9)
 
-The public demo answers from a normal business of an account of Askit's own, marked as a demo business. Each branch has its own: in `dev`, the Clerk development account `la-terraza+clerk_test@example.com`; in `main`, a second account of the owner's, invited in Clerk's production instance.
+The public demo answers from normal businesses of accounts of Askit's own, one account per business, each business marked as a demo business. Each branch has its own accounts:
 
-1. Sign in with that account, open the dashboard once (it creates the business) and upload La Terraza's documents from `eval/businesses/la-terraza/documents/`.
-2. Find the account's Clerk user id (Clerk dashboard → Users) and mark its business, as the owner role:
+| Business | Slug | Documents | `dev` (Clerk development) | `main` (Clerk production) |
+|---|---|---|---|---|
+| La Terraza | `la-terraza` | `eval/businesses/la-terraza/documents/` | `la-terraza+clerk_test@example.com` | a second account of the owner's |
+| Bolt & Byte | `bolt-and-byte` | `eval/businesses/bolt-and-byte/documents/` | `bolt-and-byte+clerk_test@example.com` | an account of the owner's (Phase 9's close) |
+| Logística Express | `logistica-express` | `eval/businesses/logistica-express/documents/` | `logistica-express+clerk_test@example.com` | an account of the owner's (Phase 9's close) |
+
+The development accounts sign in with the code `424242` and receive no email.
+
+1. Add the account's Clerk user id (Clerk dashboard → Users) to `DASHBOARD_OWNER_IDS`: Railway in production, `apps/api/.env` in development.
+2. Sign in with that account and open the dashboard once: it creates the business. Write the business's name in Assistant, then upload its documents and wait until each one is "Ready".
+3. Mark its business, as the owner role:
 
 ```bash
 cd apps/api
@@ -66,7 +75,9 @@ MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set
 
 `--clear` instead of `--slug` takes the mark off. The app role can't change it: only this script, as the owner.
 
-**Check:** `GET /demo` with any signed-in session lists `la-terraza`.
+The web shows only the demo businesses it has texts for (`DEMO_BUSINESS_SLUGS`), so a business marked before a deploy of the web that knows its slug stays hidden from visitors.
+
+**Check:** `GET /demo` with any signed-in session lists the branch's demo slugs.
 
 ### A business's public link (8.2)
 
@@ -162,7 +173,7 @@ uv run python scripts/backfill_uncovered_questions.py
 | `API_DOCS_ENABLED` | *(not set)* | **Development only.** `true` serves `/docs` and `/redoc`. **Never set it in production:** without it they don't exist; `/openapi.json` stays | No |
 | `WIDGET_LOCAL_ORIGINS` | *(not set)* | **Development only.** `true` lets the Widget & link section allow `http://localhost` and `http://127.0.0.1`, with any port, as sites for the widget, so a local page can host it (plan, 8.3). **Never set it in production:** without it, only `https` sites are allowed | No |
 | `SPAM_BLOCK_MINUTES` | `60` | How long the spam guard blocks a visitor who sends more than 8 messages a minute, or the same one 3 times in a row, and bars new visitors from that IP on that business (plan, 10.3). It applies to the demo from 8.2a, and to the link from 8.2c | No |
-| `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and La Terraza's for the demo). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
+| `DASHBOARD_OWNER_IDS` | `user_2abc…,user_2def…` | Comma-separated Clerk user ids of the production instance: the accounts the dashboard is open to (Carlos's, and one per demo business: La Terraza's, and from Phase 9 Bolt & Byte's and Logística Express's). Any other signed-in account gets 403 on the dashboard and only has the demo (plan, 7g). Clerk's dashboard, production instance > Users | No |
 | `SENTRY_DSN` | `https://xxxx@o4512301771063296.ingest.us.sentry.io/4512414999379969` | DSN of Sentry's `askit-api` project (organization `carlos-a4`), where unexpected errors are reported without question text, document content or personal data (architecture rules, 15). Unset, nothing is sent | No |
 | `SENTRY_ENVIRONMENT` | `production` | What Sentry files the API's errors under. `development` when unset | No |
 | `RAILWAY_GIT_COMMIT_SHA` | *(set by Railway)* | The deployed commit, which Sentry files the API's errors under as their release. Railway sets it on every deploy from GitHub: nothing to add | No |

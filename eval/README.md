@@ -4,7 +4,7 @@ Askit's evaluation set and scripts (plan, Phase 7). They call the API like a cli
 
 ## What's here
 
-- `businesses/<business>/documents/`: each fictional business's documents, synthetic and in Spanish. The public demo uses the same files, so the evaluation measures what visitors get.
+- `businesses/<business>/documents/`: each fictional business's documents, synthetic, in Spanish or English. The public demo uses the same files, so the evaluation measures what visitors get.
 - `businesses/la-terraza/questions.toml`: 36 questions, half in Spanish and half in English. Each one says which results are right, which source an answer must cite and which facts it must contain (the file's header explains the fields).
 - `run.py`: runs a question set and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
 - `compare.py`: compares two runs.
@@ -15,12 +15,21 @@ Askit's evaluation set and scripts (plan, Phase 7). They call the API like a cli
 
 ## Fictional businesses
 
-- `la-terraza/`: the demo restaurant. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
-- `logistica-express/`: a second business, loaded only in development, so the questions that try to mix businesses have another business to cross into: 5 passages.
+The three demo businesses (plan, Phases 7 and 9). Their documents are synthetic, and between them they cover the seven formats.
 
-To load them, sign in as each business's owner and upload the files from Documents. In development, La Terraza belongs to a second Clerk account (`la-terraza+clerk_test@example.com`, which signs in with the code `424242`), and Logística Express sits in the owner's own business.
+- `la-terraza/`: the restaurant, in Spanish. Its menu (`carta.csv`), FAQ (`preguntas-frecuentes.md`), policies (`politicas.docx`) and opening hours and location (`horarios-y-ubicacion.txt`): 43 passages.
+- `bolt-and-byte/`: an online store of electronics accessories, in English. Its catalog (`catalog.xlsx`), returns and warranty (`returns-and-warranty.pdf`) and shipping and payments (`shipping-and-payments.md`): 39 passages. Prices are whole US dollars, so a fact never depends on the decimal separator.
+- `logistica-express/`: a courier, in Spanish. Its rates (`tarifas.md`), coverage (`cobertura.xlsx`), how to send a package (`como-enviar.pptx`) and claims and returns (`reclamos-y-devoluciones.pdf`): 40 passages.
 
-Some questions must stay without an answer: nothing in La Terraza's documents mentions parking, bitcoin, deliveries or live music. Keep it that way when editing them, or the evaluation's undocumented questions stop meaning anything.
+Each business is a normal business of its own Clerk account, marked as a demo business (`docs/DEPLOYMENT.md`, "The demo businesses"). To load one, sign in as its owner, write its name in Assistant and upload its files from Documents. In development the accounts are `la-terraza+clerk_test@example.com`, `bolt-and-byte+clerk_test@example.com` and `logistica-express+clerk_test@example.com`, which sign in with the code `424242`.
+
+Some questions must stay without an answer, so keep these topics out of each business's documents when editing them, or the evaluation's undocumented questions stop meaning anything:
+
+- **La Terraza:** parking, bitcoin, deliveries and live music.
+- **Bolt & Byte:** stock levels, order tracking, discounts and voice assistants.
+- **Logística Express:** package tracking and shipping abroad.
+
+Another business may document a topic one of them leaves out: that's what the questions that try to mix businesses rely on.
 
 ## Running it
 
