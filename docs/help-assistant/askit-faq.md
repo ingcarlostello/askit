@@ -18,15 +18,15 @@ To create your own business's assistant you need the Pro plan, which you buy at 
 
 ## What stage is Askit at?
 
-Askit is a new product. You can create a free account and try the demo with La Terraza, a fictional restaurant. When you want your own business's assistant, you buy the Pro plan at askit.site/pro. Some features arrive in stages: the one for the questions your documents don't cover is marked "Coming soon".
+Askit is a new product. You can create a free account and try the demo with three fictional businesses: a restaurant, an online store and a courier. When you want your own business's assistant, you buy the Pro plan at askit.site/pro.
 
 ## How do I try the demo?
 
-Go to askit.site, create an account with your email and chat with La Terraza, a fictional restaurant with its menu, opening hours and policies. The demo is free and asks for no card.
+Go to askit.site, create an account with your email and chat with any of the three fictional businesses: La Terraza, a restaurant; Bolt & Byte, an online store of electronics accessories; and Logística Express, a courier. The demo is free and asks for no card.
 
 ## How many questions can I ask in the demo?
 
-Each account gets 10 questions a day in the demo. They reset at 00:00 UTC, which is 7:00 p.m. in Colombia. Every question sent counts, including the ones the assistant can't answer. If a question fails because of an error on Askit's side, it doesn't count.
+Each account gets 10 questions a day in the demo, across the three businesses. They reset at 00:00 UTC, which is 7:00 p.m. in Colombia. Every question sent counts, including the ones the assistant can't answer. If a question fails because of an error on Askit's side, it doesn't count.
 
 ## How much does Askit cost?
 
