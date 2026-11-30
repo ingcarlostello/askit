@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production), v180 (Phase 8's close), v181 (Phase 9 expanded), v182 (9a done), v183 (9b done), v184 (2k approved), v185 (9c done), v186 (9d done), v187 (Phase 9 in production), v188 (Phase 9 closed) and v189 (the public pages' theme toggle and sign-in) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production), v180 (Phase 8's close), v181 (Phase 9 expanded), v182 (9a done), v183 (9b done), v184 (2k approved), v185 (9c done), v186 (9d done), v187 (Phase 9 in production), v188 (Phase 9 closed), v189 (the public pages' theme toggle and sign-in) v190 (Phase 10 expanded and approved: sign in with Google) and v191 (10a done) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12 · Phase 8 finished on 2026-11-29
-> **Version:** v189
+> **Version:** v191
 > **Last updated:** 2026-11-30
 
 ---
@@ -2103,6 +2103,106 @@ Checked end to end in production at Phase 8's close, after 8.7: passed on 2026-1
 
 The video the outline asked for was dropped by Carlos on 2026-11-30 (v188). Checked in production on 2026-11-30 (v187).
 
+### Phase 10 — Sign in with Google
+
+**Goal:** "Continue with Google" / «Continuar con Google» on `/sign-in` and `/sign-up`, in development and in production (askit.site), with the email flow unchanged. A person signs up or signs in with a Google account in one step, and a person whose Google address already has an Askit account reaches that same account. Asked for by Carlos on 2026-11-30, after Phase 9, "Gmail for now": Google is the only provider. It changes the 2026-11-11 decision (7j) that kept Google off when sign-ups opened, on the condition 7j set: the policies name it first.
+
+**Proposed on 2026-11-30 (v190), approved by Carlos the same day,** with Claude's recommendations below, on the branch `feat/10-google-sign-in`.
+
+**Found while planning** (Clerk's MCP read-only, with dry runs; Clerk's and Google's docs; the code):
+- **Development already offers Google,** with Clerk's shared credentials: the instance's default since 4e (`connection_oauth_google.enabled`, no client id). **Production has it off,** with no OAuth client of its own, and a dry run confirms Clerk refuses to turn it on without `client_id` and `client_secret`.
+- **The web needs no new component or route.** Sign-in and sign-up are Clerk's `<SignIn />` and `<SignUp />` on catch-all routes, so Google's button, its return (`/sso-callback`) and the consent step (`/sign-up/continue`) are already served. The button's pill shape is in `APPEARANCE` (`socialButtonsBlockButton`) and its colors come from the `--clerk-*` tokens.
+- **Clerk's Spanish** says «Continuar con Google» and «o», but leaves `oauth_access_denied` (the person cancels at Google) in English, and its consent step says «Por favor, acepta nuestros términos y políticas para continuar».
+- **Production asks for the terms at sign-up** (`compliance.legal_consent`), development doesn't. With Google, Clerk asks for them when the person comes back from Google, before the account exists, so development can't show that step today (a dry run turning it on there is valid).
+- **Both instances require a password at sign-up** (`auth_password.required`, 15 characters) and sign in by email with a code or a password. Clerk's docs don't say whether a Google sign-up is asked for a password.
+- **The API doesn't change.** It trusts only Clerk's session token (rules 8), and `sub`, `sid`, `azp`, the `email` claim (the primary address: the Google one for a Google account) and `fva` are the same whatever the way in. The account, Polar's customer, the demo's count, comp and the tombstone hang on the Clerk id (ADR 0010, 0011), so a Google account is one more account, and a linked one keeps its id.
+- **Linking:** Clerk links a Google sign-in to the user with the same verified address and signs it in, even one with a password. Every Askit account verified its address with a code (`verify_at_sign_up`), and Google returns verified addresses, so a person who signed up by email and then uses Google with the same address reaches the same account: its dashboard, subscription and business. A different address is a different account.
+- **Reverification (ADR 0011):** Clerk reverifies with a password, an email code, a phone code, a passkey or enterprise SSO, never with Google, and "users without any of the above factors cannot reverify". A Google-only account has no password, so deleting it asks for a code sent to its address, which both instances allow (`email_code`). Clerk's docs don't say whether a Google sign-in starts `fva`'s first-factor clock: if it doesn't, a Google account is asked for the code every time it deletes itself.
+- **The legal texts name email and password as the way in:** the terms (accounts), the privacy policy (what's collected, its use, providers, deletion) and the data policy (data, authorization, processors, requests, security). Google also asks an OAuth client's privacy policy to say how the app uses Google's data.
+- **Google's side, in production:** a Google Cloud project with the Google Auth Platform (External, "In production"; only `openid`, `email` and `profile`, which need no app verification) and a Web application client with the redirect URI Clerk shows (expected `https://clerk.askit.site/v1/oauth_callback`). Its secret shows once. Until Google verifies the brand, its screen names the domain (`clerk.askit.site`) instead of «Askit»; brand verification needs `askit.site` verified in Google Search Console, and takes from minutes to 2–3 business days. Google deletes a client unused for six months.
+- **Seen in passing, outside this phase:** production's Clerk reports `captcha_enabled: false` (instance config and `/v1/environment`), while `DEPLOYMENT.md` (close of Phase 7) and the data policy say Clerk checks sign-ups with Cloudflare.
+
+**Decided (Claude's recommendations, approved):**
+- **Clerk's prebuilt components, no custom flow:** only Clerk's settings and texts change; no new route, dependency or environment variable, and no API code.
+- **Google proves who the person is, nothing else:** the scopes Clerk asks for (`openid`, `email`, `profile`), no Gmail, Drive or other Google API, and no Google token kept by Askit. **No Google One Tap:** it would load Google's script on the public pages, and the landing loads nothing from Clerk today (v189).
+- **Automatic linking by verified address,** Clerk's default: nothing to build.
+- **In production:** Google's account chooser every time (Clerk can't keep that setting with development's shared credentials), so a person with a work and a personal account picks one; subaddresses blocked, Clerk's default.
+- **Development mirrors production's legal consent,** same URLs, so 10a sees the step production will show. Development's email sign-ups then show the box too, as production's do.
+- **Deletion stays as ADR 0011:** a Google-only account confirms with a code to its address. If 10a finds Clerk can't reverify it, the phase stops for a decision before 10b.
+- **In production, the texts first:** the merge puts them on askit.site, then Google is turned on.
+- **ADR 0012** (proposed with this plan) records the decision.
+
+**Split into sub-phases,** by their gates: the code is a few message keys and texts, far under 600 lines.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **10a** ✅ | Development: what Clerk does with a Google account, measured (password, name and photo, linking, the return to `/pro`, `fva` and the reverification); development's legal consent on; Clerk's texts for Google in both languages, approved by Carlos, Spanish first |
+| **10b** | Legal: the terms, the privacy policy and the data policy name Google sign-in, Spanish first, approved before the code; `DATA_POLICY_VERSION` first, then the pages' dates; the help assistant's FAQ |
+| **Close** | Production: Google Cloud's client and Clerk's credentials (Carlos), the merge, Google on, the check |
+
+**10a, development:**
+- **Measured first,** on the local web and API, with a Google account of Carlos's signed in to his Chrome (Claude drives, Carlos approves each sign-in and account):
+  - a new account from `/es/sign-up` with Google, consent on: whether Clerk asks for a password; what it keeps (Account → Profile shows the name and photo); the session token's `email` and `fva`;
+  - from `/es/sign-in` with no account: Clerk takes it to sign-up and it lands in `/demo`;
+  - from `/pro`'s sign-up (`redirect_url`): the Pro intro holds on the consent step, and the new account comes back to `/pro`;
+  - linking: a development account made by email, then Google with the same address, has the same Clerk id and the same dashboard;
+  - `fva` right after a Google sign-in, read from the session token: whether Clerk counts Google as a first factor;
+  - deletion: a Google-only development account with access (comp in the local `apps/api/.env`, with Carlos's OK) deletes itself more than 10 minutes after signing in, with the code Clerk sends to its address;
+  - cancelling at Google: the message, in both languages.
+- **Development's legal consent on,** with production's URLs: Claude through Clerk's MCP, after the dry run, with Carlos's OK.
+- **Clerk's texts** in `auth.clerk` (`messages/*.json`), in Askit's voice and «tú»: `unstable__errors.oauth_access_denied`, and the consent step's title and subtitle (`signUp.legalConsent.continue`). Carlos approves them, Spanish first. A gap the measurement finds (say, the Pro intro lost on the consent step) is fixed here if it's small, or comes back to Carlos.
+- **Checked:** both pages in both languages, light and dark, at 390, 834 and 1440 px; the email flow as before (sign-up with code and password, sign-in with code and with password).
+- **Docs:** `DEPLOYMENT.md` (development's consent, what was measured), ADR 0012 accepted.
+
+**10b, legal:**
+- **The texts, Spanish first,** approved by Carlos before the code, from what 10a measured:
+  - **terms:** an account is made with an email and a password, or with Google;
+  - **privacy policy:** with Google, Clerk receives the name, the verified address, the photo and the Google account's id; Askit gets no Google password and no access to Gmail or any other Google data; they serve only to create the account and sign in, never sold or used for ads; Google (Google LLC, United States) answers for the Google account under its own policy; the person can remove Askit's access from their Google account; deleting the account in Askit deletes its Google link;
+  - **data policy:** the same in Cuentas, Autorización (the box after Google), Encargados (Google as the person's own identity provider, not an Encargado, like Polar), Atención and Seguridad (the code to reverify, and the 10 minutes as 10a found them).
+- **Dates:** `DATA_POLICY_VERSION` (API, its own commit, first), then `LEGAL_UPDATED_AT` of the three documents, on the merge day. No re-acceptance: the purposes don't change.
+- **The help assistant's FAQ,** both files: an account with your email or with Google.
+
+**The close:**
+1. **Carlos, in Google Cloud,** any day before the merge (`DEPLOYMENT.md`, "Sign in with Google"): the project and the Google Auth Platform (branding with askit.site's home, privacy policy and terms; External; "In production").
+2. **The pull request,** which Carlos merges once CI passes. Release notes: no migration, no new variable; the legal date; Google turned on after the deploy.
+3. **Google on in production, after the deploy** (Carlos): the Web client in Google Cloud with Clerk's redirect URI, then Clerk's dashboard: Google with custom credentials and the account chooser. Saving it there turns Google on. The secret goes from Google straight to Clerk: never through a chat, the repo or an app's variables. Claude then reads production's settings through Clerk's MCP (the secret shows redacted).
+4. **Brand verification,** recommended, so Google's screen says «Askit»: `askit.site` in Google Search Console with a TXT record in Hostinger (Carlos), then "Verify branding".
+5. **Claude checks production,** in Carlos's Chrome:
+   - `/es/sign-in`, `/en/sign-in`, `/es/sign-up` and `/en/sign-up` show Google's button, light and dark, at 390, 834 and 1440 px;
+   - a Google account of Carlos's with no Askit account signs up, accepts the terms, lands in `/demo` and asks a question;
+   - Carlos's own account signs in with Google and reaches its dashboard, if he agrees to link it;
+   - the email flow still signs in;
+   - Clerk's logs have no `oauth_callback.failed`, and Sentry is clean.
+6. **The close entry** goes in the plan.
+
+**Commits,** one logical change each, each with the plan's update and, from 10a, the architecture diagram:
+- this plan: `docs(docs)` (the phase, `DEPLOYMENT.md`'s steps and ADR 0012, proposed);
+- 10a: `feat(web)` (Clerk's texts for Google) and `docs(docs)` (the measurement, `DEPLOYMENT.md`, ADR 0012 accepted);
+- 10b: `chore(api)` (the data policy's version), `feat(legal)` (the three documents) and `docs(docs)` (the help FAQ);
+- the close: `docs(docs)`.
+
+**Needs from Carlos:**
+- approving this plan, ADR 0012 and the recommendations (done 2026-11-30);
+- a Google account of his for development's checks, and an OK for each account it creates, links or deletes;
+- an OK to turn development's legal consent on;
+- approving the texts, Spanish first: Clerk's (10a) and the legal ones (10b);
+- Google Cloud: the project, the Google Auth Platform and the client, and the secret pasted in Clerk;
+- Search Console and its TXT record, for brand verification;
+- an OK for each production step; the merge.
+
+**Outside Phase 10:**
+- Other providers (Microsoft, Apple…): each is a Clerk connection, its own OAuth app and a line in the policies, as here.
+- Google One Tap.
+- Production's bot protection, seen in passing (above): checked in Clerk's dashboard, and `DEPLOYMENT.md` or the data policy corrected, in a change of its own.
+- Clerk's account-menu screens in «tú» (since v91), where "Connected accounts" now shows Google.
+- Seen in 10a (v191): React's development overlay on `PublicThemeScript`, and Account → Appearance's text about the public pages, both from v189.
+
+**Done when:**
+- **On askit.site and in development,** in both languages, light and dark, at 390, 834 and 1440 px: `/sign-in` and `/sign-up` show «Continuar con Google» / "Continue with Google" above the email form, and the email flow works as before.
+- **A new Google account** signs up, accepts the terms and lands in the demo; a Google account with an existing account's address reaches that account.
+- **A Google-only account deletes itself** in development, with the reverification 10a found.
+- **The terms, the privacy policy and the data policy** name Google sign-in before it's on in production.
+
 ### Post-MVP — Services
 See section 10.
 
@@ -2265,6 +2365,7 @@ Prices are set after validating the scope with potential clients (they depend on
 - [x] Uncovered questions: the demo's refusals feed La Terraza's list; "Answer it" makes one FAQ per answer (6.1). *(2026-11-13)*
 - [x] Account: deleting it cancels the subscription at once; notifications as a text card; the theme switcher in Account, for the dashboard only (1.5). *(2026-11-13)*
 - [ ] Renewal price of the askit.site domain: left for later.
+- [x] **Sign in with Google** (Phase 10, ADR 0012), with Clerk's own components and Google's account chooser in production. It changes 7j's decision (2026-11-11) on the condition 7j set: the policies name Google first. *(2026-11-30)*
 - [x] Where the user picks the light / dark / system theme: Account → Appearance, for the dashboard only; the landing, the demo and the widget don't offer it (1.5). *(2026-11-13)* Changed on 2026-11-30 (v189): the public pages have their own light / dark toggle, with the system's theme by default; the link and the widget stay light.
 
 ---
@@ -5666,6 +5767,36 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Rules:** section 11 names the public pages' theme as the one preference kept in the browser.
 
   Follow-up: copy v189 to the Spanish plan.
+
+- **2026-11-30 (v190)** — Phase 10 proposed: sign in with Google, asked for by Carlos after Phase 9 ("Gmail for now"), on the branch `feat/10-google-sign-in`. Approved by Carlos the same day, with the recommendations.
+  - **Read first:** both Clerk instances through its MCP, read-only, with dry runs; Clerk's and Google's docs; the sign-in pages, the API's token check and the account deletion.
+  - **Found:** development already offers Google with Clerk's shared credentials; production refuses it without its own OAuth client. The web needs no new component, only Clerk's texts for Google. The API doesn't change. Clerk links a Google sign-in to the account with the same verified address. Clerk never reverifies with Google, so a Google-only account deletes itself with a code to its address. The terms and both policies name email and password as the way in.
+  - **Proposed:** sub-phases 10a (development, measured, and Clerk's texts), 10b (legal) and a production close; development's legal consent on, as production's; Google's account chooser in production; the texts on askit.site before Google is turned on. ADR 0012 (proposed) and `DEPLOYMENT.md`'s steps for Google Cloud and Clerk.
+  - **Seen in passing:** production's Clerk reports its bot check (`captcha_enabled`) off, while `DEPLOYMENT.md` and the data policy say it's on; left outside Phase 10.
+
+  Next: 10a. Follow-up: copy v190 to the Spanish plan.
+
+- **2026-11-30 (v191)** — Sub-phase 10a done: what Clerk does with a Google account, measured in development with Google accounts of Carlos's, in his Chrome, on the local web and API.
+  - **Development's legal consent on,** with production's URLs (Clerk's MCP, after the dry run).
+  - **Measured:**
+    - **A new account from Pro's sign-up** with Google: Clerk asked for no password (`passwordEnabled: false`), kept Google's name and photo (Account → Profile shows them) and the acceptance date, and came back to `/es/pro`. The session token's `email` is the Google address.
+    - **`fva` counts a Google sign-in as a first factor:** `[1, -1]` a minute after it. Within 10 minutes a Google account deletes itself without reverifying, as an email one does.
+    - **Deletion of a Google-only account** at `fva` 11: Clerk opened its reverification with a code to the address («Verificación por correo electrónico»), Carlos typed it, the API answered `DELETE /account` 204, the next read 403 (the tombstone), and the Clerk user was gone.
+    - **From sign-in with no account:** Clerk moved it to sign-up, showed the consent step («Un último paso») with the demo's intro, and the new account landed in `/es/demo`.
+    - **Linking:** an account made by email (code and password), then Google with the same address: the same Clerk user, its address verified by code and now linked to Google, with its password and Google's name.
+    - **Cancelling at Google** shows Askit's message in Spanish.
+    - **Google's screen in development** names «Clerk» and Clerk's policies: Clerk's shared client. Production's own client names Askit, once Google verifies the brand.
+  - **Clerk's texts,** approved by Carlos (Spanish first), in `auth.clerk`: `unstable__errors.oauth_access_denied` («No se completó el acceso con Google. Inténtalo de nuevo o continúa con tu correo.») and the consent step's `signUp.legalConsent.continue` («Un último paso» / «Acepta los términos para crear tu cuenta.»), both in English too.
+  - **Checked in the browser:** sign-in and sign-up with Google's button in Spanish and English, light and dark, at 390, 834 and 1516 px; sign-up by email (code and password) as before.
+  - **Not seen:** the Pro intro on the consent step (Carlos went past it; the return to `/pro` worked), and sign-in by email, which no change touches; the close checks it in production.
+  - **Checks:** Web: lint, type check, i18n (1716 keys), Vitest (840 tests) and the build.
+  - **Docs:** `DEPLOYMENT.md` (development's consent, what a Google account is), ADR 0012 accepted, with what was measured.
+  - **Seen in passing, outside Phase 10:**
+    - React's development overlay, «Encountered a script tag while rendering React component», on a move inside the app into a public layout (`PublicThemeScript`, v189): the inline script renders again in the browser, where it doesn't run, and `PublicTheme` sets the theme there. Development only; a fix of its own.
+    - Account → Appearance still says the landing, the demo and sign-in are always light, which v189 changed.
+  - **Left in Clerk's development instance:** two test accounts of Carlos's Google addresses (one made with Google, one by email and linked); his to keep or delete.
+
+  Next: 10b (the legal texts, Spanish first, approved by Carlos before the code). Follow-up: copy v191 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
