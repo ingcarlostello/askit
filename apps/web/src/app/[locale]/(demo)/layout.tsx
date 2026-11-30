@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { PageViews } from "@/components/PageViews";
+import { PublicThemeScript } from "@/components/theme/PublicThemeScript";
 import { DemoShell } from "@/features/demo/components/DemoShell";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
@@ -22,6 +23,7 @@ export default async function DemoLayout({ children, params }: LayoutProps<"/[lo
   return (
     <AuthProvider locale={locale}>
       <ClientMessages namespaces={CLIENT_NAMESPACES.demo}>
+        <PublicThemeScript />
         <DemoShell>{children}</DemoShell>
         <PageViews />
       </ClientMessages>

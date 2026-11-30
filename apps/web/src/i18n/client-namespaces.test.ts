@@ -49,9 +49,11 @@ describe("CLIENT_NAMESPACES", () => {
         "components/chat",
       ],
     ],
-    ["demo", ["features/demo", "components/chat"]],
+    ["demo", ["features/demo", "components/chat", "components/theme"]],
     ["visitor", ["features/link", "features/widget", "components/visitor", "components/chat"]],
-    ["landing", ["features/waitlist"]],
+    ["landing", ["features/waitlist", "components/theme"]],
+    ["legal", ["components/theme"]],
+    ["auth", ["components/theme"]],
     ["designSystem", ["app/[locale]/design-system"]],
   ] as const)("covers what the %s's features read", (part, folders) => {
     const read = folders.flatMap((folder) => sourceFiles(join(SRC, folder)).flatMap(namespacesRead));

@@ -5,9 +5,9 @@
 export const CLIENT_NAMESPACES = {
   // [locale]/error.tsx, the only client component outside the parts below.
   root: ["errorPages"],
-  landing: ["LocaleSwitcher", "waitlist"],
-  legal: ["LocaleSwitcher"],
-  auth: ["LocaleSwitcher"],
+  landing: ["LocaleSwitcher", "themeToggle", "waitlist"],
+  legal: ["LocaleSwitcher", "themeToggle"],
+  auth: ["LocaleSwitcher", "themeToggle"],
   // The shared chat reads testBot.* and citations.
   dashboard: [
     "dashboard",
@@ -21,7 +21,7 @@ export const CLIENT_NAMESPACES = {
     "account",
   ],
   // The shared chat reads demo.* and citations; /pro and its setup read pro.*.
-  demo: ["LocaleSwitcher", "demo", "citations", "pro"],
+  demo: ["LocaleSwitcher", "themeToggle", "demo", "citations", "pro"],
   // A business's public link (plan, 8.2): the shared chat reads link.* and citations.
   visitor: ["LocaleSwitcher", "link", "citations"],
   designSystem: ["LocaleSwitcher", "DesignSystem"],

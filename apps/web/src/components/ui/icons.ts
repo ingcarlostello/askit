@@ -25,10 +25,12 @@ import {
   LayoutGrid,
   Link,
   Lock,
+  LogIn,
   Mail,
   Menu,
   MessageCircle,
   MessageCircleOff,
+  Moon,
   Phone,
   Plus,
   RefreshCw,
@@ -37,6 +39,7 @@ import {
   Sparkles,
   SquarePen,
   Store,
+  Sun,
   Trash2,
   Upload,
   User,
@@ -90,6 +93,9 @@ export const appIcons = {
   image: Image,
   resolved: CircleCheck,
   move: ArrowLeftRight,
+  lightMode: Sun,
+  darkMode: Moon,
+  signIn: LogIn,
 } satisfies Record<string, LucideIcon>;
 
 export type AppIconName = keyof typeof appIcons;
