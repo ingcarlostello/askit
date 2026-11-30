@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production), v180 (Phase 8's close), v181 (Phase 9 expanded), v182 (9a done) and v183 (9b done) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production), v180 (Phase 8's close), v181 (Phase 9 expanded), v182 (9a done), v183 (9b done) and v184 (2k approved) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12 · Phase 8 finished on 2026-11-29
-> **Version:** v183
+> **Version:** v184
 > **Last updated:** 2026-11-30
 
 ---
@@ -568,7 +568,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
 | **2i** ✅ | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component. Approved on 2026-11-28: canvas "Askit · Fase 2i · Resumen y uso" | 8.6 |
 | **2j** ✅ | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion. Approved on 2026-11-28: the brief and Claude's four recommendations (v168) | 8.7 |
-| **2k** | `/demo` with three businesses: the cards' layout at 390, 834 and 1440 px, and the two new businesses' colors, in light and dark (added 2026-11-29, v181) | Phase 9 |
+| **2k** ✅ | `/demo` with three businesses: the cards' layout at 390, 834 and 1440 px, and the two new businesses' colors, in light and dark (added 2026-11-29, v181). Approved on 2026-11-30: the brief, a preview page and Claude's four recommendations (v184) | Phase 9 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Assistant, Widget & link, Billing, Uncovered questions, Usage with Overview, and Account in Phase 8, one delivery each (Uncovered questions was planned for Phase 6 and moved to 8.5). This keeps each phase within the reviewable size.
 
@@ -1992,7 +1992,7 @@ Checked end to end in production at Phase 8's close, after 8.7: passed on 2026-1
 |---|---|
 | **9a** ✅ | Data: the two businesses' synthetic documents in `eval/businesses/`, reviewed by Carlos; loaded in development under two new Clerk development accounts and marked as demo businesses on Neon `dev` |
 | **9b** ✅ | Eval: a question set per new business, `run.py` per business, the first measurement of the three businesses, and rules 18 for every demo business |
-| **2k** | Design: `/demo` with three businesses and the two new colors, approved as a brief with Claude's recommendations, like 2j |
+| **2k** ✅ | Design: `/demo` with three businesses and the two new colors, approved as a brief with Claude's recommendations, like 2j |
 | **9c** | Web: the two businesses in the demo, with their texts, slugs and colors, and `/demo` per 2k |
 | **9d** | API + web + docs: the texts that name only La Terraza, the terms' demo paragraph with the legal date, and the help assistant's FAQ |
 | **Close** | Production: the two accounts, their documents and marks, the help FAQ, the merge and the check; then the video |
@@ -2028,12 +2028,21 @@ Checked end to end in production at Phase 8's close, after 8.7: passed on 2026-1
 - **The threshold:** `threshold.py` over the new runs. If a right answer from the English documents falls below 0.18, the choice goes to Carlos before 9c: a new threshold re-runs all three sets.
 - **Rules 18 and D14:** each demo business's set passes its own baseline minus one, and every demo business's suggested questions pass. The baseline line lists the three.
 
-**2k, the design** (a brief with Claude's recommendations, no canvas unless Carlos asks for one):
-- **Desktop (1440 px):** the three cards side by side and of equal height. Each card stacks its avatar, name and kind, what it is, its documents, three suggested questions and its chat button.
-- **Tablet and mobile (834 and 390 px):** one card per row, as in 2c.
-- **No placeholder card.** The account's questions for today stay beside the heading, and the footnote stays.
-- **A color per business,** fixed in both themes like `demo-brand`: white initials at 4.5:1 or more, never lime or the warning and danger colors, and distinct from La Terraza's.
-- In both languages, light and dark.
+**2k, the design** (approved on 2026-11-30, v184: the brief, a preview page and Claude's four recommendations):
+- **From 1280 px** (`xl`, a breakpoint token added to the system's `sm` and `lg`): the three cards side by side and of equal height, each with its chat button at its foot, so the three line up. Each card stacks its avatar, name and kind, what it is, its documents, three suggested questions and the button.
+- **Below 1280 px:** one card per row, as in 2c: the documents and the questions side by side inside the card where they fit (tablet), stacked on mobile. On mobile the page is three of 2c's cards, with no compact card.
+- **No placeholder card.** The Pro card, the heading with the account's questions for today, and the footnote stay.
+- **Colors,** one token per business instead of `demo-brand`, the same in both themes, on the avatars (La Terraza's also on the landing's mockups):
+
+  | Business | Color | White initials | On the dark card |
+  |---|---|---|---|
+  | La Terraza | `#b5502b`, today's | 5.06:1 | 3.44:1 |
+  | Bolt & Byte | `#3563c9`, blue | 5.56:1 | 3.13:1 |
+  | Logística Express | `#1d7a5f`, teal | 5.25:1 | 3.32:1 |
+
+- **The order:** La Terraza, Bolt & Byte, Logística Express.
+- **While the page loads,** a card's skeleton for each business the web knows. With fewer businesses marked than the web knows (in development, or in production before the marks), each card keeps its column's width.
+- **The chat** keeps 2c's design, with its business's avatar color.
 
 **9c, the web:**
 - **Their texts** under `demo.businesses.<slug>`, in both languages. The suggested questions are the eval's, and the documents' note says they're in English (Bolt & Byte) or in Spanish. Carlos approves them, Spanish first, together with 9d's, before the code.
@@ -5582,6 +5591,25 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** eval: ruff, format, mypy and pytest (35 tests). The API's and the web's code didn't change.
 
   Next: design 2k, the brief for `/demo` with three businesses. Follow-up: copy v183 to the Spanish plan.
+
+- **2026-11-30 (v184)** — Design 2k approved by Carlos, with Claude's four recommendations, and 9c's code that doesn't depend on its texts.
+  - **The brief** came with a preview page: the real page at 1440, 834 and 390 px, light and dark, as a private artifact.
+  - **The four recommendations:**
+    - three columns from 1280 px, with the chat buttons lined up;
+    - blue `#3563c9` for Bolt & Byte and teal `#1d7a5f` for Logística Express, next to La Terraza's terracotta;
+    - no "More businesses soon" card;
+    - three of 2c's cards on mobile.
+
+    The rest of the brief was approved with them (Phase 9, "2k, the design").
+  - **Found:** the system had only the `sm` and `lg` breakpoints, so 1280 px is a new `xl` token.
+  - **9c's code so far,** on `feat/9-demo-businesses`:
+    - `globals.css`: `demo-brand` becomes `demo-la-terraza`, next to `demo-bolt-and-byte` and `demo-logistica-express`, and the `xl` breakpoint;
+    - the avatar takes its business's color (`DEMO_BUSINESS_COLORS`);
+    - `/demo`: a grid of three columns from `xl`, the button at each card's foot, no "More businesses soon" card (its two keys removed) and a skeleton per business;
+    - the landing's mockups keep La Terraza's color under its new name.
+  - **Checks so far:** web: lint, type check and i18n (1662 keys).
+
+  Next: Carlos approves 9c's and 9d's texts, Spanish first; then the two businesses' messages, slugs and colors, the browser check and 9c's checks. Follow-up: copy v184 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
