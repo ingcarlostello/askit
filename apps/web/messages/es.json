@@ -8,6 +8,11 @@
     "en": "EN",
     "es": "ES"
   },
+  "themeToggle": {
+    "label": "Cambiar tema",
+    "toDark": "Cambiar a modo oscuro",
+    "toLight": "Cambiar a modo claro"
+  },
   "DesignSystem": {
     "metaTitle": "Sistema de diseño · Askit",
     "eyebrow": "Askit · Lime / Neutral",
@@ -270,7 +275,10 @@
       "add": "Agregar",
       "image": "Imagen",
       "resolved": "Resuelta",
-      "move": "Mover"
+      "move": "Mover",
+      "lightMode": "Modo claro",
+      "darkMode": "Modo oscuro",
+      "signIn": "Iniciar sesión"
     },
     "iconSizes": "13–16 junto a texto · 18 en botones de icono · 20–22 en la barra inferior y el botón de menú",
     "components": {
@@ -401,6 +409,7 @@
         "pricing": "Precio",
         "faq": "Preguntas"
       },
+      "signIn": "Iniciar sesión",
       "cta": {
         "waitlist": "Únete a la lista",
         "live": "Prueba la demo"

@@ -8,6 +8,11 @@
     "en": "EN",
     "es": "ES"
   },
+  "themeToggle": {
+    "label": "Change theme",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
   "DesignSystem": {
     "metaTitle": "Design system · Askit",
     "eyebrow": "Askit · Lime / Neutral",
@@ -270,7 +275,10 @@
       "add": "Add",
       "image": "Image",
       "resolved": "Resolved",
-      "move": "Move"
+      "move": "Move",
+      "lightMode": "Light mode",
+      "darkMode": "Dark mode",
+      "signIn": "Sign in"
     },
     "iconSizes": "13–16 next to text · 18 in icon buttons · 20–22 in the bottom bar and the menu button",
     "components": {
@@ -401,6 +409,7 @@
         "pricing": "Pricing",
         "faq": "FAQ"
       },
+      "signIn": "Sign in",
       "cta": {
         "waitlist": "Join the waitlist",
         "live": "Try the demo"

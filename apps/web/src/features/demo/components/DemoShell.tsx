@@ -4,15 +4,16 @@ import { Suspense, type ReactNode } from "react";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcherKeepingQuery } from "@/components/LocaleSwitcher";
 import { LocaleSwitchGuard } from "@/components/LocaleSwitchGuard";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { TimeZoneSync } from "@/components/TimeZoneSync";
 import { Skeleton } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { DemoEntryButton } from "./DemoEntryButton";
 
 // The demo's frame (design 2c): the logo, back to the landing; the way to
-// Pro or to the account's dashboard (2g), the language and the account; and
-// the page, at most 1240px wide. A new language clears the chat on the page,
-// so the switcher warns first while it has answers.
+// Pro or to the account's dashboard (2g), the language, the theme and the
+// account; and the page, at most 1240px wide. A new language clears the chat
+// on the page, so the switcher warns first while it has answers.
 export async function DemoShell({ children }: { children: ReactNode }) {
   const t = await getTranslations("demo.languageWarning");
 
@@ -39,6 +40,11 @@ export async function DemoShell({ children }: { children: ReactNode }) {
             <Suspense fallback={<Skeleton className="h-12 w-27" />}>
               <LocaleSwitcherKeepingQuery />
             </Suspense>
+            {/* From tablet up: on a phone the header is full. The choice made on
+                the landing or at sign-in still applies. */}
+            <span className="hidden sm:flex">
+              <ThemeToggle />
+            </span>
             {/* The account menu (profile, sign out); its 44px box keeps the header steady while Clerk loads. */}
             <div className="grid size-11 place-items-center">
               <UserButton />

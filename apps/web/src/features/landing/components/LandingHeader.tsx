@@ -1,7 +1,10 @@
 import { useLocale, useTranslations } from "next-intl";
 import { AskitLogo } from "@/components/brand/AskitLogo";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { buttonStyles } from "@/components/ui/Button";
+import { appIcons } from "@/components/ui/icons";
+import { SIGN_IN_PATH } from "@/lib/auth/auth.constants";
 import { cx } from "@/lib/cx";
 import type { EntryMode } from "../landing.helpers";
 import { SECTION_IDS } from "../landing.constants";
@@ -49,6 +52,17 @@ export function LandingHeader({ mode }: { mode: EntryMode }) {
       </nav>
       <div className="flex items-center gap-2">
         <LocaleSwitcher />
+        <ThemeToggle />
+        {/* A plain link: the landing loads nothing from Clerk. Sign-in offers sign-up.
+            On a phone its text doesn't fit beside the logo: an icon, with the text kept for screen readers. */}
+        <a
+          href={`/${locale}${SIGN_IN_PATH}`}
+          title={t("signIn")}
+          className={cx(buttonStyles({ variant: "secondary" }), "max-sm:size-10 max-sm:px-0")}
+        >
+          <appIcons.signIn size={18} aria-hidden className="sm:hidden" />
+          <span className="max-sm:sr-only">{t("signIn")}</span>
+        </a>
         <span className="hidden sm:block">
           <a href={ctaHref(mode, locale)} className={buttonStyles({ ink: true })}>
             {t(`cta.${mode}`)}

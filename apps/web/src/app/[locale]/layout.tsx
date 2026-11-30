@@ -57,8 +57,11 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
+    // The public pages' inline theme script sets data-theme on <html> before
+    // React hydrates it (components/theme/PublicThemeScript.tsx).
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-canvas text-body text-fg">

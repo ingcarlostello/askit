@@ -7,7 +7,8 @@ import { DashboardAppearanceContext } from "../hooks/use-dashboard-appearance";
 // The dashboard's root (plan, 8.7c): the account's theme and card shadow, as
 // data-theme and data-card-shadow, so every token and card under it follows
 // them. Account changes them at once, and puts them back if saving fails. The
-// landing, the demo and sign-in never get them: they stay light.
+// public pages (the landing, the demo, sign-in) have the visitor's own theme
+// instead (components/theme), which they put back when the dashboard leaves.
 export function DashboardAppearance({ initial, children }: { initial: Appearance; children: ReactNode }) {
   const [appearance, setAppearance] = useState(initial);
 
