@@ -412,6 +412,7 @@ Before adding global state, walk down this ladder and use the **first level that
 5. **No global state library.** The four levels above cover the panel, the chat and the widget. If a real case ever needs one, it is proposed in an ADR first.
 
 - User preferences that the API stores (panel language, card shadow, theme) are **server data**, applied without reload: theme with `data-theme` on the root, card shadow with `--card-shadow` (plan 1.5, Phase 8).
+- The one preference kept in the browser is the **public pages' theme** (the landing, legal, demo, sign-in): `localStorage["askit-theme"]`, only `light` or `dark`, read by `components/theme` (plan 1.5, v189). A display choice, never content; a business's link and widget don't read it.
 - **Never** keep document content, conversation text or another business's data in `localStorage` or `sessionStorage`. The visitor token of the link and the widget is signed by the API, never made in the browser: the question's server action keeps it in a partitioned `__Host-askit_vid` cookie, and the page keeps it in memory, never in browser storage ([ADR 0008](../../docs/adr/0008-the-visitor-path.md)).
 
 ---
