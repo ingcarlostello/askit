@@ -73,6 +73,8 @@ cd apps/api
 MIGRATIONS_DATABASE_URL="postgresql://askit_owner:…" uv run python scripts/set_demo_business.py --owner-user-id user_xxx --slug la-terraza
 ```
 
+In production, the API's own container already has `MIGRATIONS_DATABASE_URL` (Railway > the service > Console). Run the script there with the project's Python, `.venv/bin/python scripts/set_demo_business.py …`: the image's plain `python` has none of its packages.
+
 `--clear` instead of `--slug` takes the mark off. The app role can't change it: only this script, as the owner.
 
 The web shows only the demo businesses it has texts for (`DEMO_BUSINESS_SLUGS`), so a business marked before a deploy of the web that knows its slug stays hidden from visitors.
