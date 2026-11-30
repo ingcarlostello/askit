@@ -21,11 +21,7 @@ export async function DemoBusinessTitle({ business }: { business: DemoBusinessSl
         <span aria-current="page">{name}</span>
       </nav>
       <div className="flex items-center gap-3 sm:gap-4">
-        <BusinessAvatar
-          business={business}
-          initials={t(`businesses.${business}.initials`)}
-          className="size-11 text-body-sm sm:size-14 sm:text-body"
-        />
+        <BusinessAvatar business={business} className="size-11 sm:size-14" />
         <div className="flex min-w-0 flex-col gap-0.5">
           <h1 className="text-heading font-light sm:text-display">{name}</h1>
           <p className="text-body-sm text-fg-muted">{t(`businesses.${business}.kind`)}</p>

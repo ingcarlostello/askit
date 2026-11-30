@@ -37,7 +37,6 @@ export async function DemoChatOverview({
   const demoBusiness: DemoBusiness = {
     slug: business,
     name: texts("name"),
-    initials: texts("initials"),
     description: texts("description"),
     greeting: texts("greeting"),
     welcome: texts("welcome"),

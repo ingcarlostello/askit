@@ -12,7 +12,6 @@ export type DemoBusinessSlug = (typeof DEMO_BUSINESS_SLUGS)[number];
 export type DemoBusiness = {
   slug: DemoBusinessSlug;
   name: string;
-  initials: string;
   // Under the chat's title: what it answers from.
   description: string;
   greeting: string;

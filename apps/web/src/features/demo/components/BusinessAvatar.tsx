@@ -1,26 +1,25 @@
+import Image from "next/image";
 import { cx } from "@/lib/cx";
-import { DEMO_BUSINESS_COLORS } from "../demo.constants";
+import { DEMO_BUSINESS_LOGOS } from "../demo.constants";
 import type { DemoBusinessSlug } from "../demo.types";
 
 type BusinessAvatarProps = {
   business: DemoBusinessSlug;
-  initials: string;
   className?: string;
 };
 
-// A demo business's initials on its own color (designs 2c and 2k). Decoration
+// A demo business's logo, a circle in its own color (design 2k). Decoration
 // only: its name is always written beside it.
-export function BusinessAvatar({ business, initials, className }: BusinessAvatarProps) {
+export function BusinessAvatar({ business, className }: BusinessAvatarProps) {
   return (
-    <span
+    <Image
+      src={DEMO_BUSINESS_LOGOS[business]}
+      alt=""
       aria-hidden
-      className={cx(
-        "grid shrink-0 place-items-center rounded-full font-medium text-white",
-        DEMO_BUSINESS_COLORS[business],
-        className,
-      )}
-    >
-      {initials}
-    </span>
+      width={56}
+      height={56}
+      unoptimized
+      className={cx("shrink-0 rounded-full", className)}
+    />
   );
 }
