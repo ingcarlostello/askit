@@ -1058,6 +1058,10 @@
         "legalConsent": {
           "checkbox": {
             "label__termsOfServiceAndPrivacyPolicy": "Acepto los {{ termsOfServiceLink || link(\"términos\") }} y la {{ privacyPolicyLink || link(\"política de tratamiento de datos\") }}"
+          },
+          "continue": {
+            "title": "Un último paso",
+            "subtitle": "Acepta los términos para crear tu cuenta."
           }
         }
       },
@@ -1067,6 +1071,7 @@
         "form_password_matches_identifier": "La contraseña no puede ser igual a tu correo, tu teléfono ni tu nombre de usuario. Por seguridad, usa otra.",
         "form_password_pwned__sign_in": "Esta contraseña apareció en una filtración de datos y no se puede usar. Restablece tu contraseña.",
         "form_password_untrusted__sign_in": "Puede que tu contraseña esté expuesta. Para proteger tu cuenta, entra con otro método; después tendrás que restablecer tu contraseña.",
+        "oauth_access_denied": "No se completó el acceso con Google. Inténtalo de nuevo o continúa con tu correo.",
         "protect_check_execution_failed": "La verificación no terminó. Inténtalo de nuevo.",
         "protect_check_invalid_script": "No pudimos cargar la verificación. Escríbenos si sigue pasando.",
         "protect_check_invalid_sdk_url": "La verificación no pudo empezar. Escríbenos.",
@@ -2156,7 +2161,6 @@
     "businesses": {
       "la-terraza": {
         "name": "La Terraza",
-        "initials": "LT",
         "kind": "Restaurante ficticio",
         "description": "Responde solo con sus 4 documentos",
         "greeting": "¡Hola! Soy el asistente de La Terraza",
@@ -2195,7 +2199,6 @@
       },
       "bolt-and-byte": {
         "name": "Bolt & Byte",
-        "initials": "BB",
         "kind": "Tienda en línea ficticia",
         "description": "Responde solo con sus 3 documentos",
         "greeting": "¡Hola! Soy el asistente de Bolt & Byte",
@@ -2229,7 +2232,6 @@
       },
       "logistica-express": {
         "name": "Logística Express",
-        "initials": "LE",
         "kind": "Empresa de envíos ficticia",
         "description": "Responde solo con sus 4 documentos",
         "greeting": "¡Hola! Soy el asistente de Logística Express",
