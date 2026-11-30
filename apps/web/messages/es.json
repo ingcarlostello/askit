@@ -579,8 +579,8 @@
       },
       "text": {
         "waitlist": "Cuando abramos, podrás chatear gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, activas el plan Pro y creas el asistente de tu negocio.",
-        "live": "Crea tu cuenta y chatea gratis con La Terraza, nuestro restaurante ficticio, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio.",
-        "pro": "Pruébalo gratis con La Terraza, hasta {perDay} preguntas al día. Cuando te convenza, activas Pro y creas el asistente de tu negocio."
+        "live": "Crea tu cuenta y chatea gratis con tres negocios ficticios, hasta {perDay} preguntas al día. Si te convence, pronto podrás activar el plan Pro y crear el asistente de tu negocio.",
+        "pro": "Pruébalo gratis con tres negocios ficticios, hasta {perDay} preguntas al día. Cuando te convenza, activas Pro y creas el asistente de tu negocio."
       },
       "single": "Plan único",
       "perMonth": "/ mes",
@@ -653,7 +653,7 @@
       },
       "live": {
         "title": "Mírala negarse a inventar",
-        "text": "Crea tu cuenta con tu correo y chatea con La Terraza en menos de un minuto.",
+        "text": "Crea tu cuenta con tu correo y chatea con nuestros negocios ficticios en menos de un minuto.",
         "cta": "Probar la demo"
       }
     },
@@ -735,7 +735,7 @@
         },
         "demo": {
           "title": "Demo gratuita",
-          "body": "<p>La demo permite chatear gratis con negocios ficticios, hoy La Terraza, un restaurante. Cada cuenta tiene {perDay} preguntas al día, que se reinician a las 00:00 UTC. Cuenta toda pregunta enviada, también las que el asistente no puede responder; si una falla por un error nuestro, no cuenta. No pide tarjeta.</p><p>Las respuestas salen de documentos ficticios: no describen un negocio real. No escribas datos personales en tus preguntas. Podemos cambiar la demo y su límite, o cerrarla, en cualquier momento.</p>"
+          "body": "<p>La demo permite chatear gratis con negocios ficticios. Cada cuenta tiene {perDay} preguntas al día entre todos ellos, que se reinician a las 00:00 UTC. Cuenta toda pregunta enviada, también las que el asistente no puede responder; si una falla por un error nuestro, no cuenta. No pide tarjeta.</p><p>Las respuestas salen de documentos ficticios: no describen un negocio real. No escribas datos personales en tus preguntas. Podemos cambiar la demo y su límite, o cerrarla, en cualquier momento.</p>"
         },
         "plan": {
           "title": "Plan Pro y pagos",
@@ -1109,13 +1109,13 @@
     "signUpIntro": {
       "eyebrow": "Demo",
       "title": "Crea tu cuenta para probar la demo",
-      "detail": "Es gratis y toma un minuto. Cada cuenta tiene {perDay} preguntas al día con La Terraza, un restaurante ficticio."
+      "detail": "Es gratis y toma un minuto. Cada cuenta tiene {perDay} preguntas al día para chatear con tres negocios ficticios: un restaurante, una tienda en línea y una empresa de envíos."
     },
     "signUpPro": {
       "eyebrow": "Plan Pro",
       "title": "Crea tu cuenta para activar Pro",
       "detail": "Toma un minuto. Después ves el plan y pagas en Polar: {price} al mes, impuestos incluidos.",
-      "tryFirst": "¿Prefieres probar antes? <demo>Chatea gratis con La Terraza</demo>"
+      "tryFirst": "¿Prefieres probar antes? <demo>Prueba la demo gratis</demo>"
     }
   },
   "dashboard": {
@@ -2333,7 +2333,7 @@
     },
     "proCard": {
       "title": "Crea el asistente de tu negocio",
-      "body": "Sube tus documentos y responde a tus clientes con un enlace o un widget en tu web, como La Terraza."
+      "body": "Sube tus documentos y dale a tus clientes un asistente como estos, con un enlace o un widget en tu web."
     }
   },
   "pro": {
@@ -2359,7 +2359,7 @@
     "openFailed": "No pudimos abrir el pago. Inténtalo de nuevo en un momento.",
     "polarNote": "Te llevamos a la página de pago de Polar, que procesa el pago y te envía el recibo. Al terminar, vuelves aquí.",
     "soonTitle": "El plan Pro abre pronto",
-    "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit con La Terraza.",
+    "soonBody": "Estamos terminando de prepararlo. Mientras tanto, sigue probando Askit en la demo.",
     "backDemo": "Volver a la demo",
     "includesTitle": "Qué incluye",
     "stepsTitle": "Cómo sigue",
