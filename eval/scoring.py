@@ -66,6 +66,9 @@ class Source:
     file: str
     section: str | None = None
     row: int | None = None
+    # A PDF's page or a presentation's slide, as the API's citation names them.
+    page: int | None = None
+    slide: int | None = None
 
 
 @dataclass(frozen=True)
@@ -182,11 +185,16 @@ def percentile(values: Sequence[int], share: float) -> int:
 
 
 def _matches(source: Source, passage: Passage) -> bool:
+    """The same file and, for each place the source names, the same place."""
     location = passage["location"]
-    return (
-        passage["source_name"] == source.file
-        and (source.section is None or location.get("section") == source.section)
-        and (source.row is None or location.get("row") == source.row)
+    places = {
+        "section": source.section,
+        "row": source.row,
+        "page": source.page,
+        "slide": source.slide,
+    }
+    return passage["source_name"] == source.file and all(
+        expected is None or location.get(key) == expected for key, expected in places.items()
     )
 
 
@@ -214,9 +222,18 @@ def _strings(raw: Mapping[str, object], key: str) -> list[str]:
 def _source(item: object) -> Source:
     if not isinstance(item, dict) or not isinstance(item.get("file"), str):
         raise ValueError(f"a source needs a file: {item}")
-    section, row = item.get("section"), item.get("row")
+    unknown = set(item) - set(Source.__dataclass_fields__)
+    if unknown:
+        raise ValueError(f"unknown source fields {sorted(unknown)}: {item}")
+    section = item.get("section")
     if section is not None and not isinstance(section, str):
         raise ValueError(f"a source's section must be a text: {item}")
-    if row is not None and not isinstance(row, int):
-        raise ValueError(f"a source's row must be a number: {item}")
-    return Source(file=item["file"], section=section, row=row)
+    row, page, slide = (_place_number(item, key) for key in ("row", "page", "slide"))
+    return Source(file=item["file"], section=section, row=row, page=page, slide=slide)
+
+
+def _place_number(item: Mapping[str, object], key: str) -> int | None:
+    value = item.get(key)
+    if value is not None and not isinstance(value, int):
+        raise ValueError(f"a source's {key} must be a number: {item}")
+    return value

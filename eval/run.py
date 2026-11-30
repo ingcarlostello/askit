@@ -1,11 +1,15 @@
 """Runs a question set against the evaluation endpoint and writes the results
-(plan, Phase 7). From eval/, with the API running locally:
+(plan, Phases 7 and 9). From eval/, with the API running locally:
 
     uv run --env-file .env python run.py --label baseline
     uv run --env-file .env python run.py --label top-k-3 --top-k 3
+    uv run --env-file .env python run.py --label bolt-and-byte-baseline \\
+        --set businesses/bolt-and-byte/questions.toml
 
-Each run writes results/<date>-<label>.json (every answer, as the API gave it)
-and results/<date>-<label>.md (the summary)."""
+A set asks the business of its folder, whose id comes from .env
+(EVAL_BUSINESS_ID_BOLT_AND_BYTE for businesses/bolt-and-byte/). Each run writes
+results/<date>-<label>.json (every answer, as the API gave it) and
+results/<date>-<label>.md (the summary)."""
 
 import argparse
 import io
@@ -44,7 +48,7 @@ def main() -> None:
         )
         if value is not None
     }
-    business_id = required_env("EVAL_BUSINESS_ID")
+    business_id = required_env(business_variable(args.set))
     headers = {"X-Internal-Secret": required_env("INTERNAL_API_SECRET")}
     base_url = os.environ.get("ASKIT_API_URL", "http://127.0.0.1:8000")
 
@@ -140,6 +144,12 @@ def write(run: Run) -> None:
     passed = sum(record["score"]["passed"] for record in run["records"])
     print(f"\n{passed} of {len(run['records'])} passed.")
     print(f"Wrote results/{json_path.name} and results/{summary_path.name}.")
+
+
+def business_variable(question_set: Path) -> str:
+    """The .env variable with the id of the business a set asks, from the
+    set's folder: businesses/bolt-and-byte/ → EVAL_BUSINESS_ID_BOLT_AND_BYTE."""
+    return "EVAL_BUSINESS_ID_" + question_set.parent.name.upper().replace("-", "_")
 
 
 def required_env(name: str) -> str:

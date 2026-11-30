@@ -1,12 +1,12 @@
 # Eval
 
-Askit's evaluation set and scripts (plan, Phase 7). They call the API like a client, through its evaluation endpoint, and never import from `apps/` (architecture rules, 1). Answers are judged by rules, with no model as judge.
+Askit's evaluation sets and scripts (plan, Phases 7 and 9). They call the API like a client, through its evaluation endpoint, and never import from `apps/` (architecture rules, 1). Answers are judged by rules, with no model as judge.
 
 ## What's here
 
 - `businesses/<business>/documents/`: each fictional business's documents, synthetic, in Spanish or English. The public demo uses the same files, so the evaluation measures what visitors get.
-- `businesses/la-terraza/questions.toml`: 36 questions, half in Spanish and half in English. Each one says which results are right, which source an answer must cite and which facts it must contain (the file's header explains the fields).
-- `run.py`: runs a question set and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
+- `businesses/<business>/questions.toml`: each demo business's question set, half in Spanish and half in English: 36 for La Terraza, 26 each for Bolt & Byte and Logística Express. Each question says which results are right, which source an answer must cite (a file, and its section, row, page or slide) and which facts it must contain. La Terraza's header explains the fields.
+- `run.py`: runs a question set against the business of its folder and writes `results/<date>-<label>.json` (every answer, as the API gave it) and `results/<date>-<label>.md` (the summary).
 - `compare.py`: compares two runs.
 - `threshold.py`: what each similarity threshold would do to a run, with no new calls.
 - `rescore.py`: scores saved runs again with the current set, when its rules change, so old and new runs are judged the same way.
@@ -34,12 +34,14 @@ Another business may document a topic one of them leaves out: that's what the qu
 ## Running it
 
 1. In `apps/api/.env`, set `EVAL_ENDPOINT_ENABLED=true` (development only) and start the API (`CLAUDE.md`, "Run locally").
-2. In `eval/`, copy `.env.example` to `.env`: the API's URL, its `INTERNAL_API_SECRET` and La Terraza's business id in that database.
-3. From `eval/`:
+2. In `eval/`, copy `.env.example` to `.env`: the API's URL, its `INTERNAL_API_SECRET` and each demo business's id in that database, one variable per folder (`EVAL_BUSINESS_ID_BOLT_AND_BYTE` for `businesses/bolt-and-byte/`).
+3. From `eval/`. Without `--set`, a run asks La Terraza:
 
 ```bash
 uv sync
 uv run --env-file .env python run.py --label baseline
+uv run --env-file .env python run.py --label bolt-and-byte-baseline --set businesses/bolt-and-byte/questions.toml
+uv run --env-file .env python run.py --label logistica-express-baseline --set businesses/logistica-express/questions.toml
 uv run --env-file .env python run.py --label top-k-3 --top-k 3
 uv run --env-file .env python run.py --label pro --model deepseek-v4-pro
 uv run --env-file .env python run.py --label low-threshold --threshold 0.1
