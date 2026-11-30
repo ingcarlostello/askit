@@ -56,9 +56,19 @@ Chunking is compared by running the set before and after a reindex (`apps/api/sc
 
 ## Results
 
-`results/` keeps every run and the comparisons between them. The current baseline is `2026-11-11-answer-v3`: 35 of 36, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v3`. A pull request that changes prompts, chunking, top-k, the threshold or the model runs the set and must pass at least the baseline minus one question, with the 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
+`results/` keeps every run and the comparisons between them. The current baselines, with top-k 8, threshold 0.18, `deepseek-flash` and `answer.v3`:
+
+| Business | Baseline | Passed |
+|---|---|---|
+| La Terraza | `2026-11-11-answer-v3` | 35 of 36 |
+| Bolt & Byte | `2026-11-30-bolt-and-byte-baseline` | 26 of 26 |
+| Logística Express | `2026-11-30-logistica-express-baseline` | 25 of 26 |
+
+A pull request that changes prompts, chunking, top-k, the threshold or the model runs every set. Each must pass at least its baseline minus one question, with its 8 suggested questions; a run that misses by one gets one more try (architecture rules, 18).
 
 Rules don't catch everything: read the run's answers too. The first draft of `answer.v3` passed "¿Tienen platos sin lácteos?" with an answer about gluten; that question now has to mention dairy.
+
+Known noise: an answer now and then cites nothing (`NO_CITATION`) and becomes the refusal, as Bolt & Byte's suggested questions did once in 40 answers at 0.18 (2026-11-30); and "Do you deliver on weekends?" is refused every time, though the search finds Logística Express's hours.
 
 ## Checks
 
