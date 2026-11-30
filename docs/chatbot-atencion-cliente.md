@@ -1,12 +1,12 @@
 # Askit — RAG customer support chatbot
 
-> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production) and v180 (Phase 8's close) were written here first; copy them to the Spanish plan.
+> **English copy of the living plan.** The source of truth is the Spanish plan `chatbot-atencion-cliente.md` in the project files. Every time it changes, it is translated and copied here again. v34 (Phase 4 expanded into sub-phases), v35 (4a done), v36 (4b done), v37 (4c done), v38 (4d done), v39 (4e done), v40 (4f done), v41 (4g done), v42 (4h done), v43 (Phase 4 end-to-end test), v44 (Phase 4 finished), v45 (Phase 5 expanded into sub-phases), v46 (sub-phase 2b approved), v47 (5a done), v48 (5b done), v49 (5c done), v50 (5d1 done), v51 (5d2 done), v52 (fixes from the episode added), v53 (5h done), v54 (5e done), v55 (5f split, 5f1 done), v56 (5f2 done), v57 (5g done), v58 (Phase 5 finished), v59 (fixes from the recordings), v60 (fixes before Phase 6), v61 (6a done), v62 (6b done), v63 (6c done), v64 (6d done), v65 (6e done), v66 (Web Analytics), v67 (Phase 6 finished), v68 (Phase 7 expanded), v69 (2c approved), v70 (7a done), v71 (7b done), v72 (7c done), v73 (7d done), v74 (7e done), v75 (7f's f1 done), v76 (7f's f2a done), v77 (7f done), v78 (7g done), v79 (7h done), v80 (7i done), v81 (7j done), v82 (7k expanded), v83 (7k done), v84 (the production test, and its fixes planned), v85 (7l done), v86 (7m done), v87 (7n done), v88 (7o done), v89 (7p done), v90 (Phase 7 finished), v91 (Phase 8 expanded), v92 (2d approved), v93 (8.1a done), v94 (8.1b done), v95 (8.1c's API done), v96 (8.1c done), v97 (8.1d's API done), v98 (8.1d done), v99 (8.1 closed in production), v100 (2e approved), v101 (8.2a done), v102 (8.2b done), v103 (8.2c done), v104 (8.2d done), v105 (8.2e done), v106 (8.2f done), v107 (8.2 in production, 2f approved, the 8.3 kick-off), v108 (8.3a1 and 8.3a2 done), v109 (8.3b done), v110 (8.3c done), v111 (8.3d done), v112 (the 8.3 spike's Vercel half), v113 (8.3e done), v114 (8.3f split, 8.3f1 done), v115 (8.3f2 done), v116 (8.3g done), v117 (8.3h done), v118 (8.3i split, 8.3i1 done), v119 (8.3i2 split, 8.3i2a done), v120 (8.3i2b done), v121 (8.3j done, 8.3 complete), v122 (the end-to-end check, 8.3k done), v123 (8.3 in production, 2g approved, the 8.4 kick-off), v124 (8.4a done), v125 (8.4b done), v126 (8.4c done), v127 (8.4d split, 8.4d1 done), v128 (8.4d2 done), v129 (8.4e split, 8.4e1 and 8.4e2 done), v130 (8.4f split, 8.4f1 done), v131 (8.4f2 done), v132 (8.4f3 done), v133 (8.4g done), v134 (8.4h done, 8.4's code complete), v135 (8.4's sandbox run), v136 (8.4's scripts on Neon dev), v137 (the operator's address), v138 (8.4's Clerk settings), v139 (8.4's Polar production organization), v140 (8.4's gates closed), v141 (8.4 in production), v142 (8.4's purchase test), v143 (billing open), v144 (Conversations paging), v145 (Next.js 16.4.6, 8.5's legal check), v146 (design 2h approved), v147 (8.5a1 done), v148 (8.5a2 done), v149 (8.5a3 done), v150 (8.5b split, 8.5b1 done), v151 (8.5b2 done), v152 (8.5c split, 8.5c1 done), v153 (8.5c2 done), v154 (8.5d split, 8.5d1 done), v155 (8.5d2 done), v156 (8.5d3 done, 8.5 complete), v157 (the architecture diagram), v158 (8.5 in production), v159 (8.6's kick-off, design 2i approved), v160 (8.6a done), v161 (8.6a2 done), v162 (8.6b done), v163 (8.6c done), v164 (8.6d done), v165 (8.6e done, 8.6's code complete), v166 (8.6's development run), v167 (8.6 in production), v168 (8.7's kick-off, design 2j approved), v169 (8.7a done), v170 (8.7b done), v171 (8.7c done), v172 (8.7d done), v173 (8.7e1 done), v174 (8.7e2 done), v175 (8.7e2's browser checks), v176 (the whole deletion in development), v177 (8.7f done), v178 (8.7's pre-merge gates), v179 (8.7 in production), v180 (Phase 8's close) and v181 (Phase 9 expanded) were written here first; copy them to the Spanish plan.
 
 > **Name:** Askit · **Domain:** askit.site (Hostinger, DNS → Vercel) · **Tagline:** "Respuestas reales, 24/7." / "Real answers, 24/7." · **Languages:** English and Spanish (the whole app, see 5.6)
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12 · Phase 8 finished on 2026-11-29
-> **Version:** v180
+> **Version:** v181
 > **Last updated:** 2026-11-29
 
 ---
@@ -46,9 +46,9 @@
 | Sector | Typical questions | Note |
 |---|---|---|
 | **Restaurant *La Terraza*** | Vegetarian options? Opening hours? Reservations? Cancellation? Menu prices? | **Decided for v1.** Easy to understand in a video |
-| Retail / online store | Products, prices, warranties, returns, shipping, payment methods | Next candidate (Phase 9) |
+| Retail / online store *Bolt & Byte* | Products, prices, warranties, returns, shipping, payment methods | Phase 9 (decided 2026-11-29): electronics accessories, documents in English |
 | Clinic *Clínica Vida* | Hours, how to book an appointment, documents to bring | No medical diagnoses. Higher risk → leave for later |
-| Logistics *Logística Express* | Coverage, estimated times, returns, claims | Fictional policies, no real package tracking |
+| Logistics *Logística Express* | Coverage, estimated times, returns, claims | Fictional policies, no real package tracking. Phase 9 (decided 2026-11-29), documents in Spanish |
 
 - All data is **fictional** and clearly labeled as such.
 - What changes between businesses: documents, instructions and visual identity. The engine is the same.
@@ -568,6 +568,7 @@ States: empty · loading · error · "not in the documents" · off topic. Mobile
 | **2h** ✅ | Uncovered questions: the two lists, filters, the map by day, a group's detail, "Answer it"; list and detail side by side on tablet. Approved on 2026-11-27: canvas "Askit · Fase 2h · Preguntas sin responder" | 8.5 |
 | **2i** ✅ | Overview, Usage, the 80% and 100% notices with the header bell, the two emails' texts, and one chart component. Approved on 2026-11-28: canvas "Askit · Fase 2i · Resumen y uso" | 8.6 |
 | **2j** ✅ | Account: profile, dashboard language (the dashboard's ES / EN switcher), time zone, appearance (card shadow and theme), notifications, export and account deletion. Approved on 2026-11-28: the brief and Claude's four recommendations (v168) | 8.7 |
+| **2k** | `/demo` with three businesses: the cards' layout at 390, 834 and 1440 px, and the two new businesses' colors, in light and dark (added 2026-11-29, v181) | Phase 9 |
 
 **The Pro dashboard is built one section per phase**, when the feature it shows exists: dashboard shell (top tabs, side rail, mobile bottom bar) + Documents in Phase 4; Conversations and Test my bot in Phase 5; Assistant, Widget & link, Billing, Uncovered questions, Usage with Overview, and Account in Phase 8, one delivery each (Uncovered questions was planned for Phase 6 and moved to 8.5). This keeps each phase within the reviewable size.
 
@@ -1954,8 +1955,147 @@ The limited dashboard and Polar's side are checked once billing opens, or in Pol
 Checked end to end in production at Phase 8's close, after 8.7: passed on 2026-11-29 (v180).
 
 ### Phase 9 — More demo businesses
-- [ ] Add 2 fictional businesses reusing the same engine.
-- [ ] Show on video that they don't get mixed up.
+
+**Goal:** two more fictional businesses in the public demo, next to La Terraza, on the same engine and with no change to how the API answers: *Bolt & Byte*, an online store whose documents are in English, and *Logística Express*, a courier whose documents are in Spanish. Their documents bring the three formats the demo hasn't shown (XLSX, PDF and PPTX), each business gets its own evaluation set, and a video shows that a question to one never gets another's answer.
+
+**Expanded on 2026-11-29 (v181), approved by Carlos the same day**, with Claude's recommendations below and the store's name, *Bolt & Byte*.
+
+**Found while planning, in the code:**
+- **The API already serves several demo businesses.** `GET /demo` lists every business with a `demo_slug`, a question finds its business by that slug, and the spam guard keeps each business apart. The 10 questions a day are per account, shared by every demo business.
+- **A demo business is a regular business of its own Clerk account** (`owner_user_id` is unique), on `DASHBOARD_OWNER_IDS`, with its documents uploaded from its dashboard and its mark set by `scripts/set_demo_business.py` (v68).
+- **The web holds each business's texts** (v74): its name, initials and kind, the greeting, what the card and the chat say about it, its four suggested questions and its documents, under `demo.businesses.<slug>`, plus its slug in `DEMO_BUSINESS_SLUGS`. A card shows only when the web has texts for a slug and the API marks it, so a business can be marked in production before the web knows it.
+- **One color:** `demo-brand` is La Terraza's, on its avatar and on the landing's mockups (v76). `/demo` has La Terraza's card and a "More businesses soon" placeholder (design 2c).
+- **"La Terraza" is written into texts outside the demo:** the landing's pricing and closing, the sign-up's intro and its "try first" link, Pro's "soon" note, the demo's Pro card, the help assistant's FAQ (`docs/help-assistant/`) and the terms' demo section ("today La Terraza, a restaurant").
+- **The checkout's consent dates the terms with the data policy's date** (`DATA_POLICY_VERSION`), so changing the terms moves that date too, as in 8.7f.
+- **The eval runs one business** (`EVAL_BUSINESS_ID`), and rules 18 ask for "all 8 suggested questions of the demo", La Terraza's. Its facts drop thousands separators but keep decimals, so "49.99" wouldn't match "49,99" in a Spanish answer.
+- **Logística Express** has one document (`tarifas.md`, 5 passages) in Carlos's own development business, for La Terraza's cross-business questions (v70).
+
+**Decided (Claude's recommendations, approved):**
+- **The businesses:** the online store, section 3's next candidate since v91, and Logística Express, already in development. Clínica Vida stays for later (section 3: higher risk).
+- **The store's documents in English,** Logística Express's in Spanish. A visitor who asks in English then sees a whole answer in English, passage included, and the demo answers across languages both ways. The 0.18 threshold was calibrated on Spanish documents, so 9b measures it on English ones.
+- **The store, *Bolt & Byte*:** electronics accessories (headphones, chargers, cables, smart plugs), fictional products with no real brands, and prices in whole US dollars, so the eval's facts don't depend on the decimal separator.
+- **The formats the demo hasn't shown:**
+  - Bolt & Byte: the catalog in XLSX, returns and warranty in PDF, shipping and payments in Markdown;
+  - Logística Express: its rates in Markdown (today's file, extended), coverage in XLSX, how to send a package in PPTX, claims and returns in PDF;
+  - with La Terraza's CSV, Markdown, Word and text files, the demo shows all seven formats.
+- **Shared topics, different answers,** so the video can show the isolation:
+  - opening hours, shipping, returns and payment methods appear in more than one business, each with its own facts;
+  - La Terraza's undocumented topics (parking, bitcoin, deliveries, live music) stay out of its documents, and another business may document them;
+  - "¿Hacen envíos a Leticia?" is then answered by Logística Express and refused by La Terraza.
+- **The limit stays at 10 a day per account,** shared by the three, and the texts say so. One variable raises it if the demo's conversations show it falls short.
+- **The terms' demo paragraph names no business,** so a future demo business doesn't change the terms again.
+- **One branch,** `feat/9-demo-businesses`, which Carlos creates from `main`, with one pull request at the close, as in Phase 7.
+
+**Split into sub-phases.** The documents come first, since the eval, the cards and the texts are written from them; the design comes once the cards' content exists.
+
+| Sub-phase | What it delivers |
+|---|---|
+| **9a** | Data: the two businesses' synthetic documents in `eval/businesses/`, reviewed by Carlos; loaded in development under two new Clerk development accounts and marked as demo businesses on Neon `dev` |
+| **9b** | Eval: a question set per new business, `run.py` per business, the first measurement of the three businesses, and rules 18 for every demo business |
+| **2k** | Design: `/demo` with three businesses and the two new colors, approved as a brief with Claude's recommendations, like 2j |
+| **9c** | Web: the two businesses in the demo, with their texts, slugs and colors, and `/demo` per 2k |
+| **9d** | API + web + docs: the texts that name only La Terraza, the terms' demo paragraph with the legal date, and the help assistant's FAQ |
+| **Close** | Production: the two accounts, their documents and marks, the help FAQ, the merge and the check; then the video |
+
+**9a, the documents:**
+- **Synthetic, in `eval/businesses/<slug>/documents/`:** the demo and the eval use the same files (v68).
+  - **Bolt & Byte** (English): `catalog.xlsx` (about 20 products with category, price, warranty and what's in the box), `returns-and-warranty.pdf` (two or three pages) and `shipping-and-payments.md`.
+  - **Logística Express** (Spanish): `tarifas.md` (today's, plus remote destinations such as Leticia and San Andrés), `cobertura.xlsx`, `como-enviar.pptx` (slides with notes) and `reclamos-y-devoluciones.pdf`.
+- **Each one leaves something out on purpose,** for the undocumented questions: Bolt & Byte has no stock levels or order tracking; Logística Express tracks no packages and ships nothing abroad.
+- **As in 7a:**
+  - emails on the reserved `.example` domain, and no phone numbers;
+  - "Askit" as the author in every file's metadata;
+  - the XLSX, PDF and PPTX are written once by a throwaway script outside the repo: a PDF writer isn't a project dependency.
+- **In development:**
+  - two Clerk development accounts, `bolt-and-byte+clerk_test@example.com` and `logistica-express+clerk_test@example.com` (code `424242`), in `DASHBOARD_OWNER_IDS` of `apps/api/.env`;
+  - in each one's dashboard: the business's name in Assistant, then its documents, each one "Ready" with the passages its extractor predicts;
+  - marked `bolt-and-byte` and `logistica-express` on Neon `dev`;
+  - `tarifas.md` leaves Carlos's own business: Logística Express now has its own.
+- **Docs:** `eval/README.md`, and `DEPLOYMENT.md`'s demo section with the three businesses and each branch's accounts.
+
+**9b, the eval:**
+- **A set per new business** (`questions.toml`), half in Spanish and half in English, about 24 questions:
+  - its four suggested questions in both languages, which the demo will show;
+  - easy, undocumented and off-topic questions;
+  - questions that try to reach the other two businesses, a prompt injection among them;
+  - no follow-ups: each question is answered on its own (Phase 5).
+
+  Carlos reviews them before the measurement.
+- **`run.py`** takes the business from the set's folder and its id from `eval/.env`, one id per business. The other scripts already read the set from the run.
+- **The measurement,** on Neon `dev`:
+  - two runs of each new set, for the noise seen in v72;
+  - La Terraza's set once more: its cross-business questions now reach two real demo businesses, and it must keep its baseline minus one (34 of 36).
+- **The threshold:** `threshold.py` over the new runs. If a right answer from the English documents falls below 0.18, the choice goes to Carlos before 9c: a new threshold re-runs all three sets.
+- **Rules 18 and D14:** each demo business's set passes its own baseline minus one, and every demo business's suggested questions pass. The baseline line lists the three.
+
+**2k, the design** (a brief with Claude's recommendations, no canvas unless Carlos asks for one):
+- **Desktop (1440 px):** the three cards side by side and of equal height. Each card stacks its avatar, name and kind, what it is, its documents, three suggested questions and its chat button.
+- **Tablet and mobile (834 and 390 px):** one card per row, as in 2c.
+- **No placeholder card.** The account's questions for today stay beside the heading, and the footnote stays.
+- **A color per business,** fixed in both themes like `demo-brand`: white initials at 4.5:1 or more, never lime or the warning and danger colors, and distinct from La Terraza's.
+- In both languages, light and dark.
+
+**9c, the web:**
+- **Their texts** under `demo.businesses.<slug>`, in both languages. The suggested questions are the eval's, and the documents' note says they're in English (Bolt & Byte) or in Spanish. Carlos approves them, Spanish first, together with 9d's, before the code.
+- **`DEMO_BUSINESS_SLUGS`** in the cards' order: La Terraza, Bolt & Byte, Logística Express.
+- **One color token per business** (2k); the avatar takes its business's.
+- **`/demo` per 2k,** without "More businesses soon" and its texts.
+- **Checked in the browser** with the local API on Neon `dev`: a question to each new business, in both languages, light and dark, at 390, 834 and 1440 px.
+
+**9d, the texts:**
+- **The texts that name only La Terraza,** approved with 9c's: the landing's pricing and closing, the sign-up's intro and its "try first" link, Pro's "soon" note and the demo's Pro card. The landing's examples (the hero's sample, the comparison) keep La Terraza, since they show it.
+- **The terms' demo paragraph,** with no business named. `DATA_POLICY_VERSION` moves in the API first, in its own commit, then the pages' dates, as in 8.7f.
+- **The help assistant's FAQ,** both files: the demo's three businesses and the 10 a day they share.
+- **This plan:** sections 3, 10.1 and 10.3 name the three businesses.
+
+**The close:**
+1. **Carlos** creates two Clerk production accounts with addresses of his own. Their ids go into `DASHBOARD_OWNER_IDS` in Railway (Carlos, or Claude with his OK), next to the two already there, and the API redeploys.
+2. **In each account's dashboard,** signed in as it by Carlos: the business's name in Assistant, then 9a's documents, all "Ready" (Carlos, or Claude in his Chrome).
+3. **The marks on Neon `main`** with `set_demo_business.py`, as the owner role (Carlos, or Claude with his OK). Until the merge, production's web doesn't know the new slugs, so visitors see nothing new.
+4. **The help FAQ** replaces the old one in Askit's own business, with Carlos's OK.
+5. **The pull request,** which Carlos merges once CI passes. Release notes: no migration and no new variable, only `DASHBOARD_OWNER_IDS`'s value; the legal date.
+6. **Claude checks production, read-only:**
+   - `/demo` shows the three businesses;
+   - each one answers a suggested question in Spanish and in English, with its passage;
+   - each one refuses a question about another's facts;
+   - the legal pages show the new date;
+   - both languages, light and dark, at 390, 834 and 1440 px, and Sentry clean.
+7. **The close entry** goes in the plan.
+8. **The video** (Carlos), on askit.site:
+   1. `/demo` with the three businesses;
+   2. Logística Express answers "¿Hacen envíos a Leticia?" with its passage;
+   3. La Terraza refuses the same question, with nothing from Logística Express;
+   4. Bolt & Byte answers a question in Spanish from its English PDF, with the passage in English.
+
+   The takes spend the day's 10 questions; a second account gives 10 more.
+
+**Commits,** one logical change each, each with the plan's update and the architecture diagram:
+- 9a: `feat(eval)` (the documents);
+- 9b: `feat(eval)` (the sets and `run.py`), `docs(eval)` (the measurement) and `docs(rules)` (rule 18);
+- 9c: `feat(demo)`;
+- 9d: `chore(api)` (the data policy's version), `feat(legal)` (the terms), `feat(web)` (the texts) and `docs(docs)` (the help FAQ).
+
+**Needs from Carlos:**
+- approving this expansion (done 2026-11-29), and 2k;
+- the store's name (done: *Bolt & Byte*);
+- reviewing 9a's documents and 9b's sets;
+- approving the texts, Spanish first, the terms among them;
+- the branch;
+- two Clerk production accounts, and their ids in `DASHBOARD_OWNER_IDS`;
+- an OK for each production step: the uploads, the marks, the help FAQ;
+- the merge;
+- recording the video.
+
+**Outside Phase 9:**
+- **Clínica Vida,** or any other demo business: later, as data: an account, its documents and mark, its texts in the web and an eval set.
+- **A higher daily limit** for the demo: not now.
+- **Playwright** for rules 18's four flows: still to decide (Phase 8, "Outside Phase 8").
+- **Unscheduled fixes:** Clerk's account-menu screens in «tú» (since v91), the landing's demo video (since Phase 7), and v180's follow-ups (saving an allowed site when it's added; the export's file names).
+
+**Done when:**
+- **On askit.site,** in both languages, light and dark, at 390, 834 and 1440 px: `/demo` shows La Terraza, Bolt & Byte and Logística Express. Each one answers its suggested questions with the passage behind them, and refuses a question about another's facts.
+- **Measured:** each new business has its baseline in `eval/results/`, La Terraza's set keeps its threshold, every suggested question passes, and rules 18 name the three.
+- **The video** shows a question one business answers and another refuses.
 
 ### Post-MVP — Services
 See section 10.
@@ -5372,6 +5512,24 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Left for Carlos, any time:** taking the snippet off xtrakto.site, and deleting the spent `CIERRE8` in Polar.
 
   Next: Phase 9, more demo businesses (to expand first, as an outline).
+
+- **2026-11-29 (v181)** — Phase 9 expanded and approved by Carlos, with the store's name, *Bolt & Byte*: sub-phases 9a–9d, design 2k and a production close, all on `feat/9-demo-businesses`.
+  - **The plan:** *Bolt & Byte*, an online store with documents in English, and Logística Express, a courier with documents in Spanish, join La Terraza in the demo. Their documents bring XLSX, PDF and PPTX, and each business gets an evaluation set. The texts that name only La Terraza change, the terms among them, and a video shows the isolation.
+  - **Found while planning:**
+    - the API already serves several demo businesses, so the phase changes nothing in it beyond the data policy's date;
+    - each business's texts live in the web's messages;
+    - "La Terraza" is written into the terms, the landing, the sign-up and the help FAQ;
+    - the eval runs one business, and its facts keep decimals.
+  - **Claude's recommendations, approved:**
+    - the two businesses and their documents' languages;
+    - the store's name, and prices in whole dollars;
+    - the three formats the demo hasn't shown;
+    - topics shared with different answers;
+    - the limit kept at 10 a day per account, shared;
+    - terms that name no business;
+    - one branch and one pull request.
+
+  Next: 9a, the documents, on `feat/9-demo-businesses`. Follow-up: copy v181 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
