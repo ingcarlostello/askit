@@ -2183,6 +2183,79 @@
             "about": "Opening hours and how to get there"
           }
         ]
+      },
+      "bolt-and-byte": {
+        "name": "Bolt & Byte",
+        "initials": "BB",
+        "kind": "Fictional online store",
+        "description": "Answers only from its 3 documents",
+        "greeting": "Hi! I’m Bolt & Byte’s assistant",
+        "welcome": "Ask me about products and their prices, warranties, returns, shipping or payment methods. I only answer from the store’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "English",
+        "suggestions": [
+          "Do you have noise-cancelling headphones?",
+          "Can I return a product after 30 days?",
+          "Do you ship to Colombia?",
+          "Which payment methods do you accept?"
+        ],
+        "about": "An online store of electronics accessories that ships to the US, Canada, Mexico and Colombia. Its assistant knows the catalog and prices, warranties, returns, shipping and payments.",
+        "documentsNote": "Its documents are in English. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "XLSX",
+            "name": "catalog.xlsx",
+            "about": "Catalog with prices and warranties"
+          },
+          {
+            "format": "PDF",
+            "name": "returns-and-warranty.pdf",
+            "about": "Returns, refunds and warranty"
+          },
+          {
+            "format": "MD",
+            "name": "shipping-and-payments.md",
+            "about": "Shipping and payment methods"
+          }
+        ]
+      },
+      "logistica-express": {
+        "name": "Logística Express",
+        "initials": "LE",
+        "kind": "Fictional courier",
+        "description": "Answers only from its 4 documents",
+        "greeting": "Hi! I’m Logística Express’s assistant",
+        "welcome": "Ask me about rates and delivery times, coverage, how to send a package or claims. I only answer from the company’s documents, and I show you where each answer comes from.",
+        "documentsLanguage": "Spanish",
+        "suggestions": [
+          "How much does it cost to send a 5 kg package to another city?",
+          "Do you ship to Leticia?",
+          "What can’t I send?",
+          "How do I file a claim for a damaged package?"
+        ],
+        "about": "A courier between Colombia’s cities, and by plane to Leticia, San Andrés and Providencia. Its assistant knows the rates and delivery times, coverage, how to send a package and claims.",
+        "documentsNote": "Its documents are in Spanish. Ask in English or in Spanish: it answers in your language.",
+        "documents": [
+          {
+            "format": "MD",
+            "name": "tarifas.md",
+            "about": "Rates and delivery times"
+          },
+          {
+            "format": "XLSX",
+            "name": "cobertura.xlsx",
+            "about": "Cities and delivery days"
+          },
+          {
+            "format": "PPTX",
+            "name": "como-enviar.pptx",
+            "about": "How to send a package"
+          },
+          {
+            "format": "PDF",
+            "name": "reclamos-y-devoluciones.pdf",
+            "about": "Claims and returns"
+          }
+        ]
       }
     },
     "chat": {
@@ -2250,10 +2323,8 @@
       "metaTitle": "Demo · Askit",
       "eyebrow": "Demo",
       "title": "Chat with a fictional business",
-      "detail": "Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
+      "detail": "A restaurant, an online store and a courier. Each assistant answers only from its business’s documents and shows the passage behind every answer. When something isn’t there, it says so.",
       "knows": "What it knows",
-      "soonTitle": "More businesses soon",
-      "soonDetail": "More fictional businesses are on the way, each with its own documents. None of them sees another’s.",
       "footnote": "All the data here is fictional. We keep the questions asked, never who asked them."
     },
     "entry": {

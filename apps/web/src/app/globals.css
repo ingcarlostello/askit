@@ -66,8 +66,12 @@
   --color-glow-soft: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.04));
   --color-dot-off: light-dark(#bfbfbf, #5a5a5a);
   --color-inverse-raised: light-dark(#3a3a3a, #dcdcdc);
-  /* Example business theme (La Terraza's widget) */
-  --color-demo-brand: #b5502b;
+  /* The demo businesses' colors (design 2k): their avatars, and La Terraza's
+     on the landing's mockups. The same in both themes, with white initials at
+     4.5:1 or more */
+  --color-demo-la-terraza: #b5502b;
+  --color-demo-bolt-and-byte: #3563c9;
+  --color-demo-logistica-express: #1d7a5f;
   /* A business's own color (plan, 8.3): only on its chats' send button and its
      widget's bubble. The element sets --business-color, checked as #rrggbb;
      Askit's lime otherwise. Its icon is black or white, whichever reads best */
@@ -162,10 +166,12 @@
     }
   }
 
-  /* Screens: mobile < 640 · tablet 640–1024 · desktop ≥ 1024 */
+  /* Screens: mobile < 640 · tablet 640–1024 · desktop ≥ 1024. From 1280, the
+     demo's businesses side by side (design 2k) */
   --breakpoint-*: initial;
   --breakpoint-sm: 640px;
   --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
 }
 
 @theme inline {

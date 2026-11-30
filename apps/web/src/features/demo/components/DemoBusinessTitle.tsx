@@ -22,6 +22,7 @@ export async function DemoBusinessTitle({ business }: { business: DemoBusinessSl
       </nav>
       <div className="flex items-center gap-3 sm:gap-4">
         <BusinessAvatar
+          business={business}
           initials={t(`businesses.${business}.initials`)}
           className="size-11 text-body-sm sm:size-14 sm:text-body"
         />

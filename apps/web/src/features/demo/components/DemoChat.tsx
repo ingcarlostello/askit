@@ -104,7 +104,11 @@ export function DemoChat({ business, quota: loadedQuota, timeZone, initialQuesti
             </div>
             {!hasAnswers ? (
               <div className="flex flex-col items-center gap-3 rounded-lg bg-control px-5 py-7 text-center">
-                <BusinessAvatar initials={business.initials} className="size-12 text-body-sm" />
+                <BusinessAvatar
+                  business={business.slug}
+                  initials={business.initials}
+                  className="size-12 text-body-sm"
+                />
                 <p className="text-card-title">{business.greeting}</p>
                 <p className="max-w-115 text-body-sm text-fg-muted">{business.welcome}</p>
                 {canAsk && (

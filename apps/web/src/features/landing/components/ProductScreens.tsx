@@ -207,7 +207,7 @@ export function WidgetScreen() {
             <span className="mt-2 h-37.5 w-65 rounded-lg bg-control bg-hatch" />
           </div>
           <div className="absolute right-5 bottom-22 w-75 overflow-hidden rounded-lg bg-white text-black shadow-widget">
-            <div className="bg-demo-brand px-3.5 py-3 text-body-sm text-white">La Terraza</div>
+            <div className="bg-demo-la-terraza px-3.5 py-3 text-body-sm text-white">La Terraza</div>
             <div className="flex flex-col gap-2 bg-control p-3 text-label">
               <span className="self-end rounded-[12px_12px_4px_12px] bg-fg px-3 py-2 text-card">{t("question")}</span>
               <span className="self-start rounded-[4px_12px_12px_12px] bg-white px-3 py-2">{t("answer")}</span>
@@ -216,7 +216,7 @@ export function WidgetScreen() {
               </span>
             </div>
           </div>
-          <span aria-hidden className="absolute right-5 bottom-5 size-14 rounded-full bg-demo-brand" />
+          <span aria-hidden className="absolute right-5 bottom-5 size-14 rounded-full bg-demo-la-terraza" />
         </div>
       </div>
     </AppScreen>

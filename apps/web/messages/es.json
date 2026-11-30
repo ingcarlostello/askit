@@ -2183,6 +2183,79 @@
             "about": "Horario y cómo llegar"
           }
         ]
+      },
+      "bolt-and-byte": {
+        "name": "Bolt & Byte",
+        "initials": "BB",
+        "kind": "Tienda en línea ficticia",
+        "description": "Responde solo con sus 3 documentos",
+        "greeting": "¡Hola! Soy el asistente de Bolt & Byte",
+        "welcome": "Pregúntame por los productos y sus precios, garantías, devoluciones, envíos o medios de pago. Solo respondo con los documentos de la tienda y te muestro de dónde sale cada respuesta.",
+        "documentsLanguage": "inglés",
+        "suggestions": [
+          "¿Tienen audífonos con cancelación de ruido?",
+          "¿Puedo devolver un producto después de 30 días?",
+          "¿Hacen envíos a Colombia?",
+          "¿Qué medios de pago aceptan?"
+        ],
+        "about": "Una tienda en línea de accesorios electrónicos que envía a Estados Unidos, Canadá, México y Colombia. Su asistente conoce el catálogo y los precios, las garantías, las devoluciones, los envíos y los pagos.",
+        "documentsNote": "Sus documentos están en inglés. Pregunta en español o en inglés: responde en tu idioma.",
+        "documents": [
+          {
+            "format": "XLSX",
+            "name": "catalog.xlsx",
+            "about": "Catálogo con precios y garantías"
+          },
+          {
+            "format": "PDF",
+            "name": "returns-and-warranty.pdf",
+            "about": "Devoluciones, reembolsos y garantía"
+          },
+          {
+            "format": "MD",
+            "name": "shipping-and-payments.md",
+            "about": "Envíos y medios de pago"
+          }
+        ]
+      },
+      "logistica-express": {
+        "name": "Logística Express",
+        "initials": "LE",
+        "kind": "Empresa de envíos ficticia",
+        "description": "Responde solo con sus 4 documentos",
+        "greeting": "¡Hola! Soy el asistente de Logística Express",
+        "welcome": "Pregúntame por tarifas y tiempos de entrega, cobertura, cómo enviar un paquete o reclamos. Solo respondo con los documentos de la empresa y te muestro de dónde sale cada respuesta.",
+        "documentsLanguage": "español",
+        "suggestions": [
+          "¿Cuánto cuesta enviar un paquete de 5 kg a otra ciudad?",
+          "¿Hacen envíos a Leticia?",
+          "¿Qué cosas no puedo enviar?",
+          "¿Cómo hago un reclamo por un paquete dañado?"
+        ],
+        "about": "Una empresa de envíos entre las ciudades de Colombia, y por avión a Leticia, San Andrés y Providencia. Su asistente conoce las tarifas y los tiempos de entrega, la cobertura, cómo enviar un paquete y los reclamos.",
+        "documentsNote": "Sus documentos están en español. Pregunta en español o en inglés: responde en tu idioma.",
+        "documents": [
+          {
+            "format": "MD",
+            "name": "tarifas.md",
+            "about": "Tarifas y tiempos de entrega"
+          },
+          {
+            "format": "XLSX",
+            "name": "cobertura.xlsx",
+            "about": "Ciudades y días de entrega"
+          },
+          {
+            "format": "PPTX",
+            "name": "como-enviar.pptx",
+            "about": "Cómo enviar un paquete"
+          },
+          {
+            "format": "PDF",
+            "name": "reclamos-y-devoluciones.pdf",
+            "about": "Reclamos y devoluciones"
+          }
+        ]
       }
     },
     "chat": {
@@ -2250,10 +2323,8 @@
       "metaTitle": "Demo · Askit",
       "eyebrow": "Demo",
       "title": "Chatea con un negocio ficticio",
-      "detail": "Cada asistente responde solo con los documentos de su negocio y muestra el pasaje detrás de cada respuesta. Si algo no está, lo dice.",
+      "detail": "Un restaurante, una tienda en línea y una empresa de envíos. Cada asistente responde solo con los documentos de su negocio y muestra el pasaje detrás de cada respuesta. Si algo no está, lo dice.",
       "knows": "Lo que sabe",
-      "soonTitle": "Pronto, más negocios",
-      "soonDetail": "Vienen más negocios ficticios, cada uno con sus propios documentos. Ninguno ve los de otro.",
       "footnote": "Todos los datos de aquí son ficticios. Guardamos las preguntas, nunca quién las hizo."
     },
     "entry": {
