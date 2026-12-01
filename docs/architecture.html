@@ -208,7 +208,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     <p class="lead">How askit.site's two apps, their data and their providers fit together, through Phase 9, closed in production on 2026-11-30, and Phase 10, sign in with Google, closed in production the same day. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
       <li>Through Phase 10</li>
-      <li>Plan v193</li>
+      <li>Plan v194</li>
       <li>Updated 2026-11-30</li>
     </ul>
     <nav aria-label="Sections">
@@ -230,7 +230,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
   <section id="progress" aria-labelledby="progress-h">
     <div class="head">
       <h2 id="progress-h">Where the project is</h2>
-      <p class="prose muted">The plan's phases, in order. After Phase 9 the public pages got a light / dark toggle and the landing a “Sign in” button (v189), outside the phases; Phase 10 adds sign in with Google.</p>
+      <p class="prose muted">The plan's phases, in order. After Phase 9 the public pages got a light / dark toggle and the landing a “Sign in” button (v189), outside the phases; Phase 10 adds sign in with Google; after it, the dashboard's header got the language and theme switchers, and its tools' rail widens in place to show their names (v194).</p>
     </div>
     <ol class="phases">
       <li><span class="num">Phase 0</span><span class="name">Definitions</span><span class="state">Done</span></li>
@@ -245,6 +245,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Done: closed in production on 2026-11-30</span></li>
       <li><span class="num">v189</span><span class="name">Public pages: theme toggle and sign-in</span><span class="state">Done</span></li>
       <li><span class="num">Phase 10</span><span class="name">Sign in with Google</span><span class="state">Done: closed in production on 2026-11-30</span></li>
+      <li><span class="num">v194</span><span class="name">Dashboard: header switchers, a rail that widens</span><span class="state">Done: on its branch</span></li>
     </ol>
     <p class="sub-label">Phase 10, by sub-phase</p>
     <ol class="deliveries">
@@ -1023,11 +1024,11 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
         <dl>
           <dt>(marketing), (legal)</dt><dd>The landing, with “Sign in” in its header (a plain link: no Clerk on the landing); terms, privacy, data policy, refunds and the processing agreement</dd>
           <dt>(auth), (demo)</dt><dd>Sign-in and sign-up, Clerk's components, by email or with Google, with Askit's texts for them in <code>auth.clerk</code>; <code>/demo</code>, <code>/pro</code> and <code>/pro/setup</code></dd>
-          <dt>(panel)</dt><dd>Overview (the home: sign-in and the logo lead there), documents, test, conversations, assistant, widget, billing, uncovered, usage and account; the header's bell reads <code>/usage/notice</code>. The layout sends a page in the other language to the account's, with the path the proxy hands it; <code>DashboardAppearance</code> dresses the dashboard in the account's theme and card shadow; and the pages write dates in <code>getOwnerTimeZone</code></dd>
+          <dt>(panel)</dt><dd>Overview (the home: sign-in and the logo lead there), documents, test, conversations, assistant, widget, billing, uncovered, usage and account; the header's bell reads <code>/usage/notice</code>, and on desktop the tools' icon rail widens in place, with their names, from a toggle in the header (the side menu on tablet and phone). The layout sends a page in the other language to the account's, with the path the proxy hands it; <code>DashboardPreferences</code> holds the account's settings (<code>/account/preferences</code>), dresses the dashboard in its theme and card shadow, and saves what Account and the header's ES / EN and light / dark switchers change; and the pages write dates in <code>getOwnerTimeZone</code></dd>
           <dt>(visitor)</dt><dd><code>/c/[slug]</code> and <code>/embed/[key]</code>, with no Clerk, no time-zone cookie and no Web Analytics</dd>
           <dt>Route handlers</dt><dd><code>/api/widget/[key]</code> and <code>/logos/[key]</code></dd>
           <dt>features/</dt><dd>account, assistant, billing, conversations, dashboard, demo, documents, landing, legal, link, overview, test-bot, uncovered, usage, waitlist, widget, widget-link</dd>
-          <dt>components/theme</dt><dd>The public pages' light / dark toggle: (marketing), (legal), (auth) and (demo) render <code>PublicThemeScript</code>, an inline script that puts the visitor's choice (<code>localStorage</code>, else the system's) on <code>&lt;html&gt;</code> before the first paint, and takes it off when the visitor leaves for the dashboard or a business's link</dd>
+          <dt>components/theme</dt><dd>The public pages' light / dark toggle: (marketing), (legal), (auth) and (demo) render <code>PublicThemeScript</code>, an inline script that puts the visitor's choice (<code>localStorage</code>, else the system's) on <code>&lt;html&gt;</code> before the first paint, and takes it off when the visitor leaves for the dashboard or a business's link. Its button, <code>ThemeToggleButton</code>, is the dashboard header's too, which saves to the account instead</dd>
           <dt>components/ui</dt><dd>The design system's base components, among them the dashboard's <code>KpiRow</code>, <code>BarChart</code> and <code>ProgressBar</code>, shown in both themes on <code>/design-system</code></dd>
           <dt>lib/</dt><dd>The one API client, typed by <code>schema.d.ts</code>; auth, env and monitoring</dd>
         </dl>
