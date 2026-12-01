@@ -6,8 +6,8 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12 · Phase 8 finished on 2026-11-29 · Phases 9 and 10 finished on 2026-11-30
-> **Version:** v193
-> **Last updated:** 2026-11-30
+> **Version:** v195
+> **Last updated:** 2026-12-01
 
 ---
 
@@ -5841,6 +5841,14 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Seen, not changed:** Account → Appearance's subtitle still says the landing, the demo and sign-in are always light (since v191).
 
   Follow-up: copy v194 to the Spanish plan.
+
+- **2026-12-01 (v195)** — Askit's own widget on the landing: Askit answers about itself with its own product. Asked for by Carlos, outside the phases.
+  - **How:** the landing's layout loads `/widget.js` with the key in the new optional variable `LANDING_WIDGET_KEY` (Vercel), exactly as a business pastes it. Empty, no bubble. Only the landing: not the demo, the dashboard, legal or sign-in.
+  - **Found and fixed:** the bubble could never show on askit.site itself. The loader's config request (`/api/widget/<key>`) is a same-origin GET there, which browsers send without an `Origin`, and the route refused any request without one. It now takes the page's own origin when `Sec-Fetch-Site` is `same-origin`, a header no script can set; the site must still be on the business's list. Two new tests.
+  - **Carlos, in the production dashboard:** add `askit.site` to Allowed sites, upload documents about Askit, and set the name and contact channel; then `LANDING_WIDGET_KEY` in Vercel and a redeploy. Every question from the landing counts toward that account's monthly questions, with the spam guard and the monthly limit as on any site.
+  - **Checks:** Web: lint, type check, i18n (1717 keys), Vitest (847 tests) and the build. The API doesn't change.
+
+  Follow-up: copy v195 to the Spanish plan; check on a phone that the bubble doesn't cover the landing's demo or waitlist buttons.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
