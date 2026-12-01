@@ -3,7 +3,6 @@ import { PageViews } from "@/components/PageViews";
 import { PublicThemeScript } from "@/components/theme/PublicThemeScript";
 import { CLIENT_NAMESPACES } from "@/i18n/client-namespaces.constants";
 import { ClientMessages } from "@/i18n/ClientMessages";
-import { env } from "@/lib/env";
 
 // The landing: in the browser, only the waitlist form, the language
 // switcher and the theme toggle read messages (plan, 7i).
@@ -16,9 +15,9 @@ export default async function MarketingLayout({ children, params }: LayoutProps<
       <PublicThemeScript />
       {children}
       <PageViews />
-      {/* Askit's own widget, as a business pastes it: the bubble shows only
-          once this site is on that business's allowed sites. */}
-      {env.LANDING_WIDGET_KEY && <script src="/widget.js" data-key={env.LANDING_WIDGET_KEY} async />}
+      {/* Askit's own widget, pasted exactly as any business pastes it. The
+          bubble shows only on askit.site, the one site on its list. */}
+      <script src="https://askit.site/widget.js" data-key="pk_7b08c82dbfc34eb2b950" async />
     </ClientMessages>
   );
 }
