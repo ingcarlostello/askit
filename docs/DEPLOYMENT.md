@@ -237,7 +237,7 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 - **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/overview`; a new account, on `/{locale}/demo` unless sign-up was given a page to go back to; after signing out, on the landing.
 - **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
   - **Invite-only** until the close of Phase 7 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
-  - **Sign-in methods:** email, with a code or a password. Google is off until Phase 10's close (plan; ADR 0012): it needs Askit's own OAuth client from Google Cloud, and the terms and policies name it before it's turned on (7j). The steps are in "Sign in with Google" below.
+  - **Sign-in methods:** email, with a code or a password, and Google since 2026-11-30 (Phase 10, ADR 0012), with Askit's own OAuth client from Google Cloud. The steps are in "Sign in with Google" below.
   - **When the demo opens sign-ups (close of Phase 7):**
     - **Sign-up mode:** Public.
     - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
@@ -253,9 +253,9 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 
 ### Sign in with Google (Phase 10)
 
-**Status:** development offers it with Clerk's shared credentials. Production is off until Phase 10's close, and the order there is fixed: the terms and policies that name Google reach askit.site (the merge), then Google is turned on (ADR 0012).
+**Status:** development offers it with Clerk's shared credentials. Production is on since 2026-11-30 (Phase 10's close), with the client `Askit · Clerk production` of the Google Cloud project `askit-516323`, turned on after the terms and policies that name Google reached askit.site (ADR 0012). Brand verification is still to do, so Google's screen names `clerk.askit.site`.
 
-**Google Cloud** (once). Done on 2026-11-30, steps 1–5, by Claude in Carlos's Chrome with his OK for each agreement: project `askit` (ID `askit-516323`, no organization, no billing) under Askit's own Google account, `askit.saas@gmail.com`, which is also the support email Google's screen shows; the Google Auth Platform "In production", External, with the branding, `askit.site` and the three basic scopes below. Step 6, the client, waits for the close. The Console's "Google Auth Platform":
+**Google Cloud** (once). Done on 2026-11-30, steps 1–5, by Claude in Carlos's Chrome with his OK for each agreement: project `askit` (ID `askit-516323`, no organization, no billing) under Askit's own Google account, `askit.saas@gmail.com`, which is also the support email Google's screen shows; the Google Auth Platform "In production", External, with the branding, `askit.site` and the three basic scopes below. Step 6, the client, done at the close, the same day: Claude filled the form and Carlos created it and pasted its id and secret in Clerk. The Console's "Google Auth Platform":
 
 1. **Project:** a new one, e.g. `askit`. It needs no billing account.
 2. **Get started:**

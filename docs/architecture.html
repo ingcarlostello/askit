@@ -205,10 +205,10 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
   <header class="hero">
     <h1>Askit architecture</h1>
-    <p class="lead">How askit.site's two apps, their data and their providers fit together, through Phase 9, closed in production on 2026-11-30, and Phase 10 up to its close: sign in with Google, built and tried in development, with the legal texts that name it. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
+    <p class="lead">How askit.site's two apps, their data and their providers fit together, through Phase 9, closed in production on 2026-11-30, and Phase 10, sign in with Google, closed in production the same day. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
-      <li>Through Phase 10b</li>
-      <li>Plan v192</li>
+      <li>Through Phase 10</li>
+      <li>Plan v193</li>
       <li>Updated 2026-11-30</li>
     </ul>
     <nav aria-label="Sections">
@@ -244,15 +244,15 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">Phase 8</span><span class="name">SaaS: sign-up, billing, dashboard</span><span class="state">Done: closed in production on 2026-11-29</span></li>
       <li><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Done: closed in production on 2026-11-30</span></li>
       <li><span class="num">v189</span><span class="name">Public pages: theme toggle and sign-in</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">Phase 10</span><span class="name">Sign in with Google</span><span class="state">In progress: 10a and 10b done</span></li>
+      <li><span class="num">Phase 10</span><span class="name">Sign in with Google</span><span class="state">Done: closed in production on 2026-11-30</span></li>
     </ol>
     <p class="sub-label">Phase 10, by sub-phase</p>
     <ol class="deliveries">
       <li><span class="num">10a</span><span class="name">Development</span><span class="state">Done</span></li>
       <li><span class="num">10b</span><span class="name">Legal texts</span><span class="state">Done</span></li>
-      <li class="now"><span class="num">Close</span><span class="name">Production</span><span class="state">Next</span></li>
+      <li><span class="num">Close</span><span class="name">Production</span><span class="state">Done</span></li>
     </ol>
-    <p class="prose muted">Google is one more way into the same Clerk accounts, through Clerk's own sign-in and sign-up components; the API doesn't know which way a person came in (ADR 0012). Clerk links Google to the account with the same verified address. A Google sign-in counts as a first factor in <code>fva</code>, and past 10 minutes an account with only Google confirms its deletion with a code to its address. Development has Google with Clerk's shared client and, since 10a, the same legal consent as production; the terms, the privacy policy and the data policy name Google sign-in since 10b; production gets Askit's own Google client at the close, once those texts are live.</p>
+    <p class="prose muted">Google is one more way into the same Clerk accounts, through Clerk's own sign-in and sign-up components; the API doesn't know which way a person came in (ADR 0012). Clerk links Google to the account with the same verified address. A Google sign-in counts as a first factor in <code>fva</code>, and past 10 minutes an account with only Google confirms its deletion with a code to its address. Development has Google with Clerk's shared client and, since 10a, the same legal consent as production; the terms, the privacy policy and the data policy name Google sign-in since 10b; production has used Askit's own Google client since the close (Google Cloud project <code>askit-516323</code>), turned on once those texts were live.</p>
     <p class="sub-label">Phase 9, by sub-phase</p>
     <ol class="deliveries">
       <li><span class="num">9a</span><span class="name">Documents</span><span class="state">Done</span></li>
