@@ -9,11 +9,14 @@ import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
 import { DASHBOARD_TOOLS } from "../dashboard.constants";
 import { isCurrentPath, isLockedLink } from "../dashboard.helpers";
+import { HeaderPreferences } from "./HeaderPreferences";
 
 // Tablet and mobile: the hamburger button and the side menu with the tools
-// (6–10) and Support at the bottom. The menu's links are plain anchors, so
-// each one carries the locale itself. In the limited dashboard a tool other
-// than Billing and Account shows the lock (design 2g).
+// (6–10) and Support at the bottom; on a phone,
+// the language and theme switchers above Support, which the header has no room
+// for. The menu's links are plain anchors, so each one carries the locale
+// itself. In the limited dashboard a tool other than Billing and Account shows
+// the lock (design 2g).
 export function ToolsMenu({ isLimited, className }: { isLimited: boolean; className?: string }) {
   const t = useTranslations("dashboard");
   const locale = useLocale();
@@ -51,6 +54,7 @@ export function ToolsMenu({ isLimited, className }: { isLimited: boolean; classN
             hint: href === null ? t("nav.soon") : isLocked ? t("nav.locked") : undefined,
           };
         })}
+        footer={<HeaderPreferences className="flex justify-between px-2 py-1 sm:hidden" />}
         footerItem={{
           href: `mailto:${CONTACT_EMAIL}`,
           label: t("tools.support"),

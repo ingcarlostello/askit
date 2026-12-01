@@ -5,39 +5,58 @@ import { appIcons } from "@/components/ui";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
 import { CONTACT_EMAIL } from "@/lib/site.constants";
-import { DASHBOARD_TOOLS } from "../dashboard.constants";
+import { DASHBOARD_TOOLS, TOOLS_SIDEBAR_ID } from "../dashboard.constants";
 import { isCurrentPath, isLockedLink } from "../dashboard.helpers";
+import { useToolsSidebar } from "../hooks/use-tools-sidebar";
 
-const BUTTON = "grid size-11 place-items-center rounded-full";
-const LINK = cx(BUTTON, "bg-control text-fg transition-colors duration-120 hover:bg-inset");
+// Each tool is a round button that stretches into a pill with its name; the
+// pill's own width hides the name while the bar is narrow.
+const ITEM =
+  "flex h-11 w-full items-center overflow-hidden rounded-full text-body-sm whitespace-nowrap transition-colors duration-120";
+const IDLE = "bg-control hover:bg-inset";
+const ICON = "relative grid size-11 shrink-0 place-items-center";
+const NAME = "min-w-0 truncate pr-4";
 
-// Desktop: the tools (6–10) as round icon buttons beside the content, and
-// Support a little apart below them. The open one is dark (design 2b). In the
-// limited dashboard a tool other than Billing and Account wears a lock (2g).
+// Desktop: the tools (6–10) beside the content, and Support a little apart
+// below them. Narrow, they're round icon buttons; the header's toggle widens
+// the bar in place, pushing the content, to show their names (plan, v194). The
+// open one is dark (design 2b). In the limited dashboard a tool other than
+// Billing and Account wears a lock (2g).
 export function ToolsRail({ isLimited, className }: { isLimited: boolean; className?: string }) {
   const t = useTranslations("dashboard");
   const pathname = usePathname();
+  const { isExpanded } = useToolsSidebar();
 
   return (
-    <nav aria-label={t("nav.tools")} className={cx("shrink-0 flex-col gap-3", className)}>
+    <nav
+      id={TOOLS_SIDEBAR_ID}
+      aria-label={t("nav.tools")}
+      className={cx(
+        "shrink-0 flex-col gap-3 transition-[width] duration-200 ease-out motion-reduce:transition-none",
+        isExpanded ? "w-56" : "w-11",
+        className,
+      )}
+    >
       <ul className="flex flex-col gap-3">
         {DASHBOARD_TOOLS.map((tool) => {
           const { key, icon, href } = tool;
           const Icon = appIcons[icon];
+          const name = t(`tools.${key}`);
           const isLocked = isLockedLink(tool, isLimited);
-          const label = isLocked ? `${t(`tools.${key}`)}, ${t("nav.locked")}` : t(`tools.${key}`);
+          const label = isLocked ? `${name}, ${t("nav.locked")}` : name;
           if (href === null) {
             return (
               <li key={key}>
                 <span
                   aria-disabled
-                  title={`${label} · ${t("nav.soon")}`}
-                  className={cx(BUTTON, "bg-control text-fg opacity-40")}
+                  title={isExpanded ? undefined : `${label} · ${t("nav.soon")}`}
+                  className={cx(ITEM, "bg-control text-fg opacity-40")}
                 >
-                  <Icon size={18} aria-hidden />
-                  <span className="sr-only">
-                    {label}, {t("nav.soon")}
+                  <span className={ICON}>
+                    <Icon size={18} aria-hidden />
                   </span>
+                  <span className={NAME}>{name}</span>
+                  <span className="sr-only">, {t("nav.soon")}</span>
                 </span>
               </li>
             );
@@ -48,22 +67,27 @@ export function ToolsRail({ isLimited, className }: { isLimited: boolean; classN
               <Link
                 href={href}
                 aria-label={label}
-                title={label}
+                title={isExpanded ? undefined : label}
                 aria-current={isActive ? "page" : undefined}
                 className={cx(
-                  isActive ? cx(BUTTON, "bg-inverse text-on-inverse") : LINK,
-                  isLocked && "relative text-fg-muted",
+                  ITEM,
+                  isActive ? "bg-inverse text-on-inverse" : cx(IDLE, isLocked ? "text-fg-muted" : "text-fg"),
                 )}
               >
-                <Icon size={18} aria-hidden />
-                {isLocked && (
-                  <span
-                    aria-hidden
-                    className="absolute -right-0.5 -bottom-0.5 grid size-4.5 place-items-center rounded-full bg-inverse text-on-inverse ring-2 ring-canvas"
-                  >
-                    <appIcons.lock size={10} strokeWidth={2.5} />
-                  </span>
-                )}
+                <span className={ICON}>
+                  <Icon size={18} aria-hidden />
+                  {isLocked && (
+                    <span
+                      aria-hidden
+                      className="absolute -right-0.5 -bottom-0.5 grid size-4.5 place-items-center rounded-full bg-inverse text-on-inverse ring-2 ring-canvas"
+                    >
+                      <appIcons.lock size={10} strokeWidth={2.5} />
+                    </span>
+                  )}
+                </span>
+                <span aria-hidden className={NAME}>
+                  {name}
+                </span>
               </Link>
             </li>
           );
@@ -72,10 +96,15 @@ export function ToolsRail({ isLimited, className }: { isLimited: boolean; classN
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         aria-label={t("tools.support")}
-        title={t("tools.support")}
-        className={cx(LINK, "mt-8")}
+        title={isExpanded ? undefined : t("tools.support")}
+        className={cx(ITEM, IDLE, "mt-8 text-fg")}
       >
-        <appIcons.support size={18} aria-hidden />
+        <span className={ICON}>
+          <appIcons.support size={18} aria-hidden />
+        </span>
+        <span aria-hidden className={NAME}>
+          {t("tools.support")}
+        </span>
       </a>
     </nav>
   );

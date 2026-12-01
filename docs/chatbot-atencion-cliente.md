@@ -524,9 +524,10 @@ The design system has a dark version. **Light stays the default.** The theme is 
 Section names appear in English in the canvas; in the app they are in the chosen language (5.6).
 
 Navigation (mobile and tablet details below):
-- **Desktop (≥ 1024 px):** sections 1–5 in top tabs; 6–10 in the side icon rail.
+- **Desktop (≥ 1024 px):** sections 1–5 in top tabs, on their own row below 1440 px; 6–10 and Support in the side icon rail, which a toggle in the header widens in place to show their names, pushing the content (v194).
 - **Tablet (640–1024 px):** sections 1–5 in top tabs, on their own row; 6–10 and Support in the side menu with a hamburger.
 - **Mobile (< 640 px):** sections 1–5 in the fixed bottom bar; 6–10 and Support in the side menu with a hamburger.
+- **Language and theme (v194):** the ES / EN switcher and the light / dark toggle in the header from tablet up, and at the foot of the side menu on a phone. They save the account's settings, as Account does.
 
 **Mobile version (390 px)** — canvas, row "Mobile 1–10". Rules: one column (gap 12), title at 32 px, KPIs in a swipeable carousel, full-width action buttons, inputs at 16 px (avoids iOS zoom).
 - **Fixed bottom bar** (full width, white, rounded top corners) with the 5 main sections: Overview, Documents, Chats (Conversations), Assistant and Widget. Each tab has an icon and a label; the active one has a pale lime pill behind the icon.
@@ -553,7 +554,7 @@ Screens:
 - [x] Document management, with the "How to prepare your documents" guide next to the upload area. *(2a, approved 2026-11-04: canvas "Askit · Fase 2a · Documents")*
 - [x] Business settings (includes the contact channel). *(2d, approved 2026-11-13: canvas "Askit · Fase 2d · Asistente", with Test my bot's daily cap and the business chip)*
 - [x] Demo business selector. *(2c, approved 2026-11-11: canvas "Askit · Fase 2c · Demo", with the demo chat, its limit and the sign-up to enter)*
-- [ ] ES / EN language switcher on the landing, the dashboard and the widget. *(The landing's since Phase 3; the link's in 2e, the widget's in 2f, the dashboard's in Account in 2j)*
+- [ ] ES / EN language switcher on the landing, the dashboard and the widget. *(The landing's since Phase 3; the link's in 2e, the widget's in 2f, the dashboard's in Account in 2j, and in its header since v194)*
 
 States: empty · loading · error · "not in the documents" · off topic. Mobile and desktop versions, reviewed with the texts in English and in Spanish.
 
@@ -5828,6 +5829,18 @@ Prices are set after validating the scope with potential clients (they depend on
     - Clerk's account menu in «tú» (since v91).
 
   Next: none planned. Follow-up: copy v193 to the Spanish plan.
+
+- **2026-11-30 (v194)** — The dashboard's header gets the language and theme switchers, and the desktop tools rail widens to show its names. Asked for by Carlos after Phase 10, outside the phases, on the branch `fix/dashboard-header-drawer`. It changes 2a's desktop navigation (the side icon rail alone) and 2j's choice of Account as the dashboard's only switcher.
+  - **The tools on desktop:** Test my bot, Uncovered questions, Usage, Billing, Account and Support stay in the icon rail. A side-panel toggle in the header, centered over it, widens it in place to 224 px, each round button stretching into a pill with its name, and pushes the content; it narrows back the same way. Carlos chose this over a menu floating above the page, which a first version had. The rail stays as left while moving through the dashboard and starts narrow on a reload: nothing of it is kept in the browser (rules, 11). Tablet and phone keep the hamburger and the side menu.
+  - **The switchers:** the public pages' ES / EN pill and sun / moon button. They save the account's settings, as Account does: the language moves the page to it, keeping its query; the theme shows at once. The toggle saves the other one of the theme in effect, so an account on "System" leaves it; "System" is picked only in Account. From tablet up they sit in the header; on a phone, at the foot of the side menu, above Support (Carlos's choice). Nothing shows if the account's settings couldn't be read.
+  - **One copy of the settings:** the dashboard's root holds them (`DashboardPreferences`, before `DashboardAppearance`), so a change in the header and one in Account never undo each other. A failure puts everything back and says so in a toast; a save from the header says nothing when it works. One change at a time, as before.
+  - **Deviation:** with the switchers, the header's row no longer has room for the section tabs in Spanish below about 1450 px; before, the tabs shrank and scrolled. Now they sit on their own row below 1440 px, as on tablet, and on the header's row from 1440 px, where they never shrink and a long business name is cut instead. New breakpoint `2xl` (1440 px).
+  - **Found and fixed while checking:** a change of language from the side menu left the old page's menu open as a modal, hidden, which made the new page ignore every click. The side menu now closes itself when its page goes away.
+  - **Checked** against the local web and API (Neon `dev`, Clerk development) at 1920, 1440, 1366, 1024, 834 and 390 px, in Spanish and English, light and dark: the rail widening and narrowing on desktop, staying wide from one tool to the next, and at 1024 px wide with the content beside it without sideways scrolling; the side menu on tablet and phone; the toggle and the language from the header and from the side menu, the query kept, Account showing the header's changes and its card shadow kept after a header change.
+  - **Checks:** Web: lint, type check, i18n (1717 keys: the design system's name for the new side-panel icon), Vitest (845 tests) and the build. The API doesn't change.
+  - **Seen, not changed:** Account → Appearance's subtitle still says the landing, the demo and sign-in are always light (since v191).
+
+  Follow-up: copy v194 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 

@@ -1,9 +1,25 @@
 import type { BillingPlan } from "@/features/billing/billing.types";
 import type { ApiError } from "@/lib/api/errors";
 import { EXPORT_FALLBACK_NAME, OTHER_REGION, PAYING_PLANS, ZONE_REGIONS } from "./account.constants";
-import type { DataExportState, ZoneGroup, ZoneOption } from "./account.types";
+import type { DataExportState, PreferencesInput, ZoneGroup, ZoneOption } from "./account.types";
 
 const REGIONS: readonly string[] = ZONE_REGIONS;
+
+type Theme = PreferencesInput["theme"];
+type ShownTheme = Exclude<Theme, "system">;
+
+// The dashboard's theme in effect, which the header's toggle shows (plan,
+// v194): the account's, or the operating system's when it follows it.
+export function themeInEffect(theme: Theme, prefersDark: boolean): ShownTheme {
+  if (theme !== "system") return theme;
+  return prefersDark ? "dark" : "light";
+}
+
+// What the header's toggle saves: the other one of the theme in effect, as the
+// account's own choice. "System" is picked only in Account.
+export function nextTheme(theme: Theme, prefersDark: boolean): ShownTheme {
+  return themeInEffect(theme, prefersDark) === "dark" ? "light" : "dark";
+}
 
 // The zones to pick in Account, grouped by region in IANA's order, each group
 // by its labels (design 2j). The saved zone is always among them, even when

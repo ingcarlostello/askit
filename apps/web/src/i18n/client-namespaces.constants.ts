@@ -8,8 +8,11 @@ export const CLIENT_NAMESPACES = {
   landing: ["LocaleSwitcher", "themeToggle", "waitlist"],
   legal: ["LocaleSwitcher", "themeToggle"],
   auth: ["LocaleSwitcher", "themeToggle"],
-  // The shared chat reads testBot.* and citations.
+  // The shared chat reads testBot.* and citations; the header's switchers,
+  // LocaleSwitcher and themeToggle.
   dashboard: [
+    "LocaleSwitcher",
+    "themeToggle",
     "dashboard",
     "documents",
     "conversations",

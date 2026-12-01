@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { PageViews } from "@/components/PageViews";
-import { DEFAULT_APPEARANCE } from "@/features/account/account.constants";
 import { getAccount } from "@/features/account/account.service";
-import { DashboardAppearance } from "@/features/account/components/DashboardAppearance";
+import { DashboardPreferences } from "@/features/account/components/DashboardPreferences";
 import { PRO_SETUP_PATH } from "@/features/billing/billing.constants";
 import { getBillingStatus } from "@/features/billing/billing.service";
 import { DashboardShell } from "@/features/dashboard/components/DashboardShell";
@@ -31,7 +30,8 @@ export const metadata: Metadata = { robots: { index: false } };
 // that ended or stopped paying gets the limited dashboard, with only Billing
 // and Account open (design 2g). The account's language rules the dashboard
 // (plan, 8.7b): a page in the other one goes to the same page in it before
-// anything draws. Its theme and card shadow dress the dashboard (8.7c).
+// anything draws. Its theme and card shadow dress the dashboard (8.7c), and
+// the header changes its language and theme too (v194).
 export const instant = false;
 
 export default async function DashboardLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -55,17 +55,19 @@ export default async function DashboardLayout({ children, params }: LayoutProps<
     const href = path === null ? null : hrefForLocale(path, accountLocale, routing.locales, DASHBOARD_PATHS);
     if (href !== null) redirect({ href, locale: accountLocale });
   }
-  // The account's look (plan, 8.7c), or light with no card shadow if it couldn't be read.
-  const appearance = account.ok
-    ? { theme: account.value.theme, card_shadow: account.value.card_shadow }
-    : DEFAULT_APPEARANCE;
+  // The account's settings (plan, 8.7 and v194), for its look and the header's
+  // switchers; until it saves a language, the page's is its own. Null if they
+  // couldn't be read: the dashboard is light, with no switchers.
+  const preferences = account.ok
+    ? { ...account.value, locale: account.value.locale ?? (locale === "es" ? "es" : "en") }
+    : null;
 
   return (
     <AuthProvider locale={locale}>
       <ClientMessages namespaces={CLIENT_NAMESPACES.dashboard}>
-        <DashboardAppearance initial={appearance}>
+        <DashboardPreferences initial={preferences}>
           <DashboardShell isLimited={access === "limited"}>{children}</DashboardShell>
-        </DashboardAppearance>
+        </DashboardPreferences>
         <PageViews />
       </ClientMessages>
     </AuthProvider>
