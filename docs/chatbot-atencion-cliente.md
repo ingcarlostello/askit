@@ -6,7 +6,7 @@
 
 > **Living document.** Subject to changes and new sections.
 > **Status:** in development · Phases 1 and 3 finished on 2026-11-03 · Phase 4 finished on 2026-11-04 · Phase 5 finished on 2026-11-08 · Phase 6 finished on 2026-11-11 · Phase 7 finished on 2026-11-12 · Phase 8 finished on 2026-11-29 · Phases 9 and 10 finished on 2026-11-30
-> **Version:** v195
+> **Version:** v196
 > **Last updated:** 2026-12-01
 
 ---
@@ -5849,6 +5849,12 @@ Prices are set after validating the scope with potential clients (they depend on
   - **Checks:** Web: lint, type check, i18n (1717 keys), Vitest (847 tests) and the build. The API doesn't change.
 
   Follow-up: copy v195 to the Spanish plan; check on a phone that the bubble doesn't cover the landing's demo or waitlist buttons.
+
+- **2026-12-01 (v196)** — The landing's widget is now the snippet itself, pasted as any business pastes it: `<script src="https://askit.site/widget.js" data-key="pk_7b08…" async>`. Carlos's choice after v195's merge, whose bubble didn't show because `LANDING_WIDGET_KEY` wasn't set in Vercel: Askit's own site should need nothing a customer's doesn't. `LANDING_WIDGET_KEY` is removed (`env.ts`, `.env.example`, `DEPLOYMENT.md`); v195's same-origin fix stays, since without it the bubble never shows on askit.site.
+  - **Trade-off accepted:** local and preview builds load production's `widget.js` with production's key. No bubble shows there (their sites aren't on the list), but each load makes one request to production's `/api/widget/<key>`. To see the bubble locally, swap in a development business's key and `src` for the session, without committing it.
+  - **Checks:** Web: lint, type check, i18n, Vitest and the build. The API doesn't change.
+
+  Follow-up: copy v196 to the Spanish plan.
 
 - **2026-11-05 (v48)** — Two items added to Phase 6, from feedback on the build-in-public thread on X about Row-Level Security. Tenant cleanup on a reused connection: tests for business A → B and for A → rollback → none on the same backend, next to the existing A → commit → none. CI on GitHub, proposed and to approve when Phase 6 starts: the repo is on GitHub but has no CI, and the database tests are skipped when their URLs are missing, so a green run can leave Row-Level Security untested. The proposal runs the checks on every pull request against a Postgres + pgvector container and updates the architecture rules (18), which still say there is no remote. Not adopted: `pgsql-test` (Node/Jest); the API already tests the policies against a real Postgres as `askit_app`. Follow-up: copy v48 to the Spanish plan.
 
