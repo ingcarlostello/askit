@@ -233,11 +233,11 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 ## Clerk (dashboard sign-in)
 
 - **Application:** `Askit`, in the owner's Clerk workspace.
-- **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults; anyone can sign up.
-- **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/documents`; after signing out, on the landing.
+- **Development instance** (`*.clerk.accounts.dev`): local work and Vercel previews. Its JWKS URL goes in `apps/api/.env` and its `pk_test_`/`sk_test_` keys in `apps/web/.env.local` (and in Vercel's Preview environment). Sign-in methods: email (code or password) and Google, the instance's defaults, Google with Clerk's shared credentials; anyone can sign up. Legal consent is on since 2026-11-30 (Phase 10a), with production's URLs, so Google's consent step can be tried here; see "Sign in with Google" below.
+- **Web:** the sign-in and sign-up pages are the app's own, `/{en,es}/sign-in` and `/{en,es}/sign-up`, with Clerk's components. The app passes these paths to Clerk, so the Clerk dashboard needs no path settings. After signing in, an owner lands on `/{locale}/overview`; a new account, on `/{locale}/demo` unless sign-up was given a page to go back to; after signing out, on the landing.
 - **Production instance** (created 2026-11-04, at the close of Phase 4, copying the development settings): domain `askit.site`, Frontend API `https://clerk.askit.site`, Account Portal `https://accounts.askit.site`. Its five DNS records are in the Hostinger table below. Its `pk_live_`/`sk_live_` keys go only in Vercel's Production environment; production keys never work on localhost.
   - **Invite-only** until the close of Phase 7 (Configure → Restrictions → Sign-up mode: Restricted): only invited owners can sign up. Invite from the dashboard (Users → Invitations); each invitation's redirect URL is the sign-up page in the owner's language, e.g. `https://askit.site/es/sign-up`.
-  - **Sign-in methods:** email, with a code or a password. Google stays off when sign-ups open (decided 2026-11-11, plan 7j): it needs the owner's own OAuth client from Google Cloud, and the privacy and data policies get a line about it before it's turned on.
+  - **Sign-in methods:** email, with a code or a password. Google is off until Phase 10's close (plan; ADR 0012): it needs Askit's own OAuth client from Google Cloud, and the terms and policies name it before it's turned on (7j). The steps are in "Sign in with Google" below.
   - **When the demo opens sign-ups (close of Phase 7):**
     - **Sign-up mode:** Public.
     - **Bot protection** on: Clerk checks with Cloudflare that whoever signs up isn't a bot, as the data policy says.
@@ -250,6 +250,50 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 - Sessions are verified by the API itself, with the keys cached for 5 minutes; the API never calls Clerk's Backend API.
 
 **Check:** `curl <CLERK_JWKS_URL>` returns a key set with one `RS256` key, and the dashboard shows the production domain verified (DNS, SSL and email).
+
+### Sign in with Google (Phase 10)
+
+**Status:** development offers it with Clerk's shared credentials. Production is off until Phase 10's close, and the order there is fixed: the terms and policies that name Google reach askit.site (the merge), then Google is turned on (ADR 0012).
+
+**Google Cloud** (once). Done on 2026-11-30, steps 1–5, by Claude in Carlos's Chrome with his OK for each agreement: project `askit` (ID `askit-516323`, no organization, no billing) under Askit's own Google account, `askit.saas@gmail.com`, which is also the support email Google's screen shows; the Google Auth Platform "In production", External, with the branding, `askit.site` and the three basic scopes below. Step 6, the client, waits for the close. The Console's "Google Auth Platform":
+
+1. **Project:** a new one, e.g. `askit`. It needs no billing account.
+2. **Get started:**
+   - app name `Askit`;
+   - user support email: the signed-in Google account's address, or a Google Group it manages. Google shows it on its sign-in screen;
+   - audience **External**;
+   - contact email `hola@askit.site`.
+3. **Branding:**
+   - home page `https://askit.site/en`, privacy policy `https://askit.site/en/privacy` and terms `https://askit.site/en/terms`. Google asks that the home page link the same privacy policy, as the landing's footer does;
+   - authorized domain `askit.site`, which covers `clerk.askit.site`;
+   - no logo for now: a logo needs brand verification first.
+4. **Data access:** only the basic scopes Clerk asks for, `openid`, `…/auth/userinfo.email` and `…/auth/userinfo.profile`. They aren't sensitive, so the app needs no verification.
+5. **Audience:** publishing status **In production** ("Publish app"). In "Testing", only the listed test users can sign in.
+6. **Clients → Create client → Web application**, right before Clerk's step below, so its secret goes straight into Clerk. Named e.g. `Askit · Clerk production`:
+   - authorized JavaScript origins `https://askit.site` and `https://www.askit.site`;
+   - authorized redirect URI: exactly the one Clerk's dashboard shows for Google (expected `https://clerk.askit.site/v1/oauth_callback`);
+   - **copy the client id and the secret at once:** Google shows the whole secret only when it's created. A change to the client takes from 5 minutes to a few hours to apply.
+
+**Clerk, production** (Carlos, in the dashboard, after the merge's deploy: saving it turns Google on): Configure → SSO connections → Add connection → For all users → Google.
+- "Enable for sign-up and sign-in" and "Use custom credentials" on; the client id and the secret pasted there. The secret goes from Google straight to Clerk: never through a chat, the repo or an app's variables.
+- "Always show account selector prompt" on, so a person with several Google accounts picks one; "Block email subaddresses" as it comes (on).
+- Claude then checks through Clerk's MCP, read-only, that `connection_oauth_google` is enabled with a client id (the secret shows redacted). Without its own client, production refuses Google (checked by a dry run on 2026-11-30).
+
+**Brand verification** (recommended): until Google verifies the brand, its screen names the domain, `clerk.askit.site`, instead of «Askit».
+1. Google Search Console → add the domain property `askit.site` → a `TXT` record `google-site-verification=…` in Hostinger, then added to the table below.
+2. Google Auth Platform → Branding → "Verify branding". The automatic check takes minutes; a manual review, 2–3 business days.
+
+**Development:** nothing in Google Cloud. The account chooser can't be set with shared credentials. Legal consent is on since 2026-11-30 (10a), with production's URLs, so the consent step Clerk shows after Google can be tried before production.
+
+**What a Google account is,** measured in development on 2026-11-30: Clerk asks it for no password (`passwordEnabled: false`, though both instances require one for an email sign-up); it keeps Google's name and photo, which Account → Profile shows; the session token's `email` is the Google address; and `fva` counts the Google sign-in as a first factor (`[1, -1]` a minute after it). Past 10 minutes, deleting an account with only Google asks for a code to its address, and it works. An account made by email that then signs in with Google with the same address stays the same Clerk user, now linked to Google.
+
+**Keep in mind:**
+- **Email codes stay on in both instances.** Clerk never reverifies with Google, so an account with only Google confirms its deletion with a code to its address (ADR 0011, 0012).
+- **Google deletes an OAuth client unused for six months** (restorable for about 30 days).
+- **A new secret:** Google Auth Platform → Clients → the client → add a secret; paste it in Clerk; then disable and delete the old one in Google.
+- **A failed return from Google** shows in Clerk's Application Logs as `oauth_callback.failed`, most often a redirect URI that doesn't match.
+
+**Check:** `/es/sign-in` and `/en/sign-up` show «Continuar con Google» / "Continue with Google" above the email form; a new Google account accepts the terms on Clerk's consent step and lands in `/demo`; `https://clerk.askit.site/v1/environment` says `user_settings.social.oauth_google.enabled: true`.
 
 ## Polar (billing)
 

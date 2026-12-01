@@ -38,7 +38,7 @@ export async function DemoBusinessCard({ business }: { business: DemoBusinessSlu
   return (
     <Card aria-labelledby={`${business}-name`} className="flex min-w-0 flex-col gap-6 sm:p-7">
       <div className="flex items-center gap-4">
-        <BusinessAvatar business={business} initials={texts("initials")} className="size-14 text-body" />
+        <BusinessAvatar business={business} className="size-14" />
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 id={`${business}-name`} className="text-card-title sm:text-title">
             {name}

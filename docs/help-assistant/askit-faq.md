@@ -22,7 +22,7 @@ Askit is a new product. You can create a free account and try the demo with thre
 
 ## How do I try the demo?
 
-Go to askit.site, create an account with your email and chat with any of the three fictional businesses: La Terraza, a restaurant; Bolt & Byte, an online store of electronics accessories; and Logística Express, a courier. The demo is free and asks for no card.
+Go to askit.site, create an account with your email or with Google and chat with any of the three fictional businesses: La Terraza, a restaurant; Bolt & Byte, an online store of electronics accessories; and Logística Express, a courier. The demo is free and asks for no card.
 
 ## How many questions can I ask in the demo?
 

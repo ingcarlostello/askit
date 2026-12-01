@@ -6,12 +6,12 @@ import type { DemoBusinessSlug } from "./demo.types";
 // below and its mark there (Phase 9).
 export const DEMO_BUSINESS_SLUGS = ["la-terraza", "bolt-and-byte", "logistica-express"] as const;
 
-// Each demo business's avatar color (design 2k), a token in globals.css: whole
-// class names, so Tailwind finds them.
-export const DEMO_BUSINESS_COLORS = {
-  "la-terraza": "bg-demo-la-terraza",
-  "bolt-and-byte": "bg-demo-bolt-and-byte",
-  "logistica-express": "bg-demo-logistica-express",
+// Each demo business's logo (public/demo): a white mark on a circle in its
+// color from design 2k, the --color-demo-* values in globals.css.
+export const DEMO_BUSINESS_LOGOS = {
+  "la-terraza": "/demo/la-terraza.svg",
+  "bolt-and-byte": "/demo/bolt-and-byte.svg",
+  "logistica-express": "/demo/logistica-express.svg",
 } as const satisfies Record<DemoBusinessSlug, string>;
 
 // How many of a business's suggested questions its card on the businesses'

@@ -66,9 +66,9 @@
   --color-glow-soft: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.04));
   --color-dot-off: light-dark(#bfbfbf, #5a5a5a);
   --color-inverse-raised: light-dark(#3a3a3a, #dcdcdc);
-  /* The demo businesses' colors (design 2k): their avatars, and La Terraza's
-     on the landing's mockups. The same in both themes, with white initials at
-     4.5:1 or more */
+  /* The demo businesses' colors (design 2k): their logos in public/demo, and
+     La Terraza's on the landing's mockups. The same in both themes, with white
+     at 4.5:1 or more */
   --color-demo-la-terraza: #b5502b;
   --color-demo-bolt-and-byte: #3563c9;
   --color-demo-logistica-express: #1d7a5f;
