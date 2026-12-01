@@ -19,10 +19,14 @@ function refused(status: number): Response {
 // (plan, 8.3g; ADR 0009), in the visitor's language. Only for a page on a site
 // of the business's list, by the Origin its browser sends, which no script on
 // the page can change, and readable only there (CORS). Anything else gets no
-// body and no CORS header, and the loader draws nothing.
+// body and no CORS header, and the loader draws nothing. askit.site's own
+// landing asks from the same origin, whose GET carries no Origin: there the
+// browser's Sec-Fetch-Site, which no script can set either, names it.
 export async function GET(request: NextRequest, { params }: RouteContext<"/api/widget/[key]">) {
   const { key } = await params;
-  const site = embedSite(null, request.headers.get("origin"));
+  const isSameOrigin = request.headers.get("sec-fetch-site") === "same-origin";
+  const origin = request.headers.get("origin") ?? (isSameOrigin ? request.nextUrl.origin : null);
+  const site = embedSite(null, origin);
   if (site === null) return refused(403);
   if (!WIDGET_KEY_PATTERN.test(key)) return refused(404);
   const frame = await getWidgetFrame(key);

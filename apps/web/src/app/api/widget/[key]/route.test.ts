@@ -14,9 +14,9 @@ vi.mock("next-intl/server", () => ({
 const KEY = "pk_0123456789abcdef0123";
 const SITE = "https://laterraza.co";
 
-function request(origin: string | null, query = "?locale=es") {
+function request(origin: string | null, query = "?locale=es", fetchSite = "cross-site") {
   return new NextRequest(`https://askit.site/api/widget/${KEY}${query}`, {
-    headers: origin === null ? {} : { origin },
+    headers: { "sec-fetch-site": fetchSite, ...(origin === null ? {} : { origin }) },
   });
 }
 
@@ -68,6 +68,25 @@ describe("askit.site/api/widget (plan, 8.3g)", () => {
     const body = await (await GET(request(SITE, "?locale=fr"), context())).json();
 
     expect(body.texts.close).toBe("en:bubble.close");
+  });
+
+  // A same-origin GET carries no Origin: askit.site's own landing is known by
+  // Sec-Fetch-Site, which no script can set either.
+  it("tells askit.site's own pages how to draw the bubble when askit.site is listed", async () => {
+    api.getWidgetFrame.mockResolvedValue(frame(["https://askit.site"]));
+
+    const response = await GET(request(null, "?locale=es", "same-origin"), context());
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("access-control-allow-origin")).toBe("https://askit.site");
+  });
+
+  it("draws no bubble on askit.site's own pages when askit.site isn't listed", async () => {
+    api.getWidgetFrame.mockResolvedValue(frame([SITE]));
+
+    const response = await GET(request(null, "?locale=es", "same-origin"), context());
+
+    expect(response.status).toBe(403);
   });
 
   it.each([
