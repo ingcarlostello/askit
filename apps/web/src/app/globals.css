@@ -167,11 +167,13 @@
   }
 
   /* Screens: mobile < 640 · tablet 640–1024 · desktop ≥ 1024. From 1280, the
-     demo's businesses side by side (design 2k) */
+     demo's businesses side by side (design 2k). From 1440, the dashboard's
+     section tabs in the header's row, beside its switchers (plan, v194) */
   --breakpoint-*: initial;
   --breakpoint-sm: 640px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
 }
 
 @theme inline {

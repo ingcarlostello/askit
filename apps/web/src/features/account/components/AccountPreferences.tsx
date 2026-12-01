@@ -1,9 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Toast } from "@/components/ui";
-import type { PreferencesInput, ZoneGroup } from "../account.types";
-import { useAccountPreferences } from "../hooks/use-account-preferences";
+import type { PreferencesChange, PreferencesInput, ZoneGroup } from "../account.types";
+import { useDashboardPreferences } from "../hooks/use-dashboard-preferences";
 import { AppearanceCard } from "./AppearanceCard";
 import { LanguageZoneCard } from "./LanguageZoneCard";
 
@@ -14,29 +12,25 @@ type AccountPreferencesProps = {
 };
 
 // Account's two cards of settings (design 2j), the language and time zone and
-// the look, which share their settings and one toast.
+// the look. They show and save the dashboard's one copy of the settings, which
+// the header's switchers change too (DashboardPreferences), and say each save
+// in its toast. `initial` is this page's own read, for a dashboard that
+// couldn't read them.
 export function AccountPreferences({ initial, zoneGroups, detectedZone }: AccountPreferencesProps) {
-  const t = useTranslations("account");
-  const { preferences, save, isSaving, notice, closeNotice } = useAccountPreferences(initial);
+  const dashboard = useDashboardPreferences();
+  const preferences = dashboard.preferences ?? initial;
+  const save = (change: PreferencesChange) => dashboard.save(change, { base: initial, isAnnounced: true });
 
   return (
     <>
       <LanguageZoneCard
         preferences={preferences}
         onChange={save}
-        isSaving={isSaving}
+        isSaving={dashboard.isSaving}
         zoneGroups={zoneGroups}
         detectedZone={detectedZone}
       />
       <AppearanceCard preferences={preferences} onChange={save} />
-      <Toast
-        open={notice !== null}
-        onClose={closeNotice}
-        tone={notice === "failed" ? "error" : "default"}
-        above="bottomBar"
-      >
-        {notice !== null && t(`notices.${notice}`)}
-      </Toast>
     </>
   );
 }

@@ -42,6 +42,24 @@ export function LocaleSwitcherKeepingQuery() {
   );
 }
 
+// For the dashboard (plan, v194), whose language is the account's: a pick is
+// saved first (onSelect), and the page moves to it after. A new tab opens the
+// other language's address, which the dashboard sends back to the account's.
+export function LocaleSwitcherSaving({ onSelect }: { onSelect: (locale: Locale) => void }) {
+  const pathname = usePathname();
+
+  return (
+    <LocaleLinks
+      hrefFor={() => pathname}
+      onSwitch={(event, _href, locale) => {
+        if (isNewTabClick(event)) return;
+        event.preventDefault();
+        onSelect(locale);
+      }}
+    />
+  );
+}
+
 type LocaleLinksProps = {
   hrefFor: (locale: Locale) => Href;
   onSwitch?: (event: MouseEvent<HTMLAnchorElement>, href: Href, locale: Locale) => void;

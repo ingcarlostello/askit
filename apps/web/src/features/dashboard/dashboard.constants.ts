@@ -37,6 +37,9 @@ export const DASHBOARD_TOOLS: readonly DashboardLink[] = [
 // Where a page puts its own actions in the mobile bottom bar (BottomBar).
 export const BOTTOM_BAR_ACTIONS_ID = "bottom-bar-actions";
 
+// The desktop side bar of tools, which its toggle in the header names (plan, v194).
+export const TOOLS_SIDEBAR_ID = "tools-sidebar";
+
 // The dashboard pages that exist so far, without the locale. src/proxy.ts sends
 // a signed-out visitor from any of them to the sign-in page (ADR 0005).
 export const DASHBOARD_PATHS: readonly string[] = [...DASHBOARD_SECTIONS, ...DASHBOARD_TOOLS]

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { exportFailure, exportFileName, isPaying, utcOffset, zoneGroups, zoneLabel } from "./account.helpers";
+import {
+  exportFailure,
+  exportFileName,
+  isPaying,
+  nextTheme,
+  themeInEffect,
+  utcOffset,
+  zoneGroups,
+  zoneLabel,
+} from "./account.helpers";
 
 const JANUARY = new Date("2027-01-15T12:00:00Z");
 const JULY = new Date("2027-07-15T12:00:00Z");
@@ -83,5 +92,29 @@ describe("exportFileName", () => {
 
   it.each([null, "attachment", 'attachment; filename="../x.zip"'])("falls back to a plain name for %s", (header) => {
     expect(exportFileName(header)).toBe("askit.zip");
+  });
+});
+
+describe("themeInEffect", () => {
+  it.each([true, false])("keeps the account's own choice whatever the system says (dark system: %s)", (prefersDark) => {
+    expect(themeInEffect("light", prefersDark)).toBe("light");
+    expect(themeInEffect("dark", prefersDark)).toBe("dark");
+  });
+
+  it("follows the operating system's when the account does", () => {
+    expect(themeInEffect("system", true)).toBe("dark");
+    expect(themeInEffect("system", false)).toBe("light");
+  });
+});
+
+describe("nextTheme", () => {
+  it("switches to the other one of the theme shown", () => {
+    expect(nextTheme("light", true)).toBe("dark");
+    expect(nextTheme("dark", false)).toBe("light");
+  });
+
+  it("turns a system theme into the account's own choice, the opposite of what shows", () => {
+    expect(nextTheme("system", true)).toBe("light");
+    expect(nextTheme("system", false)).toBe("dark");
   });
 });

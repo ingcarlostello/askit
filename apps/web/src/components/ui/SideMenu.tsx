@@ -24,6 +24,8 @@ type SideMenuProps = {
   items: SideMenuItem[];
   /** Logo or anything above the list. */
   header?: ReactNode;
+  /** Anything kept at the bottom, below the divider and above footerItem (e.g. settings). */
+  footer?: ReactNode;
   /** A row kept at the bottom, below a divider (e.g. Support). */
   footerItem?: SideMenuItem;
 };
@@ -59,7 +61,7 @@ function MenuRow({ item, onClose }: { item: SideMenuItem; onClose: () => void })
   );
 }
 
-// Mobile and tablet menu: 300px card-colored sheet from the left over a dimmed page.
+// Side menu: 300px card-colored sheet from the left over a dimmed page.
 // A native modal <dialog> handles focus, Escape and inert background.
 export function SideMenu({
   open,
@@ -68,6 +70,7 @@ export function SideMenu({
   closeLabel,
   items,
   header,
+  footer,
   footerItem,
 }: SideMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -77,6 +80,11 @@ export function SideMenu({
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
+    // A page left behind, which React keeps hidden (a change of language from
+    // the menu), mustn't keep its modal: it would make the new page inert.
+    return () => {
+      if (dialog.open) dialog.close();
+    };
   }, [open]);
 
   return (
@@ -109,9 +117,10 @@ export function SideMenu({
               </li>
             ))}
           </ul>
-          {footerItem && (
-            <div className="mt-auto border-t border-separator pt-2">
-              <MenuRow item={footerItem} onClose={onClose} />
+          {(footer || footerItem) && (
+            <div className="mt-auto flex flex-col gap-2 border-t border-separator pt-2">
+              {footer}
+              {footerItem && <MenuRow item={footerItem} onClose={onClose} />}
             </div>
           )}
         </nav>
