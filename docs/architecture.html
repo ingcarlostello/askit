@@ -208,8 +208,8 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     <p class="lead">How askit.site's two apps, their data and their providers fit together, through Phase 9, closed in production on 2026-11-30, and Phase 10, sign in with Google, closed in production the same day. Each figure shows one mechanism the code relies on, with the names the code uses.</p>
     <ul class="pills" aria-label="Version">
       <li>Through Phase 10</li>
-      <li>Plan v194</li>
-      <li>Updated 2026-11-30</li>
+      <li>Plan v195</li>
+      <li>Updated 2026-12-01</li>
     </ul>
     <nav aria-label="Sections">
       <ul class="toc">
@@ -230,7 +230,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
   <section id="progress" aria-labelledby="progress-h">
     <div class="head">
       <h2 id="progress-h">Where the project is</h2>
-      <p class="prose muted">The plan's phases, in order. After Phase 9 the public pages got a light / dark toggle and the landing a “Sign in” button (v189), outside the phases; Phase 10 adds sign in with Google; after it, the dashboard's header got the language and theme switchers, and its tools' rail widens in place to show their names (v194).</p>
+      <p class="prose muted">The plan's phases, in order. After Phase 9 the public pages got a light / dark toggle and the landing a “Sign in” button (v189), outside the phases; Phase 10 adds sign in with Google; after it, the dashboard's header got the language and theme switchers, and its tools' rail widens in place to show their names (v194); and the landing runs Askit's own widget (v195).</p>
     </div>
     <ol class="phases">
       <li><span class="num">Phase 0</span><span class="name">Definitions</span><span class="state">Done</span></li>
@@ -245,7 +245,8 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
       <li><span class="num">Phase 9</span><span class="name">More demo businesses</span><span class="state">Done: closed in production on 2026-11-30</span></li>
       <li><span class="num">v189</span><span class="name">Public pages: theme toggle and sign-in</span><span class="state">Done</span></li>
       <li><span class="num">Phase 10</span><span class="name">Sign in with Google</span><span class="state">Done: closed in production on 2026-11-30</span></li>
-      <li><span class="num">v194</span><span class="name">Dashboard: header switchers, a rail that widens</span><span class="state">Done: on its branch</span></li>
+      <li><span class="num">v194</span><span class="name">Dashboard: header switchers, a rail that widens</span><span class="state">Done</span></li>
+      <li><span class="num">v195</span><span class="name">Askit's own widget on the landing</span><span class="state">Done: on its branch</span></li>
     </ol>
     <p class="sub-label">Phase 10, by sub-phase</p>
     <ol class="deliveries">
@@ -727,7 +728,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
     </div>
     <figure class="fig">
       <div class="scroll">
-        <svg class="d" viewBox="0 0 1186 650" role="img" aria-label="The widget, step by step. The business's page loads widget.js, which asks askit.site whether its origin is listed; askit.site asks the API and returns the bubble's settings only to that origin. On the first click the loader creates the iframe. The embed page asks the API again whether the site is listed, gets the page data and a 12-hour embed token, and is served with frame-ancestors naming only that site, which is the first barrier. Each question carries the embed token, and the API checks that the token's site is still listed, which is the second barrier. The answer comes back with the visitor token.">
+        <svg class="d" viewBox="0 0 1186 650" role="img" aria-label="The widget, step by step. The business's page loads widget.js, which asks askit.site whether its origin is listed (from the Origin header, or Sec-Fetch-Site same-origin on askit.site's own landing, which runs Askit's widget); askit.site asks the API and returns the bubble's settings only to that origin. On the first click the loader creates the iframe. The embed page asks the API again whether the site is listed, gets the page data and a 12-hour embed token, and is served with frame-ancestors naming only that site, which is the first barrier. Each question carries the embed token, and the API checks that the token's site is still listed, which is the second barrier. The answer comes back with the visitor token.">
           <defs>
             <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
           </defs>
@@ -753,7 +754,7 @@ dd { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
           <line class="w" x1="120" y1="104" x2="698" y2="104" marker-end="url(#a4)"/>
           <text class="l" x="409" y="97" text-anchor="middle"><tspan class="num">1</tspan> GET /widget.js, cached 5 minutes</text>
           <line class="w" x1="120" y1="144" x2="698" y2="144" marker-end="url(#a4)"/>
-          <text class="l" x="409" y="137" text-anchor="middle"><tspan class="num">2</tspan> GET /api/widget/&lt;key&gt;, with the page's Origin</text>
+          <text class="l" x="409" y="137" text-anchor="middle"><tspan class="num">2</tspan> GET /api/widget/&lt;key&gt;, with the page's Origin (or Sec-Fetch-Site)</text>
           <line class="w" x1="700" y1="184" x2="1038" y2="184" marker-end="url(#a4)"/>
           <text class="l" x="870" y="177" text-anchor="middle"><tspan class="num">3</tspan> GET /visitor/widget/{key}/frame</text>
           <line class="w dsh" x1="700" y1="224" x2="122" y2="224" marker-end="url(#a4)"/>
