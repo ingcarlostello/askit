@@ -255,7 +255,7 @@ Set them for **Production** and **Preview**. The app validates them at startup (
 
 **Status:** development offers it with Clerk's shared credentials. Production is off until Phase 10's close, and the order there is fixed: the terms and policies that name Google reach askit.site (the merge), then Google is turned on (ADR 0012).
 
-**Google Cloud** (Carlos, with his Google account, once). The Console's "Google Auth Platform":
+**Google Cloud** (once). Done on 2026-11-30, steps 1–5, by Claude in Carlos's Chrome with his OK for each agreement: project `askit` (ID `askit-516323`, no organization, no billing) under Askit's own Google account, `askit.saas@gmail.com`, which is also the support email Google's screen shows; the Google Auth Platform "In production", External, with the branding, `askit.site` and the three basic scopes below. Step 6, the client, waits for the close. The Console's "Google Auth Platform":
 
 1. **Project:** a new one, e.g. `askit`. It needs no billing account.
 2. **Get started:**

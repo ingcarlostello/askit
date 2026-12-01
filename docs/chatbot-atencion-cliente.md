@@ -2163,7 +2163,7 @@ The video the outline asked for was dropped by Carlos on 2026-11-30 (v188). Chec
 - **The help assistant's FAQ,** both files: an account with your email or with Google.
 
 **The close:**
-1. **Carlos, in Google Cloud,** any day before the merge (`DEPLOYMENT.md`, "Sign in with Google"): the project and the Google Auth Platform (branding with askit.site's home, privacy policy and terms; External; "In production").
+1. **Carlos, in Google Cloud,** any day before the merge (`DEPLOYMENT.md`, "Sign in with Google"): the project and the Google Auth Platform (branding with askit.site's home, privacy policy and terms; External; "In production"). **Done on 2026-11-30** by Claude in Carlos's Chrome, with his OK for Google Cloud's terms and the API Services User Data Policy: project `askit-516323` under Askit's own Google account, "In production", only `openid`, `email` and `profile`.
 2. **The pull request,** which Carlos merges once CI passes. Release notes: no migration, no new variable; the legal date; Google turned on after the deploy.
 3. **Google on in production, after the deploy** (Carlos): the Web client in Google Cloud with Clerk's redirect URI, then Clerk's dashboard: Google with custom credentials and the account chooser. Saving it there turns Google on. The secret goes from Google straight to Clerk: never through a chat, the repo or an app's variables. Claude then reads production's settings through Clerk's MCP (the secret shows redacted).
 4. **Brand verification,** recommended, so Google's screen says «Askit»: `askit.site` in Google Search Console with a TXT record in Hostinger (Carlos), then "Verify branding".
